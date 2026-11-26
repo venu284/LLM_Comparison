@@ -42,6 +42,7 @@ from router.baselines.lookup import TRUE_CELL_INFO
 from router.baselines.static import best_single_model
 from router.core import lookup as L
 from router.core.exploration import CALL_CAP, draw_probes, is_exploration
+from router.core.noise import LEVELS, fit_verifier_rates
 from router.core.stopping import GroupPosterior
 from router.data.schema import OutcomeMatrix
 from router.sim.stream import GIVE_UP, Accept, Call
@@ -177,25 +178,37 @@ class RouterV2:
     labelled by the S0.1 ground truth, live calls by the verifier) or "verifier" (everything by the
     verifier; UNKNOWN never a label). Live calls are always verifier-labelled (S0.13). `cap` = 0
     makes no call to the new model: v1 without it (the k = 0 comparator, tested).
+
+    `noise` (S5 spec §1): "exact" (the S4 router: every verdict read as the truth) or a rate level
+    of `core.noise` ("group_shrunk", "group_raw", "pooled"). With a level, the verifier error rates
+    are fitted on the known models' training folds and every verifier verdict updates the
+    posterior as noisy evidence; ground-truth probes stay exact.
     """
     new_model: str
     labels: str = "gt_probes"
     cap: int = CALL_CAP
+    noise: str = "exact"
     learned: bool = True
     more_information: tuple = ()
 
     def __post_init__(self):
         if self.labels not in ("gt_probes", "verifier"):
             raise ValueError(self.labels)
+        if self.noise != "exact" and self.noise not in LEVELS:
+            raise ValueError(self.noise)
 
     @property
     def name(self) -> str:
-        return f"router_v2_{self.labels}" + ("" if self.cap == CALL_CAP else f"_cap{self.cap}")
+        base = "router_v2"
+        if self.noise != "exact":
+            base += "_noisy" + ("" if self.noise == "group_shrunk" else f"_{self.noise}")
+        return f"{base}_{self.labels}" + ("" if self.cap == CALL_CAP else f"_cap{self.cap}")
 
     @property
     def definition(self) -> str:
         return (f"{OUR_DEFINITION}: S4 spec §4.2; new model {self.new_model}, pairing "
-                f"{self.labels}, call cap {self.cap}")
+                f"{self.labels}, call cap {self.cap}"
+                + ("" if self.noise == "exact" else f"; noisy verdicts (S5 spec §1), rates {self.noise}"))
 
     def fit(self, train: OutcomeMatrix, ctx: Context):
         M = self.new_model
@@ -203,6 +216,7 @@ class RouterV2:
             raise ValueError(M)
         known = train.without(M)
         v = RouterV1().fit_parts(known, ctx)
+        rates = None if self.noise == "exact" else fit_verifier_rates(known, ctx.verifier, self.noise)
         groups = true_cells(train)
         probes = draw_probes(groups, train.available[M], ctx.seed, cap=self.cap) if self.cap else {}
         ok = success(train)[M] if self.labels == "gt_probes" else None
@@ -216,10 +230,11 @@ class RouterV2:
                 if self.labels == "gt_probes":
                     verdict = PASS if bool(ok.at[t]) else FAIL
                     ran = False
+                    post[g].update(verdict)                   # ground truth: exact (S5 spec §1.7)
                 else:
                     c = ctx.verifier.check(t, M)
                     verdict, ran = c.verdict, c.ran
-                post[g].update(verdict)
+                    _update(post[g], verdict, rates, g)
                 cst = float(train.cost.at[t, M])
                 costs.append(cst)
                 probe_usd += cst + ctx.verifier_usd * ran
@@ -229,9 +244,23 @@ class RouterV2:
         all_costs = [train.cost.at[t, M] for ts in probes.values() for t in ts]
         router = _V2Router(v, M, post, probe_cost,
                            float(np.mean(all_costs)) if all_costs else None, k_probe, n_probes,
-                           self.cap)
+                           self.cap, rates)
         router.probe_usd, router.n_probes = probe_usd, n_probes
         return router
+
+
+def _update(post: GroupPosterior, verdict: str, rates, group) -> bool:
+    """A verifier verdict on M: exact without rates (the S4 router), noisy with the group's rates
+    (S5 spec §1.7); with rates fitted but undefined (no signal cell in training) it updates nothing
+    and counts as uninformative."""
+    if rates is None:
+        return post.update(verdict)
+    fr = rates.rates(group)
+    if fr is None:
+        if verdict in (PASS, FAIL):
+            post.n_uninformative += 1
+        return False
+    return post.update(verdict, *fr)    # fitted rates (0, 0) are the exact likelihood, counted exact
 
 
 class _V2Router:
@@ -245,8 +274,8 @@ class _V2Router:
     """
 
     def __init__(self, v: V1Parts, M: str, post: dict, probe_cost: dict, mean_probe_cost,
-                 k_probe: dict, n_probes: int, cap: int):
-        self.v, self.M, self.post, self.cap = v, M, post, cap
+                 k_probe: dict, n_probes: int, cap: int, rates=None):
+        self.v, self.M, self.post, self.cap, self.rates = v, M, post, cap, rates
         self.probe_cost, self.mean_probe_cost = probe_cost, mean_probe_cost
         self.more_information = ()
         self.total_calls = n_probes
@@ -271,6 +300,8 @@ class _V2Router:
         self.fallback = self.pool.name
         self.chosen = {**v.record(), "new_model": M, "cap": cap, "n_probes": n_probes,
                        "groups": self._report_groups(), "tasks": self.tasks}
+        if rates is not None:
+            self.chosen["verifier_rates"] = rates.record()
 
     # ------------------------------------------------------------------ onboarding state
     def _m_cost(self, g):
@@ -317,7 +348,11 @@ class _V2Router:
                     "k_plan_verified": self.k[g]["plan_verified"],
                     "k_plan_unverified": self.k[g]["plan_unverified"], "k": self._k(g),
                     "k_at_end": self.k_at_end.get(g),
-                    "alpha": round(self.post[g].alpha, 6), "beta": round(self.post[g].beta, 6),
+                    "alpha": round(self.post[g].expected_alpha, 6),
+                    "beta": round(self.post[g].expected_beta, 6),
+                    "n_updates_exact": self.post[g].n_exact,
+                    "n_updates_noisy": self.post[g].n_noisy,
+                    "n_uninformative": self.post[g].n_uninformative,
                     "prior_mean": round(self.post[g].prior_mean, 6),
                     "prior_strength": round(self.post[g].prior_strength, 6),
                     "logit_sd": round(self.post[g].sd, 6), "m_entered": self.entered[g],
@@ -375,10 +410,10 @@ class _V2Router:
         if explore and obs.call_index == 0:
             self.total_calls += 1
             self.k[g]["explore"] += 1
-            updated = self.post[g].update(obs.verdict)      # UNKNOWN does not update (S0.13)
+            updated = _update(self.post[g], obs.verdict, self.rates, g)   # UNKNOWN: no update
         elif self._pol.verify:
             self.k[g]["plan_verified"] += 1
-            updated = self.post[g].update(obs.verdict)
+            updated = _update(self.post[g], obs.verdict, self.rates, g)
         else:                                               # unverified: no verdict
             self.k[g]["plan_unverified"] += 1
             updated = False

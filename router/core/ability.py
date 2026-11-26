@@ -27,6 +27,15 @@ centring), gamma = 0, so P = sigmoid(mu_g - b_q) for the average known model, ne
 (delta, gamma_1..G), found by a damped Newton iteration written out here; UNKNOWN never updates
 (S0.13). Per group it reports the offset delta + gamma_g: its mean and SD (the SD S0.13's
 `STOP_POSTERIOR_SD` is stated for).
+
+Noisy verdicts (`docs/research/S5_spec.md` §1.6, N5 (a)): `update(..., false_pass=f,
+false_reject=r)` with f or r above 0 adds log q or log(1 - q), q = f + (1 - r - f) sigmoid(eta).
+The MAP is found by Fisher scoring (the same damped step), and the covariance is the inverse of the
+expected information plus the prior precision. For such a verdict, with a = 1 - r - f and
+s = sigmoid(eta)(1 - sigmoid(eta)), the score is (y - q) a s / (q (1 - q)) and the expected information
+(a s)^2 / (q (1 - q)). An exact outcome (f = r = 0) keeps the logistic terms (y - p, p (1 - p)), so
+with only exact outcomes the iteration is the one before, unchanged. A verdict with 1 - r - f <= 0
+updates nothing and is counted in `n_uninformative`.
 """
 
 from __future__ import annotations
@@ -187,9 +196,10 @@ class NewModelPosterior:
     """A new model's Laplace posterior over (delta, gamma_1..G) from PASS/FAIL evidence (S0.13).
     The 1PL has no gamma: the posterior is over delta (theta) only."""
     params: AbilityParams
-    obs: list = field(default_factory=list)       # (group index or -1, b, y)
+    obs: list = field(default_factory=list)       # (group index or -1, b, y, false_pass, false_reject)
     mean: np.ndarray = None
     cov: np.ndarray = None
+    n_uninformative: int = 0
 
     def __post_init__(self):
         self._solve()
@@ -216,23 +226,42 @@ class NewModelPosterior:
         m0, prec = self._prior()
         x = m0.copy()
         if self.obs:
-            X = np.stack([self._design(g) for g, _, _ in self.obs])
-            off = np.array([self._mu(g) - b for g, b, _ in self.obs])
-            y = np.array([v for _, _, v in self.obs])
-            for _ in range(200):          # damped Newton on a concave objective
+            X = np.stack([self._design(o[0]) for o in self.obs])
+            off = np.array([self._mu(o[0]) - o[1] for o in self.obs])
+            y = np.array([o[2] for o in self.obs])
+            fp = np.array([o[3] for o in self.obs])
+            fr = np.array([o[4] for o in self.obs])
+            noisy = (fp != 0.0) | (fr != 0.0)
+            for _ in range(200):          # damped Fisher scoring (Newton for exact outcomes)
                 p = expit(X @ x + off)
-                grad = X.T @ (y - p) - prec * (x - m0)
-                hess = (X * (p * (1 - p))[:, None]).T @ X + np.diag(prec)
+                resid, w = self._terms(p, y, fp, fr, noisy)
+                grad = X.T @ resid - prec * (x - m0)
+                hess = (X * w[:, None]).T @ X + np.diag(prec)
                 step = np.linalg.solve(hess, grad)
                 step = step * min(1.0, 0.5 / max(float(np.abs(step).max()), 1e-300))
                 x = x + step
                 if float(np.abs(step).max()) < 1e-10:
                     break
             p = expit(X @ x + off)
-            info = (X * (p * (1 - p))[:, None]).T @ X + np.diag(prec)
+            info = (X * self._terms(p, y, fp, fr, noisy)[1][:, None]).T @ X + np.diag(prec)
         else:
             info = np.diag(prec)
         self.mean, self.cov = x, np.linalg.inv(info)
+
+    @staticmethod
+    def _terms(p, y, fp, fr, noisy):
+        """Per observation: the score factor and the (expected) information of S5 spec §1.6.
+        Exact outcomes: y - p and p (1 - p), as the logistic Newton step."""
+        resid, w = y - p, p * (1 - p)
+        if noisy.any():
+            a = 1.0 - fr[noisy] - fp[noisy]
+            s = w[noisy]
+            q = np.clip(fp[noisy] + a * p[noisy], _EPS, 1 - _EPS)
+            resid = resid.copy()
+            w = w.copy()
+            resid[noisy] = (y[noisy] - q) * a * s / (q * (1 - q))
+            w[noisy] = (a * s) ** 2 / (q * (1 - q))
+        return resid, w
 
     def _mu(self, gidx: int) -> float:
         if self.params.kind == "1pl":
@@ -242,12 +271,20 @@ class NewModelPosterior:
     def _gidx(self, group) -> int:
         return self.params.groups.index(group) if group in self.params.groups else -1
 
-    def update(self, group, b: float, verdict: str) -> bool:
+    def update(self, group, b: float, verdict: str, false_pass: float = 0.0,
+               false_reject: float = 0.0) -> bool:
         """PASS / FAIL on a task of `group` with difficulty b update the posterior; UNKNOWN (or
-        anything else) does not (S0.13). Returns whether it updated."""
+        anything else) does not (S0.13). Rates above 0 make it a noisy verdict (S5 spec §1.6); one
+        with 1 - r - f <= 0 updates nothing. Returns whether it updated."""
         if verdict not in (PASS, FAIL):
             return False
-        self.obs.append((self._gidx(group), float(b), 1.0 if verdict == PASS else 0.0))
+        if not 0.0 <= false_pass <= 1.0 or not 0.0 <= false_reject <= 1.0:
+            raise ValueError((false_pass, false_reject))
+        if (false_pass or false_reject) and 1.0 - false_reject - false_pass <= 0.0:
+            self.n_uninformative += 1
+            return False
+        self.obs.append((self._gidx(group), float(b), 1.0 if verdict == PASS else 0.0,
+                         float(false_pass), float(false_reject)))
         self._solve()
         return True
 

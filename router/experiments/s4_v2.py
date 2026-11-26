@@ -56,6 +56,9 @@ from router.sim.stream import task_key
 OUT = REPO_ROOT / "router" / "experiments" / "out"
 LABELS = ("gt_probes", "verifier")
 SPLITS = ("exploring", "settled", "m_in_plan", "m_not_in_plan", "pool")
+GROUP_KEYS = ("state", "k_probe", "k_explore", "k_plan_verified", "k_plan_unverified", "k",
+              "k_at_end", "requests", "prior_mean", "prior_strength", "alpha", "beta",
+              "logit_sd", "m_entered", "plan")
 
 
 @dataclass
@@ -91,7 +94,7 @@ def fold_problems(folds: pd.Series, problems: pd.Series) -> dict:
     return {int(f): frozenset(problems.reindex(folds.index[folds == f])) for f in sorted(folds.unique())}
 
 
-def v2_record(o: pd.DataFrame, m, ctx, M: str) -> tuple[dict, list]:
+def v2_record(o: pd.DataFrame, m, ctx, M: str, group_keys=GROUP_KEYS) -> tuple[dict, list]:
     """Per-fold onboarding record of one v2 run, and per-group rows. `split` holds the scored task
     ids of each split of spec §4.2 (state at request time; M a rung of the plan)."""
     folds, groups = [], []
@@ -108,10 +111,7 @@ def v2_record(o: pd.DataFrame, m, ctx, M: str) -> tuple[dict, list]:
                       "cap_counter": ch["n_probes"] + k_expl, "n_probes": ch["n_probes"],
                       "k_explore": k_expl, "k_plan_verified": k_pv, "k_plan_unverified": k_pu})
         for g, d in sorted(ch["groups"].items()):
-            groups.append({"fold": f["fold"], "group": g, **{k: d[k] for k in (
-                "state", "k_probe", "k_explore", "k_plan_verified", "k_plan_unverified", "k",
-                "k_at_end", "requests", "prior_mean", "prior_strength", "alpha", "beta",
-                "logit_sd", "m_entered", "plan")}})
+            groups.append({"fold": f["fold"], "group": g, **{k: d[k] for k in group_keys}})
         for key, (g, explored, state, m_plan) in ch["tasks"].items():
             t = key_of[key]
             if explored:
@@ -157,7 +157,9 @@ def break_even(v2: pd.DataFrame, k0: pd.DataFrame, rec: dict) -> dict:
             "break_even_tasks": onboard / per_task if per_task > 0 else "none"}
 
 
-def run():
+def run(make=RouterV2, extra=None, group_keys=GROUP_KEYS):
+    """The S4 protocol. `make(M, labels)` builds the router (S4: `RouterV2`); `extra(context)`
+    returns more columns for a row (S5 reuses the protocol; S4's outputs do not use either)."""
     d = inputs()
     problems = d["problems"]
     res = {"spec": "docs/research/S4_spec.md §4, §4.1, §4.2", "call_cap": CALL_CAP, "n_boot": N_BOOT,
@@ -176,8 +178,9 @@ def run():
             for M in m.models:
                 k0 = run_dev(RouterV1(), m.without(M), ctx, folds, seed=seed)
                 for lab in LABELS:
-                    v2 = run_dev(RouterV2(M, lab), m, ctx, folds, seed=seed)
-                    rec, groups = v2_record(v2, m, ctx, M)
+                    rt = make(M, lab)
+                    v2 = run_dev(rt, m, ctx, folds, seed=seed)
+                    rec, groups = v2_record(v2, m, ctx, M, group_keys)
                     fits = v2.attrs["fits"]
                     kmap = {fp[x["fold"]]: k for x, k in zip(fits, rec["k_total_by_fold"])}
                     gmap = {fp[x["fold"]]: k for x, k in zip(fits, rec["n_probes_by_fold"])}
@@ -219,13 +222,17 @@ def run():
                         if gate and s != "pool":
                             c = compare(v2.loc[ts], k0.loc[ts], problems)
                             r[f"{s}_gap_vs_k0_lo"], r[f"{s}_gap_vs_k0_hi"] = c["gap_points"][1:]
+                    if extra is not None:
+                        r.update(extra(dict(population=pop, seed=seed, gate=gate, M=M, labels=lab,
+                                            v2=v2, m=m, ctx=ctx, folds=folds, k0=k0, km=km,
+                                            problems=problems)))
                     rows.append(r)
                     grows += [{"population": pop, "seed": seed, "new_model": M, "labels": lab, **g}
                               for g in groups]
                     if gate:
                         floor = metrics.acceptance(best)
                         refs = {"k0": k0, "kmatched": km, "kinf": kinf, "best_single": best}
-                        g0 = row(f"router_v2_{lab}", v2, refs, problems, floor, m)
+                        g0 = row(rt.name, v2, refs, problems, floor, m)
                         seed0.append({"population": pop, "new_model": M, "labels": lab, **g0,
                                       "floor": floor})
     return res, pd.DataFrame(rows), pd.DataFrame(seed0), pd.DataFrame(grows)
