@@ -88,7 +88,10 @@ pairings).**
 nothing that is routed: v2's acceptance comes from v1's table (S4: v2 equals v1 without M in 44 of
 48 gate-seed rows), and the update changes only how fast the posterior moves and when a group stops.
 The update path is exercised (the evidence counts above), so the absence of a difference is a
-measured one, not an unexercised path.
+measured one, not an unexercised path. **Qualification for the headline:** there f = 0 in every
+fit, and a PASS with f = 0 has likelihood (1 − r) p ∝ p, which is the exact update. The headline's
+1,336 noisy updates are therefore noisy in effect only when the verdict is a FAIL; the noise
+handling of a PASS is exercised on all-eligible and `sensitivity` only (open point N6).
 
 Status: built and run on the recommended rulings; pending the rulings on N1–N6. A ruling other than
 the recommendation, N6 in particular, is run as its own logged version beside this one.

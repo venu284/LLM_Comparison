@@ -279,6 +279,9 @@ UNKNOWN updates nothing in every row. An unverified plan call returns no verdict
 - S4.6: the rate fit fits no item parameter and is listed in `guards.NOT_ITEM_FITS` with that
   reason.
 - Earlier outputs: `s2_*`, `s3_*` and `s4_*` rerun byte-identical after the code change.
+  (Done 2026-11-26: `s4_v1` and `s4_v2` reran byte-identical; `s2_*` and `s3_*` were not rerun,
+  because no module they import changed: the change touches `router/core/*` and `s4_v2.py` only,
+  and no S2 or S3 script imports either.)
 
 ---
 
@@ -691,3 +694,9 @@ Each id is registered in `stats.STREAM_IDS` in the commit that first uses it.
     together. **Rec. (d)**: (b) removes the zero-event rate on the headline, (c) removes the κ = 0
     degeneracy on `sensitivity`. A ruling other than (a) is run as its own logged version
     (`router_v2_noisy` stays logged as run).
+  - **What (b)–(d) give on these fits** (computed from `s5_v2_noise_rates.csv`): the headline's
+    pooled Jeffreys F is 0.033 to 0.25 (median 0.042) where n_f > 0 (n_f median 11), but **0.5** in
+    the 2 fits with n_f = 0, which makes every PASS there close to uninformative. On `sensitivity`
+    HumanEval's f in its 280 fits with x_f = n_f = 1 becomes 0.108–0.152 under (c) alone and
+    0.148–0.203 under (d). (These are the pooled and the one-group values; under (d) each group's f
+    is its Jeffreys rate shrunk toward the Jeffreys pooled rate with κ ≥ 10.)
