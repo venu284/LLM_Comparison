@@ -282,6 +282,391 @@ UNKNOWN updates nothing in every row. An unverified plan call returns no verdict
 
 ---
 
+## 2. Router v3: v2 with the hierarchical ability model (governs checkpoint 2)
+
+**Fixed:** plan §2 build order ("v3: v2 plus the hierarchical ability model, kept only if DP2 says
+yes"); S0.13 (`STOP_POSTERIOR_SD` is stated for the offset's posterior SD; probes, exploration and
+the cap as in v2); R11 (k = 0 is the pool prior); S4 rulings P2 (a), P3 (a), P7 (a), P9 (b), P10,
+P12; §1 of this spec for the evidence.
+
+**Fitted per fold (training folds only, the known models without M):**
+- `ability.fit(kind="hier")` on the known models × the training tasks, groups = the training tasks'
+  true S1.1 families (as v1, P3 (a)), with the S4.6 guard;
+- `difficulty.fit` on the training tasks' fitted b and their `content_text` (pinned MiniLM, S4.4),
+  with the guard; a scored task's b̂_q comes only from this predictor (S4.6);
+- v1's table without M (`RouterV1().fit_parts`), the menu and the cascade, unchanged;
+- the verifier rates of §1.4 (the ruled level).
+
+**M's posterior.** `NewModelPosterior` over (δ, γ_1, …, γ_G) (S4 spec §6.1). Evidence, all
+through §1:
+- a calibration probe: its training task's group and fitted b_q;
+- an exploration call or a verified plan call: the scored task's predicted group and b̂_q.
+
+**What the router decides on (open point V1).** v1's menu holds per-group shrunk acceptances for the
+known models. M must enter it on a comparable scale.
+- **(a) Per group, M's mean acceptance over the group's training tasks (rec.):**
+  â_g(M) = mean over training tasks q in g of σ(μ_g + δ̂ + γ̂_g − b_q), with b_q the fitted training
+  difficulties. M enters the group's menu at â_g(M) with its probe cost (S4 spec §4.2), exactly where
+  v2 enters the Beta mean. Against v2 it changes one thing, the estimate: pooled across groups
+  through δ and shrunk toward the pool through σ_γ. b̂_q is used only for evidence on scored tasks.
+- (b) Per task for M only: σ(μ_g + δ̂ + γ̂_g − b̂_q) against the known models' per-group means. It
+  compares a task-level estimate with group averages, so on tasks predicted easy M is favoured for
+  a reason that holds for every model.
+- (c) Per task for every model: each known model's P(pass) from its fitted (δ_m, γ_m,g) and b̂_q,
+  M's from its posterior, Rule A per task with the group's mean costs. This replaces the lookup
+  table by the ability model for every model (the reading "the routing model is the hierarchical
+  model" of DP2's consequence). It is a larger change than "v2 plus", logged as its own version
+  `router_v3_per_task` if ruled in.
+- Plug-in or posterior-averaged P(pass): **plug-in** at the posterior mean, as v2 enters the Beta
+  mean (rec.); the posterior-averaged value (probit approximation σ(m / √(1 + π v / 8))) as a logged
+  variant.
+
+**Stopping (fixed by S0.13, one open detail).** A group stops exploring when the offset SD
+√Var(δ + γ_g) ≤ 0.5 under the Laplace covariance. With no evidence the SD is √(σ_δ² + σ_γ²) from the
+fit; where that is already ≤ 0.5 every group stops at k = 0 (prior-driven, reported as in S4).
+Since δ is shared, one group's evidence lowers every group's SD, so the rule is checked for every
+group after every update (rec.), not only for the group that got the outcome.
+
+**Known models in-stream (open point V2).** Plan §2 item 6: "each verified outcome updates the
+model's posterior".
+- **(a) Only M's posterior moves; the known models' parameters stay at their training fit (rec.).**
+  Their parameters come from every training task, an in-stream refit per verdict is a different
+  method (online IRT) that the plan does not describe, and on the headline 88.9% of tasks give no
+  verifier signal (S3.6).
+- (b) Known models also get a Laplace update of (δ_m, γ_m) from their verified in-stream outcomes, b
+  fixed; its own logged version if ruled in.
+
+**The k = 0 equivalence (fixed).** With no call to M there is no probe cost, M is never entered,
+and v3 equals v1 without M (tested, as v2).
+
+**Version names.** `router_v3_gt_probes` and `router_v3_verifier` (with §1's noise level as ruled),
+plus any ruled variant.
+
+---
+
+## 3. Router v4: the stop-or-escalate classifier and the cheap-first policy (governs checkpoint 2)
+
+**Fixed:** plan §2 item 5; S4.5 (`core/rescue.py`, `policy.break_even_ratio`, `cheap_first_ladder`,
+`within_budget`); P11 (L = 2.0); P12 (no budget cap by default); S0.13 (rescue decisions trained on
+observable histories); O19 (C2's bar: per-cell Rule A, no-signal cells escalated).
+
+**The base (open point V3).** Plan: "v4: v3 (or v2) plus the stop-or-escalate classifier". In E2 no
+model is new, and v2 and v3 then reduce to v1 (no probes, no exploration, the same table).
+- **(a) v4 = v1's table and fixed parts plus the policy below; in an E1 run the onboarding layer is
+  the base's, v2 or v3 as DP2 rules (rec.).** E2 runs v4 with all eight models known.
+- (b) Build v4 on both v2 and v3 and log both; in E2 they are the same run.
+
+**The ladder per group (open point V4).**
+- **(a) Target = the group's best direct model by shrunk acceptance (P0.6's CellBest column on v1's
+  shrunk table); cheaper rungs go in front by `cheap_first_ladder` (rec.).** The ladder is then the
+  cheap-first route to the best model's acceptance, which the rescue classifier truncates.
+- (b) Target = v1's chosen candidate (already cost-aware through the margin). Where v1 picks a cheap
+  direct model, no rung is cheaper and v4 equals v1 there.
+- Inputs of `cheap_first_ladder`, all from the training folds: c_i = the group's mean released cost
+  of model i plus `VERIFIER_RUN_USD` × the group's verifier-run share for i; q_i = the shrunk (as
+  v1, P4 (a)) group frequency of a PASS verdict for model i, plus UNKNOWN in accept mode (S4.5: q is
+  the probability the ladder stops at the rung, not P(success)).
+- Under escalate, a group with no verifier signal has q = 0 for every cheaper model, so its ladder
+  is the target alone and the rescue classifier has no decision point there (S4 spec §6.3).
+
+**Truncation.** After a rung that does not end the task (FAIL, or UNKNOWN under escalate), give up
+when the calibrated P(a later rung passes | history) < t; t is fitted on the training folds'
+out-of-fold predictions for acceptance loss ≤ L = 2.0 points (P11). Modes: escalate (`router_v4`,
+C2's mode) and accept (`router_v4_accept`, logged).
+
+**Budget cap.** None by default (P12). If a run sets one, the end-of-task rule is S4 spec §6.3's:
+when the cap blocks the next rung, accept the last output in accept mode, give up in escalate mode.
+
+**A gap to record (open point V5).** On an UNKNOWN verdict the router has three actions: accept the
+current output, escalate, or give up. S4.5 built escalate against give up only. S3.2 found that the
+oracle-on-no-signal bound's saving over Rule A escalated (+52.5 points) comes from **accepting** a
+cheaper rung's output on no-signal cells when it is correct. v4 as planned cannot take that action,
+except through accept mode for a whole ladder.
+- **(a) v4 as planned, C2's definition (a give-up classifier) (rec. for checkpoint 2).**
+- (b) Add in S5.5 an accept-on-UNKNOWN classifier, P(the current rung succeeds | UNKNOWN, history,
+  text), with its own threshold for loss ≤ L, as a separately logged version. It is a new component
+  (spec and unit tests first), not part of C2 as defined.
+
+---
+
+## 4. S5.1: evaluation of the ability model (governs checkpoint 2)
+
+**Fixed:** plan S5.1 (leave-one-model-out held-out log-likelihood; k = 0 scored at the pool prior;
+rankings per single draw; DP2 decided in routing units, not here); R8, R11, R12; S4.6.
+
+**Protocol.**
+- Populations: the headline, sensitivity and all-eligible development splits as in S4 (P1 (b));
+  seeds 0–4; `stats.dev_folds`.
+- For each held-out model M and fold: fit on the known models × the training tasks; predict M's
+  S0.1 outcomes on the scored fold's tasks, whose difficulties are predicted by `difficulty` (b̂_q;
+  never fitted on them, S4.6).
+- k ∈ {0} ∪ `DP2_K_GRID`. At k = 0, M is at the pool prior (δ = mean known δ, γ = 0; R11). At k > 0,
+  M's posterior after k calibration probes drawn uniformly without replacement from the training
+  tasks where M is available (stream 31, `s5_s51_probes`), labelled by the ground truth; a
+  verifier-label variant is reported beside it.
+- **Score:** mean held-out log-likelihood per task (nats) and the Brier score, per held-out model,
+  never pooled (R8), with paired cluster-bootstrap CIs over problems on the gate seed.
+- **Predictive (open point S1):** (a) the posterior predictive, probit-approximated
+  σ(m / √(1 + π v / 8)) (rec.: the log-likelihood penalises over-confidence, which is what the
+  stopping rule relies on); (b) the plug-in σ(m), reported beside it either way.
+
+**Comparison models (each with the same k probes):**
+- the 1PL (`irt.fit`; P = σ(θ_M − b_q); M's θ from the probes, with the known models' θ distribution
+  as the prior; never θ = 0);
+- the hierarchical model (S4.3);
+- the shrunk lookup table as a probability model: M's per-group Beta posterior of v2 (prior from
+  the known models' spread, P8 (a)), predicting its posterior mean for every task of the group;
+- the pool base rate (one constant per group: the known models' mean acceptance), as a floor.
+
+**Rankings per single draw (R12).** For each seed and k: the Spearman correlation between the
+eight models' δ estimated from their k probes (each model held out in turn) and their δ from the full
+training fit, reported per draw with the spread across draws beside it, never averaged into a
+verdict.
+
+**σ_γ's measured low recovery (S4.3: about 9% low on simulated data; open point S2).**
+- **(a) Report the fitted σ_γ per fold, plus a simulation at the fitted values (stream 36,
+  `s5_s51_sim`): the recovery of σ_γ and the coverage of the offset's 90% Laplace interval (rec.).**
+  The coverage shows whether the low σ_γ makes the SD the stopping rule reads too small.
+- (b) Inflate σ_γ by the simulated factor: a correction tuned on simulation, not recommended without
+  (a)'s coverage result.
+
+---
+
+## 5. E1 (S5.2): onboarding arms (governs checkpoint 2)
+
+**Fixed:** S0.5 with A5 (k counts every call to M; the pairings `gt_probes` and `verifier`; every arm
+with the same k, the comparator included, gets the same outcomes from the same label source); S0.13
+(probe and exploration rules; UNKNOWN never a label); `DP2_K_GRID` = {10, 25, 50, 100}; replay only;
+leave-one-model-out, per model, never pooled (R8); seeds 0–4, gate seed 0.
+
+**Arms (each run with the v2 posterior and with the v3 posterior, on the same probes):**
+- **A0, zero-probe prior.** No call to M. A router cannot enter M into a cost-aware menu without any
+  cost information, so A0 is v1 without M, the k = 0 comparator (rec.). The alternative, M at the
+  pool prior with a cost estimated from its published price and token counts, needs per-task token
+  counts the router does not have at decision time.
+- **A1, k random probes.** k calibration probes drawn uniformly without replacement from the
+  training tasks where M is available (stream 32, `s5_e1_random`); no exploration; M enters every
+  group's menu at its posterior after the probes.
+- **A2, k stratified probes.** Strata = (training group, difficulty band), the bands being terciles
+  of the fitted training b within the group. k is split over groups as evenly as possible (groups in
+  sorted order take the remainder first), and within a group over its bands the same way; draws
+  within a stratum come from stream 33 (`s5_e1_stratified`). A stratum with too few tasks passes its
+  share to the next stratum of its group, then to the next group.
+- **A3, in-stream learning with stopping.** v2 or v3 as built (probes ≤ 5 per group, every tenth
+  request explored, the stopping rule, the call cap). Its k is realised, not set (§9, O2).
+
+**Comparator.** k-matched DimensionBest at the arm's k (`lookup.KMatchedDimensionBest`; given more
+information: it reads the dimension).
+- **Which outcomes it gets (open point E1).** S0.5 says "exactly the same k outcomes".
+  - **(a) For A1 and A2, the arm's own probe tasks and labels (rec.).** S0.5 read literally. It needs
+    one new option on the comparator (a given probe set); S2's draw-based modes stay unchanged.
+  - (b) Its own draw from stream `probe_draw`, as in S2–S4: the same k and label source, different
+    tasks.
+  - For A3 the router's live outcomes are on scored tasks, which a lookup table built from training
+    tasks cannot take, so A5's mix stays (the same counts and sources, its own draw).
+- **Pairings.** In A1 and A2 every outcome is a probe, so `gt_probes` labels all k by the ground
+  truth and `verifier` labels them by the verifier (UNKNOWN counts in k and is never a label).
+
+**Single pass, no repeated problem (S0.5; open point E2).** S4 scored every task of the scored fold,
+so a problem with several variant tasks appears more than once in a stream (headline development:
+195 tasks, 180 problems).
+- **(a) One task per problem in each E1 stream, the variant drawn per seed from stream 34
+  (`s5_e1_variant`) (rec.).** In-stream learning then cannot learn a problem from its own variant. A
+  test checks that no problem id repeats.
+- (b) Every task, as in S4, with the test checking only that each task is scored once.
+
+**Reported** per (population, held-out model, pairing, arm, posterior, k): acceptance, cost (probe
+cost spread over the scored tasks, S0.2), the gap and saving against k-matched DimensionBest and
+against k = 0, paired cluster-bootstrap CIs on the gate seed, the break-even length; for A3, the
+distribution of probes and exploration calls the stopping rule used, per group and per fold, and
+each group's end state. Populations: the headline, sensitivity and all-eligible development splits.
+
+---
+
+## 6. DP2's decision rule (for the user to rule; computed only after the ruling)
+
+CLAIMS §3: "Does the hierarchical model beat k-matched DimensionBest in routing units (AvgPerf,
+cost) at a k in {10, 25, 50, 100}, on the development split?" On "no", the routing model is the
+shrunk lookup table and IRT is reported as an ablation. **No DP2 number is computed before the user
+has ruled every item below** (brief; the commit order shows it).
+
+| # | Item | Options | Rec. |
+|---|---|---|---|
+| D1 | Point estimate or CI | (a) gate-seed point estimates, with S0.8's "at the threshold" labels and the CIs reported (as DP1b); (b) CI lower bounds (as DP1a) | **(a).** DP2 is a development-split choice of the routing model, not a claim; C1 is scored once in S7 with CIs. On 195 headline development tasks, CI lower bounds would decide on the interval's width as much as on the effect |
+| D2 | What "beats" means | (a) acceptance gap > 0, cost ignored; (b) dominance: gap ≥ 0 and saving ≥ 0, one of them strict; (c) S0.3(c)'s shape: saving > 0 and gap ≥ −2 points | **(c).** It is the project's existing definition of beating a lookup table (S0.3(c), CellBest), in both routing units. Cost includes the same k probes on both sides |
+| D3 | Which arm and posterior | (a) A1 (random probes) with the v3 posterior; (b) A2 with v3; (c) A3 (in-stream) with v3; (d) any arm with v3 | **(a).** DP2 is stated at fixed k, which A1 and A2 have and A3 does not; A1's random probes match the comparator's construction, so the comparison isolates the model. A2, A3 and every arm with the v2 posterior are reported beside it |
+| D4 | Population | (a) headline; (b) sensitivity; (c) all-eligible | **(a).** The headline is the artefact-filtered view every claim uses (S0.10); all-eligible holds confirmed grader defects (S1.7). The other two are reported |
+| D5 | Pairing | (a) `gt_probes` (for A1, all k by the ground truth); (b) `verifier` | **(a).** Calibration probes are ground-truth-labelled by definition (S0.13); the verifier pairing is S0.13's sensitivity check |
+| D6 | Eight held-out models into one verdict (never pooled, R8) | (a) D2 holds for at least 5 of the 8; (b) for all 8; (c) for one model named now (for example Opus, the best single model); (d) for at least 1 | **(a), a strict majority**: every model counts and no outcome is pooled. Arithmetic of D2 (c): a held-out model that neither router sends any task to gives gap 0 and saving 0 at equal probe cost, which does not meet "saving > 0" |
+| D7 | "At a k" | (a) at any one k of the grid (D6 met at that k); (b) at every k; (c) at one k named now | **(a)**, CLAIMS's wording read literally, with the result at every k reported. The report states the four looks as a multiplicity |
+| D8 | A k a population cannot reach | "not reached" (never extrapolated), not one of D7's looks; if no k is reachable, DP2 is "not reached" | fixed by the brief |
+| D9 | Seeds | gate seed 0 decides; seeds 1–4 reported beside it; "at the threshold" when another seed falls to the threshold or below (S0.8) | fixed (R12, S0.8) |
+
+---
+
+## 7. E2 (S5.3): cost at matched acceptance (governs checkpoint 3)
+
+**Fixed:** S0.11 (the headline set, the real X13 verifier); O2 (complete case); R2 (every baseline);
+R3 (CPAT with an acceptance floor); R4 (exec-scored tasks only; the headline set is all
+exec-scored); O13 and S0.2 (price sweep ×0.5 / ×2, one model at a time; verifier-cost sweep ×1 /
+×10 / ×100); O19 (C2's bar); the S4 deferral (cost at matched acceptance traced over m, each m a
+logged version).
+
+**Population and models.** The headline development split (195 tasks, 180 problems), all eight
+models known; with no new model v2 and v3 equal v1 (§3). Seeds 0–4, gate seed 0, paired
+cluster-bootstrap CIs (1,000 resamples; no DP is decided in E2).
+
+**Routers:** `router_v1`, `router_v1_accept`, `router_v4`, `router_v4_accept` (§3).
+
+**Baselines (R2, CLAIMS §6), by code name:** `dimension_best` (full), `dimension_best_cost_aware`,
+`cellbest_pred` (the S0.3(c) comparator), `cellbest_true` (reference), `zero_loss_pred` and
+`zero_loss_true`, `ruleA_*` and `ruleB_*` in both modes with predicted and true cells (C2's bar is
+`ruleA_escalate_pred`), `fixed_cascade_accept` and `fixed_cascade_escalate`, `best_single`
+(always-best), and `random`, `linucb` and `knn` as S2 reports them. k-matched DimensionBest belongs
+to E1 (no model is new here).
+
+**Released ACRouter (open point E3).** Its decisions cover 67 of the 195 headline development tasks
+(ID-test tasks only; `s2_baselines.json`). Rec.: report it on those 67 tasks only, with every router
+and baseline also scored and paired on the same 67, labelled as a subset, never in the 195-task
+tables.
+
+**Cost at matched acceptance (open point E4).**
+- Traces: v1 and v1 accept over the margin m ∈ {0, 0.01, 0.02, 0.05, 0.10}; v4 and v4 accept over m
+  (its table's margin) and over L ∈ {0.5, 1.0, 2.0, 4.0}. Each grid point is its own logged version
+  (S0.7).
+- Against a comparator with acceptance A: **(a) the cheapest traced point whose acceptance is ≥ A,
+  with its paired CI against the comparator (rec.: no interpolation between policies that were not
+  run)**; (b) linear interpolation of cost between the two traced points around A. If no traced
+  point reaches A, the result is "not matched" and the closest point is reported.
+- Comparators: the best single model, `cellbest_pred`, `ruleA_escalate_pred` (C2's bar),
+  `dimension_best_cost_aware`, `fixed_cascade_escalate`.
+
+**CPAT** with the floor at the best single model's acceptance (R3); "not defined" where a policy is
+below it.
+
+**Sweeps.** Price ×0.5 and ×2, one model at a time (16 runs per version), changed in fitting and in
+scoring (a price change is a change of the world the router is fitted in); the range of each
+reported number. Verifier cost ×1, ×10 and ×100 the same way.
+
+**Sensitivity.** CRUXEval ≥ 0.8: decisions fitted under the main rule and scored under the lenient
+one (as S4).
+
+---
+
+## 8. E3 (S5.4): simulated verifier noise (governs checkpoint 3)
+
+**Fixed:** S0.11 and R1 (simulated noise is a sensitivity analysis only); `sim.verifier.NoiseVerifier`
+(one uniform per cell drawn up front, so every router sees the same noise on the same cell); plan
+S5.4 (ε ∈ {0, 0.1, 0.2, 0.3}; uniform, one-sided and difficulty-linked; reported against the
+real-verifier result).
+
+- **Noise types.** Uniform: false pass = false reject = ε. One-sided: false pass = ε, false reject =
+  0, the direction that accepts wrong code (rec.); a false-reject-only variant is reported beside it.
+  Difficulty-linked: per task ε_q = 2ε · ρ_q, with ρ_q ∈ (0, 1] the task's rank fraction by the eight
+  models' mean failure rate (the simulator knows the truth; the router never sees ρ_q), so the mean
+  over tasks is ε (clipped at 1).
+- **Signal pattern (open point E5).** (a) Keep the real no-signal mask: cells without visible tests
+  stay UNKNOWN (rec.: comparable with the real-verifier result); (b) every cell gives a simulated
+  verdict, as a labelled variant.
+- **Fitting.** Routers and baselines are fitted and scored under the same simulated verifier (the
+  training verdicts are simulated too). Routers: v1 and v4, both modes; baselines:
+  `ruleA_escalate_pred`, the fixed cascade in both modes, `best_single`.
+- **Stream.** A new id, 35 (`s5_e3_noise`): one draw per seed shared by every ε and type (common
+  random numbers: a cell flipped at ε = 0.1 is also flipped at 0.2). S2's `verifier_noise` (id 4)
+  stays S2's.
+
+---
+
+## 9. Open points raised by the S4 review (for the reviewer and the user)
+
+**O1. Probe limits against the k grid.** S0.13 caps calibration probes at 5 per group and 100 per
+model. The headline, sensitivity and all-eligible development populations have 3, 6 and 13
+families, so a probe arm under that cap reaches at most 15, 30 and 65 probes: A1 and A2 could not
+reach k = 25, 50 or 100 on the headline, nor k = 100 anywhere. k-matched DimensionBest's own draw
+(S2) has no per-group cap.
+- (a) The cap applies to E1's probe arms, and the unreachable k are "not reached" (D8). On the
+  headline only k = 10 is then reachable.
+- **(b) E1's probe arms are an experiment design outside S0.13's router limits: k probes are drawn
+  across groups without the per-group cap (A2 still spreads them over groups and bands), limited
+  only by the available tasks (rec.).** S0.13's limits are the router's operating rule for a live
+  onboarding, which A3 keeps; E1's grid measures the outcomes-to-decision curve, which the cap would
+  cut off at 15 on the headline. This changes how S0.13 applies, so it is a **CLAIMS amendment**
+  (proposed text in the Outcome).
+
+**O2. Reachability of in-stream k.** In S4, A3's realised k per fold averaged 18.2, 61.6 and 33.8
+(headline, all-eligible, sensitivity), none on the grid.
+- **(a) Run A3 once per grid value with the call cap set to that k (cap = probes + exploration, S4
+  spec §4.2; plan calls still count toward k), and report A3 at its realised k beside the cap
+  (rec.).** Each run then sits at or below a grid value, and the comparator is matched at the
+  realised k per fold, as in S4. A cap that the stopping rule never reaches gives the same run at
+  several grid values; that is reported, not hidden.
+- (b) Run A3 once (cap 100) and place it at its realised k, with no grid point.
+
+**O3. C1's "on both corpora".** CLAIMS §4 C1 asks for E1 "on both corpora", and SC1 lists S5 and S7.
+The plan uses "the two corpora" for CodeRouterBench and the live web-dev set (plan S0.9 table: the
+paid model "is also in CodeRouterBench, so it links the two corpora"), while S1.8 uses "both
+corpora" for CodeRouterBench and LLMRouterBench.
+- **(a) CodeRouterBench in S5 (replay, the k grid) and the live web-dev set in S7 (1–2 models held
+  out, exploratory; S0.9 says the grid is replay-only) (rec.: the reading of the signed-off text).**
+- (b) CodeRouterBench and LLMRouterBench, both in replay. LLMRouterBench was to become a primary
+  corpus only if DP1b failed (it passed), and its Fisher-anchor use is S5.6 (optional).
+- (c) All three.
+- Nothing on a second corpus starts in S5 without a ruling.
+
+---
+
+## 10. Stream ids (30–39)
+
+| Id | Stream | Used by | Status |
+|---|---|---|---|
+| — | none | §1 (the noise-aware v2 reuses stream 21's probes; no new draw) | — |
+| 30 | `s5_sim` | simulated data in S5 unit tests | reserved; registered with its first use |
+| 31 | `s5_s51_probes` | S5.1 probe draws at k > 0 | reserved |
+| 32 | `s5_e1_random` | E1 arm A1 | reserved |
+| 33 | `s5_e1_stratified` | E1 arm A2 | reserved |
+| 34 | `s5_e1_variant` | E1, one task per problem (if E2 (a) is ruled) | reserved |
+| 35 | `s5_e3_noise` | E3 noise draws | reserved |
+| 36 | `s5_s51_sim` | S5.1 σ_γ simulation | reserved |
+| 37–39 | — | spare | reserved |
+
+Each id is registered in `stats.STREAM_IDS` in the commit that first uses it.
+
+---
+
+## 11. Open points (summary)
+
+| # | Point | Rec. |
+|---|---|---|
+| N1 | Noise model | (a) two rates per group, the same for every model; uninformative verdicts update nothing |
+| N2 | Rate level | (c) per group, shrunk toward the pooled rate, κ by the ANOVA estimator per rate |
+| N3 | Rate training pool | (a) the scored population's training folds, 7 known models |
+| N4 | v2's non-conjugate update | (a) the exact Beta mixture |
+| N5 | Laplace update | (a) Fisher scoring, expected-information covariance |
+| V1 | v3's decision quantity | (a) M's mean acceptance over the group's training tasks, plug-in |
+| V2 | Known models in-stream | (a) frozen at the training fit |
+| V3 | v4's base | (a) v1's table plus the policy; the onboarding layer as DP2 rules |
+| V4 | v4's ladder target | (a) the group's best direct model |
+| V5 | Accept on UNKNOWN | (a) v4 as planned; (b) proposed for S5.5 |
+| S1 | S5.1 predictive | (a) posterior predictive, plug-in beside it |
+| S2 | σ_γ's low recovery | (a) report, with a coverage simulation |
+| E1 | The comparator's outcomes in A1/A2 | (a) the arm's own probes |
+| E2 | One task per problem in E1 | (a) yes, the variant drawn per seed |
+| E3 | Released ACRouter | on its 67 tasks only, paired there |
+| E4 | Matching rule | (a) the cheapest traced point with acceptance ≥ A |
+| E5 | E3's signal pattern | (a) the real no-signal mask |
+| D1–D7 | DP2's decision rule | §6 table |
+| O1 | Probe limits against the k grid | (b) E1's probe arms outside S0.13's caps (CLAIMS amendment) |
+| O2 | In-stream k on the grid | (a) A3 once per grid value with cap = k |
+| O3 | "Both corpora" | (a) CodeRouterBench (S5) and live web-dev (S7) |
+
+---
+
 ## Change log
 
 - 2026-11-26: §1 written before any S5 code.
+- 2026-11-26 (implementation notes for §1, after the code, before the run): a training pool with
+  signal cells of one kind only (successes but no failures, or the reverse) cannot estimate the
+  missing rate; `core.noise` sets it to 0 there (not in the dev populations; the headline training
+  folds have both kinds). An update with fitted rates (0, 0) is the exact likelihood and is counted
+  as an exact update.
+- 2026-11-26: §2–§11 written (checkpoint 1, step 2), before any v3, v4, S5.1, E1, E2 or E3 code.
