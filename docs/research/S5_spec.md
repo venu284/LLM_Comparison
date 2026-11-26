@@ -642,6 +642,7 @@ Each id is registered in `stats.STREAM_IDS` in the commit that first uses it.
 | N3 | Rate training pool | (a) the scored population's training folds, 7 known models |
 | N4 | v2's non-conjugate update | (a) the exact Beta mixture |
 | N5 | Laplace update | (a) Fisher scoring, expected-information covariance |
+| N6 | The rate fit's small-count behaviour (change log, after the run) | (d) Jeffreys pseudo-counts and a κ floor |
 | V1 | v3's decision quantity | (a) M's mean acceptance over the group's training tasks, plug-in |
 | V2 | Known models in-stream | (a) frozen at the training fit |
 | V3 | v4's base | (a) v1's table plus the policy; the onboarding layer as DP2 rules |
@@ -666,7 +667,27 @@ Each id is registered in `stats.STREAM_IDS` in the commit that first uses it.
 - 2026-11-26: §1 written before any S5 code.
 - 2026-11-26 (implementation notes for §1, after the code, before the run): a training pool with
   signal cells of one kind only (successes but no failures, or the reverse) cannot estimate the
-  missing rate; `core.noise` sets it to 0 there (not in the dev populations; the headline training
-  folds have both kinds). An update with fitted rates (0, 0) is the exact likelihood and is counted
-  as an exact update.
+  missing rate; `core.noise` sets it to 0 there. An update with fitted rates (0, 0) is the exact
+  likelihood and is counted as an exact update. (Corrected below after the run: the case does
+  occur on the headline.)
 - 2026-11-26: §2–§11 written (checkpoint 1, step 2), before any v3, v4, S5.1, E1, E2 or E3 code.
+- 2026-11-26 (after the `router_v2_noisy` run; measured, nothing in the code changed; new open
+  point N6 for the reviewer):
+  - **Zero-event false-pass rate on the headline.** No headline training fold has a signal-bearing
+    false pass (x_f = 0 for every group in all 400 fits), and 2 of the 400 fits have no
+    signal-bearing failure at all (n_f = 0, so F is set to 0 by the rule above). The pooled and every
+    group's f is therefore 0 on the headline, and a headline PASS updates as an exact one (only FAIL
+    is read as noisy). A rate of 0 estimated from 0 events in at most 10 cells per group is an
+    overconfident estimate.
+  - **κ = 0 from the ANOVA estimator with tiny counts.** On `sensitivity` the estimator gives
+    κ_f = 0 (no shrinkage) in every fit: the groups' within-group variance is 0 when every group
+    has x_f = 0 or x_f = n_f. HumanEval there has n_f = 1 with x_f = 1 in most fits, so f = 1.0 and
+    1 − r − f ≤ 0, and its verdicts update nothing (280 of its 400 fits). On all-eligible κ_f lies in
+    [0.64, 13.9] and HumanEval's f reaches 0.475.
+  - **N6, the small-count behaviour of the rate fit.** Options: (a) as built (N2 (c)); (b) a
+    Jeffreys pseudo-count on every raw and pooled rate, (x + ½) / (n + 1), before shrinkage, so no
+    rate is exactly 0 or 1 from a handful of cells; (c) κ floored at a value fixed now, for example
+    κ ≥ 10 cells, so a group's own cells outweigh the pool only beyond that; (d) (b) and (c)
+    together. **Rec. (d)**: (b) removes the zero-event rate on the headline, (c) removes the κ = 0
+    degeneracy on `sensitivity`. A ruling other than (a) is run as its own logged version
+    (`router_v2_noisy` stays logged as run).
