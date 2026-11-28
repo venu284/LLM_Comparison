@@ -160,7 +160,7 @@ class RouterV3:
         if self.cache is None:
             return fit_v3_parts(known, ctx, self.noise)
         key = (fingerprint(known), self.new_model, self.noise, id(ctx.verifier),
-               ctx.exclude_problems)
+               ctx.exclude_problems, ctx.seed)
         if key not in self.cache:
             self.cache[key] = fit_v3_parts(known, ctx, self.noise)
         return self.cache[key]
