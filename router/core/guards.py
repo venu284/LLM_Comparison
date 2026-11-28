@@ -35,7 +35,9 @@ NOT_ITEM_FITS: dict[str, str] = {
     "rescue.Platt.fit": "a one-dimensional calibration map of classifier outputs; no item parameter",
     "rescue.fit_rescue": "fits the rescue classifier and its Platt map on training walks; no item "
                          "parameter",
-    "noise.fit_verifier_rates": "verifier false-pass and false-reject rates per training group from "
+    "v4.RouterV4.fit": "router v4: v1's lookup table plus a cheap-first ladder per group and the "
+                       "rescue classifier (S5 spec §12.2); no item parameter",
+    "noise.fit_verifier_rates":"verifier false-pass and false-reject rates per training group from "
                                 "the known models' training cells (S5 spec §1.4); no item parameter",
 }
 
