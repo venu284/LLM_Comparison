@@ -1,0 +1,131 @@
+{
+ "gate_seed": 0,
+ "n_boot": 1000,
+ "populations": {
+  "all_eligible": {
+   "complete_case": 966,
+   "dev_tasks": 1104,
+   "dropped_unavailable_by_family": {
+    "bcb": 2,
+    "bcb_algo2": 1,
+    "cruxeval": 1,
+    "ds1000": 5,
+    "humaneval": 1,
+    "lcb": 126,
+    "mbpp_completion": 1,
+    "swebench": 1
+   },
+   "families": 13,
+   "no_text_all_complete_case": 10,
+   "no_text_scored": 0,
+   "problems": 355,
+   "scored": 459,
+   "with_x13_record": 459
+  },
+  "headline": {
+   "complete_case": 195,
+   "dev_tasks": 196,
+   "dropped_unavailable_by_family": {
+    "cruxeval": 1
+   },
+   "families": 3,
+   "no_text_scored": 0,
+   "problems": 180,
+   "scored": 195,
+   "with_x13_record": 195
+  },
+  "sensitivity": {
+   "complete_case": 294,
+   "dev_tasks": 374,
+   "dropped_unavailable_by_family": {
+    "cruxeval": 1,
+    "humaneval": 1,
+    "lcb": 76,
+    "mbpp_completion": 1,
+    "swebench": 1
+   },
+   "families": 6,
+   "no_text_all_complete_case": 10,
+   "no_text_scored": 0,
+   "problems": 244,
+   "scored": 279,
+   "with_x13_record": 279
+  }
+ },
+ "references": {
+  "best_single": "best_single",
+  "cellbest_pred": "cellbest_pred",
+  "fixed_cascade": "fixed_cascade_escalate",
+  "ruleA_escalate_pred": "ruleA_escalate_pred"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "shuffled": {
+  "all_eligible": [
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4",
+    "random_expected": 52.85947712418301,
+    "shuffled_mean": 53.31154684095861,
+    "shuffled_mean_hi": 54.98995445435742,
+    "shuffled_mean_lo": 51.63313922755981
+   },
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4_accept",
+    "random_expected": 52.85947712418301,
+    "shuffled_mean": 53.51851851851852,
+    "shuffled_mean_hi": 55.188813118483914,
+    "shuffled_mean_lo": 51.848223918553124
+   }
+  ],
+  "headline": [
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4",
+    "random_expected": 50.38461538461539,
+    "shuffled_mean": 46.564102564102555,
+    "shuffled_mean_hi": 49.72963437330468,
+    "shuffled_mean_lo": 43.39857075490043
+   },
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4_accept",
+    "random_expected": 50.38461538461539,
+    "shuffled_mean": 46.8974358974359,
+    "shuffled_mean_hi": 50.06572002093637,
+    "shuffled_mean_lo": 43.72915177393543
+   }
+  ],
+  "sensitivity": [
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4",
+    "random_expected": 60.30465949820788,
+    "shuffled_mean": 60.322580645161295,
+    "shuffled_mean_hi": 63.13695612152322,
+    "shuffled_mean_lo": 57.50820516879937
+   },
+   {
+    "n_shuffles": 20,
+    "one_sided_check": "pass",
+    "policy": "router_v4_accept",
+    "random_expected": 60.30465949820788,
+    "shuffled_mean": 60.59139784946236,
+    "shuffled_mean_hi": 63.28222633056729,
+    "shuffled_mean_lo": 57.90056936835743
+   }
+  ]
+ },
+ "spec": "docs/research/S5_spec.md \u00a73, \u00a712.2"
+}
