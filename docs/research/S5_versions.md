@@ -235,16 +235,20 @@ scored in E2).
 saving 0.00% (headline), 1.31% to 4.71% (all-eligible, v4), 3.39% to 3.53% (`sensitivity`, v4).
 
 **What the ladder does** (`s5_v4_fits.csv`):
-- Headline: the ladder is never chosen (0 of 3 groups in every fold), so v4 equals v1; t = 1.0 in
-  every fold (on the headline training walks the loss stays within 2 points even when every decision
-  point gives up).
+- Headline: the ladder is never chosen (0 of 3 groups in every fold), so v4 equals v1; t = 0.999999
+  (escalate) and 0.999999 to 1.0 (accept).
 - All-eligible: the ladder is chosen in 5.0 of 13 groups per fold on average (v4; lcb, cruxeval,
   mbpp, ds1000 among them), 1.9 in accept mode; t from 0.85 to 0.95.
-- `sensitivity`: 2.2 of 6 groups (v4), t = 1.0.
-- **The rescue classifier gave up on no scored task** in any population, seed or mode (0 give-ups),
-  although its out-of-fold decisions give up on 170 to 203 training decision points per
-  population. The savings against v1 come from the cheap-first order of the ladder, not from
-  truncation.
+- `sensitivity`: 2.2 of 6 groups (v4), t = 0.999999 (escalate).
+- **The rescue classifier gave up on no scored task** in any population, seed or mode (0 give-ups).
+  Scored tasks on a chosen ladder reach few decision points (1 to 4 per fold in the four
+  gate-seed folds inspected on `sensitivity` and all-eligible), and at each the calibrated P was at
+  or above t. On the headline and `sensitivity` (escalate) every training decision row has a later
+  rung that passes, so the Platt map is the constant 0.999999 (`rescue.Platt` with one class) and t
+  equals it: P < t never holds. On all-eligible t is 0.85 to 0.95 and the calibrated P at the scored
+  decision points inspected was 0.96 to 0.99. The out-of-fold decisions on training rows give up
+  at 170 (all-eligible, v4) to 203 (all-eligible, accept) points. The savings against v1 therefore
+  come from the cheap-first order of the ladder, not from truncation.
 
 **Checks:** S2 garbage, true-label and one-sided shuffled-label tests (`tests/router/test_core_v4.py`,
 toy and real headline); one-sided shuffled-label check in the run (20 shuffles, gate seed) passes
