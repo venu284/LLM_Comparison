@@ -42,7 +42,7 @@ from router.baselines.lookup import TRUE_CELL_INFO
 from router.baselines.static import best_single_model
 from router.core import lookup as L
 from router.core.exploration import CALL_CAP, draw_probes, is_exploration
-from router.core.noise import LEVELS, fit_verifier_rates
+from router.core.noise import LEVELS, N6, fit_verifier_rates
 from router.core.stopping import GroupPosterior
 from router.data.schema import OutcomeMatrix
 from router.sim.stream import GIVE_UP, Accept, Call
@@ -201,7 +201,7 @@ class RouterV2:
     def name(self) -> str:
         base = "router_v2"
         if self.noise != "exact":
-            base += "_noisy" + ("" if self.noise == "group_shrunk" else f"_{self.noise}")
+            base += "_noisy" + {"group_shrunk": "", N6: "_n6"}.get(self.noise, f"_{self.noise}")
         return f"{base}_{self.labels}" + ("" if self.cap == CALL_CAP else f"_cap{self.cap}")
 
     @property
@@ -258,7 +258,10 @@ def _update(post: GroupPosterior, verdict: str, rates, group) -> bool:
     fr = rates.rates(group)
     if fr is None:
         if verdict in (PASS, FAIL):
-            post.n_uninformative += 1
+            if rates.level == N6:              # S5 spec §1.4: counted apart from uninformative
+                post.n_rate_undefined += 1
+            else:
+                post.n_uninformative += 1
         return False
     return post.update(verdict, *fr)    # fitted rates (0, 0) are the exact likelihood, counted exact
 
@@ -353,6 +356,7 @@ class _V2Router:
                     "n_updates_exact": self.post[g].n_exact,
                     "n_updates_noisy": self.post[g].n_noisy,
                     "n_uninformative": self.post[g].n_uninformative,
+                    "n_rate_undefined": self.post[g].n_rate_undefined,
                     "prior_mean": round(self.post[g].prior_mean, 6),
                     "prior_strength": round(self.post[g].prior_strength, 6),
                     "logit_sd": round(self.post[g].sd, 6), "m_entered": self.entered[g],

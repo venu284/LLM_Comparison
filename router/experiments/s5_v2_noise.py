@@ -17,19 +17,26 @@ The fitted verifier rates per (population, seed, held-out model, pairing, fold, 
 
 Development figures, not results.
 
-Run from the repo root:  pipeline/venv/bin/python -m router.experiments.s5_v2_noise
+The N6 version (S5 spec §1.4, ruled 2026-11-26; `router_v2_noisy_n6`) is the same run at the level
+`group_shrunk_n6`, written to its own files (`s5_v2_noise_n6_*`); its evidence adds the verdicts
+that updated nothing because the fit's rates are undefined (`n_rate_undefined`). The first version's
+files and columns are unchanged.
+
+Run from the repo root:  pipeline/venv/bin/python -m router.experiments.s5_v2_noise [--n6]
 Writes router/experiments/out/s5_v2_noise_seeds.csv, s5_v2_noise_seed0.csv,
-s5_v2_noise_groups.csv, s5_v2_noise_rates.csv and s5_v2_noise.json.
+s5_v2_noise_groups.csv, s5_v2_noise_rates.csv and s5_v2_noise.json (with --n6: s5_v2_noise_n6_*).
 """
 
 from __future__ import annotations
 
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 
 from router.baselines.run import run_dev
+from router.core.noise import N6
 from router.core.policy import RouterV2
 from router.experiments import s4_v2
 from router.experiments.s2_baselines import compare
@@ -37,24 +44,25 @@ from router.settings import REPO_ROOT
 from router.sim import metrics, stats
 
 OUT = REPO_ROOT / "router" / "experiments" / "out"
-LEVEL = "group_shrunk"                     # S5 spec §1.4, N2 (c) (recommended; pending ruling)
+LEVEL = "group_shrunk"                     # S5 spec §1.4, N2 (c) (ruled 2026-11-26)
 EVIDENCE = ("n_updates_exact", "n_updates_noisy", "n_uninformative")
+EVIDENCE_N6 = EVIDENCE + ("n_rate_undefined",)
 GROUP_KEYS = s4_v2.GROUP_KEYS + EVIDENCE
 
 
-def make(M: str, labels: str) -> RouterV2:
-    return RouterV2(M, labels, noise=LEVEL)
+def make(M: str, labels: str, level: str = LEVEL) -> RouterV2:
+    return RouterV2(M, labels, noise=level)
 
 
-def _evidence(o: pd.DataFrame) -> dict:
+def _evidence(o: pd.DataFrame, keys=EVIDENCE) -> dict:
     gs = [g for f in o.attrs["fits"] for g in f["chosen"]["groups"].values()]
-    out = {k: int(sum(g[k] for g in gs)) for k in EVIDENCE}
+    out = {k: int(sum(g[k] for g in gs)) for k in keys}
     for s in ("stopped", "out_of_budget", "exploring"):
         out[f"groups_{s}"] = int(sum(g["state"] == s for g in gs))
     return out
 
 
-def make_extra(rate_rows: list):
+def make_extra(rate_rows: list, keys=EVIDENCE):
     def extra(c: dict) -> dict:
         v2, m, ctx, folds = c["v2"], c["m"], c["ctx"], c["folds"]
         for f in v2.attrs["fits"]:
@@ -68,8 +76,8 @@ def make_extra(rate_rows: list):
             for g, d in vr["groups"].items():
                 rate_rows.append({**base, "group": g, **d})
         ex = run_dev(RouterV2(c["M"], c["labels"]), m, ctx, folds, seed=c["seed"])
-        r = {f"noisy_{k}": v for k, v in _evidence(v2).items()}
-        r.update({f"exact_{k}": v for k, v in _evidence(ex).items()})
+        r = {f"noisy_{k}": v for k, v in _evidence(v2, keys).items()}
+        r.update({f"exact_{k}": v for k, v in _evidence(ex, keys).items()})
         r["exact_acceptance"] = metrics.acceptance(ex)
         r["exact_cost_musd_per_task"] = 1e3 * float(ex.cost_usd.mean())
         f = metrics.paired_frame(v2, ex, ("x", "r"))
@@ -102,20 +110,24 @@ def check_exact_matches_s4(rows: pd.DataFrame) -> int:
     return len(j)
 
 
-def main():
+def main(level: str = LEVEL):
+    n6 = level == N6
+    keys = EVIDENCE_N6 if n6 else EVIDENCE
+    stem = "s5_v2_noise_n6" if n6 else "s5_v2_noise"
     rate_rows: list = []
-    res, rows, seed0, groups = s4_v2.run(make=make, extra=make_extra(rate_rows),
-                                         group_keys=GROUP_KEYS)
-    res["spec"] = "docs/research/S5_spec.md §1"
-    res["noise_level"] = LEVEL
+    res, rows, seed0, groups = s4_v2.run(make=lambda M, lab: make(M, lab, level),
+                                         extra=make_extra(rate_rows, keys),
+                                         group_keys=s4_v2.GROUP_KEYS + keys)
+    res["spec"] = "docs/research/S5_spec.md §1" + (", §1.4 N6" if n6 else "")
+    res["noise_level"] = level
     res["exact_rows_matching_s4"] = check_exact_matches_s4(rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    rows.round(10).to_csv(OUT / "s5_v2_noise_seeds.csv", index=False, lineterminator="\n")
-    seed0.round(10).to_csv(OUT / "s5_v2_noise_seed0.csv", index=False, lineterminator="\n")
-    groups.round(10).to_csv(OUT / "s5_v2_noise_groups.csv", index=False, lineterminator="\n")
-    pd.DataFrame(rate_rows).round(10).to_csv(OUT / "s5_v2_noise_rates.csv", index=False,
+    rows.round(10).to_csv(OUT / f"{stem}_seeds.csv", index=False, lineterminator="\n")
+    seed0.round(10).to_csv(OUT / f"{stem}_seed0.csv", index=False, lineterminator="\n")
+    groups.round(10).to_csv(OUT / f"{stem}_groups.csv", index=False, lineterminator="\n")
+    pd.DataFrame(rate_rows).round(10).to_csv(OUT / f"{stem}_rates.csv", index=False,
                                              lineterminator="\n")
-    (OUT / "s5_v2_noise.json").write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + "\n")
+    (OUT / f"{stem}.json").write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + "\n")
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 40)
     g = rows[rows.gate_seed]
@@ -126,4 +138,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(N6 if "--n6" in sys.argv[1:] else LEVEL)

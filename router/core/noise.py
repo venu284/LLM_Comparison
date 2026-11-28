@@ -16,9 +16,15 @@ Levels (S5 spec §1.4, N2):
 - "group_shrunk" (rec.): (x + kappa * pooled) / (n + kappa) per rate, kappa from the ANOVA
   estimator of the intra-class correlation over the groups with signal cells
   (`core.lookup.anova_rho` on one column, `kappa_from_rho`); kappa = inf pools every group.
+- "group_shrunk_n6" (N6 ruling, 2026-11-26; S5 spec §1.4): Jeffreys pseudo-counts on the pooled
+  rate, F = (sum x_f + 1/2) / (sum n_f + 1), and on each group's own counts,
+  f_g = (x_f + 1/2 + kappa F) / (n_f + 1 + kappa), with kappa from the same ANOVA estimator on the
+  raw counts floored at `KAPPA_FLOOR_N6` (inf stays inf); the same for r. A pool with no signal cell
+  of one kind leaves every rate of the fit undefined, and the router counts each verdict there as
+  `rate_undefined`.
 
 A group with no signal cell, or one not seen in training, takes the pooled rates. With no signal
-cell in the whole pool the rates are undefined (`defined` is False) and `rates()` returns None:
+cell in the whole pool (for "group_shrunk_n6": no signal cell of one kind) the rates are undefined (`defined` is False) and `rates()` returns None:
 every verdict then updates nothing (S5 spec §1.4).
 
 `informative(f, r)`: a verdict carries information only when 1 - r - f > 0 (S5 spec §1.3).
@@ -35,7 +41,9 @@ from router.baselines.common import success, true_cells, verdicts
 from router.core import lookup as L
 from router.sim.verifier import FAIL, PASS
 
-LEVELS = ("pooled", "group_raw", "group_shrunk")
+LEVELS = ("pooled", "group_raw", "group_shrunk", "group_shrunk_n6")
+N6 = "group_shrunk_n6"
+KAPPA_FLOOR_N6 = 10.0          # S5 spec §1.4, N6 ruling: kappa >= 10 for both rates
 EXACT = (0.0, 0.0)
 
 
@@ -70,8 +78,11 @@ class VerifierRates:
                 "pooled": None if self.pooled is None else [round(float(v), 6) for v in self.pooled],
                 "kappa_f": k(self.kappa_f), "kappa_f_inf": math.isinf(self.kappa_f),
                 "kappa_r": k(self.kappa_r), "kappa_r_inf": math.isinf(self.kappa_r),
-                "groups": {g: {**self.counts[g], "false_pass": round(float(self.by_group[g][0]), 6),
-                               "false_reject": round(float(self.by_group[g][1]), 6)}
+                "groups": {g: {**self.counts[g],
+                               "false_pass": (round(float(self.by_group[g][0]), 6)
+                                              if g in self.by_group else None),
+                               "false_reject": (round(float(self.by_group[g][1]), 6)
+                                                if g in self.by_group else None)}
                            for g in sorted(self.counts)}}
 
 
@@ -89,14 +100,17 @@ def group_error_counts(train, verifier) -> dict:
     return out
 
 
-def _shrunk(x: np.ndarray, n: np.ndarray, pooled: float) -> tuple[np.ndarray, float]:
-    """Per-group rate shrunk toward `pooled` with kappa from the ANOVA estimator (groups with
-    n = 0 are ignored by the estimator and take the pooled rate)."""
-    kappa = L.kappa_from_rho(L.anova_rho(x[:, None], n))
+def _shrunk(x: np.ndarray, n: np.ndarray, pooled: float, *, jeffreys: bool = False,
+            floor: float = 0.0) -> tuple[np.ndarray, float]:
+    """Per-group rate shrunk toward `pooled` with kappa from the ANOVA estimator on the raw counts
+    (groups with n = 0 are ignored by the estimator and take the pooled rate). `jeffreys` adds the
+    pseudo-counts 1/2 and 1 to each group's counts; kappa is floored at `floor` (inf stays inf)."""
+    kappa = max(L.kappa_from_rho(L.anova_rho(x[:, None], n)), floor)
     out = np.full(len(n), pooled)
     if not math.isinf(kappa):
         seen = n > 0
-        out[seen] = (x[seen] + kappa * pooled) / (n[seen] + kappa)
+        a, b = (0.5, 1.0) if jeffreys else (0.0, 0.0)
+        out[seen] = (x[seen] + a + kappa * pooled) / (n[seen] + b + kappa)
     return out, kappa
 
 
@@ -110,6 +124,16 @@ def rates_from_counts(counts: dict, level: str = "group_shrunk") -> VerifierRate
     x_f = np.array([counts[g]["x_f"] for g in names], dtype=float)
     if n_s.sum() == 0 and n_f.sum() == 0:
         return VerifierRates(level, None, {}, counts)
+    if level == N6:
+        if n_s.sum() == 0 or n_f.sum() == 0:      # one rate undefined: both likelihoods need it
+            return VerifierRates(level, None, {}, counts)
+        F = float((x_f.sum() + 0.5) / (n_f.sum() + 1.0))
+        R = float((x_r.sum() + 0.5) / (n_s.sum() + 1.0))
+        f, kf = _shrunk(x_f, n_f, F, jeffreys=True, floor=KAPPA_FLOOR_N6)
+        r, kr = _shrunk(x_r, n_s, R, jeffreys=True, floor=KAPPA_FLOOR_N6)
+        return VerifierRates(level, (F, R),
+                             {g: (float(f[i]), float(r[i])) for i, g in enumerate(names)},
+                             counts, kf, kr)
     # A pool with signal cells of one kind only: the missing rate cannot be estimated and is 0.
     F = float(x_f.sum() / n_f.sum()) if n_f.sum() > 0 else 0.0
     R = float(x_r.sum() / n_s.sum()) if n_s.sum() > 0 else 0.0
@@ -132,4 +156,4 @@ def fit_verifier_rates(train, verifier, level: str = "group_shrunk") -> Verifier
 
 
 __all__ = ["VerifierRates", "fit_verifier_rates", "rates_from_counts", "group_error_counts",
-           "informative", "LEVELS", "EXACT"]
+           "informative", "LEVELS", "EXACT", "N6", "KAPPA_FLOOR_N6"]

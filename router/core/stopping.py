@@ -63,6 +63,7 @@ class GroupPosterior:
     n_exact: int = 0
     n_noisy: int = 0
     n_uninformative: int = 0
+    n_rate_undefined: int = 0      # verdicts skipped because the fit's rates are undefined (N6)
 
     @classmethod
     def from_known(cls, rates) -> "GroupPosterior":
