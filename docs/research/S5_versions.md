@@ -95,3 +95,282 @@ handling of a PASS is exercised on all-eligible and `sensitivity` only (open poi
 
 Status: built and run on the recommended rulings; pending the rulings on N1–N6. A ruling other than
 the recommendation, N6 in particular, is run as its own logged version beside this one.
+
+## v2 with noisy verdicts, N6 rates (2026-11-27): `router_v2_noisy_n6_gt_probes`, `router_v2_noisy_n6_verifier`
+
+`router_v2_noisy` with the N6 level (`RouterV2(..., noise="group_shrunk_n6")`; S5 spec §1.4, ruled
+2026-11-26): Jeffreys pseudo-counts on the pooled and per-group rates, κ floored at 10 for both
+rates, and every rate of a fit undefined when its training pool has no signal cell of one kind
+(each PASS or FAIL in that fit then updates nothing and is counted as `rate_undefined`). Everything
+else as `router_v2_noisy`: the same protocol, folds and probes (stream 21).
+
+Source: `router/experiments/s5_v2_noise.py --n6` (at commit `5cb528a`, run at `6b9af70`); outputs
+`out/s5_v2_noise_n6_{seeds,seed0,groups,rates}.csv` and `s5_v2_noise_n6.json`, byte-identical over
+two runs (CSV files compared). The exact v2 rerun inside the script equals `out/s4_v2_seeds.csv` on
+all 240 rows (checked by the script); `s4_v1`, `s4_v2` and the first `s5_v2_noise` reran
+byte-identical after the code change.
+
+**Against the exact-verdict v2, same rows (240).**
+- **Acceptance:** equal in 238 of 240 rows. The other two, both Qwen3-Max held out, verifier
+  pairing: all-eligible seed 3, 72.11 against 72.33 (as `router_v2_noisy`), and `sensitivity` seed
+  1, 86.74 against 86.38 (+0.36 points, one task; `router_v2_noisy` equalled the exact v2 there).
+- **Decisions:** differ on 37 tasks in 26 rows, all in the verifier pairing (24 all-eligible, 1
+  headline, 1 `sensitivity`).
+- **Cost:** −0.009 to +0.030 m$ per task; saving against the exact v2 −0.54% to +0.19%.
+- **Gate seed:** gap 0.00 [0.00, 0.00] in all 48 rows; the saving's CI within [−0.03%, 0.00%].
+- **Against `router_v2_noisy`:** acceptance differs in one row (the `sensitivity` row above).
+
+**Evidence (summed over seeds, models, folds and groups):**
+
+| Population | Pairing | Exact updates | Noisy updates | Uninformative | Rate undefined | Groups stopped, N6 / exact |
+|---|---|---|---|---|---|---|
+| headline | gt_probes | 3,000 | 87 | 0 | 1 | 26 / 27 |
+| headline | verifier | 0 | 1,363 | 0 | 5 | 7 / 16 |
+| all-eligible | gt_probes | 11,560 | 150 | 0 | 0 | 1,157 / 1,160 |
+| all-eligible | verifier | 0 | 6,457 | 34 | 0 | 977 / 1,220 |
+| sensitivity | gt_probes | 6,000 | 159 | 0 | 0 | 289 / 289 |
+| sensitivity | verifier | 0 | 3,159 | 0 | 0 | 268 / 276 |
+
+Against `router_v2_noisy`: on the headline no verdict is read as exact any more (32 before); on
+all-eligible the uninformative verdicts fall from 1,641 to 34 (only `bcb_v014` keeps 1 − r − f ≤ 0,
+in 14 group-fold fits); on `sensitivity` from 420 to 0.
+
+**Fitted rates** (`s5_v2_noise_n6_rates.csv`):
+- Headline: the pooled F is 0.033 to 0.25 (median 0.042); the rates are undefined in 2 of the 400
+  fits (one (seed, model, fold) in both pairings: no signal-bearing failure in the training pool),
+  which give the 6 `rate_undefined` verdicts. κ_f = ∞ in 99.5% of group-fold rows.
+- `sensitivity`: HumanEval's f in its 140 group-fold rows with x_f = n_f = 1 is 0.148 to 0.203 (the
+  change log's figure reproduces); κ_f and κ_r at the floor of 10 or infinite.
+- Over the three populations, verifier pairing: f from 0.010 to 0.350, r from 0.003 to 0.815.
+
+**Reading (development figures).** As with `router_v2_noisy`, the update changes almost nothing that
+is routed; it changes how much evidence the posterior takes in (uninformative verdicts mostly gone)
+and, on all-eligible, when groups stop. This is the v2 posterior E1 uses beside v3.
+
+Status: the N6 version, ruled; the v2 posterior in E1 and v3's rate level.
+
+## v3 (2026-11-27): `router_v3_gt_probes`, `router_v3_verifier`, variant `router_v3_pavg_*`
+
+S5 spec §2, §12.1 (V1 (a) plug-in, V2 (a), N6 rates): v2's onboarding machinery (probes ≤ 5 per
+group from stream 21, every tenth request explored, cap 100) with M's posterior from the hierarchical
+ability model (`ability.NewModelPosterior`), M in each group's menu at its mean acceptance over the
+group's training tasks; stopping on the offset SD ≤ 0.5, checked for every group after every update.
+
+Source: `router/core/v3.py`, `router/experiments/s5_v3.py` (commits `6b9af70`, `f40970d`); outputs
+`out/s5_v3_{seeds,seed0,groups,fits}.csv`, `s5_v3.json`, byte-identical over two runs (CSV files
+compared). Protocol: `s4_v2.run` unchanged (every task scored, both pairings, three populations,
+seeds 0–4, all 8 models held out), with `router_v2_noisy_n6` rerun on the same rows and probes.
+
+**Against v2 (N6), same rows and probes, all seeds (240 rows):**
+
+| Population | Pairing | Rows with the same decisions | Gap vs v2 (range) | Saving vs v2 (range) | Tasks decided differently |
+|---|---|---|---|---|---|
+| headline | gt_probes | 28 of 40 | −1.03 to +8.72 | −67.71% to +12.51% | 441 |
+| headline | verifier | 29 of 40 | −6.15 to 0.00 | −0.96% to +13.92% | 319 |
+| all-eligible | gt_probes | 0 of 40 | −1.74 to +1.53 | −16.49% to +9.34% | 2,024 |
+| all-eligible | verifier | 0 of 40 | −2.40 to +1.09 | −3.10% to +9.26% | 1,261 |
+| sensitivity | gt_probes | 10 of 40 | −1.79 to +8.60 | −60.69% to +12.30% | 969 |
+| sensitivity | verifier | 14 of 40 | −3.23 to +2.51 | −2.00% to +8.33% | 529 |
+
+(“Same decisions”: no scored task decided differently; the last column sums tasks over all rows.)
+
+**Gate seed, rows whose paired CI excludes 0 on gap or saving** (`s5_v3_seeds.csv`): where v3 and v2
+differ, v3 moves along the acceptance–cost trade-off rather than dominating. Examples: headline
+Qwen3-Max (`gt_probes`) gap −1.03 [−2.59, 0.00], saving +5.79% [2.02, 10.43]; headline Opus
+(`gt_probes`) gap +2.56 [−1.96, 7.00], saving −42.66% [−55.18, −30.74]; headline kimi-k2.5
+(`verifier`) gap −4.10 [−7.54, −1.56]; all-eligible MiniMax, Sonnet, GLM (both pairings) gap 0.00,
+saving −0.6% to −3.0% with CIs below 0.
+
+**Stopping:** no group stops in any row (0 stopped, 0 out of budget; every group still exploring at
+the end of the stream). The offset's prior SD √(σ_δ² + σ_γ²) is 0.96 to 1.80 (`s5_v3_fits.csv`), and
+the evidence a stream gives (probes ≤ 5 per group plus every tenth request) does not bring it to
+0.5. Realised k per fold (mean): headline 20.3 / 19.7, all-eligible 70.8 / 67.7, `sensitivity`
+38.1 / 36.1 (`gt_probes` / `verifier`).
+
+**Evidence:** exact updates 3,000 / 11,560 / 6,000 (headline / all-eligible / `sensitivity`,
+`gt_probes`); noisy 1,363 / 6,566 / 3,160 (`verifier`); uninformative 34 (all-eligible `verifier`);
+rate undefined 6 (headline).
+
+**Fits:** σ_γ per fold 0.057–0.952 (headline; EM reaches its 50-round cap in most headline fits),
+0.646–0.995 (all-eligible), 0.655–1.302 (`sensitivity`); σ_δ 0.44–1.56.
+
+**`router_v3_pavg` (V1's logged variant):** against plug-in v3 its gap ranges from −0.65 to +1.53
+(all-eligible), −0.51 to +6.15 (headline), −2.51 to +3.23 (`sensitivity`), with 2,396 tasks decided
+differently over all rows (columns `pavg_*`).
+
+**Checks:** k = 0 equivalence (cap 0 equals v1 without M), the S4.6 guard, exact probes, the
+cache, the S2 garbage, true-label and one-sided shuffled-label tests (toy and real headline, both
+pairings), all in `tests/router/test_core_v3.py`.
+
+Status: built and run; kept or dropped by DP2 (E1), which is **no** (below).
+
+## v4 (2026-11-27): `router_v4`, `router_v4_accept`
+
+S5 spec §3, §12.2 (V3 (a), V4 (a), V5 (a)): v1's table plus, per group, the cheap-first ladder to the
+group's best direct model with the rescue classifier (L = 2.0), entered as one more menu candidate
+under v1's margin (m = 0.02). All eight models known; no budget cap.
+
+Source: `router/core/v4.py`, `router/experiments/s5_v4.py` (commit `2267998`); outputs
+`out/s5_v4_{seeds,seed0,fits}.csv`, `s5_v4.json`, byte-identical over two runs (CSV files
+compared). Populations, folds and seeds as `s4_v1`.
+
+**Gate seed, against v1 in the same mode (paired cluster-bootstrap 95% CIs):**
+
+| Population | Policy | Acceptance | Cost (m$/task) | Gap vs v1 | Saving vs v1 | Tasks decided differently |
+|---|---|---|---|---|---|---|
+| headline | router_v4 | 84.62 | 5.28 | 0.00 [0.00, 0.00] | 0.00% [0.00, 0.00] | 0 |
+| headline | router_v4_accept | 84.62 | 5.18 | 0.00 [0.00, 0.00] | 0.00% [0.00, 0.00] | 0 |
+| all-eligible | router_v4 | 72.77 | 3.57 | 0.00 [0.00, 0.00] | 1.31% [0.38, 2.38] | 25 |
+| all-eligible | router_v4_accept | 72.55 | 3.64 | 0.00 [0.00, 0.00] | 2.30% [0.30, 4.42] | 37 |
+| sensitivity | router_v4 | 86.38 | 3.99 | 0.00 [0.00, 0.00] | 3.51% [0.47, 8.59] | 5 |
+| sensitivity | router_v4_accept | 86.38 | 4.08 | +0.36 [0.00, 1.10] | 4.75% [2.63, 7.13] | 30 |
+
+**Against C2's bar (`ruleA_escalate_pred`), gate seed:** headline gap +0.51 [0.00, 1.55], saving
+−2.60% [−4.86, −0.83] (v4) and −0.60% [−3.53, 2.44] (v4 accept); all-eligible +0.44 [−0.68, 1.72],
+−7.59% [−14.08, −2.64] (v4); `sensitivity` +1.08 [0.00, 2.42], −5.01% [−10.98, −0.89] (v4). v4 is
+more expensive than C2's bar on every population at the gate seed (development figures; C2 is
+scored in E2).
+
+**All seeds, against v1 in the same mode:** gap −0.22 to 0.00 (v4) and 0.00 to +0.36 (v4 accept);
+saving 0.00% (headline), 1.31% to 4.71% (all-eligible, v4), 3.39% to 3.53% (`sensitivity`, v4).
+
+**What the ladder does** (`s5_v4_fits.csv`):
+- Headline: the ladder is never chosen (0 of 3 groups in every fold), so v4 equals v1; t = 1.0 in
+  every fold (on the headline training walks the loss stays within 2 points even when every decision
+  point gives up).
+- All-eligible: the ladder is chosen in 5.0 of 13 groups per fold on average (v4; lcb, cruxeval,
+  mbpp, ds1000 among them), 1.9 in accept mode; t from 0.85 to 0.95.
+- `sensitivity`: 2.2 of 6 groups (v4), t = 1.0.
+- **The rescue classifier gave up on no scored task** in any population, seed or mode (0 give-ups),
+  although its out-of-fold decisions give up on 170 to 203 training decision points per
+  population. The savings against v1 come from the cheap-first order of the ladder, not from
+  truncation.
+
+**Checks:** S2 garbage, true-label and one-sided shuffled-label tests (`tests/router/test_core_v4.py`,
+toy and real headline); one-sided shuffled-label check in the run (20 shuffles, gate seed) passes
+for both modes on all three populations (headline: shuffled mean 46.6 [43.4, 49.7] against Random's
+50.4).
+
+Status: built and run with all models known; the onboarding layer (v4 on v2 or v3) depends on DP2
+and is not built; the m and L traces are E2 (checkpoint 3).
+
+## E1 arms (2026-11-27): v2 (N6) and v3 posteriors in arms A1, A2 (fixed k) and A3 (in-stream, per cap)
+
+S5 spec §5, §12.3 (rulings E1 (a), E2 fixed, O1 (b) with A6, O2 restated). Versions run, each
+against k-matched DimensionBest and A0 (v1 without M):
+- `router_v2_noisy_n6_{labels}_fixedk` and `router_v3_{labels}_fixedk` in A1 (k random probes,
+  stream 32) and A2 (k stratified probes, stream 33), k ∈ {10, 25, 50, 100}, the posterior fixed after
+  the probes, the same probes for both posteriors and for the comparator (given the arm's probes and
+  labels, `KMatchedGiven`);
+- `router_v2_noisy_n6_{labels}_cap{k}` and `router_v3_{labels}_cap{k}` in A3 (in-stream, S0.13's
+  limits, stream 21), labelled by the cap, at the realised k per fold, each matched by k-matched
+  DimensionBest at its own realised k with A5's label mix.
+
+Scored stream: one task per problem per seed (stream 34; headline 180, `sensitivity` 244,
+all-eligible 355 scored tasks per seed). Every k of the grid is reached in every population (every
+fold has at least 100 training tasks where M is available).
+
+Source: `router/experiments/s5_e1.py` (commit `f40970d`); outputs `out/s5_e1_<population>.csv`
+(960 rows each), `s5_e1_<population>_a3_groups.csv`, `s5_e1_<population>.json`. A smoke run of
+seed 0, `gt_probes`, k ∈ {10, 100} on the headline was made before the evaluator commit to time the
+script; its A1 rows were not read (only five A2/A3 lines of one model were printed).
+
+**Gate seed, `gt_probes`, the number of held-out models (of 8) meeting each condition at each k**
+(condition (i): v3 against k-matched DimensionBest, saving > 0 and gap ≥ −2; condition (ii): v3
+against v2, gap ≥ 0 and saving ≥ 0, one strictly, decisions not identical):
+
+| Population | Arm | k = 10 (i / ii / both) | k = 25 | k = 50 | k = 100 |
+|---|---|---|---|---|---|
+| headline | A1 | 6 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0 |
+| headline | A2 | 4 / 0 / 0 | 6 / 0 / 0 | 6 / 0 / 0 | 8 / 0 / 0 |
+| sensitivity | A1 | 6 / 0 / 0 | 7 / 0 / 0 | 8 / 1 / 1 | 8 / 3 / 3 |
+| sensitivity | A2 | 3 / 2 / 0 | 3 / 0 / 0 | 7 / 1 / 1 | 6 / 2 / 1 |
+| all-eligible | A1 | 4 / 2 / 0 | 6 / 4 / 2 | 6 / 5 / 3 | 7 / 3 / 3 |
+| all-eligible | A2 | 2 / 3 / 1 | 3 / 3 / 1 | 3 / 2 / 0 | 3 / 3 / 0 |
+
+v2 (N6) against the same comparator meets condition (i) in 5, 7, 7 and 8 of 8 headline A1 models
+at k = 10, 25, 50, 100. On the headline A1 rows at the gate seed, v3 and v2 make identical decisions for 4 (k = 10)
+or 6 (k = 25, 50, 100) of the 8 held-out models (`s5_dp2_models.csv`).
+
+**The `verifier` pairing:** k-matched DimensionBest given verifier labels falls to 54–67%
+acceptance on the headline (A1, A2) against 81–83% for v2 and v3: CRUXEval's UNKNOWN verdicts are
+dropped, so the comparator rates M in the `code_completion` dimension from its HumanEval-completion
+labels alone and routes CRUXEval tasks to it. Gaps against it there are 13 to 36 points.
+
+**A3:** realised k per fold (mean over models) at caps 10 / 25 / 50 / 100: headline v2 10.0 / 17.6 /
+17.6 / 17.6 and v3 10–16 / 17.6–34.0 (the caps 25, 50 and 100 give the same run on the headline,
+whose stream ends first); `sensitivity` v2 10–10.2 / 25–25.2 / 32.4–37.4 / 32.4–37.4; all-eligible v2
+10 / 25 / 50–52 / 60.6–67.0. Under v3 no group stops in any A3 run (every group ends exploring or out
+of budget; `s5_e1_*_a3_groups.csv`); under v2, 131 (headline), 2,205 (`sensitivity`) and 8,240
+(all-eligible) group-fold ends are stops.
+
+## DP2 (2026-11-27): **no**
+
+By the ruled rule (S5 spec §6, CLAIMS §3 with A7), computed by `router/experiments/s5_dp2.py`
+(committed with its toy test in `f40970d`, before the first E1 run) from `out/s5_e1_headline.csv`;
+outputs `out/s5_dp2.json`, `out/s5_dp2_models.csv`.
+
+Headline, `gt_probes`, arm A1, the v3 posterior, gate seed 0:
+
+| k | Reached | Meet (i) | Meet (ii) | Count (both) | Holds (≥ 5 of 8) |
+|---|---|---|---|---|---|
+| 10 | yes | 6 | 0 | 0 | no |
+| 25 | yes | 8 | 0 | 0 | no |
+| 50 | yes | 8 | 0 | 0 | no |
+| 100 | yes | 8 | 0 | 0 | no |
+
+**Verdict: no** (it holds at none of the four reached k). The separate reading (5 of 8 on each
+condition, possibly different models; not the rule) also gives no, since condition (ii) is met by no
+model at any k. Condition (i) alone would hold at every k, as A7 anticipated for a cost-aware router
+against the full DimensionBest.
+
+Why condition (ii) fails, per model (`s5_dp2_models.csv`): v3 and v2 decide every scored task
+identically for 4 of the 8 held-out models at k = 10 and 6 of 8 at k = 25, 50 and 100 (counted as not beating, A7); where
+they differ, v3 loses acceptance or cost: Qwen3-Max gap −0.56 with saving +3.2 to +3.5% at every k;
+Opus gap +0.56 to +1.67 with saving −0.30% to −7.14% at k = 25 to 100, and +2.22 with −129.94% at
+k = 10; gpt-5.4 at k = 10 gap 0.00, saving −0.88%; kimi-k2.5 at k = 10 gap −1.67. On seeds 1–4,
+condition (ii) is met by at most 2 of the 8 models at any k, and both conditions jointly by at most
+2 (seed 1, k = 50). No "at the threshold" label applies,
+since no model meets both conditions.
+
+**Consequence (CLAIMS §3, DP2's "no" branch):** the routing model is the shrunk lookup table (v2);
+the hierarchical model is reported as an ablation. Its probability-model comparison is S5.1 below.
+
+## S5.1 (2026-11-27): the ability model as a probability model
+
+Not a router version; logged here as the S5.1 measurement. Source `router/experiments/s5_s51.py`
+(commit `ebc50d1`); outputs `out/s5_s51_{scores,ci,rank,fits,sim}.csv`, `s5_s51.json`, byte-identical
+over two runs (every file compared).
+
+**Mean held-out log-likelihood per task (nats), gate seed, median over the 8 held-out models,
+`gt_probes`, posterior predictive** (higher is better):
+
+| Population | Model | k = 0 | 10 | 25 | 50 | 100 |
+|---|---|---|---|---|---|---|
+| headline | hierarchical | −0.544 | −0.493 | −0.501 | −0.491 | −0.484 |
+| headline | lookup Beta | −0.541 | −0.520 | −0.501 | −0.489 | −0.483 |
+| headline | 1PL | −0.604 | −0.539 | −0.547 | −0.532 | −0.525 |
+| headline | base rate | −0.541 | −0.541 | −0.541 | −0.541 | −0.541 |
+| sensitivity | hierarchical | −0.535 | −0.492 | −0.481 | −0.466 | −0.461 |
+| sensitivity | lookup Beta | −0.546 | −0.483 | −0.480 | −0.467 | −0.462 |
+| all-eligible | hierarchical | −0.528 | −0.517 | −0.497 | −0.489 | −0.478 |
+| all-eligible | lookup Beta | −0.530 | −0.510 | −0.506 | −0.492 | −0.479 |
+
+- **Hierarchical against the lookup Beta (paired CIs, gate seed, `gt_probes`):** the median
+  difference is −0.007 to +0.012 nats at every k ≥ 10 on every population; per model, the CI lies
+  above 0 for 0 to 3 of the 8 and below 0 for 0 to 2 of the 8 at k ≥ 10.
+- **Hierarchical against the 1PL:** +0.026 to +0.063 nats (median); CI above 0 for 3 to 5 of 8.
+- **With verifier labels** the hierarchical model's log-likelihood does not improve with k on the
+  headline (−0.544 at k = 0, −0.566 at k = 100) and improves slightly on `sensitivity` and
+  all-eligible; the lookup Beta stays near its prior.
+- **Rankings per draw** (Spearman of the eight δ from k probes against a fit on all eight, 25 draws
+  per population and k): headline median 0.857 at k = 10 (min 0.405) to 0.976 at k = 100 (min
+  0.905); all-eligible 0.595 (min 0.167) to 0.929; `sensitivity` 0.619 (min 0.333) to 0.976.
+- **σ_γ (S2 (a)):** fitted per fold 0.057–0.952 on the headline, where EM reaches its 50-round cap in
+  93% of fits, 0.646–0.995 (all-eligible) and 0.655–1.302 (`sensitivity`). Simulated at the gate
+  seed's fold-0 fit (20 data sets): the refitted σ_γ is 0.09 (headline), 0.70 (all-eligible) and 0.65
+  (`sensitivity`) times the true value (medians); the 90% Laplace interval of the offset covers the
+  true offset in 58%, 68% and 69% of cases (medians over the data sets; ranges 38–79%, 59–82%,
+  50–77%). The offset SD the stopping rule reads is too small on all three populations at these
+  values (coverage includes the plug-in μ_g's error, as the router does).
+- No predicted probability was clipped.

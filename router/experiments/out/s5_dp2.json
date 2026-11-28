@@ -1,0 +1,53 @@
+{
+ "arm": "A1",
+ "gap_floor_vs_kmatched": -2.0,
+ "k": {
+  "10": {
+   "holds": false,
+   "n_count_joint": 0,
+   "n_meet_i": 6,
+   "n_meet_ii": 0,
+   "n_models": 8,
+   "reached": true,
+   "separate_reading_holds": false
+  },
+  "25": {
+   "holds": false,
+   "n_count_joint": 0,
+   "n_meet_i": 8,
+   "n_meet_ii": 0,
+   "n_models": 8,
+   "reached": true,
+   "separate_reading_holds": false
+  },
+  "50": {
+   "holds": false,
+   "n_count_joint": 0,
+   "n_meet_i": 8,
+   "n_meet_ii": 0,
+   "n_models": 8,
+   "reached": true,
+   "separate_reading_holds": false
+  },
+  "100": {
+   "holds": false,
+   "n_count_joint": 0,
+   "n_meet_i": 8,
+   "n_meet_ii": 0,
+   "n_models": 8,
+   "reached": true,
+   "separate_reading_holds": false
+  }
+ },
+ "k_holding": [],
+ "labels": "gt_probes",
+ "looks": "four looks (k = 10, 25, 50, 100), one verdict: a multiplicity, stated",
+ "min_models": 5,
+ "population": "headline",
+ "posterior": "v3",
+ "rule": "docs/research/S5_spec.md \u00a76 (CLAIMS \u00a73, A7)",
+ "seed": "gate seed 0",
+ "separate_reading_not_the_rule": "no",
+ "tol": 1e-09,
+ "verdict": "no"
+}

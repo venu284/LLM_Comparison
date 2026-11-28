@@ -922,3 +922,16 @@ the ruled text; the ones the reviewer should check first are marked **(reading)*
   - §12 added: checkpoint 2 implementation pins (v3, v4, E1, S5.1), including two readings for the
     reviewer: k for A1 and A2 is the probe count, A5's count reported beside (§12.3); the v4 ladder
     is a menu candidate under v1's margin (§12.2).
+- 2026-11-27 (checkpoint 2 implementation notes, after the code; nothing here changes a ruling):
+  - §12.4, the σ_γ simulation's coverage: the true offset in the fitted frame is
+    μ_g + δ_m + γ_m,g − μ̂_g (the simulation's logit for an average item minus the 7-model refit's
+    μ̂_g), so the coverage includes μ̂_g's error, as the router's plug-in μ_g does. b is fixed at the
+    fitted values; γ is redrawn per data set.
+  - §12.3: the A3 rows carry two comparators (`cmp_v2`, `cmp_v3`), each matched at its own router's
+    realised k; the `cmp_*` columns of the A1 and A2 rows are the given-probe comparator.
+  - The byte-identity checks compare every CSV output of a script over two runs (and every file of
+    `s5_s51`); the JSON summaries hold configuration only, except `s5_v4.json` (the shuffled-label
+    results).
+  - A smoke run of `s5_e1` (headline, seed 0, `gt_probes`, k ∈ {10, 100}) timed the script before
+    the DP2 evaluator was committed; its A1 rows were not read. The full E1 run and DP2 came after
+    the evaluator's commit (`f40970d`).
