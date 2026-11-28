@@ -166,6 +166,7 @@ class V1Parts:
 
 # ------------------------------------------------------------------------------------ router v2
 EXPLORING, STOPPED, OUT_OF_BUDGET = "exploring", "stopped", "out_of_budget"
+FIXED = "fixed"          # E1 A1/A2 (S5 spec §12.3): the posterior after the probes, never updated
 
 
 @dataclass
@@ -190,6 +191,8 @@ class RouterV2:
     noise: str = "exact"
     learned: bool = True
     more_information: tuple = ()
+    probe_set: dict | None = None     # E1 A1/A2 (S5 spec §12.3): {group: [training task ids]}
+    frozen: bool = False              # E1 A1/A2: no exploration, no in-stream update
 
     def __post_init__(self):
         if self.labels not in ("gt_probes", "verifier"):
@@ -202,7 +205,8 @@ class RouterV2:
         base = "router_v2"
         if self.noise != "exact":
             base += "_noisy" + {"group_shrunk": "", N6: "_n6"}.get(self.noise, f"_{self.noise}")
-        return f"{base}_{self.labels}" + ("" if self.cap == CALL_CAP else f"_cap{self.cap}")
+        return (f"{base}_{self.labels}" + ("" if self.cap == CALL_CAP else f"_cap{self.cap}")
+                + ("" if self.probe_set is None else "_fixedk"))
 
     @property
     def definition(self) -> str:
@@ -218,7 +222,10 @@ class RouterV2:
         v = RouterV1().fit_parts(known, ctx)
         rates = None if self.noise == "exact" else fit_verifier_rates(known, ctx.verifier, self.noise)
         groups = true_cells(train)
-        probes = draw_probes(groups, train.available[M], ctx.seed, cap=self.cap) if self.cap else {}
+        if self.probe_set is not None:            # given probes (E1 A1/A2): no per-group cap (A6)
+            probes = {g: list(ts) for g, ts in sorted(self.probe_set.items()) if len(ts)}
+        else:
+            probes = draw_probes(groups, train.available[M], ctx.seed, cap=self.cap) if self.cap else {}
         ok = success(train)[M] if self.labels == "gt_probes" else None
         post, probe_cost, k_probe = {}, {}, {}
         probe_usd, n_probes = 0.0, 0
@@ -244,7 +251,7 @@ class RouterV2:
         all_costs = [train.cost.at[t, M] for ts in probes.values() for t in ts]
         router = _V2Router(v, M, post, probe_cost,
                            float(np.mean(all_costs)) if all_costs else None, k_probe, n_probes,
-                           self.cap, rates)
+                           self.cap, rates, frozen=self.frozen)
         router.probe_usd, router.n_probes = probe_usd, n_probes
         return router
 
@@ -274,17 +281,25 @@ class _V2Router:
     exploration calls. `tasks` maps each task key to [predicted group, explored, the group's state
     at request time ("pool" for a pool-routed task), M a rung of the plan the task was routed by
     (the exploration call excluded)].
+
+    `frozen` (E1 A1/A2, S5 spec §12.3): every group's state is `fixed`; no exploration, no
+    in-stream update and no cap; plan calls to M are still counted (A5's k).
+
+    The posterior is read through hooks (`_mean`, `_prior`, `_stops`, `_observe`, `_after_update`)
+    so that router v3 (`core.v3`) can put the ability model's posterior in the same machinery.
     """
 
     def __init__(self, v: V1Parts, M: str, post: dict, probe_cost: dict, mean_probe_cost,
-                 k_probe: dict, n_probes: int, cap: int, rates=None):
+                 k_probe: dict, n_probes: int, cap: int, rates=None, frozen: bool = False):
         self.v, self.M, self.post, self.cap, self.rates = v, M, post, cap, rates
+        self.frozen = frozen
         self.probe_cost, self.mean_probe_cost = probe_cost, mean_probe_cost
         self.more_information = ()
         self.total_calls = n_probes
         self.k = {g: {"probe": k_probe.get(g, 0), "explore": 0, "plan_verified": 0,
                       "plan_unverified": 0} for g in v.names}
-        self.state = {g: EXPLORING for g in v.names}
+        self.state = {g: FIXED if frozen else EXPLORING for g in v.names}
+        self._task = None
         self.k_at_end = {}
         self.requests = {g: 0 for g in v.names}
         self.base = {g: v.pols[L.choose(v.a_hat[i], v.cost[i], v.n_direct, v.margin)]
@@ -330,10 +345,10 @@ class _V2Router:
         """P9 (b): M at the posterior mean, exploring or stopped. Out of budget: fixed at the pool
         prior, entered once by `_check_cap`."""
         if self.state[g] != OUT_OF_BUDGET:
-            self._enter(g, self.post[g].mean)
+            self._enter(g, self._mean(g))
 
     def _check(self, g):
-        if self.state[g] == EXPLORING and self.post[g].stop():
+        if self.state[g] == EXPLORING and self._stops(g):
             self.state[g] = STOPPED
             self.k_at_end[g] = self._k(g)
 
@@ -343,7 +358,24 @@ class _V2Router:
                 if self.state[g] == EXPLORING:
                     self.state[g] = OUT_OF_BUDGET
                     self.k_at_end[g] = self._k(g)
-                    self._enter(g, self.post[g].prior_mean)
+                    self._enter(g, self._prior(g))
+
+    # posterior hooks (router v2: the per-group Beta of `core.stopping`)
+    def _mean(self, g) -> float:
+        return self.post[g].mean
+
+    def _prior(self, g) -> float:
+        return self.post[g].prior_mean
+
+    def _stops(self, g) -> bool:
+        return self.post[g].stop()
+
+    def _observe(self, g, verdict) -> bool:
+        return _update(self.post[g], verdict, self.rates, g)
+
+    def _after_update(self, g):
+        self._check(g)
+        self._refresh(g)
 
     def _report_groups(self):
         return {g: {"state": self.state[g], "k_probe": self.k[g]["probe"],
@@ -378,6 +410,7 @@ class _V2Router:
         self.tasks[task.key] = [g, explore, self.state[g] if known else "pool",
                                 bool(self.M in pol.rungs)]
         self._cur = (task.key, g, explore, pol)
+        self._task = task
         self.chosen["groups"] = self._report_groups()
 
     def decide(self, task, available, history):
@@ -414,16 +447,15 @@ class _V2Router:
         if explore and obs.call_index == 0:
             self.total_calls += 1
             self.k[g]["explore"] += 1
-            updated = _update(self.post[g], obs.verdict, self.rates, g)   # UNKNOWN: no update
+            updated = self._observe(g, obs.verdict)                       # UNKNOWN: no update
         elif self._pol.verify:
             self.k[g]["plan_verified"] += 1
-            updated = _update(self.post[g], obs.verdict, self.rates, g)
+            updated = False if self.frozen else self._observe(g, obs.verdict)
         else:                                               # unverified: no verdict
             self.k[g]["plan_unverified"] += 1
             updated = False
         if updated:
-            self._check(g)
-            self._refresh(g)
+            self._after_update(g)
         self._check_cap()
         self.chosen["groups"] = self._report_groups()
 

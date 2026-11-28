@@ -134,6 +134,9 @@ def v2_record(o: pd.DataFrame, m, ctx, M: str, group_keys=GROUP_KEYS) -> tuple[d
     for s in ("stopped", "out_of_budget", "exploring"):
         rec[f"groups_{s}"] = int((states == s).sum())
     for g in groups:      # the SD the prior alone gives: <= the tolerance means a prior-driven stop
+        if "prior_offset_sd" in g:          # router v3 (S5): the offset's prior SD
+            g["prior_logit_sd"] = g["prior_offset_sd"]
+            continue
         a0 = g["prior_mean"] * g["prior_strength"]
         g["prior_logit_sd"] = logit_sd(a0, g["prior_strength"] - a0)
     stopped = [g for g in groups if g["state"] == "stopped"]
