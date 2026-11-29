@@ -1,0 +1,37 @@
+{
+ "cell_predictor": "refitted per training set (S4 P2 (a)); the development split is the scored population, so the frozen S2.5 predictor is not used here",
+ "evaluation_tasks_read": 0,
+ "fallbacks": 0,
+ "gate_seed": 0,
+ "list_a": [
+  "router_v1_m0",
+  "router_v1_m0.01",
+  "router_v1",
+  "router_v1_m0.05",
+  "router_v1_m0.1",
+  "router_v1_m0.15",
+  "router_v1_m0.2",
+  "router_v1_m0.3",
+  "router_v1_accept_m0",
+  "router_v1_accept_m0.01",
+  "router_v1_accept",
+  "router_v1_accept_m0.05",
+  "router_v1_accept_m0.1",
+  "router_v1_accept_m0.15",
+  "router_v1_accept_m0.2",
+  "router_v1_accept_m0.3"
+ ],
+ "manifest": "router/experiments/s7_frozen.json",
+ "manifest_sha256": "d77674f304bff49a1a91b2de66fec85805c40a37021c4d1f353b000333b68627",
+ "n_tasks": 195,
+ "population": "headline",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "spec": "docs/research/S5_5_spec.md \u00a79.5, \u00a79.7",
+ "task_ids_sha256": "18b4e3be016d9e6ec01fec0ce79414f80aa9044070e0ee86d68c2f3d6447ae59"
+}

@@ -100,8 +100,10 @@ class RouterV1:
         return (f"{OUR_DEFINITION}: S4 spec §3; groups = {self.groups} S1.1 family, shrinkage = "
                 f"{self.shrinkage}, margin = {self.margin:g}, no-signal cells {self.mode}d")
 
-    def fit_parts(self, train: OutcomeMatrix, ctx: Context) -> "V1Parts":
-        """Everything v1 fits on the training folds (router v2 extends it)."""
+    def fit_parts(self, train: OutcomeMatrix, ctx: Context, predictor: bool = True) -> "V1Parts":
+        """Everything v1 fits on the training folds (router v2 extends it). `predictor=False`
+        skips the group predictor (`read` is None): `router_v4_pool` uses the table only to place
+        the ladder targets of its training pool (S5.5 spec §9.3)."""
         cascade, reached = two_rung_cascade(train, ctx, self.mode)
         if self.menu == "v1":
             pols = [direct(x) for x in train.models] + [cascade]
@@ -114,7 +116,9 @@ class RouterV1:
         Csum, _ = L.group_counts(groups, C, names)
         kappa = 0.0 if self.shrinkage == "none" else L.kappa_from_rho(L.anova_rho(S, n))
         a_hat, p = L.shrink(S, n, kappa)
-        if self.groups == "true":
+        if not predictor:
+            read = None
+        elif self.groups == "true":
             read = lambda h: f"{h.info['dimension']}|{h.info['family']}"   # noqa: E731
         else:
             pred = fit_predictor(true_cells(train), ctx)

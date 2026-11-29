@@ -75,6 +75,10 @@ def training_pool(train_cells: pd.Series, ctx) -> pd.Series:
 
 
 def fit_predictor(train_cells: pd.Series, ctx) -> CellPredictor:
+    """The predictor a fit reads: `ctx.cell_predictor` when set (the frozen predictor, fitted
+    nothing here), else one fitted on `training_pool(train_cells, ctx)`."""
+    if getattr(ctx, "cell_predictor", None) is not None:
+        return ctx.cell_predictor
     pool = training_pool(train_cells, ctx)
     if ctx.content is None:
         raise ValueError("the cell predictor needs task texts (Context.content)")

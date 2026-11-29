@@ -1,0 +1,6 @@
+seed,gate_seed,family,mode,v1_family,n_eligible,cheapest_eligible,cheapest_eligible_acceptance,cheapest_eligible_cost_musd,v1_n_eligible,v1_cheapest_eligible,v1_cheapest_eligible_acceptance,v1_cheapest_eligible_cost_musd,kept_k5d
+0,True,v4_uacc,escalate,v1,2,router_v4_uacc_m0.01,84.6153846154,5.2811620513,4,router_v1,84.6153846154,5.2808082051,False
+1,False,v4_uacc,escalate,v1,1,router_v4_uacc_m0,85.1282051282,5.3452133333,4,router_v1,84.6153846154,5.3236738462,False
+2,False,v4_uacc,escalate,v1,3,router_v4_uacc,84.6153846154,5.209174359,3,router_v1,84.6153846154,5.209174359,False
+3,False,v4_uacc,escalate,v1,1,router_v4_uacc_m0,85.1282051282,5.3452133333,4,router_v1,84.6153846154,5.2984235897,False
+4,False,v4_uacc,escalate,v1,1,router_v4_uacc_m0,85.1282051282,5.3820354872,2,router_v1_m0,85.1282051282,5.3820354872,False

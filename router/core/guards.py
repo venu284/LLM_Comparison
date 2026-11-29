@@ -37,6 +37,18 @@ NOT_ITEM_FITS: dict[str, str] = {
                          "parameter",
     "v4.RouterV4.fit": "router v4: v1's lookup table plus a cheap-first ladder per group and the "
                        "rescue classifier (S5 spec §12.2); no item parameter",
+    "v4_variants.RouterV4Uacc.fit": "router_v4_uacc (S5.5 spec §9.2): v4 plus a calibrated accept "
+                                    "classifier over training UNKNOWN cells; no item parameter",
+    "v4_variants._oof": "out-of-fold predictions of the rescue classifier over problem-grouped "
+                        "folds; no item parameter",
+    "v4_variants.RouterV4Pool.fit": "router_v4_pool (S5.5 spec §9.3): router v4 with its rescue "
+                                    "classifier trained on the pool; no item parameter",
+    "v4_variants.RouterV4Pool._fit_rescue": "the rescue classifier on the all-eligible pool's "
+                                            "training rows (scored problems excluded); no item "
+                                            "parameter",
+    "knn_residual.RouterV1KNN.fit": "router_v1_knn (S5.5 spec §9.4): v1's lookup table plus a "
+                                    "nearest-neighbour residual over training tasks; no item "
+                                    "parameter",
     "noise.fit_verifier_rates":"verifier false-pass and false-reject rates per training group from "
                                 "the known models' training cells (S5 spec §1.4); no item parameter",
 }

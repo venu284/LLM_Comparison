@@ -49,6 +49,10 @@ class Context:
     - `cell_pool`: task id -> true cell for the cell predictor's training population (user
       decision 2026-11-21: the headline's development split; all eligible development tasks as a
       sensitivity). None: the training matrix's own tasks.
+    - `cell_predictor`: a fitted cell predictor (the frozen S2.5 predictor, CLAIMS O3). When set,
+      `cells.fit_predictor` returns it and fits nothing; `cell_pool` and `exclude_problems` do not
+      apply to it. S7 sets it only on populations whose manifest mode is `frozen` (S5.5 spec,
+      change log 2026-11-30). None: fit per training set.
     - `exclude_problems`: problems of the scored fold; no pool task of these problems is used.
     - `problem_of`: task id -> problem id (`problems.csv`).
     - `embed`: texts -> unit vectors, for kNN (`baselines/embeddings.py`; tests pass a stub).
@@ -59,6 +63,7 @@ class Context:
     verifier: object
     content: pd.Series | None = None
     cell_pool: pd.Series | None = None
+    cell_predictor: object | None = None
     exclude_problems: frozenset = frozenset()
     problem_of: pd.Series | None = None
     embed: Callable[[Sequence[str]], np.ndarray] | None = None

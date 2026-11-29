@@ -97,35 +97,30 @@ class RouterV4:
     def fit(self, train: OutcomeMatrix, ctx: Context):
         v = RouterV1(mode=self.mode, margin=self.margin).fit_parts(train, ctx)
         accept = self.mode == ACCEPT
-        groups = true_cells(train)
-        verdict, ran = verdicts(train, ctx.verifier)
-        ok = success(train)
-        cost = train.cost + ctx.verifier_usd * ran.astype(float)      # a verified rung's cost
+        groups, verdict, ok, cost = table_inputs(train, ctx)
         stopv = (verdict == PASS) | ((verdict == UNKNOWN) if accept else False)
-        S, n = L.group_counts(groups.to_numpy(), stopv.to_numpy(float), v.names)
-        kq = L.kappa_from_rho(L.anova_rho(S, n))
-        q_hat, _ = L.shrink(S, n, kq)
-        Cg, _ = L.group_counts(groups.to_numpy(), cost.to_numpy(float), v.names)
-        c_g = Cg / np.maximum(n, 1)[:, None]
-        ladders = {}
-        for i, g in enumerate(v.names):
-            k = L.best_direct(v.a_hat[i], v.cost[i], v.n_direct)
-            target = train.models[k]
-            cands = [(mod, float(c_g[i, j]), float(q_hat[i, j]))
-                     for j, mod in enumerate(train.models) if mod != target]
-            ladders[g] = cheap_first_ladder((target, float(c_g[i, k])), cands)
-        walks = {}
-        av = train.available.astype(bool)
-        for t in train.tasks:
-            lad = [mod for mod in ladders[groups[t]] if av.at[t, mod]]
-            walks[t] = Walk.walk(lad, verdict.loc[t].to_dict(), cost.loc[t].to_dict(),
-                                 ok.loc[t].to_dict(), on_unknown_accept=accept)
+        ladders, kq, n = build_ladders(train, v, groups, cost, stopv)
+        walks = walk_all(train, ladders, groups, verdict, cost, ok, accept)
+        rescue, rows, stop = self._fit_rescue(train, ctx, walks, groups)
+        return self._assemble(v, train, groups, ladders, walks, rows, stop, rescue, kq, n, accept)
+
+    def _fit_rescue(self, train, ctx, walks, groups):
+        """The rescue classifier on the training walks (S4 spec §6.3) and its out-of-fold give-up
+        decisions on the training decision rows."""
         problems = ctx.problem_of.reindex(list(train.tasks))
         inner = pd.Series(grouped_folds(problems.tolist()), index=train.tasks)
         rescue = fit_rescue(walks, inner, ctx.content, groups, self.max_loss)
         rows = decision_rows(walks)
         p_oof = rescue.platt(rescue.oof.to_numpy()) if len(rows) else np.zeros(0)
         stop = {(r.task_id, r.j): bool(p < rescue.t) for r, p in zip(rows.itertuples(), p_oof)}
+        return rescue, rows, stop
+
+    def _router(self, v, table, ladders, rescue, accept):
+        return _V4Router(v, table, ladders, rescue, accept)
+
+    def _assemble(self, v, train, groups, ladders, walks, rows, stop, rescue, kq, n, accept):
+        """The ladder as one more menu candidate (S5 spec §12.2), Rule A with v1's margin, and the
+        fitted router with its record."""
         A = np.zeros((len(train), 1))
         C = np.zeros((len(train), 1))
         for x, t in enumerate(train.tasks):
@@ -143,7 +138,7 @@ class RouterV4:
             if self.force_ladder and len(ladders[g]) >= 2:
                 table[g] = LADDER
             chosen_ladder[g] = table[g] == LADDER
-        router = _V4Router(v, table, ladders, rescue, accept)
+        router = self._router(v, table, ladders, rescue, accept)
         router.table = {g: (f"ladder:{'>'.join(ladders[g])}" if p == LADDER else p.name)
                         for g, p in table.items()}
         router.fallback = v.pool_policy().name
@@ -157,6 +152,47 @@ class RouterV4:
                          "n_train_give_up": int(sum(stop.values())),
                          "give_up": {}}
         return router
+
+
+def table_inputs(train: OutcomeMatrix, ctx: Context):
+    """(groups, verdicts, S0.1 success, verified cost) of the training cells."""
+    groups = true_cells(train)
+    verdict, ran = verdicts(train, ctx.verifier)
+    ok = success(train)
+    cost = train.cost + ctx.verifier_usd * ran.astype(float)      # a verified rung's cost
+    return groups, verdict, ok, cost
+
+
+def build_ladders(train: OutcomeMatrix, v, groups: pd.Series, cost: pd.DataFrame,
+                  stopv: pd.DataFrame):
+    """Per training group, the cheap-first ladder to the best direct model, with q the group's
+    shrunk frequency of `stopv` (the ladder stopping at that rung) and c the verified mean cost.
+    Returns (ladders, kappa_q, group sizes n)."""
+    S, n = L.group_counts(groups.to_numpy(), stopv.to_numpy(float), v.names)
+    kq = L.kappa_from_rho(L.anova_rho(S, n))
+    q_hat, _ = L.shrink(S, n, kq)
+    Cg, _ = L.group_counts(groups.to_numpy(), cost.to_numpy(float), v.names)
+    c_g = Cg / np.maximum(n, 1)[:, None]
+    ladders = {}
+    for i, g in enumerate(v.names):
+        k = L.best_direct(v.a_hat[i], v.cost[i], v.n_direct)
+        target = train.models[k]
+        cands = [(mod, float(c_g[i, j]), float(q_hat[i, j]))
+                 for j, mod in enumerate(train.models) if mod != target]
+        ladders[g] = cheap_first_ladder((target, float(c_g[i, k])), cands)
+    return ladders, kq, n
+
+
+def walk_all(train: OutcomeMatrix, ladders: dict, groups: pd.Series, verdict: pd.DataFrame,
+             cost: pd.DataFrame, ok: pd.DataFrame, accept: bool) -> dict:
+    """Every training task's walk along its own group's ladder (available rungs only)."""
+    walks = {}
+    av = train.available.astype(bool)
+    for t in train.tasks:
+        lad = [mod for mod in ladders[groups[t]] if av.at[t, mod]]
+        walks[t] = Walk.walk(lad, verdict.loc[t].to_dict(), cost.loc[t].to_dict(),
+                             ok.loc[t].to_dict(), on_unknown_accept=accept)
+    return walks
 
 
 class _V4Router:
@@ -222,4 +258,5 @@ def _plan_decide(pol: Policy, available, history):
     return rungs[len(history)]
 
 
-__all__ = ["RouterV4", "LADDER", "walk_outcome", "ESCALATE", "ACCEPT"]
+__all__ = ["RouterV4", "LADDER", "walk_outcome", "table_inputs", "build_ladders", "walk_all",
+           "ESCALATE", "ACCEPT"]

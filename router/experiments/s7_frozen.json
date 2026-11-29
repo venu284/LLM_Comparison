@@ -1,0 +1,540 @@
+{
+ "baselines": [
+  "best_single",
+  "random",
+  "always:MiniMax-M2.7",
+  "always:Qwen3-Max",
+  "always:claude-opus-4-6",
+  "always:claude-sonnet-4-6",
+  "always:glm-5",
+  "always:gpt-5.4",
+  "always:kimi-k2.5",
+  "always:qwen3.5-plus",
+  "dimension_best",
+  "dimension_best_cost_aware",
+  "source_best",
+  "cellbest_pred",
+  "cellbest_true",
+  "ruleA_accept_pred",
+  "ruleB_accept_pred",
+  "ruleA_escalate_pred",
+  "ruleB_escalate_pred",
+  "ruleA_accept_true",
+  "ruleB_accept_true",
+  "ruleA_escalate_true",
+  "ruleB_escalate_true",
+  "zero_loss_true",
+  "zero_loss_pred",
+  "fixed_cascade_accept",
+  "fixed_cascade_escalate",
+  "linucb",
+  "knn",
+  "acrouter_released"
+ ],
+ "cell_predictor": {
+  "by_population": {
+   "all_eligible": {
+    "cells_outside_predictor": [
+     "algorithm|bcb_algo2",
+     "algorithm|lcb",
+     "bug_fixing|swebench",
+     "code_completion|bcb_completion",
+     "code_completion|mbpp_completion",
+     "code_generation|bcb",
+     "code_generation|bcb_v014",
+     "code_generation|humaneval",
+     "code_generation|mbpp",
+     "data_science|bcb_ds",
+     "data_science|ds1000",
+     "multi_language|hex_cpp",
+     "multi_language|hex_go",
+     "multi_language|hex_java",
+     "multi_language|hex_js",
+     "multi_language|multiple_rs",
+     "multi_language|multiple_ts"
+    ],
+    "mode": "refit_per_training_fold",
+    "n_cells": 20,
+    "r10_view": "all_tasks",
+    "uses": [
+     "R10 view beside the gate",
+     "E1 on all_eligible"
+    ]
+   },
+   "headline": {
+    "cells_outside_predictor": [],
+    "mode": "frozen",
+    "n_cells": 3,
+    "r10_view": "headline (the gate's population)",
+    "uses": [
+     "S0.3 gate (the selected procedure)",
+     "SC2",
+     "E1 on the headline",
+     "E2",
+     "E3",
+     "C2",
+     "the price and verifier-cost sweeps",
+     "CRUXEval >= 0.8 sensitivity"
+    ]
+   },
+   "sensitivity": {
+    "cells_outside_predictor": [
+     "algorithm|lcb",
+     "bug_fixing|swebench",
+     "code_completion|mbpp_completion",
+     "code_generation|humaneval"
+    ],
+    "mode": "refit_per_training_fold",
+    "n_cells": 7,
+    "r10_view": "sensitivity",
+    "uses": [
+     "R10 view beside the gate",
+     "E1 on sensitivity"
+    ]
+   }
+  },
+  "cells": [
+   "code_completion|cruxeval",
+   "code_completion|he_completion",
+   "multi_language|hex_python"
+  ],
+  "field": "content_text",
+  "fit_sha256": "491159398f8787194bbad5d32f60a9b66cdc2f3a3ef8e4ea4d201a554881b8a7",
+  "n_train": 196,
+  "readers": "every policy fitted on the population's context that reads predicted cells (cells.fit_predictor): v1 and v1 accept (list (a) and the traces), v2 and v3 (E1, through v1's fit_parts), v4, v4 accept and the forced ladder (through v1's fit_parts), and every _pred comparator (cellbest_pred, the _pred Rule A/B tables, zero_loss_pred)",
+  "settings": "P0.6 make_classifier: TF-IDF word 1-2 + char_wb 2-5, LogisticRegression C=10, random_state 0",
+  "sklearn_version": "1.9.1",
+  "training_population": "headline development split (S2.5; user decision 2026-11-21)",
+  "training_record_sha256": "747f91fa2b6df0d56d1fc65bf6389d7c99b4777a6db56cb282a69535a1deafec"
+ },
+ "embedding": {
+  "files_sha256": {
+   "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+   "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+   "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+   "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+   "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+   "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+   "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+   "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+   "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+   "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "loading": "safetensors only, trust_remote_code=False, offline",
+  "repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ },
+ "keep_decisions": {
+  "I4_prime_c2_v4": "router_v4",
+  "K2": "(d) v2 (N6) kept as the onboarding layer; v2 does not beat A0 on the development split (1 of 2,880 E1 rows in A7's shape)",
+  "K4_b_gate_seed": {
+   "v4": false,
+   "v4_accept": false
+  },
+  "K5_d_gate_seed": {
+   "v1_knn": false,
+   "v1_knn_accept": false,
+   "v4_pool": false,
+   "v4_pool_accept": false,
+   "v4_uacc": false
+  }
+ },
+ "list_a": [
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0",
+   "params": {
+    "margin": 0.0,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.01",
+   "params": {
+    "margin": 0.01,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1",
+   "params": {
+    "margin": 0.02,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.05",
+   "params": {
+    "margin": 0.05,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.1",
+   "params": {
+    "margin": 0.1,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.15",
+   "params": {
+    "margin": 0.15,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.2",
+   "params": {
+    "margin": 0.2,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1",
+   "name": "router_v1_m0.3",
+   "params": {
+    "margin": 0.3,
+    "mode": "escalate"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0",
+   "params": {
+    "margin": 0.0,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.01",
+   "params": {
+    "margin": 0.01,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept",
+   "params": {
+    "margin": 0.02,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.05",
+   "params": {
+    "margin": 0.05,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.1",
+   "params": {
+    "margin": 0.1,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.15",
+   "params": {
+    "margin": 0.15,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.2",
+   "params": {
+    "margin": 0.2,
+    "mode": "accept"
+   }
+  },
+  {
+   "constructor": "RouterV1",
+   "family": "v1_accept",
+   "name": "router_v1_accept_m0.3",
+   "params": {
+    "margin": 0.3,
+    "mode": "accept"
+   }
+  }
+ ],
+ "list_b": [
+  {
+   "item": "the selected procedure",
+   "population": "headline complete case (gate); sensitivity and all_eligible views beside (R10)",
+   "serves": "S0.3 gate; SC2",
+   "versions": [
+    "per-fold SR2 selection from list (a)"
+   ]
+  },
+  {
+   "item": "v1 traces",
+   "population": "headline",
+   "serves": "C2 (A9); E2",
+   "versions": [
+    "router_v1_m0",
+    "router_v1_m0.01",
+    "router_v1",
+    "router_v1_m0.05",
+    "router_v1_m0.1",
+    "router_v1_m0.15",
+    "router_v1_m0.2",
+    "router_v1_m0.3",
+    "router_v1_accept_m0",
+    "router_v1_accept_m0.01",
+    "router_v1_accept",
+    "router_v1_accept_m0.05",
+    "router_v1_accept_m0.1",
+    "router_v1_accept_m0.15",
+    "router_v1_accept_m0.2",
+    "router_v1_accept_m0.3"
+   ]
+  },
+  {
+   "c2_v4": "router_v4",
+   "item": "v4 traces",
+   "population": "headline",
+   "serves": "C2 (O19, A9); E2",
+   "versions": [
+    "router_v4_m0",
+    "router_v4_m0.01",
+    "router_v4",
+    "router_v4_m0.05",
+    "router_v4_m0.1",
+    "router_v4_m0.15",
+    "router_v4_m0.2",
+    "router_v4_m0.3",
+    "router_v4_L0.5",
+    "router_v4_L1",
+    "router_v4_L4",
+    "router_v4_accept_m0",
+    "router_v4_accept_m0.01",
+    "router_v4_accept",
+    "router_v4_accept_m0.05",
+    "router_v4_accept_m0.1",
+    "router_v4_accept_m0.15",
+    "router_v4_accept_m0.2",
+    "router_v4_accept_m0.3",
+    "router_v4_accept_L0.5",
+    "router_v4_accept_L1",
+    "router_v4_accept_L4"
+   ]
+  },
+  {
+   "item": "forced ladder and references",
+   "population": "headline",
+   "serves": "C2's shortfall rule (A9 (2))",
+   "versions": [
+    "router_v4_ladder",
+    "router_v4_ladder_accept",
+    "router_v4_ladder_L0.5",
+    "router_v4_ladder_L1",
+    "router_v4_ladder_L4",
+    "router_v4_ladder_accept_L0.5",
+    "router_v4_ladder_accept_L1",
+    "router_v4_ladder_accept_L4",
+    "ladder_perfect_truncation",
+    "ladder_perfect_truncation_accept",
+    "ladder_untruncated",
+    "ladder_untruncated_accept"
+   ]
+  },
+  {
+   "arms": "A0-A3; A1 and A2 at k in {10, 25, 50, 100}; A3 at caps 10-100; KMatchedGiven (A1, A2); k-matched DimensionBest at the realised k (A3)",
+   "item": "E1",
+   "population": "headline, sensitivity, all_eligible; one task per problem per seed",
+   "serves": "C1, SC1; v3 as the ablation (DP2 no); v2 (N6) is the onboarding layer (K2 (d))",
+   "versions": [
+    "router_v2_noisy_n6_gt_probes",
+    "router_v2_noisy_n6_verifier",
+    "router_v3_gt_probes",
+    "router_v3_verifier"
+   ]
+  },
+  {
+   "item": "E3",
+   "population": "headline; real mask (main), all-signal variant",
+   "serves": "SC3",
+   "versions": [
+    "router_v1",
+    "router_v1_accept",
+    "router_v4",
+    "router_v4_accept",
+    "ruleA_escalate_pred",
+    "fixed_cascade_accept",
+    "fixed_cascade_escalate",
+    "best_single"
+   ]
+  },
+  {
+   "item": "R2 and S2 baselines",
+   "population": "every population scored",
+   "serves": "R2; C2's bar ruleA_escalate_pred (O19)",
+   "versions": [
+    "best_single",
+    "random",
+    "always:MiniMax-M2.7",
+    "always:Qwen3-Max",
+    "always:claude-opus-4-6",
+    "always:claude-sonnet-4-6",
+    "always:glm-5",
+    "always:gpt-5.4",
+    "always:kimi-k2.5",
+    "always:qwen3.5-plus",
+    "dimension_best",
+    "dimension_best_cost_aware",
+    "source_best",
+    "cellbest_pred",
+    "cellbest_true",
+    "ruleA_accept_pred",
+    "ruleB_accept_pred",
+    "ruleA_escalate_pred",
+    "ruleB_escalate_pred",
+    "ruleA_accept_true",
+    "ruleB_accept_true",
+    "ruleA_escalate_true",
+    "ruleB_escalate_true",
+    "zero_loss_true",
+    "zero_loss_pred",
+    "fixed_cascade_accept",
+    "fixed_cascade_escalate",
+    "linucb",
+    "knn"
+   ]
+  },
+  {
+   "item": "released ACRouter",
+   "population": "headline evaluation tasks it covers, labelled as a subset",
+   "serves": "R2 (reproduction context)",
+   "versions": [
+    "acrouter_released"
+   ]
+  },
+  {
+   "item": "kept S5.5 candidates (K5 (d))",
+   "population": "headline",
+   "serves": "list (a) families; logged versions",
+   "versions": []
+  }
+ ],
+ "manifest": "S7 freeze manifest (docs/research/S5_5_spec.md \u00a79.7; docs/research/S7_frozen.md)",
+ "outputs": [
+  "router/experiments/out/s7_*"
+ ],
+ "selection_rule": {
+  "choice": "lowest cost per task among eligible; ties: higher acceptance, manifest order, name",
+  "ci_level": 0.95,
+  "commit": "49255f4772f866503d449f45d28a05a2757938aa",
+  "eligibility": "lower bound of the 95% cluster-bootstrap interval of the paired gap against best_single and against cellbest_pred, both >= -2 (inner scores)",
+  "factory": "make_rule",
+  "fallback": "(a) highest acceptance; ties: lower cost, manifest order, name; flagged",
+  "module": "router.sim.selection",
+  "n_boot": 1000,
+  "path": "router/sim/selection.py",
+  "references": [
+   {
+    "constructor": "BestSingle",
+    "name": "best_single"
+   },
+   {
+    "args": [
+     "pred"
+    ],
+    "constructor": "CellBest",
+    "name": "cellbest_pred"
+   }
+  ],
+  "rule": "SR2",
+  "sha256": "0cd94ea34fd3648c936517e2dd53f3c506c265973687fae8dd1c8d541df13211",
+  "stream": {
+   "id": 46,
+   "key": "outer fold index (0-4); 100 is K5 (d)'s",
+   "name": "s7_select_boot"
+  },
+  "threshold_points": -2.0,
+  "tolerance": 1e-09
+ },
+ "settings": {
+  "complete_case": true,
+  "cruxeval_lenient_sensitivity": "fitted under S0.1, scored with CRUXEval >= 0.8",
+  "e1": "S5 spec \u00a75, \u00a712.3 with A5, A6, A8, populations restricted to splits.EVAL",
+  "e2": "S5 spec \u00a77, \u00a713.3; E4 (a) matching; C2 by CLAIMS C2 with A9",
+  "e3": "S5 spec \u00a78, \u00a713.4",
+  "gate_population": "headline (S0.11)",
+  "gate_seed": 0,
+  "n_boot": 1000,
+  "n_boot_gate": 2000,
+  "n_inner_folds": 4,
+  "n_outer_folds": 5,
+  "outer_folds": "splits.csv fold_seed{s} (by problem); inner folds = the other outer folds (O7)",
+  "router_v4_pool_pool": "all_eligible evaluation population, outer training folds only",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "sweeps": {
+   "price_factors": [
+    0.5,
+    2.0
+   ],
+   "seed": 0,
+   "selection": "redone in every sweep run (S7a (a))",
+   "verifier_factors": [
+    10.0,
+    100.0
+   ]
+  },
+  "views_beside": [
+   "all_tasks",
+   "sensitivity"
+  ]
+ },
+ "spec": "docs/research/S5_5_spec.md",
+ "streams": {
+  "s7_e1_random": 40,
+  "s7_e1_stratified": 41,
+  "s7_e1_variant": 42,
+  "s7_e3_noise": 44,
+  "s7_label_shuffle": 45,
+  "s7_probe_draw": 43,
+  "s7_select_boot": 46
+ },
+ "streams_unchanged_from_s2": {
+  "bootstrap_cluster": 7,
+  "bootstrap_task": 6,
+  "probe_draw": 3,
+  "random_baseline": 5,
+  "route_mixture": 10,
+  "tie_break": 8
+ }
+}
