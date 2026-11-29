@@ -871,6 +871,212 @@ the ruled text; the ones the reviewer should check first are marked **(reading)*
 
 ---
 
+## 13. Checkpoint 3 implementation pins (committed before their code)
+
+Written after the reviewer check of checkpoint 2 (2026-11-28) and before any E2 or E3 code. E2 and E3
+on the development split are development figures (S0.7). E1–E3 are scored once on the evaluation
+population in S7.1, so no claim verdict (C2 included) is taken here.
+
+### 13.1 The forced-ladder version `router_v4_ladder` (ruling 3 of the checkpoint 2 review)
+
+- **Fit:** identical to `router_v4` in the same mode, with the same m and L: v1's parts, the
+  per-group cheap-first ladders, the rescue classifier and t (§12.2).
+- **Table:**
+  - Every group whose ladder has at least two rungs (so a decision point can occur) takes its ladder
+    with rescue truncation, whatever Rule A chose.
+  - A group whose ladder is the target alone keeps `router_v4`'s choice.
+  - The pool row (a task with no text, or with a predicted group not in the table) is `router_v4`'s.
+  - The two versions differ only in multi-rung groups where `router_v4` did not choose the ladder.
+- **At decision time:** as `router_v4` (§12.2).
+- **Names:**
+  - `router_v4_ladder` (escalate) and `router_v4_ladder_accept`.
+  - The suffixes `_m{m}` and `_L{L}` are added off the default point (m = 0.02, L = 2.0), as for
+    `router_v4`.
+- **Status:**
+  - A logged version reported beside `router_v4` in E2. C2's comparison stays on `router_v4`, as
+    ruled.
+  - It is checked with the one-sided shuffled-label check, both modes, on the headline, gate seed,
+    with `N_SHUFFLES` shuffles.
+- **Tests (toy data):**
+  - The table rule.
+  - Equality with `router_v4` where `router_v4` already chose the ladder in every multi-rung group.
+  - The names.
+
+### 13.2 The ladder references (given the truth; not router versions)
+
+These are built on `router_v4_ladder`'s fitted parts in each fold, at m = 0.02 and L = 2.0. They use
+the same ladders, the same decision-time predicted group and the same decision points. Only the
+classifier's P is replaced:
+- **`ladder_perfect_truncation[_accept]`:** at each decision point, P is replaced by the truth of the
+  classifier's own label:
+  - y = 1 when any later available rung of the ladder succeeds under S0.1 on the scored task
+    (`rescue.decision_rows`);
+  - it gives up iff y = 0.
+- **`ladder_untruncated[_accept]`:** never gives up (P is replaced by 1).
+
+These two references are labelled as given the truth. They are never in the candidate list and never
+a matching comparator. The following are reported (development figures) for `router_v4_ladder` at
+each L of its trace, against both references:
+- the paired gap and saving, with CIs on the gate seed;
+- on point estimates, the share of the perfect-truncation saving that the classifier realises:
+  (cost_untruncated − cost_ladder) / (cost_untruncated − cost_perfect), with the acceptance gap to
+  each reference beside it; undefined when the denominator is 0.
+
+The plan's "$6.0 vs $41.0, Always-Opus $34.0" is Route Anything's figure (an oracle verifier, on its
+own tasks). These references are not compared with it.
+
+### 13.3 E2 (§7)
+
+**Run setup:**
+- **Population:** the headline development split as `s4_v1.inputs()`: 195 tasks, complete case,
+  every task with an X13 record.
+- **Seeds and folds:** seeds 0–4 with `stats.dev_folds`; gate seed 0.
+- **CIs:** paired cluster-bootstrap CIs over problems (`s2_baselines.compare`, 1,000 resamples).
+- **Context:** as S2 (`s2_baselines`), with the content, the problems, `embeddings.verify()` (sha256)
+  and `embed` for LinUCB and kNN.
+- **v2 and v3:** with no new model they equal v1 (§2, §3), so they are not run separately.
+
+**Traced router versions.** Each point is its own logged version, named by its parameters.
+- `router_v1`, `router_v1_accept`: m ∈ {0, 0.01, 0.02, 0.05, 0.10}, so 5 points each.
+- `router_v4`, `router_v4_accept`: two one-dimensional traces through the default point, the m trace
+  at L = 2.0 over the five m and the L trace at m = 0.02 over L ∈ {0.5, 1.0, 2.0, 4.0}, so 8 distinct
+  points each.
+  - This is our reading of §7's "over m … and over L". It is not the 5 × 4 grid, which would give
+    v4 four times v1's candidates in the match.
+- `router_v4_ladder`, `router_v4_ladder_accept`: the L trace at m = 0.02, so 4 points each.
+
+**Other policies:**
+- The §13.2 references.
+- Every R2 baseline, `baselines.run.default_baselines` (S2's list): `best_single`, `random`, `always_*`
+  for each of the eight models, `dimension_best`, `dimension_best_cost_aware`, `source_best`,
+  `cellbest_pred`, `cellbest_true`, Rules A and B in both modes with predicted and true cells,
+  `zero_loss_true`, `zero_loss_pred`, both fixed cascades, `linucb` and `knn`.
+
+**Families and comparators for matching:**
+- **Families:** v1 (5 points), v1 accept (5), v4 (8), v4 accept (8), v4 ladder (4) and v4 ladder
+  accept (4).
+  - A family is matched only from its own points. Families are never pooled.
+  - C2's row is family v4 against `ruleA_escalate_pred`.
+- **Comparators:**
+  - From §7: `best_single`, `cellbest_pred`, `ruleA_escalate_pred` (C2's bar),
+    `dimension_best_cost_aware` and `fixed_cascade_escalate`.
+  - Added: `zero_loss_pred` and `zero_loss_true`, because C2's test in CLAIMS names Route Anything's
+    zero-loss direct-dispatch route. `zero_loss_true` is labelled as given more information.
+
+**Matching (E4 (a)).** Per (run, seed, family, comparator), with A the comparator's acceptance in the
+same run and seed:
+- The candidates are the family's points with acceptance ≥ A − 10⁻⁹ points.
+- The matched point is the cheapest by cost per task (ties to the higher acceptance, then the name).
+- Reported: the point, its acceptance and cost, and its gap and saving against the comparator.
+  - Point estimates are reported for every seed.
+  - The paired CI is given on the gate seed. It is conditional on the selected point, because the
+    selection is not repeated inside the resamples. The report says so.
+- If no point reaches A, the row reads "not matched". The family's highest-acceptance point (ties to
+  the cheaper) is reported with its gap and saving.
+
+**C2's row: labels, not a verdict.** The labels are "saving > 0 on the point estimate" and "saving CI
+above 0", each given as yes or no.
+
+**Per point.** Every traced point, reference and baseline gets:
+- in every seed: acceptance, cost per task and the give-up count;
+- on the gate seed:
+  - every S2 metric (`s2_baselines.row`), with CPAT at the floor of the best single model's
+    acceptance in that run ("not defined" below it) and regret;
+  - paired CIs against `best_single`, `cellbest_pred`, `ruleA_escalate_pred` and
+    `fixed_cascade_escalate`.
+
+**Released ACRouter (E3 as ruled):**
+- It is scored on its 67 covered tasks (`acrouter.covered`), on the gate seed with seeds 1–4 beside.
+- Every traced point, reference and baseline is restricted from its 195-task out-of-sample outcomes
+  (no refit) and paired with ACRouter on the 67, with gap and saving (CIs on the gate seed).
+- The matching above is repeated on the 67 with ACRouter as the comparator.
+- It is labelled as a subset and never placed in the 195-task tables.
+
+**Sweeps (gate seed):**
+- **Price:** ×0.5 and ×2 for each model in turn (16 runs). That model's cost column in the matrix is
+  scaled, so fitting and scoring both see the new price.
+- **Verifier cost:** ×10 and ×100, with ×1 as the main run.
+  - `ctx.verifier_usd` (fitting) and the scored verifier cost are scaled together.
+  - The scored cost uses `run_dev(..., verifier_scale=…)`, a new argument whose default 1.0 leaves
+    S2–S5 outputs unchanged.
+- **Every run:** each traced point, reference and baseline is refitted and the matching is redone.
+- **Reported:**
+  - each run's per-point rows and matched rows;
+  - for every reported number, its minimum and maximum over the 16 price runs;
+  - the ×10 and ×100 values beside ×1.
+- ACRouter is not swept.
+
+**CRUXEval ≥ 0.8 sensitivity (gate seed).** Decisions are fitted under the main rule and scored under
+the lenient one (`run_dev(cruxeval_lenient=True)`, as S4), for every point, with the matching and its
+CIs redone.
+
+**Checks:**
+- The m = 0.02 points of `router_v1` and `router_v1_accept` reproduce `s4_v1`'s headline acceptance
+  and cost per seed.
+- `router_v4` and `router_v4_accept` at the default point reproduce `s5_v4`'s.
+- `s4_v1` reruns byte-identically after the `run_dev` change.
+- Every CSV output is byte-identical over two runs.
+
+**Output:** `router/experiments/s5_e2.py` writes `out/s5_e2_*`. Per-point rows carry their run, seed,
+family and parameters, so one match can be recomputed from the CSV.
+
+### 13.4 E3 (§8)
+
+**Run setup:**
+- **Population, seeds and folds:** as E2 (headline, seeds 0–4, gate seed 0).
+- **Verifier:** one `NoiseVerifier` per (seed, mask, type, ε), built over the population's 195 × 8
+  cells, so a cell gives the same verdict in training and in scoring.
+  - The truth is S0.1 under the main rule.
+  - Routers and baselines are fitted and scored with it as `ctx.verifier`.
+  - Acceptance is scored by the S0.1 truth, as always.
+- **New `NoiseVerifier` arguments.** Both defaults leave S2 unchanged.
+  - `stream`: the default is `verifier_noise`. E3 uses `s5_e3_noise`, id 35, registered in the
+    commit that first uses it.
+  - Per-task rates: a float, or a Series over tasks.
+- **Common random numbers:** one uniform per cell per seed, in sorted (task, model) order, is shared
+  by every type and ε. A cell flipped at ε = 0.1 is therefore also flipped at 0.2.
+
+**Noise types:**
+- `uniform`: false pass = false reject = ε.
+- `one_sided`: false pass = ε, false reject = 0 (the main one-sided type).
+- `false_reject_only`: false pass = 0, false reject = ε (the variant beside it).
+- `difficulty`: false pass = false reject = ε_q, with ε_q = min(1, 2ε · ρ_q).
+  - ρ_q is the task's rank by the eight models' mean failure rate (ascending, so the hardest task
+    has the largest), divided by n. Ties take the average rank.
+  - The realised mean of ε_q is reported. Before clipping it is ε(n + 1)/n.
+  - That difficulty-linked noise applies to both rates is our reading.
+
+**ε and the mask:**
+- **ε:** {0, 0.1, 0.2, 0.3}. ε = 0 is run once per mask, since every type is the same there.
+- **Mask (E5 (a)):** the main runs keep the real no-signal mask. Every cell whose real-verifier state
+  is not SIGNAL gives UNKNOWN and charges no run.
+- **Variant (b):** every cell gives a simulated verdict. It is labelled as a variant.
+
+**Policies:** `router_v1`, `router_v1_accept`, `router_v4` and `router_v4_accept` at the default
+point; `ruleA_escalate_pred`; `fixed_cascade_accept`; `fixed_cascade_escalate`; and `best_single`.
+
+**The real-verifier result:** the same policies under `ReplayVerifier`, with the same seeds and folds
+(E2's rows). The ε = 0 rows report the S0.1 truth on signal cells, which is not the real-verifier
+result; both are reported.
+
+**Rows.** Per (mask, type, ε, seed, policy):
+- acceptance, cost per task and the give-up count;
+- the realised false-pass and false-reject rates over the cells the verifier can judge;
+- paired gap and saving against (i) the same policy under the real verifier and (ii)
+  `ruleA_escalate_pred` under the same noise, with CIs on the gate seed (1,000 resamples).
+
+**Tests:**
+- The default stream reproduces the earlier draws.
+- Per-task rates.
+- Common random numbers across ε (nested flips).
+- The mask.
+- The ρ_q tie rule.
+
+**Output:** `router/experiments/s5_e3.py` writes `out/s5_e3_*`. Every CSV output is byte-identical over
+two runs.
+
+---
+
 ## Change log
 
 - 2026-11-26: §1 written before any S5 code.
@@ -935,3 +1141,18 @@ the ruled text; the ones the reviewer should check first are marked **(reading)*
   - A smoke run of `s5_e1` (headline, seed 0, `gt_probes`, k ∈ {10, 100}) timed the script before
     the DP2 evaluator was committed; its A1 rows were not read. The full E1 run and DP2 came after
     the evaluator's commit (`f40970d`).
+- 2026-11-28 (reviewer check of checkpoint 2, approved by the user; recorded before any checkpoint 3
+  code):
+  - Accepted: the A7-with-D6 reading and the A1/A2 k reading (CLAIMS A8, merged from `main`
+    `fe994a3`).
+  - Accepted for v4 as the router: v4's ladder as a menu candidate. A logged forced-ladder version,
+    `router_v4_ladder`, is reported beside it in E2, and the shortfall against perfect truncation is
+    measured.
+  - §13 added: checkpoint 3 implementation pins for `router_v4_ladder`, the ladder references, E2
+    and E3.
+  - Three readings for the reviewer:
+    - v4's m and L traces are two one-dimensional traces, not a grid (§13.3);
+    - `router_v4_ladder` keeps `router_v4`'s choice in single-rung groups (§13.1);
+    - difficulty-linked noise applies to both rates (§13.4).
+  - E2's matching comparators add `zero_loss_pred` and `zero_loss_true`, because C2's test names the
+    zero-loss route.
