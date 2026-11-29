@@ -1004,3 +1004,31 @@ training set (P2 (a)), and this is labelled.
     work. The dry run exercises every other part of the pipeline.
   - The manifest's cell-predictor reading for S7 (`s7_use`) is recorded as a recommendation for the
     reviewer to confirm before the tag (§9.7).
+- 2026-11-30 (checkpoint 2 review ruling on the cell predictor, before the manifest fix):
+  - **Problem.** The S2.5 frozen predictor knows only the headline's three cells
+    (`code_completion|cruxeval`, `code_completion|he_completion`, `multi_language|hex_python`).
+    S7 also scores the `sensitivity` view and the all-eligible view (R10's "all-tasks" view), and
+    E1 runs on all three populations. Applying the frozen predictor there would put every
+    non-headline task in a headline cell, which S4's P2 rejected. Code could not follow §9.7's
+    free-text `s7_use` field without interpreting it.
+  - **Ruling.** The manifest's `cell_predictor` gains a structured per-population field,
+    `by_population`, which replaces `s7_use`. It names each population S7 scores by its code name
+    (`headline`, `sensitivity`, `all_eligible`), with its R10 label and its uses:
+    - where every family of the scored population is among the predictor's cells (the headline:
+      the gate, E1 on the headline, E2, E3 and C2), v1 and every predicted-cell comparator read the
+      frozen S2.5 predictor;
+    - everywhere else (`sensitivity`, `all_eligible`, and E1 on those populations), v1 and the
+      comparators all refit the predictor per training fold (P2 (a)), labelled as such.
+  - Each population's mode is derived from the predictor's cells and the population's cells, not
+    written by hand.
+  - CLAIMS §1.1 and O3 govern the S0.3(c) comparator on the headline, so this is a spec ruling, not
+    a CLAIMS amendment.
+  - **Mechanics.** `Context.cell_predictor` holds a fitted predictor. When it is set,
+    `cells.fit_predictor` returns it and fits nothing. The S7 entry point rebuilds the frozen
+    predictor, checks its fingerprint against the manifest and refuses a mismatch before any fit.
+    It puts the predictor on the context only for populations whose mode is `frozen`. The
+    development dry run keeps refitting per training set, because its scored population is the
+    predictor's training set.
+  - A mechanics test, built through `s7_run`'s candidate building on development tasks, checks
+    which predictor each policy reads under the field and that a changed fingerprint is refused.
+    It reports no figures, because the frozen predictor was trained on those tasks.
