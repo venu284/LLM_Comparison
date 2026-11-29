@@ -1,0 +1,11 @@
+seed,gate_seed,family,mode,v1_family,n_eligible,cheapest_eligible,cheapest_eligible_acceptance,cheapest_eligible_cost_musd,v1_n_eligible,v1_cheapest_eligible,v1_cheapest_eligible_acceptance,v1_cheapest_eligible_cost_musd,kept_k5d
+0,True,v4_pool,escalate,v1,3,router_v4_pool,84.6153846154,5.2808082051,4,router_v1,84.6153846154,5.2808082051,False
+0,True,v4_pool_accept,accept,v1_accept,4,router_v4_pool_accept,84.6153846154,5.1779899487,4,router_v1_accept,84.6153846154,5.1779899487,False
+1,False,v4_pool,escalate,v1,4,router_v4_pool,84.6153846154,5.3236738462,4,router_v1,84.6153846154,5.3236738462,False
+1,False,v4_pool_accept,accept,v1_accept,4,router_v4_pool_accept,84.6153846154,5.1994833846,4,router_v1_accept,84.6153846154,5.1994833846,False
+2,False,v4_pool,escalate,v1,3,router_v4_pool,84.6153846154,5.209174359,3,router_v1,84.6153846154,5.209174359,False
+2,False,v4_pool_accept,accept,v1_accept,3,router_v4_pool_accept,84.6153846154,5.225332,3,router_v1_accept,84.6153846154,5.225332,False
+3,False,v4_pool,escalate,v1,4,router_v4_pool,84.6153846154,5.2984235897,4,router_v1,84.6153846154,5.2984235897,False
+3,False,v4_pool_accept,accept,v1_accept,4,router_v4_pool_accept,84.6153846154,5.1826938974,4,router_v1_accept,84.6153846154,5.1826938974,False
+4,False,v4_pool,escalate,v1,2,router_v4_pool_m0,85.1282051282,5.3820354872,2,router_v1_m0,85.1282051282,5.3820354872,False
+4,False,v4_pool_accept,accept,v1_accept,2,router_v4_pool_accept_m0.01,84.6153846154,5.8611153846,2,router_v1_accept_m0.01,84.6153846154,5.8611153846,False
