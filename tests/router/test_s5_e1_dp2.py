@@ -141,3 +141,54 @@ def test_e1_stream_scores_each_problem_once_and_fixed_k_router():
     assert set(o.index) == set(scored)
     assert not problems.reindex(o.index).duplicated().any()
     assert all(p[1]["n_probes"] == 10 for p in parts)
+
+
+def _kmatched_draw(train, ctx, M, k, labels, n_gt=None):
+    """KMatchedDimensionBest's own probe draw and labels, rebuilt from its documented rule (stream
+    `probe_draw`, sorted available pool, first `n_gt` in draw order by the ground truth)."""
+    from router.baselines.common import success
+    from router.sim.verifier import FAIL, PASS
+    g = stats.rng(ctx.seed, "probe_draw")
+    avail = train.tasks[train.available[M].astype(bool).to_numpy()]
+    pool = pd.Index(sorted(avail))
+    draw = g.choice(len(avail), size=min(k, len(avail)), replace=False)
+    probes = list(pool[np.sort(draw)])
+    ok = success(train)[M]
+    gt = set(probes) if labels == "ground_truth" else set(pool[draw[:n_gt]]) if n_gt else set()
+    lab = {}
+    for t in probes:
+        if t in gt:
+            lab[t] = float(bool(ok.at[t]))
+            continue
+        v = ctx.verifier.check(t, M).verdict
+        lab[t] = 1.0 if v == PASS else 0.0 if v == FAIL else None
+    return probes, lab, float(train.cost.loc[probes, M].sum())
+
+
+@pytest.mark.parametrize("labels,n_gt", [("ground_truth", None), ("verifier", None), ("gt_probes", 4)])
+@pytest.mark.parametrize("k", [3, 10, 40])
+def test_kmatched_given_reproduces_kmatched_dimension_best(labels, n_gt, k):
+    """Given KMatchedDimensionBest's own draw and labels, KMatchedGiven builds the same table,
+    fallback and probe cost, and makes the same decision on every scored task (checkpoint 2 review)."""
+    from router.baselines.lookup import KMatchedDimensionBest
+    from router.sim.stream import ReplayView, replay
+    m, ctx, folds = toy_setup()
+    n_unknown = 0
+    for seed in (0, 3):
+        for f in (0, 2):
+            train = m.subset(list(folds.index[folds != f]))
+            test = m.subset(list(folds.index[folds == f]))
+            sctx = replace(ctx, seed=seed)
+            ref = KMatchedDimensionBest("mid", k, labels=labels, n_ground_truth=n_gt).fit(train, sctx)
+            probes, lab, usd = _kmatched_draw(train, sctx, "mid", k, labels, n_gt)
+            n_unknown += sum(v is None for v in lab.values())
+            got = E.KMatchedGiven("mid", probes, lab, probe_usd=usd).fit(train, sctx)
+            assert got.table == ref.table
+            assert got.n_probes == ref.n_probes and got.probe_usd == pytest.approx(ref.probe_usd, abs=0)
+            view = ReplayView.from_matrix(test, ctx.content.reindex(test.tasks))
+            a = replay(ref, view, ctx.verifier, seed=seed)
+            b = replay(got, view, ctx.verifier, seed=seed)
+            assert ref.plans == got.plans and len(ref.plans) == len(test)
+            pd.testing.assert_frame_equal(a.calls, b.calls)
+    if labels == "verifier" and k == 40:
+        assert n_unknown > 0          # the UNKNOWN-dropping path is exercised
