@@ -1,7 +1,7 @@
 # S5.5 spec: improve, re-test and freeze the candidate list (pre-registration)
 
 _Written 2026-11-29 on branch `s5-improve` (from `main` at `3db8459`), before any S5.5 code or
-run. Status: **draft for the checkpoint 1 review**; nothing in it is ruled. Each section is
+run. Status: **ruled at the checkpoint 1 review (2026-11-29)**; §9 holds the checkpoint 2 pins. Each section is
 committed before the code or run it governs. A change after a ruling needs a dated entry in the
 change log (last section) giving the reason._
 
@@ -667,6 +667,289 @@ met. The ruling is I7 (§2.6).
 
 ---
 
+## 9. Checkpoint 2 pins (after the ruling of 2026-11-29)
+
+_Committed before any checkpoint 2 code. The rulings are the reviewer's check of checkpoint 1,
+approved by the user (brief, "Reviewer check of checkpoint 1"). Each pin below fixes what §1–§5
+left open for the build. A change after this commit needs a dated change-log entry._
+
+### 9.0 Rulings in force
+
+- **Accepted as recommended:** K2 (d), K4 (b), I1 (a), I2 (a), I4 (b), I5 (a), I7 (b), L1 (a),
+  L2 (a), L3 (S5.5 candidates not kept are not run in S7), S7a (a), ST, T1 (a) on signal groups,
+  T1-build (a) (no Thompson sampling), T3 (a) (no Fisher anchors).
+- **I3 (a):** build `router_v4_uacc` with a joint loss budget (§9.2).
+- **I4':** decided in this checkpoint from the figures, and labelled as chosen after development
+  figures. If `router_v4_pool` becomes C2's v4, CLAIMS text is needed before S7 (proposed in the
+  Outcome, not edited here).
+- **SR: SR2** (§4), with its own bootstrap stream (§9.5).
+- **K5: (d)**, a keep rule in the selection rule's own terms (§9.6).
+- **K4's plan text** goes to the user with the S5 merge.
+- **Added:** the manifest names the frozen S2.5 cell predictor and the pinned MiniLM embedding, each
+  with its sha256. The S7 entry point checks that the tag points at the manifest's commit and that
+  the manifest's sha256 matches (§9.7).
+
+### 9.1 I1: the extended margin grid
+
+- **Grid:** `MS_EXT = (0, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30)`.
+- **Where it applies:** v1 and v1 accept; v4 and v4 accept on the m trace at L = 2.0 (the L trace
+  at m = 0.02 is unchanged, {0.5, 1, 2, 4}); and every S5.5 candidate family (§9.2–§9.4).
+- **K4 (b) is re-applied on the extended traces, not carried over.** E4 (a)'s matching
+  (`s5_e2.select`) against `fixed_cascade_escalate`, on the headline, seeds 0–4, gate seed with
+  paired CIs. v4 is kept only if its matched saving is strictly above v1's (tolerance 10⁻⁹) in the
+  gate seed. The "0 tasks differ" figure was measured up to m = 0.10 only: at larger m Rule A may
+  choose the ladder, so v4 is no longer assumed to equal v1. The per-point
+  `n_tasks_decision_differs_from_v1` is reported.
+- C2's matching against `ruleA_escalate_pred` is reported over the extended traces beside it
+  (E2's other comparators too). That is a development figure, not C2's verdict.
+- Script: `router/experiments/s5_5_grid.py` → `out/s5_5_grid_{points,matched,k4}.csv`. No random
+  draw beyond the S2 streams E2 already uses.
+
+### 9.2 I3: `router_v4_uacc` (accept on UNKNOWN, escalate base, outside C2)
+
+The cycle in §2.3 (the ladder's q depends on the accept threshold, and the threshold is tuned on
+the ladder's walks) is broken by a classifier over cells, not over walk positions. Two changes from
+§2.3's sketch, for that reason:
+- the features carry no rung history;
+- the task text is TF-IDF, as in the rescue classifier, not the MiniLM embedding. One text
+  representation serves both of v4's classifiers.
+
+**Fit (training folds only):**
+1. v1's parts in escalate mode (`RouterV1(ESCALATE, margin).fit_parts`).
+2. **The accept classifier.** Rows: every (training task, model) cell whose verdict is UNKNOWN, for
+   all eight models; the rows do not depend on any ladder. Label: that cell's S0.1 success (the
+   training truth, O1). Features: the task's group (the true family on training rows; the predicted
+   group at decision time), a `model=<m>` token, and the task's `content_text` as TF-IDF with the
+   rescue classifier's settings (`rescue.RescueClassifier`: word 1–2 and char_wb 2–5 grams,
+   logistic regression C = 10, random_state 0). Out-of-fold raw predictions over inner folds
+   grouped by problem (`difficulty.grouped_folds`); Platt calibration on them; the final classifier
+   is fitted on every row. A single-label case gives a constant prediction (as the rescue
+   classifier).
+3. **The accept threshold.** Candidates `T_ACC = {0.05, 0.10, …, 0.95, 0.99}` plus "never"
+   (1 + 10⁻⁹). For each candidate, from the lowest up:
+   - a training UNKNOWN cell is accepted when its calibrated out-of-fold P ≥ t_acc;
+   - q_j per group is the shrunk frequency of (PASS or accepted UNKNOWN) for model j, with its own
+     ANOVA kappa (as v4's q);
+   - the ladders follow from `policy.cheap_first_ladder` with v4's target and verified costs;
+   - each training task walks its group's ladder, stopping at a PASS, at an accepted UNKNOWN, or at
+     the last rung (whose output is accepted);
+   - loss_acc = 100 × (the success rate of the same ladder walked with escalate on every UNKNOWN
+     and no give-up, minus the success rate of this walk), over the training tasks.
+
+   t_acc* is the lowest candidate with loss_acc ≤ 2.0 points (10⁻¹² tolerance). "Never" always
+   qualifies (loss 0), and then the ladders are v4's escalate ladders.
+4. **The rescue classifier on the uacc walks, with the remaining budget.** Its decision rows are
+   rungs that do not end the walk with a later rung available: a FAIL, or an UNKNOWN that was not
+   accepted. It is fitted as v4's (`rescue.fit_rescue`), with `max_loss = 2.0 − loss_acc(t_acc*)`
+   measured against the uacc walk with no give-up. **Joint budget:** the two losses add, so the
+   total loss against the escalate walk with no give-up is at most 2.0 points out of fold on the
+   training tasks. Order: the accept threshold first, then the rescue threshold.
+5. **The menu.** The ladder's training acceptance and cost per task follow the walk with the
+   out-of-fold accept and give-up decisions, shrunk with v1's kappa toward its pool value. It is one
+   more menu candidate, and Rule A with margin m chooses (as v4, S5 spec §12.2).
+
+**At decision time,** on the ladder:
+- PASS: accept.
+- UNKNOWN with a later rung: accept when the final classifier's calibrated P ≥ t_acc*. Otherwise
+  the rescue classifier decides (give up when P < t, else the next rung).
+- FAIL with a later rung: the rescue classifier decides.
+- The last rung: accept.
+
+Off the ladder, v1's policy.
+
+**Logged versions:**
+- the family over `MS_EXT` at the joint L = 2.0: `router_v4_uacc`, `router_v4_uacc_m0.15`, …;
+- the forced variant `router_v4_uacc_ladder` (m = 0.02; the ladder in every group whose ladder has
+  two or more rungs), beside it.
+
+**Recorded per fold:** the accept classifier's rows and positives per family, t_acc*, loss_acc,
+the rescue t, the ladders and the groups whose ladder was chosen.
+
+**Stop condition for the pin.** If the accept classifier has no training rows in CRUXEval (the
+no-signal family where S3.2 puts the saving), the pin does not do what I3 is for. The run is then
+reported as such and not carried to K5.
+
+C2 is unchanged: C2 is the give-up classifier, and `router_v4_uacc` counts toward C2 only through a
+CLAIMS amendment.
+
+### 9.3 I4: `router_v4_pool` (the rescue classifier trained on the all-eligible pool, both modes)
+
+**The pool.** The router is constructed with the all-eligible development population (complete
+case, X13 record: `s4_v1.inputs()["mats"]["all_eligible"]`). Its training rows are the pool tasks
+whose problem is not in `ctx.exclude_problems`:
+- `run_dev` sets that to the scored fold's problems;
+- the nested driver (§9.5) sets it to every problem of the scored population outside the training
+  set, so the inner fits never see the outer fold;
+- S7 uses the all-eligible evaluation population restricted to the outer training folds
+  (`splits.csv`, by problem; recorded in the manifest).
+
+The headline is a subset of all-eligible (195 of 459 tasks), so the headline training tasks are
+inside the pool.
+
+**Fit:**
+1. Everything as `router_v4` (same mode) on the headline training matrix: v1's parts, the ladders,
+   the walks, the ladder's menu entry and Rule A. Only the rescue classifier and its threshold
+   change.
+2. **Decision rows from the pool.** v4's ladder rule (`cheap_first_ladder` with v4's q and c) is
+   fitted on the pool's training rows for every pool group. Each pool task walks its own group's
+   pool ladder, and its decision rows are `rescue.decision_rows` of those walks. These ladders only
+   generate rows. Routing uses the headline-fitted ladders.
+3. **Out-of-fold predictions.** Inner folds come from `difficulty.grouped_folds` over the pool's
+   training problems. For each inner fold, the classifier (`RescueClassifier`, unchanged features)
+   is fitted on the pool rows of the other folds. It predicts the pool rows of that fold and the
+   headline training decision rows (on the headline ladders) whose problem is in that fold. No row
+   is predicted by a classifier that saw its problem.
+4. **Platt calibration on the pool's out-of-fold rows** (their labels vary). The headline's escalate
+   rows are all y = 1 (§2.4), and Platt on them alone is the constant map that gave v4 no decision
+   points.
+5. **t on the headline training walks** (`rescue.choose_t` on the headline rows' calibrated
+   out-of-fold predictions, L = 2.0), so the loss stays in headline points.
+6. The final classifier is fitted on every pool training row.
+
+**Logged versions:** `router_v4_pool` and `router_v4_pool_accept` over `MS_EXT` at L = 2.0.
+
+**Recorded per fold:** pool rows and positives, headline rows, the Platt map, t, out-of-fold
+give-ups on headline training rows.
+
+**Test:** no row from a scored-fold problem reaches the classifier or its calibration.
+
+### 9.4 I7: `router_v1_knn` (v1 plus a per-task kNN residual, both modes)
+
+**Fit:**
+1. v1's parts in the same mode: the menu (the direct columns and the fixed cascade), the shrunk
+   group table a_gj, kappa and the group predictor.
+2. Per training task t and every menu column j (direct and cascade): A_tj, the 0/1 training outcome
+   of column j (`common.policy_outcomes`).
+3. **The residual.** For a task x with predicted group g, the K nearest training tasks by cosine
+   similarity of the pinned MiniLM embedding of `content_text` (`ctx.embed`; a stable sort, ties to
+   the earlier training row). Then:
+   - m̄_xj = the mean of A_tj over those K neighbours;
+   - â_xj = clip(a_gj + w (m̄_xj − a_gj), 0, 1), with w = K / (K + λ).
+4. **K = 10**, S2's kNN k. It is fixed, not a list (a) hyperparameter.
+5. **λ is fitted in every fit** from {0, 2.5, 10, 40, ∞} (∞: w = 0, which is v1). It minimises the
+   out-of-fold Brier score Σ (â_tj − A_tj)² over the training tasks and menu columns. The inner
+   folds are grouped by problem (`difficulty.grouped_folds`). For a held-out inner fold, the table
+   a_gj (with v1's kappa estimator) and the neighbours come from the other inner folds, and g is the
+   task's true group (training labels, O1). Ties go to the larger λ.
+6. Costs stay the group means c_gj (no residual on cost).
+
+**At decision time:**
+- With text: â_x (the residual applied per column), and then Rule A with margin m over the menu
+  (`lookup.choose(â_x, c_g, n_direct, m)`).
+- With no text, or an unknown predicted group: v1's pool row.
+
+**Logged versions:** `router_v1_knn` and `router_v1_knn_accept` over `MS_EXT`.
+
+**Recorded per fold:** λ, w, and the share of scored tasks whose choice differs from v1's in the
+same mode and at the same m.
+
+### 9.5 SR2 as code
+
+- **Module:** `router/sim/selection.py`. The rule `sr2(inner, refs, info)` returns the chosen name
+  and a record.
+- **Quantities (§4).** For each candidate x, on the pooled inner out-of-fold scores:
+  - acceptance A_x (points) and cost per task C_x;
+  - the paired gaps against `best_single` and `cellbest_pred`, each fitted and scored on the same
+    inner folds.
+- **Eligibility:** the lower bound of the 95% percentile interval (`CI_LEVEL`) of each gap is
+  ≥ −2 − 10⁻⁹, for both comparators.
+- **The bootstrap.** Cluster bootstrap over the inner tasks' problems, 1,000 resamples (`N_BOOT`).
+  One matrix of resample weights is drawn per (seed, outer fold), from
+  `SeedSequence([seed, 46, outer_fold])`, stream 46 `s7_select_boot`. It is shared by every
+  candidate and both comparators, so adding a candidate cannot move another candidate's interval.
+  `stats.rng` gains an optional key after the stream id; the default is unchanged.
+- **Choice:**
+  - among the eligible candidates, the lowest C_x;
+  - ties (|C_x − C_min| ≤ 10⁻⁹ × C_min): the higher A_x, then the manifest order, then the name.
+- **Fallback (a):** if no candidate is eligible, the highest A_x; ties go to the lower C_x, then the
+  manifest order, then the name. The record flags the fallback.
+- **The record:** for every candidate, A_x, C_x, both gaps and their lower bounds, and eligibility.
+- **`stats.cross_fit` changes:**
+  - **`references`:** candidates fitted and scored on the same inner folds and refitted on the four
+    outer training folds. They are never selectable. When it is given, the rule is called as
+    `select(inner, refs_inner, info)`, where `info` holds the seed, the outer fold and the inner
+    tasks' problem ids. A rule may return a name or (name, record).
+  - **`dev=True`:** the outer folds are `stats.dev_folds(task_ids, seed)`. Evaluation tasks are
+    refused whatever `frozen` and `tag` say (`dev_folds` refuses them).
+  - **The result** gains the selection records, the references' outer scores, and the scoring
+    function each candidate used.
+- **Stream 46 is registered at its first use,** in the commit that adds `selection.py`. This
+  changes §5, which registered the S7 ids in the manifest commit, and the change is logged. Ids
+  40–45 are registered in the manifest commit as ruled.
+
+### 9.6 K5 (d): the keep rule for `router_v4_uacc`, `router_v4_pool` and `router_v1_knn`
+
+- **Where:** the headline development split, `stats.dev_folds`, seeds 0–4 (`run_dev`). The gate
+  seed (0) decides; seeds 1–4 are reported beside.
+- **Eligibility:** for each traced point of a family, SR2's eligibility (§9.5) on the scored
+  development folds' outcomes against `best_single` and `cellbest_pred` of the same seed. The weights
+  come from `SeedSequence([seed, 46, 100])`; key 100 marks the keep rule, and 0–4 are the outer
+  folds.
+- **Cheapest eligible point:** the family's eligible point with the lowest cost per task, ties as
+  in SR2.
+- **The rule:** kept if the candidate family's cheapest eligible point is strictly cheaper than v1's
+  family's cheapest eligible point in the same mode: C_cand < C_v1 × (1 − 10⁻⁹).
+  - v1's family is the 8-point `MS_EXT` grid.
+  - `router_v4_uacc` is compared with v1 escalate.
+  - A family with no eligible point is not kept. If v1's family has no eligible point and the
+    candidate's has, the candidate is kept.
+- **Logging:** every point's eligibility and the decision go to `S5_5_versions.md`, kept or not.
+- **Script:** `router/experiments/s5_5_cands.py {uacc|pool|knn}` → `out/s5_5_<candidate>_*.csv`
+  (§7's per-candidate naming, from one script). Every built version also gets:
+  - all S2 metrics at the gate seed (`s2_baselines.row`);
+  - paired CIs against the S4 references and against v1 in the same mode;
+  - the real-data garbage test and the one-sided shuffled-label check (`N_SHUFFLES`) at m = 0.02.
+
+### 9.7 The manifest and the S7 entry point
+
+**Files:** `router/experiments/s7_frozen.json` (machine-readable; the S7 code reads only this) and
+`docs/research/S7_frozen.md` (prose; it states the JSON's sha256). The JSON holds:
+- **list (a)**, in manifest order: v1 before v4 before the S5.5 candidates, escalate before accept,
+  ascending m, then L. Each entry has its name, family, constructor and parameters.
+- **list (b)** (§3.2, with the K2, K4 and I4' outcomes), by code name.
+- **The selection rule:** its module and function, the commit that added it, its file's sha256,
+  stream 46 and its key, `N_BOOT`, the −2 threshold, the ties and the fallback.
+- **The S7 settings (§5):** seeds, the gate seed, the resample counts, the folds, the populations
+  and views, and the sweeps (S7a (a)).
+- **The stream ids** 40–46.
+- **The baselines,** by code name.
+- **The cell predictor (CLAIMS O3):** the S2.5 frozen predictor, trained on the headline development
+  split. Its fingerprint, recomputed by the entry point before use and never pickled:
+  - the training record's sha256, as `s2_baselines.predictor_report` computes it;
+  - its settings and the sklearn version;
+  - the sha256 of its predicted probabilities on its training texts (rounded to 10⁻⁹).
+- **The embedding:** MiniLM's repository, revision and every file's sha256, equal to
+  `embeddings.MINILM_SHA256` (tested).
+- **The output names.**
+
+**For the reviewer, not resolved here:** S4's P2 (a) has v1 and the predicted-cell comparators refit
+the predictor on each training fold of the scored population. CLAIMS O3 freezes the S2.5 predictor
+with the candidate list. The manifest records the frozen predictor and states which reading S7 uses
+(the Outcome gives the options). The development dry run cannot use a predictor trained on the
+development split, because the development split is its scored population. It therefore refits per
+training set (P2 (a)), and this is labelled.
+
+**The entry point (`router/experiments/s7_run.py`):**
+- It loads the JSON and builds list (a), the selection rule and the references from it alone.
+- `verify(tag)`:
+  - the tag resolves to commit C;
+  - the JSON at C (`git show C:<path>`) has the sha256 of the loaded file;
+  - C is the last commit that changed the JSON (`git log -1 C -- <path>`), so the tag points at the
+    manifest's commit;
+  - `selection.py`'s sha256 equals the manifest's;
+  - the cell predictor's fingerprint and MiniLM's files match.
+
+  Any mismatch stops the run.
+- **Dev mode:** the dry run calls the same builders through `stats.cross_fit(dev=True)`.
+- **S7 mode:** it calls `cross_fit(frozen=True, tag=tag)` only after `verify(tag)`.
+- **Tests:**
+  - the entry point reads the candidate list only from the manifest (a toy manifest changes what is
+    built);
+  - it refuses evaluation tasks without a verified tag;
+  - the manifest's lists equal the rulings.
+
+---
+
 ## Change log
 
 - 2026-11-29: §0 and §6.1–§6.4 committed (`266ddac`) before the read-out script.
@@ -695,3 +978,15 @@ met. The ruling is I7 (§2.6).
     ruling.
   - §5: k-matched DimensionBest's own draw in E1's A3 stays on S2's `probe_draw` (3), per §5's own
     rule that baseline streams stay S2's. The proposed S7 ids are 40–45; 46–49 are spare.
+- 2026-11-29 (checkpoint 2 pins, §9, before any checkpoint 2 code):
+  - The rulings of the checkpoint 1 review are recorded in §9.0.
+  - §2.3's sketch of `router_v4_uacc` is changed in two places. The accept classifier has no
+    rung-history feature, and it reads TF-IDF text, not the MiniLM embedding. The reason: the
+    ladder's q depends on the accept threshold, and a history feature would make the threshold
+    depend on the ladder.
+  - Order: SR2's eligibility function is built and tested before K5 (d) is applied, because K5 (d)
+    is defined through it. The go-ahead lists the selection code after the keep rules.
+  - Stream 46 (`s7_select_boot`) is registered at its first use, in the commit that adds
+    `selection.py`. §5 had registered every S7 id in the manifest commit. Ids 40–45 are unchanged.
+  - §7 named one script per candidate. One script, `s5_5_cands.py`, takes the candidate as an
+    argument and writes `out/s5_5_<candidate>_*`.
