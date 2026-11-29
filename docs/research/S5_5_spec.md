@@ -990,3 +990,17 @@ training set (P2 (a)), and this is labelled.
     `selection.py`. §5 had registered every S7 id in the manifest commit. Ids 40–45 are unchanged.
   - §7 named one script per candidate. One script, `s5_5_cands.py`, takes the candidate as an
     argument and writes `out/s5_5_<candidate>_*`.
+- 2026-11-29 (checkpoint 2, after the runs; no pin is changed):
+  - The real-data one-sided shuffled-label check for each S5.5 candidate is written to the
+    candidate's outputs (`s5_5_<candidate>_shuffled.csv`). It is not a pytest test, because a test
+    run would repeat 20 shuffles per version. The real-data garbage test and the toy shuffled-label
+    tests are in pytest.
+  - `router_v4_uacc`: when the accept step raises the training success rate, loss_acc is negative.
+    The rescue budget is then 2.0 − loss_acc, above 2.0, and the joint loss is still at most 2.0,
+    as §9.2 states.
+  - The new fits are listed in `guards.NOT_ITEM_FITS` (no item parameter), as the S4.6 scan
+    requires.
+  - `s7_run.run_s71` verifies the tag and then stops. Building the evaluation population is S7's
+    work. The dry run exercises every other part of the pipeline.
+  - The manifest's cell-predictor reading for S7 (`s7_use`) is recorded as a recommendation for the
+    reviewer to confirm before the tag (§9.7).
