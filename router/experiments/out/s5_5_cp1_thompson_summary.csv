@@ -1,0 +1,13 @@
+population,mode,scope,n_fits,n_tests,n_tests_signal_groups,n_pass,n_fail,n_binds_a,n_binds_b,n_threshold_excludes_q_pos,n_fits_with_binding_a,n_binding_a_flip_changes_ladder,n_distinct_alt_ladders_binding_a
+all_eligible,accept,all_seeds,25,1672,1209,1151,521,551,454,521,25,551,120
+all_eligible,accept,gate_seed,5,337,242,233,104,112,93,104,5,112,62
+all_eligible,escalate,all_seeds,25,1672,1209,390,1282,631,477,1282,25,631,97
+all_eligible,escalate,gate_seed,5,337,242,79,258,130,95,258,5,130,57
+headline,accept,all_seeds,25,456,306,414,42,147,127,42,25,147,33
+headline,accept,gate_seed,5,92,62,84,8,31,27,8,5,31,16
+headline,escalate,all_seeds,25,456,306,109,347,140,140,347,25,140,17
+headline,escalate,gate_seed,5,92,62,22,70,27,27,70,5,27,13
+sensitivity,accept,all_seeds,25,926,607,877,49,219,124,49,25,219,54
+sensitivity,accept,gate_seed,5,187,122,176,11,42,23,11,5,42,23
+sensitivity,escalate,all_seeds,25,926,607,308,618,290,221,618,25,290,32
+sensitivity,escalate,gate_seed,5,187,122,63,124,59,43,124,5,59,25
