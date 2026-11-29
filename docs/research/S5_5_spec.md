@@ -55,6 +55,400 @@ outputs by one read-only script, `router/experiments/s5_5_cp1.py` (§6.4), which
 
 ---
 
+## 1. Keep rules (plan §2 build order)
+
+Plan §2: "Each part is kept only if it beats the version before it on the development split (S0.6,
+S0.7)". v1 is "always built; the floor", v2 "always built", v3 "kept only if DP2 says yes", v4 "kept
+only if it beats the fixed cascade". S4.2's note defers v2's keep decision to S5.5.
+
+All figures are gate-seed development figures on the populations named, from
+`out/s5_5_cp1_keep_{v2,v4,matched}.csv`, unless stated. A7's shape is "gap ≥ 0 and saving ≥ 0, at
+least one strictly". S0.3(c)'s shape is "saving > 0 and gap ≥ −2". Both use the 10⁻⁹ tolerance of S5
+spec §6.
+
+### 1.1 v2: bounded onboarding (open point K2)
+
+**What the rule changes.** Not list (a) (§0). If v2 is kept, v2 with the N6 rates
+(`router_v2_noisy_n6`) is the onboarding layer in S7: E1's arm A3 and the live held-out
+demonstration (S0.9). If v2 is not kept, the router as frozen ignores a new model (A0, v1 without
+it). E1 still reports v2's arms as logged versions either way, since C1 is the onboarding curve
+measured across the arms, not a property of the frozen router.
+
+**Not a test.** "v2 without the new model against v1" is equal by construction (the k = 0
+equivalence, R11, tested in S4 and S5). It cannot decide anything.
+
+**Options, with what the S5 outputs already say:**
+- **(a) Against A0, the version before for a new model**, per held-out model, A7's shape, at least 5
+  of 8, on the headline, `gt_probes`, arm A3 (the router's own onboarding rule, S0.13 limits). **0 of
+  8 at every cap** (10, 25, 50, 100). Over every E1 row (3 populations × 5 seeds × 2 pairings × 3
+  arms × 4 k × 8 models = 2,880), A7's shape holds once: `sensitivity`, seed 2, `gt_probes`, A2,
+  k = 25, Qwen3-Max, gap 0.00, saving +0.017%. **Not kept.**
+- (b) Against A0 in S0.3(c)'s shape. It holds in 3 of the 2,880 rows: the row above, and
+  all-eligible seed 1, A1, k = 10, Qwen3-Max, in both pairings (gap −1.13, saving +0.43% and
+  +0.42%). **Not kept.**
+- (c) Against k-matched DimensionBest (C1's comparator) in S0.3(c)'s shape: headline, `gt_probes`,
+  A1, 5, 7, 7 and 8 of 8 at k = 10, 25, 50 and 100; A3, 4, 5, 5 and 5 of 8 at caps 10 to 100.
+  **Kept** at the threshold of 5 for most k. A7's own reason applies: this comparator ignores cost,
+  so a cost-aware router meets it without routing to the new model.
+- **(d) The plan's "always built" governs: v2 is kept as the onboarding layer whatever its
+  development figures, and (a)'s figures are reported as the measured answer (rec.).** Goal 2 needs
+  an onboarding layer, and DP2's "no" branch names the shrunk lookup table as the routing model.
+  C1's verdict comes from E1 in S7 either way. Under (a) the frozen router would not onboard at all,
+  so the live held-out demonstration would show A0 only.
+
+**Why v2 does not beat A0 here (measured).** The probe and exploration cost is spread over the
+scored tasks (180 per seed on the headline). At the gate seed on the headline, v2's saving against
+A0 is −0.99% to −2,855.66% across arms and k (`gt_probes`). Its acceptance equals A0's for 6 to 8
+of the 8 held-out models at each arm and k. Its acceptance gains are with Opus held out: +12.78 to
++13.89 points in A1 at k ≥ 25 and in A2 at k = 100, with savings of −1,054% to −2,856%. S4 measured the break-even stream at 306 to 283,796 tasks,
+never reached in 4 of 240 rows.
+
+### 1.2 v3: the hierarchical model (fixed: DP2 no)
+
+Not kept, and out of list (a) (DP2, CLAIMS §3 with A7). S7 runs it as the ablation: E1's arms A1, A2
+and A3 with the v3 posterior beside v2, as in S5 (§3.2). Any σ_γ change is a logged v3 version and
+does not re-decide DP2 (§2.5).
+
+### 1.3 v4: the stop-or-escalate classifier (open point K4)
+
+**What the rule changes.** If v4 is kept, its family (both modes; the points of §3.1) enters list
+(a). If not, list (a) holds v1's family and any kept S5.5 candidate. Either way S7 runs v4's traces
+in list (b) for C2 (A9 compares v4's matched saving with v1's).
+
+**Options, with what the S5 outputs already say** (E2's matching, E4 (a), on the headline):
+- (a) **The plan's text:** v4's matched saving against `fixed_cascade_escalate` > 0. Gate seed:
+  `router_v4_m0`, gap 0.00, saving 2.91% [2.64, 3.20]; seeds 1–4, 2.24% to 2.91%. **Kept**, but v1's
+  family gives the identical row (`router_v1_m0`, 2.91%), so the rule keeps a classifier that changes
+  no decision.
+- **(b) A9-consistent: (a), and v4's matched saving against the fixed cascade strictly above v1's
+  under the same matching (rec.).** Equal in every seed (2.91% = 2.91% at the gate seed; 0 tasks
+  decided differently in every E2 run). **Not kept.** This is the same test A9 applies to C2,
+  against the plan's comparator instead of C2's bar.
+- (c) v4 against v1 in the same mode at the default point (m = 0.02, L = 2.0), A7's shape, by
+  population (`out/s5_v4_seeds.csv`):
+  - headline: 0 tasks differ in either mode and any seed. **Not kept.**
+  - all-eligible: `router_v4` saving 1.31% [0.38, 2.38] at gap 0.00; A7's shape holds in 4 of 5 seeds
+    (seed 2: gap −0.22). `router_v4_accept`, 5 of 5. **Kept.**
+  - `sensitivity`: 3.51% [0.47, 8.59] at gap 0.00 (`router_v4`); 5 of 5 seeds in both modes.
+    **Kept.**
+
+  The population decides the outcome. S0.11 makes the headline the population for cascade claims.
+  S5 measured that the savings on all-eligible and `sensitivity` come from the cheap-first order of
+  the ladder, not from truncation (0 give-ups on scored tasks).
+- (d) The plan's text at the default point, A7's shape: headline gap −0.51, saving 4.08% [2.79,
+  6.23] against `fixed_cascade_escalate`. A7's shape fails (gap < 0), but S0.3(c)'s shape holds.
+
+**Rec. (b) on the headline.** v4 is not kept for list (a) and runs in list (b). Proposed plan text
+(for the Outcome): "router v4 … kept only if its matched saving against the fixed cascade is
+strictly above router v1's under the same matching, on the headline development split (as A9)".
+
+### 1.4 The keep rule for S5.5 candidates (open point K5)
+
+It applies to each new version the user rules in (§2) and decides whether it enters list (a). Points
+added to an existing grid (I1) are hyperparameter points of v1's and v4's families. They join the
+families' grids and need no keep test.
+- (a) A7's shape against the version it extends (v1 or v4, same mode) at its default point, on the
+  headline, gate seed.
+- **(b) Its family's matched saving against `cellbest_pred` (S0.3(c)'s comparator) strictly above
+  v1's family's in the same mode, under E4 (a)'s matching, on the headline, gate seed, with seeds 1–4
+  beside (rec.).** It ties the keep rule to the gate's comparator, as A9 ties C2 to Rule A escalated.
+  Matching over the trace avoids judging at a single m. Measured reference: v1's family against
+  `cellbest_pred` matches at `router_v1` (m = 0.02), saving −1.99% [−7.13, 1.98] at gap 0.00 (seeds
+  1–4: −2.39%, +0.31%, −2.23%, −2.06%). In accept mode it matches at `router_v1_accept`, 0.00%
+  (v1 accept at m = 0.02 equals CellBest-pred in every seed).
+- (c) No filter: every candidate the user rules in enters list (a), and nested selection decides on
+  the inner folds. More fits (§3.1); the development split's 195 headline tasks then judge nothing.
+
+---
+
+## 2. Improvement candidates (open points I1–I7)
+
+Each item states its reason from a measured S5 figure, its logged-version name and what would be
+built. Nothing is built before the user rules. Every built version gets all S2 metrics, five seeds,
+paired CIs, the S2 garbage tests and the one-sided shuffled-label check (brief), and is logged in
+`docs/research/S5_5_versions.md`, discarded ones included.
+
+### 2.1 I1: the margin grid
+
+**Reason (measured).** In every seed the matched point of v1's and v4's families against Rule A
+escalated is `m = 0.10`, the top of the traced grid {0, 0.01, 0.02, 0.05, 0.10}
+(`s5_5_cp1_keep_matched.csv`). On the scored development folds `m = 0.10` is also the cheapest v1
+point. Its gaps are −1.03 against `best_single` and −0.51 against `cellbest_pred` in every seed
+(`s5_5_cp1_grid.csv`), so the grid ends before S0.3's −2 acceptance bound is reached. No traced
+point reaches S0.3(a)'s 20% saving against the best single model on point estimates. The highest is
+16.72% (m = 0.10, seeds 0–3; 16.10% at seed 4).
+
+**Options:**
+- **(a) Extend m by {0.15, 0.20, 0.30} for v1 and v4 alike, both modes (rec.).** m is a per-group
+  margin on shrunk acceptance. S0.3's −2 applies to overall acceptance, which the read-out puts at
+  −1.03 at m = 0.10. v1's and v4's traces get the same points, so A9's comparison is unaffected.
+  Names follow S5: `router_v1_m0.15`, `router_v4_m0.2`, `router_v1_accept_m0.3`, and so on.
+- (b) (a) plus interior points {0.03, 0.07}.
+- (c) No extension.
+
+No random draw, so no stream id.
+
+### 2.2 I2: price robustness of the matched saving
+
+**Reason (measured).** Against C2's bar the v4 family (= v1's) matches in 16 of 16 price runs. Its
+saving is above 0 in 9 of 16, ranging from −4.61% to +3.89% (`S5_versions.md`, E2 sweeps;
+`out/s5_e2_price_ranges_matched.csv`). Both v1's table and Rule A escalated depend on prices.
+
+**Options:**
+- **(a) No candidate; the sweep is reported as measured (rec.).** A change tuned on the price sweep
+  would be fitted to the development figure the sweep reports. C2's A9 test compares v4 with v1, and
+  a change to v1's table moves both by the same amount.
+- (b) A cost-relative margin for Rule A: take a cheaper column only when it is cheaper by at least x%
+  as well as within m (`router_v1_mc{x}`). Specified further only if ruled in.
+
+### 2.3 I3: accept on UNKNOWN (V5), outside C2
+
+**Reason (measured).** S3.2: the oracle-on-no-signal bound's saving over Rule A escalated (+52.5
+points) comes from accepting a cheaper rung's correct output on no-signal cells. 88.9% of the
+headline's complete-case tasks give no verifier signal (`artefacts.yaml`). v4 can only escalate or
+give up on UNKNOWN (S5 spec V5); accept mode accepts every UNKNOWN.
+
+**What would be built (`router_v4_uacc`, escalate base):** per group, a calibrated classifier
+P(the current rung's output succeeds under S0.1 | its verdict is UNKNOWN, the predicted group, the
+model, the `content_text` embedding, the rungs tried so far). Platt calibration on out-of-fold
+predictions, with inner folds as the rescue classifier's (`difficulty.grouped_folds` over problems).
+Accept when P ≥ t_acc. t_acc is the smallest threshold whose out-of-fold acceptance loss, against
+the same ladder escalating on every UNKNOWN, is ≤ L = 2.0 points (P11's L, unchanged). The ladder's
+stop frequency q_j becomes P(PASS) plus the out-of-fold accepted share of UNKNOWN. The ladder enters
+the menu under v1's margin as v4's does (§12.2 of the S5 spec), with a forced variant
+`router_v4_uacc_ladder` logged beside it.
+
+**Labels and features (S0.13).** The label is the S0.1 truth of the training tasks' cells, on the
+training folds only, as the rescue classifier's y. The features are observable at decision time. At
+decision time the classifier reads no released score (R16), and UNKNOWN stays a condition, never a
+label for any posterior.
+
+**Status.** It is outside C2 as CLAIMS defines it (C2 is the give-up classifier; A9 and C2's text are
+unchanged) and counts toward C2 only through a CLAIMS amendment. It is eligible for list (a) through
+K5. Unit tests and its spec pin come before code (checkpoint 2), including the S2 garbage tests and
+a test that the classifier never sees a scored task's truth.
+
+**Options:** **(a) build and log it (rec.: it targets the action S3.2 attributes the bound's saving
+to)**; (b) skip.
+
+### 2.4 I4: the rescue classifier's decision points on the headline
+
+**Reason (measured).** On the headline every training decision row (21 to 33 per fold) has a later
+rung that passes (y = 1), so the Platt map is the constant 0.999999, t equals it, and P < t never
+holds (`S5_versions.md`, v4). On all-eligible the out-of-fold decisions give up at 170 to 203 points.
+CLAIMS O1 lets the router learn from the full S0.6 pool's training folds, with no problem of the
+scored fold.
+
+**Options:**
+- (a) Skip. C2 is scored on `router_v4` as built.
+- **(b) `router_v4_pool` (both modes): the rescue classifier, and only it, fitted on the decision
+  rows of the all-eligible development population's training folds, every problem of the scored fold
+  excluded; the ladders, the table rule and P11's L unchanged; traced over m and L as `router_v4`
+  (rec.).** It is C2's component, and the headline's training rows are the measured reason it gives
+  up on nothing there.
+- (c) (b), with the ladder inputs (q, c) also from the full pool.
+
+**A ruling this needs (I4').** C2 in S7 scores "router v4". If (b) is kept, the user rules which
+version S7 scores as C2's v4: `router_v4` as built (rec. unless (b) is kept), or `router_v4_pool`. A9
+compares whichever is ruled with v1's family.
+
+### 2.5 I5: σ_γ on the headline (v3, ablation only)
+
+**Reason (measured).** On the headline σ_γ per fold is 0.057 to 0.952, the EM reaches its 50-round
+cap in 93% of fits, the simulated recovery is 0.09× and the 90% offset interval covers 58% (median;
+S5.1).
+
+**Options:** **(a) no change (rec.: DP2 is decided and v3 is an ablation; a fit change would only
+alter the ablation's rows)**; (b) a logged v3 version with σ_γ fixed at the all-eligible fits'
+median, ablation only, which does not re-decide DP2.
+
+### 2.6 I6 and I7: found in the S5 outputs, and the kNN memory residual (S5.6)
+
+**I6, measured, labelled as found by this session** (`S5_versions.md`, E2, gate seed, headline):
+- S2's LinUCB baseline: acceptance 85.64, cost 5.37 m$/task, above the best single model's 85.13 at
+  9.6% lower cost.
+- S2's kNN baseline: 83.08 at 4.54.
+- Both read the prompt embedding per task. v1's table reads only the predicted group.
+- S3 (DP1a): cross-fitted DimensionBest, a group-level table, has 0.00 [−0.29, +0.28] points of
+  headroom over the best single model on the full filtered pool. The per-task oracle has +16.0.
+- Also measured: v1 accept at m = 0.02 equals `cellbest_pred` in acceptance and cost in every seed,
+  so it cannot meet S0.3(c)'s strict saving. CPAT at the best single model's acceptance is not
+  defined for v1, v4 or C2's bar, which sit below it.
+
+These are development figures for two S2 baselines, not router versions. Neither is in R2's list.
+
+**I7, the kNN memory residual (plan §2, S5.6).** Condition met: `content_text` covers 100% of the
+scored tasks in all three development populations (`s5_5_cp1_coverage.csv`; §6.2).
+- (a) Skip (the brief's default).
+- **(b) Build and log `router_v1_knn` (both modes): v1's per-group shrunk acceptance per model plus
+  a per-task residual, the mean outcome of the model on the k nearest training tasks by the pinned
+  MiniLM embedding minus the group's value, shrunk toward 0 with a strength fitted on inner folds; k
+  and the strength on a small grid fixed in the spec pin before code (rec.).** I6 is the measured
+  reason to consider per-task information. Route Anything C.6's verified-write memory scored below
+  DimensionBest (plan §1), which is why it is logged against v1 under K5 and not assumed.
+
+---
+
+## 3. The two lists to freeze
+
+### 3.1 List (a): the candidate list for per-fold selection (open points L1, L2)
+
+The routing procedure the S0.3 gate scores. S0.6: "router versions v1–v4 and their hyperparameter
+grids". With no new model only v1's and v4's families are distinct (§0).
+
+**L1, which families:**
+- **(a) v1 and v1 accept over the m grid (5 points each; with I1 (a), 8 each), plus every S5.5
+  candidate kept by K5 with its grid (rec. with K4 (b)).**
+- (b) (a) plus v4 and v4 accept on the two one-dimensional traces of S5 spec §13.3 (8 points each,
+  more with I1).
+- (c) (a) plus v4 and v4 accept on the full m × L grid (5 × 4 = 20 points each, more with I1).
+
+**L2, modes:**
+- **(a) Both modes (rec.).** Accept mode is a policy whose acceptance is still the S0.1 truth, and
+  the gate scores whatever is selected. C2 uses escalate only (list (b)).
+- (b) Escalate only.
+
+**Never in list (a):**
+- the R2 baselines (comparators, not router versions);
+- the references given the truth (§13.2 of the S5 spec);
+- v2 and v3 (equal to v1 with no new model);
+- `router_v4_ladder` (a logged diagnostic for C2's shortfall rule; it costs more than Rule A
+  escalated in every seed).
+
+**Fit count in S7.1.** Per candidate: 5 seeds × 5 outer folds × (4 inner fits + 1 refit) = 125 fits.
+- L1 (a): 10 candidates, 1,250 fits; 16 with I1 (a), 2,000.
+- (b): 26 candidates, 3,250 fits; 38 with I1 (a), 4,750.
+- (c): 50 candidates, 6,250 fits.
+
+Plus the comparators inside each inner training set (best single and CellBest-pred: 2 × 5 × 5 × 4 =
+200 fits) and each S5.5 candidate's grid. A v4 fit includes the rescue classifier's inner cross-fit.
+With §5's sweep option S7a (a), the selection is repeated in 18 sweep runs at the gate seed (one
+seed: 25 fits per candidate per run).
+
+### 3.2 List (b): what S7 runs whatever is selected
+
+| Item | Versions (code names) | Population (S7, evaluation tasks only) | Serves |
+|---|---|---|---|
+| The selected procedure | per-fold selection from list (a), refitted on the four outer training folds | headline complete case (gate); `sensitivity` and all-eligible views beside (R10) | S0.3 gate; SC2 |
+| v1's traces | `router_v1`, `router_v1_accept` over the m grid (with I1) | headline | C2's A9 comparison; E2 |
+| v4's traces | `router_v4`, `router_v4_accept`: the m trace at L = 2.0 and the L trace at m = 0.02 (with I1's m points); or the ruled I4' version | headline | C2 (O19, A9); E2 |
+| Forced ladder and references | `router_v4_ladder` (both modes, L trace); `ladder_perfect_truncation`, `ladder_untruncated` (both modes) | headline | C2's shortfall rule (A9 (2)) |
+| E1 | `router_v2_noisy_n6_{gt_probes,verifier}` and `router_v3_{gt_probes,verifier}` in arms A0–A3; A1 and A2 at k ∈ {10, 25, 50, 100}; A3 at caps 10–100; `KMatchedGiven` (A1, A2) and k-matched DimensionBest at the realised k (A3) | headline, `sensitivity`, all-eligible; one task per problem per seed | C1, SC1; v3 as the ablation (DP2 no) |
+| E3 | `router_v1`, `router_v1_accept`, `router_v4`, `router_v4_accept` at the default point; `ruleA_escalate_pred`, `fixed_cascade_accept`, `fixed_cascade_escalate`, `best_single` | headline; real mask (main), all-signal variant | SC3 |
+| R2 baselines (CLAIMS §6) | 1 `dimension_best` (and k-matched in E1); 2 `dimension_best_cost_aware`; 3 `cellbest_pred` (S0.3(c)); 4 `cellbest_true` (reference); 5 `zero_loss_pred`, `zero_loss_true`; 6 `ruleA_{accept,escalate}_{pred,true}`, `ruleB_{accept,escalate}_{pred,true}` (C2's bar `ruleA_escalate_pred`); 7 `fixed_cascade_accept`, `fixed_cascade_escalate`; 8 `best_single` | every population scored | R2 |
+| S2's other baselines | `random`, `always:<model>` (8), `source_best`, `linucb`, `knn` | as S5 | R2 context |
+| Released ACRouter | `acrouter_released` on its covered evaluation tasks only, every policy paired there, labelled as a subset | headline ∩ covered | R2 (reproduction context) |
+
+- **Coverage.** ACRouter covered 67 of the 195 headline development tasks. Its coverage of the
+  evaluation population is counted in S7 and is not computed now.
+- **S5.5 candidates not kept** (K5): logged in `S5_5_versions.md` and not run in S7 (rec.); the
+  alternative is to run them in S7 as logged versions beside list (b).
+
+---
+
+## 4. The per-fold selection rule (open point SR)
+
+**Fixed:**
+- S0.6 and O7: for each outer fold, the inner folds are the other four outer folds. Each candidate is
+  fitted on three inner folds and scored on the fourth, for each of the four. The rule sees only these
+  pooled inner scores. The chosen candidate is refitted on all four and scores the outer fold once.
+- S0.3: the best single model and CellBest-pred are fitted inside each training set: for the inner
+  scores, inside each inner training set of three folds.
+- R12: selection is made per seed and per outer fold, never on seed-averaged figures.
+- O2: complete case.
+- S0.11: the headline population (cascade claims).
+- The interface is `stats.cross_fit`'s `select(inner_scores) -> name`.
+
+**Quantities.** On the pooled inner out-of-fold scores (every task of the four inner folds, scored
+once), for each candidate x: acceptance A_x (points, S0.1) and cost per task C_x (S0.2, verifier
+cost included). The same for the best single model (A_bs, C_bs) and CellBest-pred (A_cb, C_cb), each
+chosen and fitted inside every inner training set. gap_bs = A_x − A_bs and gap_cb = A_x − A_cb;
+saving_bs = 100 (C_bs − C_x) / C_bs and saving_cb likewise. Tolerance 10⁻⁹.
+
+**Options:**
+- **SR1 (rec.): cheapest under S0.3's acceptance conditions, point estimates.** Eligible: gap_bs ≥ −2
+  and gap_cb ≥ −2. Choose the eligible candidate with the lowest C_x. S0.3(a)'s and (c)'s savings
+  are both relative to comparator costs fixed on the same tasks, so the cheapest eligible candidate
+  has the largest saving against both at once.
+- SR2: SR1 with the two acceptance conditions on the lower bounds of paired cluster-bootstrap CIs
+  over the inner problems (1,000 resamples, `stats.bootstrap`, generator seeded by (seed, outer
+  fold)). It has the gate's form but is more conservative, and it favours higher-acceptance
+  candidates.
+- SR3: acceptance first. Among candidates with saving_cb > 0, choose the highest A_x, ties to the
+  lower cost. It trades the other way from SR1.
+- SR4: no selection. List (a) holds one fixed candidate (`router_v1`, m = 0.02). The nested scoring
+  still runs.
+
+**Ties (SR1–SR3).** Equal C_x (within 10⁻⁹ relative): the higher A_x; then the order of list (a) in
+the manifest (v1 before v4 before S5.5 candidates, escalate before accept, ascending m, then L);
+then the name.
+
+**No candidate qualifies.**
+- **(a) The candidate with the highest A_x, ties as above (rec.: it is the closest to meeting the
+  acceptance conditions).**
+- (b) The ruled default `router_v1` (m = 0.02).
+
+In either case, the number of (seed, outer fold) cells that fell back is reported beside the gate.
+
+**Code (checkpoint 2):**
+- `router/sim/selection.py` holds the ruled rule.
+- `stats.cross_fit` gains an optional `references` argument. The comparators are fitted and scored on
+  the same inner folds, passed to the rule and never selectable. The default `None` leaves S2's
+  behaviour and tests unchanged.
+- It also gains a development mode whose outer folds are `stats.dev_folds`, for the dry run only.
+  Evaluation tasks are still refused without the tag.
+- Unit tests on toy inner scores cover eligibility, every tie step, the fallback, that a reference is
+  never chosen, and that the rule reads nothing outside the inner scores.
+
+---
+
+## 5. S7's protocol settings to freeze (open point S7a; stream ids)
+
+**Fixed (CLAIMS; S5 spec):**
+- seeds 0–4, gate seed 0;
+- outer folds from `splits.csv` (`fold_seed{s}`) and inner folds per O7;
+- complete case;
+- the gate on 2,000 cluster-bootstrap resamples over problems (`N_BOOT_GATE`) and 1,000 elsewhere
+  (`N_BOOT`);
+- R10's three views (the headline plus the all-tasks and `sensitivity` views beside it);
+- the CRUXEval ≥ 0.8 sensitivity, fitted under S0.1 and scored leniently.
+
+**Frozen from S5, run on evaluation tasks only:**
+- **E1:** S5 spec §5 and §12.3, with A5, A6 and A8. Three populations restricted to `splits.EVAL`,
+  one task per problem per seed, probes from the training folds only. S5's §6 table is reused for
+  reporting only, since DP2 is decided.
+- **E2:** S5 spec §7 and §13.3. The traced families of list (b), E4 (a)'s matching, the comparators
+  including `zero_loss_*`, and C2's row by CLAIMS C2 with A9 (the verdict, now on evaluation scores).
+- **E3:** S5 spec §8 and §13.4.
+- **The gate:** CLAIMS §1.1 on the selected procedure's outer-fold scores.
+
+**S7a, sweeps (price ×0.5 and ×2 for each model, 16 runs; verifier cost ×10 and ×100; gate seed):**
+- **(a) Redo the whole nested selection in each sweep run (rec.: a price change is a change of the
+  world the router is fitted in, as ruled for E2 in the S5 spec §7).**
+- (b) Keep the main run's per-fold selection and refit only.
+
+**Stream ids for S7 (proposed; registered in `stats.STREAM_IDS` in the commit that adds the
+manifest):**
+
+| Id | Stream | Use (S5 counterpart) |
+|---|---|---|
+| 40 | `s7_e1_random` | E1 A1 probes (32) |
+| 41 | `s7_e1_stratified` | E1 A2 probes (33) |
+| 42 | `s7_e1_variant` | E1 one task per problem (34) |
+| 43 | `s7_probe_draw` | E1 A3 calibration probes (21) |
+| 44 | `s7_kmatched_draw` | E1 A3 comparator's own draw (S2's `probe_draw`, 3) |
+| 45 | `s7_e3_noise` | E3 noise (35) |
+| 46 | `s7_label_shuffle` | one-sided shuffled-label check on evaluation scores, if ruled (11) |
+| 47–49 | spare | |
+
+S2's statistical and baseline streams stay S2's, because they are part of those definitions:
+`bootstrap_task` 6, `bootstrap_cluster` 7, `random_baseline` 5, `tie_break` 8, `route_mixture` 10.
+`dev_folds` (9) is not used in S7.
+
+**Outputs:** `router/experiments/out/s7_*`, named in the manifest and byte-reproducible.
+
+---
+
 ## 6. S5.6: the conditions for the deferred parts (measured, not built)
 
 Plan §2: "Deferred until there is evidence they help: Thompson sampling (only if the pass threshold
@@ -155,3 +549,108 @@ evaluation tasks). It writes:
   `out/s5_e2_main_points.csv`.
 
 Every CSV is byte-identical over two runs. No random draw is made, so no stream id is used.
+
+### 6.5 Results of the measurement (2026-11-29, `s5_5_cp1` at `eabc53c`)
+
+**Check.** The script's ladders equal `RouterV4.fit`'s on all 30 gate-seed fits (3 populations × 5
+folds × 2 modes). Every CSV is byte-identical over two runs.
+
+**T1, the Thompson condition** (`out/s5_5_cp1_thompson_summary.csv`; tests in groups with a verifier
+signal, where q_j can be estimated):
+
+| Population | Mode | Signal-group tests, all seeds | Binding under (a) | Gate seed: tests (all groups) / binding (a) / binding (b) | Gate-seed fits with a binding test | Distinct alternative ladders (gate seed) |
+|---|---|---|---|---|---|---|
+| headline | escalate | 306 | 140 | 92 / 27 / 27 | 5 of 5 | 13 |
+| headline | accept | 306 | 147 | 92 / 31 / 27 | 5 of 5 | 16 |
+| `sensitivity` | escalate | 607 | 221 | 187 / 59 / 43 | 5 of 5 | 25 |
+| `sensitivity` | accept | 607 | 194 | 187 / 42 / 23 | 5 of 5 | 23 |
+| all-eligible | escalate | 1,209 | 567 | 337 / 130 / 95 | 5 of 5 | 57 |
+| all-eligible | accept | 1,209 | 513 | 337 / 112 / 93 | 5 of 5 | 62 |
+
+- On the headline every binding test is in HumanEval completion or HumanEval-X Python. CRUXEval (no
+  signal) has none.
+- **No-signal groups under escalate:** a cheaper rung's q_j is 0 by construction there (no PASS can
+  occur), not uncertain. The Jeffreys interval on S_j = 0 with a small n_g still covers small
+  ratios, which gives 64 (all-eligible) and 69 (`sensitivity`) "binding" tests over all seeds, 0 on
+  the headline. They are reported separately and not counted toward T1'. The gate-seed column above
+  counts all groups, and on the headline it equals the signal-group count.
+- **(c) carries no information here.** Shrinkage pulls every q̂_j toward the pool rate (κ_q is
+  finite), so every failed test has q̂_j > 0 and (c) equals the failure count.
+
+**T1' (as committed in §6.1): the condition is met** for every population and mode. Every gate-seed
+fit has at least one binding test under (a). Thompson sampling is therefore an S5.5 candidate for the
+user to rule on.
+
+**Context for that ruling (measured).** On the headline the ladder column is never chosen under Rule
+A: `router_v4` decides every task as v1 in every E2 run. A different ladder therefore changes no
+headline decision of `router_v4`. It would change `router_v4_ladder`'s, and the ladders of I3 or I4
+if one of them is kept and its ladder is chosen.
+
+**Options (T1-build):**
+- **(a) Skip (rec.).** On the headline it acts only on a column Rule A does not choose. Sampling also
+  makes a frozen configuration's per-task decisions depend on a draw beyond the fold assignment,
+  which needs its own stream and widens seed-to-seed variation. Revisit only if a kept candidate's
+  ladder is chosen on the headline.
+- (b) Build `router_v4_ts` (the cheap-first test on a posterior draw of q_j from the group's Beta),
+  logged under K5, with stream 38.
+
+**T2, coverage** (`out/s5_5_cp1_coverage.csv`): `content_text` covers 195 of 195 headline, 279 of
+279 `sensitivity` and 459 of 459 all-eligible scored tasks, 100% in every family. The condition is
+met. The ruling is I7 (§2.6).
+
+**T3, Fisher anchors:** no measurement beyond §6.3; rec. (a), skip.
+
+---
+
+## 7. Names, files and stream ids
+
+| What | Path or id |
+|---|---|
+| This spec; the versions log | `docs/research/S5_5_spec.md`; `docs/research/S5_5_versions.md` (created with the first S5.5 run) |
+| Checkpoint 1 read-outs | `router/experiments/s5_5_cp1.py` → `out/s5_5_cp1_*.csv`; test `tests/router/test_s5_5_cp1.py` |
+| S5.5 candidate runs | `router/experiments/s5_5_<candidate>.py` → `out/s5_5_<candidate>_*` (for example `s5_5_grid`, `s5_5_uacc`, `s5_5_pool`, `s5_5_knn`) |
+| The selection rule | `router/sim/selection.py`, used through `stats.cross_fit(..., select=..., references=...)` |
+| The dry run of S7.1 on the development split | `router/experiments/s5_5_dryrun.py` → `out/s5_5_dryrun_*` |
+| The freeze manifest | `docs/research/S7_frozen.md` (prose) and `router/experiments/s7_frozen.json` (machine-readable; the S7 code reads only this) |
+| The S7 entry point | `router/experiments/s7_run.py`: list (a), list (b), the selection rule's module and commit, the settings of §5 and the stream ids, all read from `s7_frozen.json`. It refuses evaluation tasks unless called for S7 with the reviewer's tag (`stats.cross_fit`'s existing check) |
+| S5.5 stream ids | 37 `s5_5_sim` (simulated data in S5.5 unit tests); 38 `s5_5_ts` (only if T1-build (b) is ruled); 39 spare. Each is registered with its first use. 30 stays unused |
+| S7 stream ids | 40–49 as proposed in §5, registered in the manifest's commit |
+
+---
+
+## 8. Open points (summary)
+
+| # | Point | Options | Rec. |
+|---|---|---|---|
+| K2 | v2's keep rule (§1.1) | (a) vs A0, A7 shape; (b) vs A0, S0.3(c) shape; (c) vs k-matched DimensionBest; (d) "always built" | (d), with (a)'s figures reported: v2 (N6) is S7's onboarding layer |
+| K4 | v4's keep rule (§1.3) | (a) plan text; (b) A9-consistent; (c) vs v1 by population; (d) plan text at the default point | (b) on the headline: not kept; v4 in list (b) only; plan text proposed |
+| K5 | Keep rule for S5.5 candidates (§1.4) | (a) A7 shape vs base; (b) matched saving vs `cellbest_pred` above v1's; (c) no filter | (b) |
+| I1 | m grid (§2.1) | (a) add {0.15, 0.20, 0.30}; (b) (a) plus {0.03, 0.07}; (c) none | (a) |
+| I2 | Price robustness (§2.2) | (a) report only; (b) cost-relative margin | (a) |
+| I3 | Accept on UNKNOWN, V5 (§2.3) | (a) build `router_v4_uacc`; (b) skip | (a), outside C2 |
+| I4 | Rescue classifier's training pool (§2.4) | (a) skip; (b) `router_v4_pool`; (c) (b) plus pooled ladder inputs | (b) |
+| I4' | Which v4 S7 scores for C2 | `router_v4`; `router_v4_pool` | `router_v4` unless I4 (b) is kept |
+| I5 | σ_γ (§2.5) | (a) no change; (b) fixed-σ_γ ablation | (a) |
+| I7 | kNN memory residual (§2.6, S5.6) | (a) skip; (b) build `router_v1_knn` | (b) |
+| L1 | List (a) families (§3.1) | (a) v1; (b) plus v4's traces; (c) plus v4's grid | (a), with K4 (b) |
+| L2 | List (a) modes | (a) both; (b) escalate only | (a) |
+| L3 | S5.5 candidates not kept, in S7 | not run; run as logged versions | not run |
+| SR | Selection rule (§4) | SR1–SR4; fallback (a) highest acceptance or (b) `router_v1` | SR1 with fallback (a) |
+| S7a | Sweeps and selection (§5) | (a) redo the selection per run; (b) hold it | (a) |
+| ST | S7 stream ids 40–49 (§5) | as proposed | as proposed |
+| T1 | "Binds" (§6.1) | (a) Jeffreys interval; (b) shrunk interval; (c) count | (a); met in every population and mode (§6.5) |
+| T1-build | Thompson sampling | (a) skip; (b) build `router_v4_ts` | (a) |
+| T3 | Fisher anchors on LLMRouterBench (§6.3) | (a) skip; (b) exploratory, evaluation problems excluded | (a) |
+
+---
+
+## Change log
+
+- 2026-11-29: §0 and §6.1–§6.4 committed (`266ddac`) before the read-out script.
+- 2026-11-29 (after the read-out run, `eabc53c`): §6.4 named one keep-rule file,
+  `s5_5_cp1_keep.csv`. The script writes three for clarity: `s5_5_cp1_keep_v2.csv`,
+  `s5_5_cp1_keep_v4.csv` and `s5_5_cp1_keep_matched.csv`. Nothing else in §6.4 changed. The no-signal
+  split of §6.1 is reported with a per-test flag (`group_has_signal`: whether any known model's cell
+  in the group's training tasks had a verifier run).
+- 2026-11-29: §1–§5, §6.5, §7 and §8 written after the read-out (they quote it) and before any S5.5
+  candidate code.
