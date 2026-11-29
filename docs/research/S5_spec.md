@@ -1156,3 +1156,17 @@ two runs.
     - difficulty-linked noise applies to both rates (§13.4).
   - E2's matching comparators add `zero_loss_pred` and `zero_loss_true`, because C2's test names the
     zero-loss route.
+- 2026-11-28 (checkpoint 3 implementation notes, after the code; no ruling or §13 pin changes):
+  - §13.2: the references read the S0.1 truth under the main rule in every run, including the
+    CRUXEval ≥ 0.8 run, where only the scoring is lenient. A task handle carries the opaque task key,
+    so the reference maps it back to the task id.
+  - §13.3: after the first full run, two changes were made to the outputs, before any number was
+    written into the versions log.
+    - Each per-point row gained the count of tasks decided differently from v1 in the same mode at
+      the same m (for v4 and v4 ladder points).
+    - The ladder and ACRouter CI columns were renamed to `gap_vs_<ref>_lo` / `_hi`.
+    - Every value present in the first run is unchanged (compared column by column), and the rerun
+      is byte-identical over two runs.
+  - `run_dev(verifier_scale=…)` and `NoiseVerifier(stream=…, per-task rates)` keep their defaults.
+    `s4_v1` reran byte-identically, and the earlier `NoiseVerifier` tests pass unchanged.
+

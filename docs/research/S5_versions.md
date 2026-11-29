@@ -378,3 +378,181 @@ over two runs (every file compared).
   50–77%). The offset SD the stopping rule reads is too small on all three populations at these
   values (coverage includes the plug-in μ_g's error, as the router does).
 - No predicted probability was clipped.
+
+## v4 forced ladder (2026-11-28): `router_v4_ladder`, `router_v4_ladder_accept` (L trace)
+
+S5 spec §13.1 (ruling 3 of the checkpoint 2 review). The fit is `router_v4`'s, but every group whose
+ladder has two or more rungs takes its ladder with rescue truncation. Single-rung groups and the pool
+row keep v4's choice. Logged at m = 0.02 over L ∈ {0.5, 1.0, 2.0, 4.0}, so 8 versions.
+
+- **Source:** `router/core/v4.py` (`force_ladder`), commit `cc3c3a3`.
+- **Run:** in E2 (below), headline only.
+
+**Gate seed (headline):**
+
+| Policy | Acceptance | Cost (m$/task) | Give-ups | Tasks decided differently from v1 |
+|---|---|---|---|---|
+| router_v4_ladder | 85.13 | 5.75 | 0 | 35 |
+| router_v4_ladder_accept | 36.92 | 0.21 | 2 | 182 |
+
+- **The L trace is flat:** every L gives the same rows in every seed of the main run, in the
+  verifier sweeps and in the CRUXEval ≥ 0.8 run.
+  - The exceptions are two price runs, accept mode only (`price_Qwen3-Max_x2` and
+    `price_kimi-k2.5_x0.5`). There L = 0.5 and 1.0 give up on 0 tasks, L = 2.0 on 2 and L = 4.0 on 14.
+  - Acceptance there is 36.92, 36.92, 35.90 and 29.74 at L = 0.5, 1.0, 2.0 and 4.0.
+- **Tasks decided differently from v1, seeds 1–4:** 29–35 (escalate) and 182–188 (accept).
+- **Shuffled-label check** (one-sided, 20 shuffles, gate seed): passes in both modes.
+  - Escalate: 46.56 [43.40, 49.73].
+  - Accept: 49.21 [45.23, 53.18].
+  - Random's expected acceptance is 50.38.
+- **Against the references (§13.2)**, i.e. perfect truncation by the classifier's own label, and
+  untruncated:
+  - **Escalate:**
+    - In every seed (0–4), no scored task reaches a decision point where no later rung succeeds.
+      So perfect truncation equals untruncated, and the classifier gives up on 0 tasks.
+    - The share of the perfect-truncation saving that is realised is undefined (the denominator is
+      0). Equivalently, a perfect predictor has nothing to save on the headline.
+  - **Accept:**
+    - The classifier gives up on 2 tasks in every seed. Perfect truncation gives up on none, so
+      both give-ups had a later rung that succeeds.
+    - Against perfect truncation, which here equals untruncated: gap −1.03 [−3.11, 0.00], saving
+      48.6% [0.0, 74.1] (gate seed).
+
+Status: logged; reported beside `router_v4` in E2. C2's comparison stays on `router_v4`.
+
+## E2 (2026-11-28): cost at matched acceptance (S5.3), headline development split
+
+**Spec and source:**
+- S5 spec §7 and §13.3. Rulings E3 (ACRouter on its 67 tasks) and E4 (a) (the cheapest traced point
+  with acceptance ≥ the comparator's).
+- Source: `router/experiments/s5_e2.py` (commits `cc3c3a3`, `94a49f7`).
+- Outputs: `out/s5_e2_{main,lenient,price,verifier}_*.csv` and `s5_e2_main.json`, byte-identical
+  over two runs (every file compared).
+
+**Policies run** (headline, 195 tasks, seeds 0–4):
+- **Traced, each point its own logged version:**
+  - v1 and v1 accept over m ∈ {0, 0.01, 0.02, 0.05, 0.10};
+  - v4 and v4 accept on the m trace at L = 2.0 and the L trace at m = 0.02 (8 points each);
+  - v4 ladder in both modes on the L trace.
+- **Not traced:** the §13.2 references, and every R2 baseline, LinUCB and kNN included.
+
+**Checks:**
+- `router_v1`, `router_v1_accept` and the S4 baselines reproduce `s4_v1`'s headline acceptance and
+  cost in every seed exactly. `router_v4` and `router_v4_accept` reproduce `s5_v4`'s.
+- `s4_v1` reran byte-identically after `run_dev` gained `verifier_scale`.
+
+**v4 decides every task exactly as v1 does.** At every traced point, in every seed and every run (main,
+16 price runs, verifier ×10 and ×100, CRUXEval ≥ 0.8), `router_v4` and `router_v4_accept` make the
+same decision as v1 in the same mode at the same m on every task: 0 tasks differ. The ladder is never
+chosen on the headline. So every v4 row below is v1's table, and the rescue classifier acts only in
+the forced-ladder version.
+
+**Gate seed, traced points (acceptance, cost in m$/task):**
+- **v1 = v4, escalate:**
+  - m = 0 and 0.01: 85.13, 5.35.
+  - m = 0.02 and 0.05: 84.62, 5.28.
+  - m = 0.10: 84.10, 4.95.
+  - The L trace is flat.
+- **v1 accept = v4 accept:**
+  - m = 0: 85.13, 5.94.
+  - m = 0.01: 84.62, 5.91.
+  - m = 0.02: 84.62, 5.18.
+  - m = 0.05: 84.62, 5.28.
+  - m = 0.10: 84.10, 4.95.
+- **Baselines:**
+  - best single: 85.13, 5.94.
+  - `cellbest_pred`: 84.62, 5.18.
+  - `ruleA_escalate_pred` (C2's bar): 84.10, 5.15.
+  - `dimension_best_cost_aware`: 84.62, 5.71.
+  - `fixed_cascade_escalate`: 85.13, 5.51.
+  - `zero_loss_pred`: 84.62, 5.18.
+  - `zero_loss_true`: 84.10, 5.17.
+  - LinUCB: 85.64, 5.37.
+  - kNN: 83.08, 4.54.
+  - Random: 47.69, 2.87.
+
+**Cost at matched acceptance, gate seed.** Each row gives the matched point, its gap in points and its
+saving in % against the comparator, with the paired 95% CI. The CI is conditional on the selected
+point.
+
+| Comparator (acceptance) | v4 (= v1) | v4 ladder |
+|---|---|---|
+| best single (85.13) | `router_v4_m0`: 0.00, 10.03% [4.81, 15.53] | 0.00, 3.18% [0.86, 6.02] |
+| `cellbest_pred` (84.62) | `router_v4`: 0.00, −1.99% [−7.13, 1.98] | +0.51, −11.08% [−18.45, −4.74] |
+| **`ruleA_escalate_pred` (84.10), C2's bar** | **`router_v4_m0.1`: 0.00 [−1.52, 1.52], 3.88% [1.16, 7.27]** | +1.03, −11.75% [−18.83, −6.27] |
+| `dimension_best_cost_aware` (84.62) | `router_v4`: 0.00, 7.51% [3.22, 12.38] | +0.51, −0.74% [−3.00, 1.77] |
+| `fixed_cascade_escalate` (85.13) | `router_v4_m0`: 0.00, 2.91% [2.64, 3.20] | 0.00, −4.48% [−10.13, −0.15] |
+| `zero_loss_pred` (84.62) | `router_v4`: 0.00, −1.99% [−7.13, 1.98] | +0.51, −11.08% [−18.45, −4.74] |
+| `zero_loss_true` (84.10) | `router_v4_m0.1`: 0.00, 4.24% [2.30, 6.52] | +1.03, −11.33% [−18.81, −5.07] |
+
+- **v4 ladder accept** (36.92) is "not matched" against every comparator.
+- **v4 accept** matches with the same points as v1 accept. Against C2's bar it gives `m0.1`, 3.88%
+  [1.16, 7.27]; against the fixed cascade, −7.91% [−14.89, −2.01].
+
+**C2's row** (family v4 against `ruleA_escalate_pred`). These are labels, not a verdict; C2 is scored
+in S7.1.
+- **Gate seed:** "saving > 0 on the point estimate" is yes and "saving CI above 0" is yes.
+- **Seeds 1–4:** the matched point is `router_v4_m0.1` in every seed, with saving +2.19% to +3.88%
+  and gap 0.00 to +1.54.
+- **Context:** the saving is v1's table, identical to v1's own row. The rescue classifier contributes
+  nothing to it on the headline.
+
+**Sweeps (gate seed, matching redone in every run):**
+- **Price, ×0.5 and ×2 per model (16 runs):**
+  - v4 (= v1) against C2's bar: matched in 16 of 16, saving > 0 in 9 of 16, saving −4.61% to
+    +3.89%, gap 0.00 to +0.51.
+  - Against best single: 9.20% to 10.44% in 16 of 16.
+  - Against `fixed_cascade_escalate`: 1.48% to 5.60% in 16 of 16.
+  - Against `dimension_best_cost_aware`: 6.51% to 14.64% in 16 of 16.
+  - v4 ladder against C2's bar: saving −13.50% to −3.82% (0 of 16 > 0), gap +0.51 to +1.03.
+- **Verifier cost ×10 and ×100:**
+  - v4 against C2's bar: `m0.1`, 4.01% and 5.29% at gap 0.
+  - v4 ladder: −13.94% and −11.80%.
+
+**CRUXEval ≥ 0.8 (gate seed; fitted under S0.1, scored leniently):**
+- Every acceptance rises; best single reaches 99.49.
+- Every matched saving above is unchanged. For example, v4 against C2's bar is `m0.1`, 3.88% [1.16,
+  7.27].
+
+**Released ACRouter, on its 67 covered tasks** (a subset, never in the 195-task tables):
+- ACRouter: 89.55 acceptance, 5.86 m$/task.
+- At the default point, v1 and v4 have the same acceptance, with saving 15.57% [6.10, 26.89] (seeds
+  1–4: 14.23% to 15.56%).
+- Matched on the subset:
+  - v4 (`m0.1`): 18.95% [9.06, 30.29];
+  - v4 ladder: 5.08% [0.72, 11.14].
+- C2's bar on the subset: 17.05% [7.80, 27.88].
+
+**S2 metrics (gate seed):** CPAT at the floor (best single, 85.13) is not defined for v1, v4 and C2's
+bar, which are below the floor. It is 6.76 m$ for v4 ladder and 6.98 for best single.
+
+## E3 (2026-11-28): simulated verifier noise (S5.4), headline development split
+
+**Spec and source:**
+- S5 spec §8 and §13.4; ruling E5 (a).
+- Source: `router/experiments/s5_e3.py` (commit `cc3c3a3`), with `NoiseVerifier` on stream 35.
+- Outputs: `out/s5_e3_{real_mask,no_mask,real_verifier}.csv`, byte-identical over two runs.
+- A sensitivity analysis only (R1).
+- Policies: v1 and v4 in both modes, C2's bar, both fixed cascades and best single. They are fitted
+  and scored under the simulated verifier, over seeds 0–4.
+
+**Real no-signal mask (main):**
+- **Cells judged:** the verifier judges only the 240 signal cells of 1,560, which hold 14 true
+  failures and 226 true successes. The realised false-pass rate is therefore coarse: 0.143, 0.286 and
+  0.357 at ε = 0.1, 0.2 and 0.3 (uniform, gate seed).
+- **v4's acceptance** equals its real-verifier acceptance in every (type, ε, seed): gap 0.00 in all 65
+  rows. Its cost against the real verifier moves by +1.09% to −0.76% (gate seed). It gives up on 0
+  tasks.
+- **Across all policies**, the gap against the real verifier lies between −2.05 and +2.05 points.
+- **v4 against C2's bar under the same noise:** gap 0.00 to +2.05, saving −6.38% to −1.76% (all
+  seeds). v4 equals v1 in 59 of 65 (type, ε, seed) rows.
+- **ε = 0 differs from the real-verifier row.** The S0.1 truth replaces the real verdicts on signal
+  cells, so v1 and v4 are 1.09% cheaper there at the same acceptance (gate seed).
+
+**No mask (variant (b)), where every cell gives a simulated verdict:**
+- **v4 departs from v1:** it equals v1 in only 4 of 65 rows, and gives up on 0 to 39 tasks summed over
+  seeds per configuration.
+- **v4 against the real verifier:** gap −4.62 to +8.21.
+- **v4 against C2's bar under the same noise:** gap −3.08 to +8.72, saving −38.52% to +31.64%.
+- **Across all policies**, the gap against the real verifier is −12.31 to +9.74.
+- **At ε = 0** (truth on every cell), v1 gains +3.59 points over the real verifier (gate seed).
