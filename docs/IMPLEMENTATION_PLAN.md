@@ -15,7 +15,7 @@
 | Field | Value |
 |---|---|
 | Current stage | **S6 — Live pilot** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3, S4 and S5 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
-| Next action | S6 (live pilot), from a new brief. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | S6 (live pilot) on branch `s6-live` (brief `.claude/handover/2026-11-30-s6-live-pilot.md`; checkpoint 1: runner fixes and sandbox, per-test results, the test split, the Phase 5 re-run; no API call or spend before the user approves the live pool and spend plan at checkpoint 2). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
 | Last updated | 2026-11-30 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
