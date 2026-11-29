@@ -167,22 +167,27 @@ def thompson_rows(check_gate: bool = True) -> tuple[pd.DataFrame, list[dict]]:
 
 
 def thompson_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """Per (population, mode): all groups and signal groups only (spec §6.5), all seeds and the
+    gate seed."""
     out = []
-    for (pop, mode), g in df.groupby(["population", "mode"], sort=True):
-        for scope, h in (("all_seeds", g), ("gate_seed", g[g.gate_seed])):
-            fits = h.groupby(["seed", "fold"])
-            out.append({
-                "population": pop, "mode": mode, "scope": scope,
-                "n_fits": int(fits.ngroups), "n_tests": len(h),
-                "n_tests_signal_groups": int(h.group_has_signal.sum()),
-                "n_pass": int(h.passes.sum()), "n_fail": int((~h.passes).sum()),
-                "n_binds_a": int(h.binds_a.sum()), "n_binds_b": int(h.binds_b.sum()),
-                "n_threshold_excludes_q_pos": int(h.threshold_excludes_q_pos.sum()),
-                "n_fits_with_binding_a": int(fits.binds_a.any().sum()),
-                "n_binding_a_flip_changes_ladder": int((h.binds_a & h.flip_changes_ladder).sum()),
-                "n_distinct_alt_ladders_binding_a": int(
-                    h[h.binds_a & h.flip_changes_ladder][["group", "ladder_if_flipped"]]
-                    .drop_duplicates().shape[0])})
+    parts = []
+    for (pop, mode), g0 in df.groupby(["population", "mode"], sort=True):
+        for groups, g in (("all_groups", g0), ("signal_groups", g0[g0.group_has_signal])):
+            parts += [(pop, mode, groups, "all_seeds", g), (pop, mode, groups, "gate_seed", g[g.gate_seed])]
+    for pop, mode, groups, scope, h in parts:
+        fits = h.groupby(["seed", "fold"])
+        out.append({
+            "population": pop, "mode": mode, "groups": groups, "scope": scope,
+            "n_fits": int(fits.ngroups), "n_tests": len(h),
+            "n_tests_signal_groups": int(h.group_has_signal.sum()),
+            "n_pass": int(h.passes.sum()), "n_fail": int((~h.passes).sum()),
+            "n_binds_a": int(h.binds_a.sum()), "n_binds_b": int(h.binds_b.sum()),
+            "n_threshold_excludes_q_pos": int(h.threshold_excludes_q_pos.sum()),
+            "n_fits_with_binding_a": int(fits.binds_a.any().sum()),
+            "n_binding_a_flip_changes_ladder": int((h.binds_a & h.flip_changes_ladder).sum()),
+            "n_distinct_alt_ladders_binding_a": int(
+                h[h.binds_a & h.flip_changes_ladder][["group", "ladder_if_flipped"]]
+                .drop_duplicates().shape[0])})
     return pd.DataFrame(out)
 
 

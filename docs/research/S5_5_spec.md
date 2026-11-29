@@ -49,9 +49,11 @@ figure on `splits.DEV`, not a result. No router, baseline or selection rule is f
 scored on `splits.EVAL` in S5.5. The S7 pipeline's dry run (checkpoint 2) uses development folds in
 place of the outer folds.
 
-**Where the figures come from.** Every figure quoted in §1–§3 and §6 is recomputed from committed
-outputs by one read-only script, `router/experiments/s5_5_cp1.py` (§6.4), which writes
-`out/s5_5_cp1_*.csv`. A figure quoted from `S5_versions.md` names its source file there.
+**Where the figures come from.** The keep-rule, grid, coverage and S5.6 figures in §1, §2.1, §3
+and §6 are recomputed from committed outputs by one read-only script,
+`router/experiments/s5_5_cp1.py` (§6.4), which writes `out/s5_5_cp1_*.csv`. Every other figure
+names its source inline: `S5_versions.md` and the output file behind it, `CLAIMS.md` or an
+`out/` file of an earlier stage.
 
 ---
 
@@ -233,9 +235,12 @@ to)**; (b) skip.
 
 ### 2.4 I4: the rescue classifier's decision points on the headline
 
-**Reason (measured).** On the headline every training decision row (21 to 33 per fold) has a later
-rung that passes (y = 1), so the Platt map is the constant 0.999999, t equals it, and P < t never
-holds (`S5_versions.md`, v4). On all-eligible the out-of-fold decisions give up at 170 to 203 points.
+**Reason (measured).** On the headline in escalate mode (C2's mode) every training decision row (21
+to 33 per fold, `out/s5_v4_fits.csv`, `n_decision_rows`) has a later rung that passes (y = 1), so
+the Platt map is the constant 0.999999, t equals it, and P < t never holds (`S5_versions.md`, v4).
+In accept mode the headline folds have 0 to 17 decision rows and up to 11 out-of-fold give-ups on
+training rows. On all-eligible the out-of-fold decisions give up at 170 to 203 points
+(`S5_versions.md`, v4).
 CLAIMS O1 lets the router learn from the full S0.6 pool's training folds, with no problem of the
 scored fold.
 
@@ -256,7 +261,7 @@ compares whichever is ruled with v1's family.
 
 **Reason (measured).** On the headline σ_γ per fold is 0.057 to 0.952, the EM reaches its 50-round
 cap in 93% of fits, the simulated recovery is 0.09× and the 90% offset interval covers 58% (median;
-S5.1).
+S5.1 in `S5_versions.md`; `out/s5_s51_fits.csv`, `out/s5_s51_sim.csv`).
 
 **Options:** **(a) no change (rec.: DP2 is decided and v3 is an ablation; a fit change would only
 alter the ablation's rows)**; (b) a logged v3 version with σ_γ fixed at the all-eligible fits'
@@ -264,13 +269,19 @@ median, ablation only, which does not re-decide DP2.
 
 ### 2.6 I6 and I7: found in the S5 outputs, and the kNN memory residual (S5.6)
 
-**I6, measured, labelled as found by this session** (`S5_versions.md`, E2, gate seed, headline):
+**I6, measured, labelled as found by this session** (`out/s5_e2_main_points.csv`, run `main`, gate
+seed, headline; the 9.6% is computed from those rows' unrounded costs, 5.3685 against 5.9409 m$):
 - S2's LinUCB baseline: acceptance 85.64, cost 5.37 m$/task, above the best single model's 85.13 at
   9.6% lower cost.
 - S2's kNN baseline: 83.08 at 4.54.
-- Both read the prompt embedding per task. v1's table reads only the predicted group.
-- S3 (DP1a): cross-fitted DimensionBest, a group-level table, has 0.00 [−0.29, +0.28] points of
-  headroom over the best single model on the full filtered pool. The per-task oracle has +16.0.
+- Neither is given more information (`given_more_information` is empty for both, and
+  `baselines/online.py`): LinUCB reads TF-IDF features of `content_text`, is warm-started on the
+  training folds, and online updates only on its own verifier verdicts (PASS 1, FAIL 0, UNKNOWN no
+  update). kNN reads the prompt embedding and the training folds' outcomes. Both are comparable with
+  v1 on the same scored tasks. Both read per-task text; v1's table reads only the predicted group.
+- S3 (DP1a; CLAIMS "Provisional numbers", `out/s3_1_dp1a.csv`): cross-fitted DimensionBest, a
+  group-level table, has 0.00 [−0.29, +0.28] points of headroom over the best single model on the
+  full filtered pool. The per-task oracle has +16.0 [13.7, 18.4].
 - Also measured: v1 accept at m = 0.02 equals `cellbest_pred` in acceptance and cost in every seed,
   so it cannot meet S0.3(c)'s strict saving. CPAT at the best single model's acceptance is not
   defined for v1, v4 or C2's bar, which sit below it.
@@ -376,6 +387,15 @@ saving_bs = 100 (C_bs − C_x) / C_bs and saving_cb likewise. Tolerance 10⁻⁹
   candidates.
 - SR3: acceptance first. Among candidates with saving_cb > 0, choose the highest A_x, ties to the
   lower cost. It trades the other way from SR1.
+
+**The trade-off between SR1 and SR2, for the ruling.** S0.3 judges both gaps on CI lower bounds
+(gap lower bound ≥ −2). SR1 tests eligibility on point estimates, so its boundary is the gate's
+point boundary, not its CI boundary: a candidate SR1 accepts can sit closer to −2 than the gate's
+lower bound allows. I1 (§2.1) adds candidates further along the margin, which is the direction of
+that edge. SR2 uses the gate's form on the inner scores. The inner CI comes from four inner folds,
+not from the outer fold the gate scores, so neither option reproduces the gate exactly. Each
+criterion keeps its own form: the per-fold rule's form is what is ruled here, and the gate's form
+(CLAIMS §1.1) is unchanged.
 - SR4: no selection. List (a) holds one fixed candidate (`router_v1`, m = 0.02). The nested scoring
   still runs.
 
@@ -436,14 +456,14 @@ manifest):**
 | 41 | `s7_e1_stratified` | E1 A2 probes (33) |
 | 42 | `s7_e1_variant` | E1 one task per problem (34) |
 | 43 | `s7_probe_draw` | E1 A3 calibration probes (21) |
-| 44 | `s7_kmatched_draw` | E1 A3 comparator's own draw (S2's `probe_draw`, 3) |
-| 45 | `s7_e3_noise` | E3 noise (35) |
-| 46 | `s7_label_shuffle` | one-sided shuffled-label check on evaluation scores, if ruled (11) |
-| 47–49 | spare | |
+| 44 | `s7_e3_noise` | E3 noise (35) |
+| 45 | `s7_label_shuffle` | one-sided shuffled-label check on evaluation scores, if ruled (11) |
+| 46–49 | spare | |
 
 S2's statistical and baseline streams stay S2's, because they are part of those definitions:
-`bootstrap_task` 6, `bootstrap_cluster` 7, `random_baseline` 5, `tie_break` 8, `route_mixture` 10.
-`dev_folds` (9) is not used in S7.
+`probe_draw` 3 (k-matched DimensionBest's own draw in E1's A3, an R2 baseline), `random_baseline` 5,
+`bootstrap_task` 6, `bootstrap_cluster` 7, `tie_break` 8, `route_mixture` 10. `dev_folds` (9) is
+not used in S7.
 
 **Outputs:** `router/experiments/out/s7_*`, named in the manifest and byte-reproducible.
 
@@ -555,30 +575,33 @@ Every CSV is byte-identical over two runs. No random draw is made, so no stream 
 **Check.** The script's ladders equal `RouterV4.fit`'s on all 30 gate-seed fits (3 populations × 5
 folds × 2 modes). Every CSV is byte-identical over two runs.
 
-**T1, the Thompson condition** (`out/s5_5_cp1_thompson_summary.csv`; tests in groups with a verifier
-signal, where q_j can be estimated):
+**T1, the Thompson condition** (`out/s5_5_cp1_thompson_summary.csv`, rows `groups =
+signal_groups`; groups with a verifier signal, where q_j can be estimated):
 
-| Population | Mode | Signal-group tests, all seeds | Binding under (a) | Gate seed: tests (all groups) / binding (a) / binding (b) | Gate-seed fits with a binding test | Distinct alternative ladders (gate seed) |
+| Population | Mode | Tests, all seeds | Binding (a), all seeds | Gate seed: tests / binding (a) / binding (b) | Gate-seed fits with a binding test (a) | Distinct alternative ladders (gate seed) |
 |---|---|---|---|---|---|---|
-| headline | escalate | 306 | 140 | 92 / 27 / 27 | 5 of 5 | 13 |
-| headline | accept | 306 | 147 | 92 / 31 / 27 | 5 of 5 | 16 |
-| `sensitivity` | escalate | 607 | 221 | 187 / 59 / 43 | 5 of 5 | 25 |
-| `sensitivity` | accept | 607 | 194 | 187 / 42 / 23 | 5 of 5 | 23 |
-| all-eligible | escalate | 1,209 | 567 | 337 / 130 / 95 | 5 of 5 | 57 |
-| all-eligible | accept | 1,209 | 513 | 337 / 112 / 93 | 5 of 5 | 62 |
+| headline | escalate | 306 | 140 | 62 / 27 / 27 | 5 of 5 | 13 |
+| headline | accept | 306 | 147 | 62 / 31 / 27 | 5 of 5 | 16 |
+| `sensitivity` | escalate | 607 | 221 | 122 / 44 / 43 | 5 of 5 | 22 |
+| `sensitivity` | accept | 607 | 194 | 122 / 37 / 23 | 5 of 5 | 21 |
+| all-eligible | escalate | 1,209 | 567 | 242 / 115 / 93 | 5 of 5 | 54 |
+| all-eligible | accept | 1,209 | 513 | 242 / 105 / 93 | 5 of 5 | 57 |
 
 - On the headline every binding test is in HumanEval completion or HumanEval-X Python. CRUXEval (no
-  signal) has none.
-- **No-signal groups under escalate:** a cheaper rung's q_j is 0 by construction there (no PASS can
-  occur), not uncertain. The Jeffreys interval on S_j = 0 with a small n_g still covers small
-  ratios, which gives 64 (all-eligible) and 69 (`sensitivity`) "binding" tests over all seeds, 0 on
-  the headline. They are reported separately and not counted toward T1'. The gate-seed column above
-  counts all groups, and on the headline it equals the signal-group count.
+  signal) has none, so on the headline the all-groups rows equal the signal-group rows (gate seed:
+  92 tests, 27 binding under escalate, 31 under accept).
+- **No-signal groups are structural, not uncertain, in both modes.** Under escalate a cheaper rung's
+  q_j is 0 there by construction (no PASS can occur). Under accept it is 1 for every available rung
+  (every UNKNOWN stops the ladder). The Jeffreys interval on S_j = 0 or S_j = n_g with a small n_g
+  still covers ratios near 0 or 1. That gives "binding" tests over all seeds of 64 (all-eligible) and
+  69 (`sensitivity`) under escalate, and 38 and 25 under accept, with 0 on the headline in both
+  modes. They are in the `all_groups` rows and are not counted toward T1' (change log).
 - **(c) carries no information here.** Shrinkage pulls every q̂_j toward the pool rate (κ_q is
   finite), so every failed test has q̂_j > 0 and (c) equals the failure count.
 
-**T1' (as committed in §6.1): the condition is met** for every population and mode. Every gate-seed
-fit has at least one binding test under (a). Thompson sampling is therefore an S5.5 candidate for the
+**T1' (§6.1, applied to signal groups only; change log): the condition is met** for every
+population and mode. Every gate-seed fit has at least one binding test under (a) in a signal group.
+The verdict is the same over all groups. Thompson sampling is therefore an S5.5 candidate for the
 user to rule on.
 
 **Context for that ruling (measured).** On the headline the ladder column is never chosen under Rule
@@ -635,10 +658,10 @@ met. The ruling is I7 (§2.6).
 | L1 | List (a) families (§3.1) | (a) v1; (b) plus v4's traces; (c) plus v4's grid | (a), with K4 (b) |
 | L2 | List (a) modes | (a) both; (b) escalate only | (a) |
 | L3 | S5.5 candidates not kept, in S7 | not run; run as logged versions | not run |
-| SR | Selection rule (§4) | SR1–SR4; fallback (a) highest acceptance or (b) `router_v1` | SR1 with fallback (a) |
+| SR | Selection rule (§4) | SR1–SR4; fallback (a) highest acceptance or (b) `router_v1` | SR1 with fallback (a); the trade-off against SR2 (point boundary vs the gate's CI form) is stated in §4 for the ruling |
 | S7a | Sweeps and selection (§5) | (a) redo the selection per run; (b) hold it | (a) |
-| ST | S7 stream ids 40–49 (§5) | as proposed | as proposed |
-| T1 | "Binds" (§6.1) | (a) Jeffreys interval; (b) shrunk interval; (c) count | (a); met in every population and mode (§6.5) |
+| ST | S7 stream ids 40–45 (§5) | as proposed; S2's baseline and statistics streams (3, 5–8, 10) unchanged | as proposed |
+| T1 | "Binds" (§6.1) | (a) Jeffreys interval; (b) shrunk interval; (c) count | (a), signal groups only; met in every population and mode (§6.5) |
 | T1-build | Thompson sampling | (a) skip; (b) build `router_v4_ts` | (a) |
 | T3 | Fisher anchors on LLMRouterBench (§6.3) | (a) skip; (b) exploratory, evaluation problems excluded | (a) |
 
@@ -654,3 +677,21 @@ met. The ruling is I7 (§2.6).
   in the group's training tasks had a verifier run).
 - 2026-11-29: §1–§5, §6.5, §7 and §8 written after the read-out (they quote it) and before any S5.5
   candidate code.
+- 2026-11-29 (advisor check of checkpoint 1, before the review; one commit):
+  - **T1' narrowed after the run.** §6.1 committed T1' over all tests. §6.5 now applies it to groups
+    with a verifier signal only, because in no-signal groups q_j is fixed by construction (0 under
+    escalate, 1 under accept) and the Jeffreys interval's width there is not uncertainty about q_j.
+    This is a change to a committed rule made after the measurement. It does not move the verdict:
+    the condition is met in every population and mode under both readings, and the headline has no
+    no-signal binding test. The script's summary gained the `signal_groups` rows (`groups` column);
+    the all-groups rows are unchanged, and both runs are byte-identical.
+  - §0's sourcing sentence corrected: only the keep-rule, grid, coverage and S5.6 figures come from
+    `s5_5_cp1`. The other figures now carry inline sources (I6's 9.6%, DP1a, σ_γ, the rescue rows).
+  - §2.4: the headline's "21 to 33 decision rows, all y = 1" holds in escalate mode. Accept mode's
+    figures were added (0 to 17 rows, up to 11 out-of-fold give-ups).
+  - §2.6: it now states that LinUCB and kNN are not given more information (checked in
+    `baselines/online.py` and `given_more_information`), so I6's comparison with v1 holds.
+  - §4: the SR1/SR2 trade-off (the point boundary against the gate's CI form) is stated for the
+    ruling.
+  - §5: k-matched DimensionBest's own draw in E1's A3 stays on S2's `probe_draw` (3), per §5's own
+    rule that baseline streams stay S2's. The proposed S7 ids are 40–45; 46–49 are spare.
