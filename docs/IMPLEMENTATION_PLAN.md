@@ -14,10 +14,10 @@
 
 | Field | Value |
 |---|---|
-| Current stage | **S5 — Offline test and improve** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3 and S4 done; DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps); `docs/CLAIMS.md` signed off 2026-11-20, amended through A5 |
-| Next action | S5 on branch `s5-offline` (brief `.claude/handover/2026-11-26-s5-offline-test.md`; checkpoint 1: the unbuilt S4.2 noisy-verifier handling, then the S5 spec with the DP2 decision rule for the user to rule). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Current stage | **S5 — Offline test and improve** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3 and S4 done, S5.1–S5.4 done; DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
+| Next action | S5.5 (improve and re-test on the development split), optional S5.6, and the candidate-list freeze, from a new brief; the freeze tag is made by the reviewer after the user approves the candidate list. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4 · Write-up: Report 8 |
-| Last updated | 2026-11-26 |
+| Last updated | 2026-11-29 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
 | Budget | $20 for the paid top-rung model in live runs (S0.9) |
 
@@ -1206,8 +1206,11 @@ results.
       - Whether v2 is kept is decided in S5.5 ("kept only if it beats the version before").
       - **Not built in S4 (found 2026-11-26):** noisy-verifier handling. v2's Beta update and
         S4.3's Laplace update treat a verifier PASS or FAIL as exact, while plan §2 item 3 asks for
-        noisy evidence. The S4 brief did not ask for it. It is built as the first step of S5
-        (checkpoint 1). The S4 gate text is unaffected.
+        noisy evidence. The S4 brief did not ask for it. The S4 gate text is unaffected. Built in
+        S5 checkpoint 1 (`core/noise.py`, S5 spec §1). The ruled version `router_v2_noisy_n6` adds
+        small-count padding to the rates and a minimum shrinkage strength, and leaves the update
+        undefined when a training pool has no signal cell of a kind. It equals `router_v2` in
+        acceptance in 238 of 240 development rows.
 - [x] S4.3 `core/ability.py` [M3.1]: the hierarchical model of §2; `core/irt.py` kept as the 1PL case.
       **Done 2026-11-25** (`7d77332`): MAP fit with approximate-EM variances; a new model starts
       at the pool prior (never θ = 0, R11) with a Laplace posterior over (δ, γ), UNKNOWN ignored.
@@ -1239,18 +1242,43 @@ results.
   ruling (traced over the margin m, each m a logged version).
 
 ### S5 — Offline test and improve (development split only)
-- [ ] S5.1 Evaluation of the ability model [M3.3]: leave-one-model-out held-out log-likelihood; k = 0
+- [x] S5.1 Evaluation of the ability model [M3.3]: leave-one-model-out held-out log-likelihood; k = 0
       scored at the pool prior; rankings reported per single draw. Reported, but DP2 is decided in
       routing units.
+      - **Done 2026-11-27** (merge `5b58d96`; `docs/research/S5_spec.md` §4, §12.4;
+        `docs/research/S5_versions.md`): log-likelihood per held-out model. The hierarchical
+        model is within −0.007 to +0.012 nats per task of the lookup Beta at k ≥ 10, and +0.026 to
+        +0.063 above the 1PL. σ_γ is weakly identified on the headline (3 families): the fit
+        reaches its 50-round cap in 93% of fits, simulated recovery about 0.09×, and the 90% offset
+        interval covers 58–69% of the time.
 - [ ] S5.2 E1 onboarding [M4.4]: arms zero-probe prior, k random probes, k stratified probes,
       in-stream learning with stopping; against k-matched DimensionBest; fixed k grid
       {10, 25, 50, 100}, replay only; report the distribution of probes the stopping rule uses. **DP2.**
+      - **Done 2026-11-27** (S5 spec §5, §6, §12.3; CLAIMS A6, A7, A8): E1 arms A0–A3 on three
+        populations, seeds 0–4, both pairings, with the v2 and v3 posteriors, one task per problem.
+        **DP2: no.** On the headline, `gt_probes`, arm A1, gate seed, v3 beats k-matched
+        DimensionBest for 6, 8, 8, 8 of 8 held-out models at k = 10, 25, 50, 100, but beats v2 for
+        0 of 8 at every k. v3 and v2 decide identically for 4 to 6 of the models. The routing model
+        is the shrunk lookup table; the hierarchical model is reported as an ablation. Under v3 no
+        group stops exploring (offset prior SD 0.96–1.80).
 - [ ] S5.3 E2 cost [M5.3]: eligible headline tasks under the S0.1 success rule, real verifier
       (S0.11); v1–v4 against
       cost-aware DimensionBest, fixed cascade, Always-best and released ACRouter; cost at matched
       acceptance.
+      - **Done 2026-11-28** (development figures; S5 spec §7, §13; C2 is scored in S7.1 under CLAIMS
+        A9): v1 and v4 traced over m and L, with the forced-ladder v4 (`router_v4_ladder`), the
+        perfect-truncation references, the R2 baselines, price and verifier-cost sweeps, and
+        ACRouter on its 67 tasks. The 3.88% [1.16, 7.27] saving against Rule A escalated at matched
+        acceptance (gate seed) is v1's table: v4 decided every headline task as v1 did, and the
+        classifier changed no decision. The forced ladder costs more than Rule A escalated in every
+        seed (−11.75% at the gate seed). No scored decision point had "no later rung succeeds", so
+        the shortfall against perfect truncation is undefined on the headline.
 - [ ] S5.4 E3 verifier sensitivity [M5.4]: simulated ε ∈ {0, 0.1, 0.2, 0.3} for uniform, one-sided and
       difficulty-linked noise, reported against the real-verifier result.
+      - **Done 2026-11-28** (S5 spec §8, §13.4; stream 35): the real no-signal mask and an
+        all-signal variant. Under the real mask the noise reaches only 240 of 1,560 headline cells,
+        and v4's acceptance equals its real-verifier value in all 65 rows. In the all-signal variant
+        v4 departs from v1, and its saving against Rule A escalated ranges from −38.52% to +31.64%.
 - [ ] S5.5 Improve and re-test, on the development split only (S0.7). Log every router version
       tried with its development-split numbers.
 - [ ] S5.6 Optional [M4.5, M5.5]: Fisher anchors on LLMRouterBench; Thompson sampling and the kNN
@@ -2389,3 +2417,20 @@ Two further reviews were checked against the data; all fixes approved by the use
   all-eligible populations); in-stream reachability; C1's "on both corpora". Checkpoint 2: v3 and
   v4 assembled, S5.1, E1 and DP2. Checkpoint 3: E2 and E3. S5.5 and the candidate-list freeze are
   briefed after checkpoint 3.
+
+### 2026-11-29 (S5 checkpoints 1–3 reviewed; S5.1–S5.4 merged; CLAIMS A6–A9)
+
+- Reviewer session, branch `s5-offline` merged as `5b58d96`. Each checkpoint was re-run (tests,
+  byte-identical outputs) and its key numbers recomputed from the committed outputs.
+- Checkpoint 1: noisy-verifier handling (the unbuilt S4.2 item) and the S5 spec. The rate fit's
+  small-count fix (N6) was ruled and run as `router_v2_noisy_n6`. CLAIMS A6: E1's fixed-k probe arms
+  and S5.1 are outside the 5-per-group probe cap. CLAIMS A7: DP2 also requires v3 to beat v2 on the
+  same arm and probes, because k-matched DimensionBest ignores cost.
+- Checkpoint 2: v3, v4, S5.1, E1. **DP2 no.** CLAIMS A8: in the fixed-k arms, k is the probe count
+  and the posterior is fixed after the probes.
+- Checkpoint 3: E2 and E3. On the headline development split v4 decides every task as v1, so the
+  matched saving against Rule A escalated is v1's table. CLAIMS A9: C2 also requires v4's matched
+  saving to be strictly above v1's, and an undefined shortfall is reported as such.
+- S5 gate not passed: S5.5, the optional S5.6 and the candidate-list freeze remain. Carried into
+  that brief: the matched point m = 0.10 is the top of the m grid; C2's saving is above 0 in only 9
+  of 16 price runs; an accept-on-UNKNOWN classifier (V5) sits outside C2; σ_γ on the headline.
