@@ -121,34 +121,42 @@ class NoiseVerifier:
     """SENSITIVITY ONLY (E3): simulated noise around the S0.1 truth.
 
     `truth` is a task x model boolean frame (S0.1 success). A true success is reported FAIL with
-    probability `false_reject`; a true failure is reported PASS with probability `false_pass`.
-    Cells marked True in `no_signal` (optional) give UNKNOWN, as the real verifier would. Every
-    other cell is charged one verifier run.
+    probability `false_reject`; a true failure is reported PASS with probability `false_pass`. A
+    rate is a float or a per-task Series (S5 spec §13.4, difficulty-linked noise). Cells marked True
+    in `no_signal` (optional) give UNKNOWN, as the real verifier would. Every other cell is charged
+    one verifier run. `stream` names the uniform draw (default `verifier_noise`, S2; E3 uses
+    `s5_e3_noise`); the draw does not depend on the rates, so verifiers built with one seed and
+    stream share their uniforms (common random numbers across rates).
     """
     mode = NOISE
     sensitivity = True
 
-    def __init__(self, truth: pd.DataFrame, *, false_pass: float, false_reject: float, seed: int,
-                 no_signal: pd.DataFrame | None = None):
-        for name, p in (("false_pass", false_pass), ("false_reject", false_reject)):
-            if not 0.0 <= p <= 1.0:
-                raise ValueError(f"{name} must be in [0, 1]")
+    def __init__(self, truth: pd.DataFrame, *, false_pass, false_reject, seed: int,
+                 no_signal: pd.DataFrame | None = None, stream: str = "verifier_noise"):
         truth = truth.astype(bool)
         # One uniform per cell, in sorted (task, model) order, so the draw does not depend on the
         # order a router calls models in, nor on the order of the frame.
         cells = truth.sort_index().sort_index(axis=1)
-        u = pd.DataFrame(rng(seed, "verifier_noise").random(cells.shape),
+        rates = {}
+        for name, p in (("false_pass", false_pass), ("false_reject", false_reject)):
+            r = (p.reindex(cells.index).to_numpy(dtype=float) if isinstance(p, pd.Series)
+                 else np.full(len(cells), float(p)))
+            if np.isnan(r).any() or (r < 0.0).any() or (r > 1.0).any():
+                raise ValueError(f"{name} must be in [0, 1] for every task")
+            rates[name] = r[:, None]
+        u = pd.DataFrame(rng(seed, stream).random(cells.shape),
                          index=cells.index, columns=cells.columns)
-        flip = np.where(cells.to_numpy(), u.to_numpy() < false_reject, u.to_numpy() < false_pass)
+        flip = np.where(cells.to_numpy(), u.to_numpy() < rates["false_reject"],
+                        u.to_numpy() < rates["false_pass"])
         observed = cells.to_numpy() ^ flip
         self._pass = pd.DataFrame(observed, index=cells.index, columns=cells.columns)
         self._no_signal = None if no_signal is None else no_signal.astype(bool)
-        self.false_pass, self.false_reject, self.seed = false_pass, false_reject, seed
+        self.false_pass, self.false_reject, self.seed, self.stream = false_pass, false_reject, seed, stream
 
     @classmethod
-    def from_matrix(cls, m, *, false_pass: float, false_reject: float, seed: int,
-                    cruxeval_lenient: bool = False, no_signal: pd.DataFrame | None = None
-                    ) -> "NoiseVerifier":
+    def from_matrix(cls, m, *, false_pass, false_reject, seed: int,
+                    cruxeval_lenient: bool = False, no_signal: pd.DataFrame | None = None,
+                    stream: str = "verifier_noise") -> "NoiseVerifier":
         """Truth from the released scores under S0.1, family by family."""
         fam = m.family.reindex(m.tasks)
         if fam.isna().any():
@@ -157,7 +165,7 @@ class NoiseVerifier:
                                                    cruxeval_lenient)
                               for mod in m.models}, index=m.tasks)
         return cls(truth, false_pass=false_pass, false_reject=false_reject, seed=seed,
-                   no_signal=no_signal)
+                   no_signal=no_signal, stream=stream)
 
     def has_record(self, task_id: str) -> bool:
         return task_id in self._pass.index

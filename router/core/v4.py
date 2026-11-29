@@ -22,6 +22,11 @@ Fitted on the training folds (all models known; the onboarding layer is not part
    outcome under its own group's ladder). Rule A with v1's margin chooses among v1's menu and the
    ladder, so v4 equals v1 in every group where the ladder is not chosen.
 
+`force_ladder=True` (`router_v4_ladder`, S5 spec §13.1, the checkpoint 2 review): the same fit, but
+every group whose ladder has two or more rungs takes its ladder whatever Rule A chose; single-rung
+groups and the pool row keep v4's choice. `_V4Router.give_up_rule` is a hook for the E2 references
+(§13.2) and is never set on a router version.
+
 At decision time: the predicted group's choice (the pool row for a task with no text or an unknown
 group); on the ladder, after a rung that does not end the task (FAIL, or UNKNOWN under escalate)
 with a later rung left, give up when the calibrated P(a later rung passes | history) < t. No budget
@@ -63,6 +68,7 @@ class RouterV4:
     mode: str = ESCALATE
     margin: float = DEFAULT_MARGIN
     max_loss: float = MAX_LOSS
+    force_ladder: bool = False       # router_v4_ladder (S5 spec §13.1)
     learned: bool = True
     more_information: tuple = ()
 
@@ -72,7 +78,8 @@ class RouterV4:
 
     @property
     def name(self) -> str:
-        base = "router_v4" + ("_accept" if self.mode == ACCEPT else "")
+        base = ("router_v4" + ("_ladder" if self.force_ladder else "")
+                + ("_accept" if self.mode == ACCEPT else ""))
         if self.margin != DEFAULT_MARGIN:
             base += f"_m{self.margin:g}"
         if self.max_loss != MAX_LOSS:
@@ -81,9 +88,11 @@ class RouterV4:
 
     @property
     def definition(self) -> str:
+        forced = ("; the ladder forced in every group whose ladder has two or more rungs (§13.1)"
+                  if self.force_ladder else "")
         return (f"{OUR_DEFINITION}: S5 spec §3, §12.2; v1's table plus the cheap-first ladder with "
                 f"the rescue classifier, no-signal cells {self.mode}d, margin {self.margin:g}, "
-                f"L = {self.max_loss:g}")
+                f"L = {self.max_loss:g}{forced}")
 
     def fit(self, train: OutcomeMatrix, ctx: Context):
         v = RouterV1(mode=self.mode, margin=self.margin).fit_parts(train, ctx)
@@ -131,6 +140,8 @@ class RouterV4:
             c = np.concatenate([v.cost[i], c_lad[i]])
             j = L.choose(a, c, v.n_direct, v.margin)
             table[g] = LADDER if j == len(v.pols) else v.pols[j]
+            if self.force_ladder and len(ladders[g]) >= 2:
+                table[g] = LADDER
             chosen_ladder[g] = table[g] == LADDER
         router = _V4Router(v, table, ladders, rescue, accept)
         router.table = {g: (f"ladder:{'>'.join(ladders[g])}" if p == LADDER else p.name)
@@ -154,6 +165,9 @@ class _V4Router:
         self.pool = v.pool_policy()
         self.more_information = ()
         self._cur = None
+        # Reference hook (S5 spec §13.2): when set, `give_up_rule(task_key, later_rungs)` replaces
+        # the classifier's decision at a decision point. Never set on a router version.
+        self.give_up_rule = None
 
     def _plan(self, task):
         g = self.v.read(task)
@@ -175,6 +189,11 @@ class _V4Router:
         ends = last.verdict == PASS or (self.accept and last.verdict == UNKNOWN)
         if ends or len(history) == len(rungs):
             return Accept()
+        if self.give_up_rule is not None:
+            if self.give_up_rule(task.key, rungs[len(history):]):
+                self.chosen["give_up"][task.key] = {"group": g, "after": len(history), "p": None}
+                return GIVE_UP
+            return Call(rungs[len(history)], verify=True)
         hist = " ".join(f"{h.model}:{h.verdict}" for h in history)
         row = pd.DataFrame([{"task_id": task.key, "j": len(history) - 1, "history": hist, "y": 0}])
         texts = pd.Series({task.key: task.content_text})

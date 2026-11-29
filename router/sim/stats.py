@@ -37,6 +37,7 @@ outer folds, `router/data/splits.py`), 100 and up to the S1.7 audit samples. S2 
 | 32 | `s5_e1_random` | E1 arm A1 probes (`experiments/s5_e1.py`; S5 spec §5, §12.3) |
 | 33 | `s5_e1_stratified` | E1 arm A2 probes (`experiments/s5_e1.py`; S5 spec §5, §12.3) |
 | 34 | `s5_e1_variant` | E1 one task per problem (`experiments/s5_e1.py`; S0.5, S5 spec §5, §12.3) |
+| 35 | `s5_e3_noise` | E3 simulated verifier noise (`experiments/s5_e3.py`; S5 spec §8, §13.4) |
 | 36 | `s5_s51_sim` | S5.1 σ_γ simulation (`experiments/s5_s51.py`; S5 spec §4, §12.4) |
 | 12, 14-99 | unassigned | add a row here before using one; 12 and 14-19 are reserved for S3 |
 
@@ -76,6 +77,7 @@ STREAM_IDS = {
     "s5_e1_random": 32,         # E1 arm A1 probes (S5 spec §5, §12.3)
     "s5_e1_stratified": 33,     # E1 arm A2 probes (S5 spec §5, §12.3)
     "s5_e1_variant": 34,        # E1 one task per problem (S0.5; S5 spec §5, §12.3)
+    "s5_e3_noise": 35,          # E3 simulated verifier noise (S5 spec §8, §13.4)
     "s5_s51_sim": 36,           # S5.1 sigma_gamma simulation (S5 spec §4, §12.4)
 }
 STREAM_ID_MIN, STREAM_ID_MAX = 2, 99

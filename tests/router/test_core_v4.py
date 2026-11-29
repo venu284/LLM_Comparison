@@ -145,3 +145,62 @@ def test_real_dev_v4_garbage_scores_and_shuffled_labels(mode):
     accs = [metrics.acceptance(run_dev(b, m, ctx, folds, seed=0, shuffle_seed=k)) for k in range(N_SHUFFLES)]
     mean, lo, hi = shuffled_mean_interval(accs)
     assert not shuffled_check_fails(lo, random_expected), (random_expected, (mean, lo, hi))
+
+
+# ------------------------------------------------------- router_v4_ladder (S5 spec §13.1, §13.2)
+def test_ladder_names():
+    assert RouterV4(force_ladder=True).name == "router_v4_ladder"
+    assert RouterV4(ACCEPT, force_ladder=True).name == "router_v4_ladder_accept"
+    assert RouterV4(ACCEPT, max_loss=0.5, force_ladder=True).name == "router_v4_ladder_accept_L0.5"
+
+
+@pytest.mark.parametrize("mode", [ESCALATE, ACCEPT])
+def test_forced_ladder_table_rule(mode):
+    """Multi-rung groups take the ladder; single-rung groups and the pool row keep router_v4's choice;
+    the ladders, classifier and t are router_v4's."""
+    m, ctx, folds = toy_setup()
+    n_multi = 0
+    for f in sorted(folds.unique()):
+        r4, _ = _fold(RouterV4(mode), m, ctx, folds, int(f))
+        rl, _ = _fold(RouterV4(mode, force_ladder=True), m, ctx, folds, int(f))
+        assert rl.ladders == r4.ladders and rl.rescue.t == r4.rescue.t
+        assert rl.pool == r4.pool
+        for g, lad in rl.ladders.items():
+            if len(lad) >= 2:
+                assert rl.table_[g] == LADDER
+                n_multi += 1
+            else:
+                assert rl.table_[g] == r4.table_[g]
+    assert n_multi > 0                                  # the rule is exercised
+
+
+@pytest.mark.parametrize("mode", [ESCALATE, ACCEPT])
+def test_forced_ladder_equals_v4_where_v4_chose_every_multi_rung_ladder(mode, monkeypatch):
+    """With Rule A made to pick the ladder wherever it is a candidate, v4 and v4_ladder coincide."""
+    from router.core import lookup as L
+    m, ctx, folds = toy_setup()
+    monkeypatch.setattr(L, "choose", lambda a, c, n_direct, margin: len(a) - 1)
+    o4 = run_dev(RouterV4(mode), m, ctx, folds, seed=0)
+    ol = run_dev(RouterV4(mode, force_ladder=True), m, ctx, folds, seed=0)
+    pd.testing.assert_frame_equal(o4[COLS], ol[COLS])
+
+
+def test_give_up_rule_hook_replaces_the_classifier():
+    """The reference hook: never giving up gives the full ladder; giving up everywhere gives up at
+    the first decision point; the rule sees the remaining available rungs."""
+    m, ctx, folds = toy_setup()
+    te = folds.index[folds == 0]
+    view = ReplayView.from_matrix(m.subset(list(te)), ctx.content.reindex(te))
+    seen = []
+    outs = {}
+    for name, rule in (("never", lambda t, later: seen.append(len(later)) or False),
+                       ("always", lambda t, later: True)):
+        r, _ = _fold(RouterV4(force_ladder=True), m, ctx, folds)
+        r.rescue.t = 2.0                                # would give up everywhere if consulted
+        r.give_up_rule = rule
+        r.chosen["give_up"] = {}
+        outs[name] = replay(r, view, ctx.verifier, seed=3)
+    assert seen and min(seen) >= 1
+    assert int((outs["never"].tasks.action == "give_up").sum()) == 0
+    assert int((outs["always"].tasks.action == "give_up").sum()) > 0
+    assert (outs["always"].tasks.n_calls <= outs["never"].tasks.n_calls).all()
