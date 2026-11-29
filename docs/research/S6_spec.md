@@ -82,7 +82,11 @@ a hung candidate.
 
 **Open point S2 (rec. (a)).**
 (a) **Derived image, no download.** `benchmark/Dockerfile.s6` starts `FROM` the local Phase 5 image
-by its full id (above) and adds one layer:
+and adds one layer. BuildKit resolves `FROM sha256:<id>` against a registry (tried 2026-11-29: "pull
+access denied"), so the Dockerfile names the local tag `llm-webdev-benchmark:s6-base`, which
+`ensure_image` sets from the full id and checks against it before building with `--pull=false`.
+After the build, the new image's layer list must start with the base's layer list, or the image is
+removed and the step fails. The layer:
 - moves the browsers to `/opt/ms-playwright`, readable by all, with `PLAYWRIGHT_BROWSERS_PATH` set;
 - copies the current `tests/`, `tasks/`, `solutions/`, `fixtures/`, `scripts/` and the Jest,
   Playwright and TypeScript configs over the old ones;
@@ -123,7 +127,8 @@ The test file chosen per task is the one `scripts/run-task.sh` chooses (unchange
 - **`<think>` stripping.** Before extraction, every `<think>…</think>` block is removed (case-
   insensitive, across lines). An opening `<think>` with no closing tag means the answer was cut off
   inside its reasoning: everything from that tag on is removed, and if nothing is left the
-  extraction fails with `failure_reason = "unterminated <think>"`. The result records
+  extraction fails with `failure_reason = "unterminated <think>"` (a response that is only closed
+  reasoning blocks fails with "Only reasoning, no answer"). The result records
   `think_stripped` (true/false). Tests: closed block, two blocks, unterminated block, no block
   (output unchanged), and a fenced code block that follows a block.
 - **Per-attempt temp files.** Each `CodeExtractor` instance owns a fresh directory from
@@ -192,6 +197,11 @@ the build of the split manifest (§3) fails on a duplicate, and does not number 
 | `failed` | ran and failed | `failed` | `failed`, `timedOut` |
 | `skipped` | collected, not run by the suite's own choice | `pending`, `skipped`, `todo`, `disabled` | `skipped` |
 | `error` | in the manifest but absent from the report, or the suite failed to load, the run timed out or the runner failed | missing, or `testExecError` | missing, `interrupted`, or a top-level error |
+
+**A run that hits its time limit after the reporter wrote a complete report** (Jest writes its JSON
+when the tests finish, then waits for open handles) keeps the reported states, with
+`runner_error = did_not_exit`. Only a time-out with no report makes every expected test `error`
+(`failure_mode = timeout`).
 
 A test the reporter returns that is **not** in the manifest is counted in `tests_unexpected` and
 stored with its state; it is never graded. Only `passed` counts as a pass in any grade.
@@ -338,4 +348,8 @@ id, and checks that the visible sets are nested.
 
 ## Change log
 
-_(none yet)_
+- **2026-11-29, before any ruling, before the code commit.** §1.2 (a): the base is reached through
+  a local tag checked against the full id, plus a layer-lineage check, because BuildKit tried a
+  registry pull for `FROM sha256:<id>`. §1.4: the "Only reasoning, no answer" case. §2.2: a run
+  that times out after a complete report keeps the reported states (`did_not_exit`). Found while
+  building the S6.1 code; no model output had been run.
