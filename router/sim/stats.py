@@ -46,6 +46,7 @@ outer folds, `router/data/splits.py`), 100 and up to the S1.7 audit samples. S2 
 | 44 | `s7_e3_noise` | S7 E3 simulated verifier noise (S5.5 spec §5; S5 counterpart 35) |
 | 45 | `s7_label_shuffle` | S7 one-sided shuffled-label check on evaluation scores (S5.5 spec §5; S5 counterpart 11) |
 | 46 | `s7_select_boot` | SR2's inner cluster bootstrap, keyed by outer fold, and K5 (d) (`sim/selection.py`; S5.5 spec §9.5, §9.6) |
+| 50 | `s6_test_split` | S6.3 hidden/visible test split, keyed by task index (`live/testsplit.py`; S6 spec §3) |
 | 12, 14-99 | unassigned | add a row here before using one; 12 and 14-19 are reserved for S3 |
 
 A seed is the fold assignment plus the stream order plus the probe draw (S0.8); `GATE_SEED` (0) is
@@ -93,6 +94,7 @@ STREAM_IDS = {
     "s7_e3_noise": 44,          # S7 E3 simulated verifier noise (S5.5 spec §5)
     "s7_label_shuffle": 45,     # S7 shuffled-label check on evaluation scores (S5.5 spec §5)
     "s7_select_boot": 46,       # SR2's inner bootstrap and K5 (d) (S5.5 spec §9.5, §9.6)
+    "s6_test_split": 50,        # S6.3 hidden/visible test split (S6 spec §3.1); S6 uses 50-59
 }
 STREAM_ID_MIN, STREAM_ID_MAX = 2, 99
 SEEDS = tuple(range(N_SEEDS))

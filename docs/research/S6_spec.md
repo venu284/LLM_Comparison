@@ -333,6 +333,24 @@ id, and per task: `n`, the sorted test ids, the hidden ids, the visible order, a
 reference run's ids and compares bytes, checks that hidden and visible are disjoint and cover every
 id, and checks that the visible sets are nested.
 
+**Built 2026-11-29** (`python -m router.experiments.s6_collect split`), from the `s6_reference`
+test ids, with options S3 (a) and S4 (a) (the recommendations; not yet ruled, see §3.4 step 4):
+`data/live/test_split.json`, SHA-256
+`1b402381c6a07541c26feb12de321987d54168d982834fbe74ec1743c21fe4d4`.
+- 65 tasks, 505 tests, 270 hidden, 235 in the visible pools.
+- Visible pool size per task: 2 tests (16 tasks), 3 (16), 4 (15), 5 (13), 6 (5). Every task has
+  n ≥ 5, so all 65 are in the curve.
+- Achieved f per nominal level:
+
+  | Nominal f | Tasks with ≥ 1 visible test | Mean achieved f | Range |
+  |---|---|---|---|
+  | 0.1 | 18 (those with n ≥ 10) | 0.026 | 0–0.100 |
+  | 0.2 | 65 | 0.167 | 0.111–0.200 |
+  | 0.3 | 65 | 0.233 | 0.167–0.300 |
+  | 0.4 | 65 | 0.363 | 0.286–0.400 |
+
+  At 0.1, the other 47 tasks have no visible test and so no verifier signal.
+
 ### 3.4 Order of commits at checkpoint 1
 
 1. This spec, §1–§3.
