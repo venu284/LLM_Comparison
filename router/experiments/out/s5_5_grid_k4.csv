@@ -1,0 +1,11 @@
+seed,gate_seed,family,v1_family,comparator,v4_matched,v4_policy,v4_gap,v4_saving,v4_saving_lo,v4_saving_hi,v1_matched,v1_policy,v1_gap,v1_saving,v4_saving_strictly_above_v1,plan_text_saving_gt0
+0,True,v4,v1,fixed_cascade_escalate,True,router_v4_m0,0.0,2.9068787187,2.6422139929,3.2038160403,True,router_v1_m0,0.0,2.9068787187,False,True
+0,True,v4_accept,v1_accept,fixed_cascade_escalate,True,router_v4_accept_m0,0.0,-7.9134244589,-14.8902396573,-2.0119000381,True,router_v1_accept_m0,0.0,-7.9134244589,False,False
+1,False,v4,v1,fixed_cascade_escalate,True,router_v4_m0,0.0,2.9068787187,,,True,router_v1_m0,0.0,2.9068787187,False,True
+1,False,v4_accept,v1_accept,fixed_cascade_escalate,True,router_v4_accept_m0,0.0,-7.9134244589,,,True,router_v1_accept_m0,0.0,-7.9134244589,False,False
+2,False,v4,v1,fixed_cascade_escalate,True,router_v4_m0,0.0,2.9068787187,,,True,router_v1_m0,0.0,2.9068787187,False,True
+2,False,v4_accept,v1_accept,fixed_cascade_escalate,True,router_v4_accept_m0,0.0,-7.9134244589,,,True,router_v1_accept_m0,0.0,-7.9134244589,False,False
+3,False,v4,v1,fixed_cascade_escalate,True,router_v4_m0,0.0,2.9068787187,,,True,router_v1_m0,0.0,2.9068787187,False,True
+3,False,v4_accept,v1_accept,fixed_cascade_escalate,True,router_v4_accept_m0,0.0,-7.9134244589,,,True,router_v1_accept_m0,0.0,-7.9134244589,False,False
+4,False,v4,v1,fixed_cascade_escalate,True,router_v4_m0,0.0,2.2380227487,,,True,router_v1_m0,0.0,2.2380227487,False,True
+4,False,v4_accept,v1_accept,fixed_cascade_escalate,True,router_v4_accept_m0,0.0,-7.9134244589,,,True,router_v1_accept_m0,0.0,-7.9134244589,False,False
