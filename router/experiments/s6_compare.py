@@ -63,9 +63,22 @@ def _rq1(csv_path: Path) -> list[dict]:
     from analysis.data import load_experiment_data
     from analysis.stats import build_stats_report
 
+    import dataclasses
+
+    from analysis import failure_taxonomy as ft
+
     out = []
-    for tr in TREATMENTS:
-        d = load_experiment_data(csv_path=csv_path, prefer_database=False, zero_test_treatment=tr)
+    for tr in TREATMENTS + ("drop_artifactual_except_defective_task",):
+        if tr == "drop_artifactual_except_defective_task":
+            # `drop_artifactual` without the `defective_task` label: API-013 and CSS-012 stay in,
+            # since the reference solutions pass in the sandbox (S6 spec §2.5). Other artifactual
+            # labels (truncated output, extraction failure) are still dropped.
+            k = load_experiment_data(csv_path=csv_path, prefer_database=False, zero_test_treatment="keep")
+            drop = k.runs["failure_mode_derived"].isin(ft.ARTIFACTUAL_LABELS - {ft.DEFECTIVE_TASK})
+            d = dataclasses.replace(k, runs=k.runs[~drop].reset_index(drop=True),
+                                    excluded_zero_tests=True, treatment=tr, dropped_rows=int(drop.sum()))
+        else:
+            d = load_experiment_data(csv_path=csv_path, prefer_database=False, zero_test_treatment=tr)
         c = build_stats_report(d).overall_chi2
         out.append({"treatment": tr, "n": c.n, "dropped": int(d.dropped_rows),
                     "chi2": c.chi2, "dof": c.dof, "p_value": c.p_value, "cramers_v": c.cramers_v,

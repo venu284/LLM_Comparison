@@ -165,15 +165,57 @@ def cmd_rerun() -> None:
         R.write_collection(out_dir, outputs, tests, log)
 
 
+def cmd_diag_timeouts() -> None:
+    """Diagnostic, not a result collection: the outputs whose run hit the 120 s limit with no
+    report, re-run once with a 600 s limit, to see what they collect given time (§2.5, the
+    API-013/CSS-012 question). Phase 5 extractor; written to `s6_diag_long_timeout`."""
+    from components.code_extractor import CodeExtractor
+    from router.live import testsplit
+
+    manifest = testsplit.load(LIVE_DIR / "test_split.json")
+    src = __import__("pandas").read_csv(LIVE_DIR / "s6_rerun_p5extract" / "outputs.csv")
+    todo = src[(src.failure_mode == "timeout")][["task_id", "model_name", "run_number"]]
+    want = {tuple(r) for r in todo.itertuples(index=False)}
+    out_dir = LIVE_DIR / "s6_diag_long_timeout"
+    if out_dir.exists():
+        sys.exit(f"{out_dir} exists")
+    image = sandbox.ensure_image()
+    limits = sandbox.Limits(timeout_s=600.0, wall_s=700.0)
+    extractor = CodeExtractor(strip_think=False)
+    outputs, tests, log = [], [], []
+    for row in _phase5_rows():
+        k = (row["task_id"], row["model_name"], row["run_number"])
+        if k not in want:
+            continue
+        tid = row["task_id"]
+        key = {"collection": "s6_diag_long_timeout", "task_id": tid, "model_name": row["model_name"],
+               "run_number": row["run_number"]}
+        ex = extractor.extract(row["raw_response"], tid, row["model_name"],
+                               sandbox.task_spec(tid)["expected_output"]["extension"])
+        started = _now()
+        res = sandbox.run_code(tid, ex.code, image=image, limits=limits)
+        g = R.grade(tid, res, manifest["tasks"][tid]["test_ids"])
+        fm, rerr = R.classify(res, g)
+        outputs.append(R.output_row(key, g, fm, rerr, source="phase5_raw_responses", executed=True,
+                                    extraction_method=ex.method, extraction_success=ex.success,
+                                    think_stripped=False, image_tag=image))
+        tests += R.test_rows(key, g)
+        log.append(_log_entry(key, res, started, executed=True, timeout_s=limits.timeout_s))
+        print(f"{tid} {row['model_name']} {fm} {rerr} {g.collected} {res.get('container_s')}s", flush=True)
+    extractor.cleanup()
+    R.write_collection(out_dir, outputs, tests, log)
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="python -m router.experiments.s6_collect")
-    p.add_argument("cmd", choices=["reference", "split", "rerun", "compare"])
+    p.add_argument("cmd", choices=["reference", "split", "rerun", "compare", "diag-timeouts"])
     a = p.parse_args(argv)
     if a.cmd == "compare":
         from router.experiments import s6_compare
         s6_compare.main()
     else:
-        {"reference": cmd_reference, "split": cmd_split, "rerun": cmd_rerun}[a.cmd]()
+        {"reference": cmd_reference, "split": cmd_split, "rerun": cmd_rerun,
+         "diag-timeouts": cmd_diag_timeouts}[a.cmd]()
     return 0
 
 

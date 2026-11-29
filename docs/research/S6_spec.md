@@ -371,3 +371,21 @@ test ids, with options S3 (a) and S4 (a) (the recommendations; not yet ruled, se
   registry pull for `FROM sha256:<id>`. §1.4: the "Only reasoning, no answer" case. §2.2: a run
   that times out after a complete report keeps the reported states (`did_not_exit`). Found while
   building the S6.1 code; no model output had been run.
+- **2026-11-29, after the S6.6 re-run, before any ruling.** Three additions, each labelled where it
+  is stored:
+  - **A diagnostic collection, `s6_diag_long_timeout`.** The 8 outputs whose run hit the 120 s limit
+    with no report (CSS-012 ×5, CSS-013 ×3) are re-run once with a 600 s limit. The question is
+    what they collect given time (§2.5, the API-013/CSS-012 question). It is not a result
+    collection and does not replace any row of `s6_rerun_*`.
+  - **One more RQ1 row:** `drop_artifactual_except_defective_task`, which is `drop_artifactual`
+    without the `defective_task` label, so API-013 and CSS-012 stay in. It answers §4a's
+    question of whether `drop_artifactual` should still drop them.
+  - **Timing caveat.** The collection logs' `elapsed_s` (container clock) and the UTC timestamps
+    (host wall clock) include time the host spent asleep. `container_s` (host monotonic clock)
+    does not. Three rows show `elapsed_s` of 200–250 s against a `container_s` of about 120 s.
+    Time-limit findings use `container_s` and the time-out flags.
+- **Not stored (deviation).** The raw reporter JSON of each run was not kept: only the per-test
+  states (`tests.csv`), the run-level row and the log's tails and failure messages. So `tests.csv`
+  cannot be rebuilt from a stored report; one output's per-test result is recomputed by running
+  it again in the sandbox. Proposed: from checkpoint 3 on, store each run's report (compressed)
+  next to the cache.
