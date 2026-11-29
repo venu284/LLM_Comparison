@@ -15,7 +15,7 @@
 | Field | Value |
 |---|---|
 | Current stage | **S5 — Offline test and improve** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3 and S4 done, S5.1–S5.4 done; DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
-| Next action | S5.5 (improve and re-test on the development split), optional S5.6, and the candidate-list freeze, from a new brief; the freeze tag is made by the reviewer after the user approves the candidate list. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | S5.5 (improve and re-test on the development split), optional S5.6, and the candidate-list freeze, on branch `s5-improve` (brief `.claude/handover/2026-11-29-s5-improve-freeze.md`; checkpoint 1: the S5.5 spec with keep rules, improvement options, the two freeze lists, selection-rule options and the S5.6 condition checks); the freeze tag is made by the reviewer after the user approves the candidate list. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4 · Write-up: Report 8 |
 | Last updated | 2026-11-29 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
