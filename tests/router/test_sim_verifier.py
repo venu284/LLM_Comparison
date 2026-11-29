@@ -175,3 +175,16 @@ def test_noise_per_task_rates():
     s = NoiseVerifier(truth, false_pass=pd.Series(0.3, index=truth.index), false_reject=0.1, seed=2)
     f = NoiseVerifier(truth, false_pass=0.3, false_reject=0.1, seed=2)
     assert all(s.check(t, "b").verdict == f.check(t, "b").verdict for t in truth.index[:500])
+
+
+def test_noise_default_reproduces_the_pre_s5_formula():
+    """§13.4: with its defaults NoiseVerifier gives the draws of the S2 code (one uniform per cell from
+    stream `verifier_noise`, flip below the class's rate)."""
+    from router.sim.stats import rng
+    truth = _truth(500)
+    nv = NoiseVerifier(truth, false_pass=0.17, false_reject=0.23, seed=9)
+    cells = truth.sort_index().sort_index(axis=1)
+    u = rng(9, "verifier_noise").random(cells.shape)
+    old = cells.to_numpy() ^ np.where(cells.to_numpy(), u < 0.23, u < 0.17)
+    new = np.array([[nv.check(t, x).verdict == PASS for x in cells.columns] for t in cells.index])
+    assert (old == new).all()

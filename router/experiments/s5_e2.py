@@ -26,8 +26,12 @@ Modes (run each as its own process; each writes its own files):
 - `price`: gate seed, each model's price x0.5 and x2 in turn (16 runs), in fitting and scoring.
 - `verifier`: gate seed, verifier cost x10 and x100 (fitting and scoring).
 
-Run from the repo root:  pipeline/venv/bin/python -m router.experiments.s5_e2 {main|lenient|price|verifier}
-Writes router/experiments/out/s5_e2_<mode>_*.csv (and s5_e2_main.json).
+- `ranges`: after `price`, the minimum and maximum of every reported number over the 16 price runs,
+  from `s5_e2_price_{points,matched}.csv`.
+
+Run from the repo root:  pipeline/venv/bin/python -m router.experiments.s5_e2 {main|lenient|price|verifier|ranges}
+Writes router/experiments/out/s5_e2_<mode>_*.csv (and s5_e2_main.json; `ranges` writes
+s5_e2_price_ranges_{points,matched}.csv).
 """
 
 from __future__ import annotations
@@ -362,10 +366,39 @@ def run_verifier(d, m, _pols):
     return _sweep(d, runs, d["problems"])
 
 
-MODES = {"main": run_main, "lenient": run_lenient, "price": run_price, "verifier": run_verifier}
+def price_ranges(points: pd.DataFrame, matched: pd.DataFrame) -> dict:
+    """§13.3: the minimum and maximum of every reported number over the 16 price runs, per policy and
+    per (family, comparator), from the per-run rows."""
+    num = ["acceptance", "cost_musd_per_task", "n_give_up"]
+    p = points.groupby("policy", sort=True)[num].agg(["min", "max"])
+    p.columns = [f"{a}_{b}" for a, b in p.columns]
+    p.insert(0, "n_runs", points.groupby("policy", sort=True).size())
+    num = ["acceptance", "comparator_acceptance", "cost_musd_per_task", "gap", "saving"]
+    g = matched.groupby(["family", "comparator"], sort=True)
+    mm = g[num].agg(["min", "max"])
+    mm.columns = [f"{a}_{b}" for a, b in mm.columns]
+    mm.insert(0, "n_runs", g.size())
+    mm.insert(1, "n_matched", g.matched.sum())
+    mm.insert(2, "n_matched_saving_gt0", g.apply(lambda x: int((x.matched & (x.saving > 0)).sum())))
+    return {"ranges_points": p.reset_index(), "ranges_matched": mm.reset_index()}
+
+
+def run_ranges(_d, _m, _pols):
+    return price_ranges(pd.read_csv(OUT / "s5_e2_price_points.csv"),
+                        pd.read_csv(OUT / "s5_e2_price_matched.csv"))
+
+
+MODES = {"main": run_main, "lenient": run_lenient, "price": run_price, "verifier": run_verifier,
+         "ranges": run_ranges}
 
 
 def main(mode: str) -> None:
+    if mode == "ranges":                 # reads the committed price-sweep rows; no fit, no model files
+        out = run_ranges(None, None, None)
+        for k, df in out.items():
+            df.round(10).to_csv(OUT / f"s5_e2_price_{k}.csv", index=False, lineterminator="\n")
+        print(out["ranges_matched"].round(2).to_string(index=False))
+        return
     embeddings.verify()
     d = inputs()
     m = d["mats"][POP]

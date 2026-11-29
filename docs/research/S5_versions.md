@@ -411,7 +411,8 @@ row keep v4's choice. Logged at m = 0.02 over L ∈ {0.5, 1.0, 2.0, 4.0}, so 8 v
     - In every seed (0–4), no scored task reaches a decision point where no later rung succeeds.
       So perfect truncation equals untruncated, and the classifier gives up on 0 tasks.
     - The share of the perfect-truncation saving that is realised is undefined (the denominator is
-      0). Equivalently, a perfect predictor has nothing to save on the headline.
+      0). On the headline development split, seeds 0–4, the perfect-truncation bound gave up on
+      nothing.
   - **Accept:**
     - The classifier gives up on 2 tasks in every seed. Perfect truncation gives up on none, so
       both give-ups had a later rung that succeeds.
@@ -498,7 +499,9 @@ in S7.1.
   nothing to it on the headline.
 
 **Sweeps (gate seed, matching redone in every run):**
-- **Price, ×0.5 and ×2 per model (16 runs):**
+- **Price, ×0.5 and ×2 per model (16 runs):** every minimum and maximum is in
+  `out/s5_e2_price_ranges_{points,matched}.csv` (`s5_e2 ranges`).
+- **Price runs, key rows:**
   - v4 (= v1) against C2's bar: matched in 16 of 16, saving > 0 in 9 of 16, saving −4.61% to
     +3.89%, gap 0.00 to +0.51.
   - Against best single: 9.20% to 10.44% in 16 of 16.
