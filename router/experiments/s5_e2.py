@@ -142,29 +142,52 @@ def run_all(m, ctx, seed: int, pols, *, lenient: bool = False, verifier_scale: f
 
 
 # --------------------------------------------------------------------------------- the rows
+DECISION = ["action", "final_model", "n_calls"]
+
+
+def _v1_twin(p, par) -> str | None:
+    """The v1 version in the same mode at the same m, for a v4 or v4 ladder point."""
+    if not isinstance(p, RouterV4):
+        return None
+    return RouterV1(mode=p.mode, margin=par["m"]).name
+
+
 def point_rows(run: str, seed: int, outs: dict, pols) -> list[dict]:
     rows = []
     for fam, par, p in pols:
         o = outs[p.name]
+        twin = _v1_twin(p, par)
+        differs = None
+        if twin is not None and twin in outs:
+            b = outs[twin].loc[o.index]
+            differs = int((o[DECISION] != b[DECISION]).any(axis=1).sum())
         rows.append({"run": run, "seed": seed, "gate_seed": seed == stats.GATE_SEED, "policy": p.name,
                      "family": fam, "mode": getattr(p, "mode", None), "m": par["m"], "L": par["L"],
                      "given_more_information": ",".join(o.attrs.get("more_information", ())),
                      "acceptance": metrics.acceptance(o),
                      "cost_musd_per_task": 1e3 * float(o.cost_usd.mean()),
-                     "n_give_up": int((o.action == "give_up").sum())})
+                     "n_give_up": int((o.action == "give_up").sum()),
+                     "v1_same_mode_m": twin, "n_tasks_decision_differs_from_v1": differs})
     return rows
 
 
-def _paired(o, ref, problems, ci: bool) -> dict:
+def _paired(o, ref, problems, ci: bool, tag: str | None = None) -> dict:
+    """Gap (points) and saving (%) of `o` against `ref`, paired; with CIs when `ci`. Keys `gap`,
+    `gap_lo`, ... or, with `tag`, `gap_vs_<tag>`, `gap_vs_<tag>_lo`, ..."""
     if ci:
         c = compare(o, ref, problems)
-        return {"gap": c["gap_points"][0], "gap_lo": c["gap_points"][1], "gap_hi": c["gap_points"][2],
-                "saving": c["saving_pct"][0], "saving_lo": c["saving_pct"][1],
-                "saving_hi": c["saving_pct"][2]}
-    f = metrics.paired_frame(o, ref, ("x", "r"))
-    one = np.ones(len(f))
-    return {"gap": stats.mean_diff("accepted_x", "accepted_r")(f, one),
-            "saving": stats.saving_pct("cost_x", "cost_r")(f, one)}
+        out = {"gap": c["gap_points"][0], "gap_lo": c["gap_points"][1], "gap_hi": c["gap_points"][2],
+               "saving": c["saving_pct"][0], "saving_lo": c["saving_pct"][1],
+               "saving_hi": c["saving_pct"][2]}
+    else:
+        f = metrics.paired_frame(o, ref, ("x", "r"))
+        one = np.ones(len(f))
+        out = {"gap": stats.mean_diff("accepted_x", "accepted_r")(f, one),
+               "saving": stats.saving_pct("cost_x", "cost_r")(f, one)}
+    if tag is None:
+        return out
+    return {(k.replace("gap", f"gap_vs_{tag}", 1) if k.startswith("gap")
+             else k.replace("saving", f"saving_vs_{tag}", 1)): v for k, v in out.items()}
 
 
 def select(points: pd.DataFrame, A: float) -> tuple[pd.Series, bool]:
@@ -227,7 +250,7 @@ def ladder_rows(seed: int, outs: dict, problems, ci: bool) -> list:
                  "untruncated_cost_musd_per_task": 1e3 * cu,
                  "share_of_perfect_saving": (cu - co) / (cu - cp) if cu != cp else None}
             for tag, ref in (("perfect", perf), ("untruncated", untr)):
-                r.update({f"{k}_vs_{tag}": v for k, v in _paired(o, ref, problems, ci).items()})
+                r.update(_paired(o, ref, problems, ci, tag))
             rows.append(r)
     return rows
 
@@ -251,7 +274,7 @@ def acrouter_rows(seed: int, outs: dict, ac, cov, problems, ci: bool) -> list:
              "cost_musd_per_task": 1e3 * float(x.cost_usd.mean()),
              "acrouter_acceptance": metrics.acceptance(ac),
              "acrouter_cost_musd_per_task": 1e3 * float(ac.cost_usd.mean())}
-        r.update({f"{k}_vs_acrouter": v for k, v in _paired(x, ac, problems, ci).items()})
+        r.update(_paired(x, ac, problems, ci, "acrouter"))
         rows.append(r)
     return rows
 

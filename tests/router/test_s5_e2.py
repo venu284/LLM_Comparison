@@ -56,3 +56,14 @@ def test_perfect_truncation_keeps_the_untruncated_acceptance_at_no_more_cost(mod
     assert int((perf.action == "give_up").sum()) > 0      # the toy has unsolvable ladders
     lad = run_dev(RouterV4(mode, force_ladder=True), m, ctx, folds, seed=0)
     assert metrics.acceptance(lad) <= metrics.acceptance(untr) + 1e-9
+
+
+def test_paired_tag_names_follow_the_repo_convention():
+    m, ctx, folds = toy_setup()
+    o = run_dev(RouterV4(), m, ctx, folds, seed=0)
+    r = run_dev(RouterV4(force_ladder=True), m, ctx, folds, seed=0)
+    problems = pd.Series(m.tasks, index=m.tasks)
+    a = E._paired(o, r, problems, False, "x")
+    assert set(a) == {"gap_vs_x", "saving_vs_x"}
+    b = E._paired(o, r, problems, False)
+    assert a["gap_vs_x"] == b["gap"] and a["saving_vs_x"] == b["saving"]
