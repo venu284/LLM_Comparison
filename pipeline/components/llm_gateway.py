@@ -25,6 +25,7 @@ class LLMResponse:
     tokens_output: int
     success: bool
     error_message: Optional[str]
+    temperature_sent: Optional[float] = None
 
 
 class LLMGateway:
@@ -51,6 +52,13 @@ class LLMGateway:
                     model.api_key_env,
                 )
 
+    def request_kwargs(self, model: ModelConfig) -> dict:
+        """Sampling parameters for one model: `temperature` only where the model accepts it."""
+        kwargs = {"max_tokens": self.max_tokens}
+        if getattr(model, "temperature_supported", True):
+            kwargs["temperature"] = self.temperature
+        return kwargs
+
     async def query_single(self, prompt: str, model: ModelConfig) -> LLMResponse:
         start_time = time.perf_counter()
         api_key = os.getenv(model.api_key_env)
@@ -67,13 +75,13 @@ class LLMGateway:
                 error_message=f"Missing API key: {model.api_key_env}",
             )
 
+        kwargs = self.request_kwargs(model)
         try:
             response = await litellm.acompletion(
                 model=model.model_id,
                 messages=[{"role": "user", "content": prompt}],
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
                 api_key=api_key,
+                **kwargs,
             )
             elapsed_ms = int((time.perf_counter() - start_time) * 1000)
             usage = getattr(response, "usage", None)
@@ -91,6 +99,7 @@ class LLMGateway:
                 tokens_output=self._usage_value(usage, "completion_tokens"),
                 success=True,
                 error_message=None,
+                temperature_sent=kwargs.get("temperature"),
             )
         except Exception as exc:  # pragma: no cover - network/provider errors
             elapsed_ms = int((time.perf_counter() - start_time) * 1000)

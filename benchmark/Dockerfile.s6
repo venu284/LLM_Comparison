@@ -1,0 +1,29 @@
+# S6 sandbox image (docs/research/S6_spec.md §1.2).
+#
+# Built FROM the local Phase 5 image (pinned by its full id, below), so node, node_modules and chromium stay
+# byte-identical to Phase 5's and no registry pull happens. The one added layer:
+# - moves the Playwright browsers out of /root (mode 700) so the sandbox's non-root user can reach
+#   them;
+# - copies the current benchmark content over the old copy;
+# - adds the boot program that runs one candidate inside the sandbox.
+#
+# Build only through `python -m router.live.sandbox build`, which tags the image with the content
+# hash of everything below.
+# The tag below is created by `ensure_image` from the full image id
+# sha256:518d463199dda9f649a0f5d8c6df49f118c43ea46c2c138fcceb2d76fd4f6fc9 and checked against it.
+FROM llm-webdev-benchmark:s6-base
+
+RUN mv /root/.cache/ms-playwright /opt/ms-playwright \
+ && chmod -R a+rX /opt/ms-playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+
+WORKDIR /benchmark
+RUN rm -rf tests tasks solutions fixtures scripts
+COPY jest.config.js playwright.config.js tsconfig.json ./
+COPY tests/ tests/
+COPY tasks/ tasks/
+COPY solutions/ solutions/
+COPY fixtures/ fixtures/
+COPY scripts/ scripts/
+COPY s6/boot.js /opt/s6/boot.js
+RUN chmod -R a+rX /benchmark /opt/s6

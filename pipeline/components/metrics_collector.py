@@ -51,6 +51,7 @@ class MetricsCollector:
             ts_any_count=test_result.ts_any_count,
             compiler_errors=test_result.compiler_errors,
             estimated_cost_usd=round(estimated_cost, 6),
+            failure_mode=getattr(test_result, "failure_mode", None),
             llm_error=llm_response.error_message,
             runner_error=test_result.runner_error,
         )

@@ -48,6 +48,8 @@ def _build_failed_run_result(
     llm_response: LLMResponse,
     tests_total: int,
 ) -> RunResult:
+    # `tests_total` is the task's declared count. It is no longer written as a count of tests that
+    # ran: no code ran, so the record says 0 (plan §4a; S6 spec §1.6).
     return RunResult(
         task_id=task_id,
         model_name=llm_response.model_name,
@@ -64,11 +66,12 @@ def _build_failed_run_result(
         tokens_output=llm_response.tokens_output,
         pass_fail=False,
         tests_passed=0,
-        tests_total=tests_total,
+        tests_total=0,
         test_assertions=[],
         eslint_warnings=0,
         ts_any_count=0,
         compiler_errors=0,
+        failure_mode="llm_error",
         llm_error=llm_response.error_message,
     )
 
@@ -96,11 +99,12 @@ def _build_extraction_failure_result(
         tokens_output=llm_response.tokens_output,
         pass_fail=False,
         tests_passed=0,
-        tests_total=tests_total,
+        tests_total=0,
         test_assertions=[],
         eslint_warnings=0,
         ts_any_count=0,
         compiler_errors=0,
+        failure_mode="empty_response" if extraction.failure_reason == "Empty response" else "extraction_failed",
         failure_notes=extraction.failure_reason,
         llm_error=llm_response.error_message,
         runner_error="Code extraction failed",
@@ -197,11 +201,12 @@ async def evaluate_task(
                     len(extraction.code),
                 )
 
-                test_result = runner.run(
+                test_result = await runner.run_async(
                     task_id=task.task_id,
                     category=task.category,
                     code_file_path=extraction.file_path,
                     expected_extension=task.expected_output.extension,
+                    model_name=response.model_name,
                 )
                 logger.info(
                     "Tests: %s (%s/%s)",
