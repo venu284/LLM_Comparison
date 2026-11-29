@@ -14,10 +14,10 @@
 
 | Field | Value |
 |---|---|
-| Current stage | **S5 — Offline test and improve** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3 and S4 done, S5.1–S5.4 done; DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
-| Next action | S5.5 (improve and re-test on the development split), optional S5.6, and the candidate-list freeze, on branch `s5-improve` (brief `.claude/handover/2026-11-29-s5-improve-freeze.md`; checkpoint 1: the S5.5 spec with keep rules, improvement options, the two freeze lists, selection-rule options and the S5.6 condition checks); the freeze tag is made by the reviewer after the user approves the candidate list. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
-| Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4 · Write-up: Report 8 |
-| Last updated | 2026-11-29 |
+| Current stage | **S6 — Live pilot** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3, S4 and S5 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
+| Next action | S6 (live pilot), from a new brief. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
+| Last updated | 2026-11-30 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
 | Budget | $20 for the paid top-rung model in live runs (S0.9) |
 
@@ -147,7 +147,7 @@ C1–C4 are each **partly covered**; none is fully covered. Under S0.14 the orde
 - router v1: shrunk per-group lookup table plus a fixed two-model cascade (always built; the floor);
 - router v2: v1 plus bounded onboarding (always built);
 - router v3: v2 plus the hierarchical ability model (kept only if DP2 says yes);
-- router v4: v3 (or v2) plus the stop-or-escalate classifier (kept only if it beats the fixed cascade).
+- router v4: v3 (or v2) plus the stop-or-escalate classifier (kept only if its matched saving against the fixed cascade is strictly above router v1's under the same matching, on the headline development split, as CLAIMS A9 does for C2; ruled 2026-11-29, S5.5 K4 (b)).
 
 Deferred until there is evidence they help: Thompson sampling (only if the pass threshold binds)
 and the kNN memory residual (only once prompts cover ≥ 95% of tasks). There is no LLM in the
@@ -1279,12 +1279,41 @@ results.
         all-signal variant. Under the real mask the noise reaches only 240 of 1,560 headline cells,
         and v4's acceptance equals its real-verifier value in all 65 rows. In the all-signal variant
         v4 departs from v1, and its saving against Rule A escalated ranges from −38.52% to +31.64%.
-- [ ] S5.5 Improve and re-test, on the development split only (S0.7). Log every router version
+- [x] S5.5 Improve and re-test, on the development split only (S0.7). Log every router version
       tried with its development-split numbers.
-- [ ] S5.6 Optional [M4.5, M5.5]: Fisher anchors on LLMRouterBench; Thompson sampling and the kNN
+      - **Done 2026-11-30** (merge `69e875e`; `docs/research/S5_5_spec.md`,
+        `docs/research/S5_5_versions.md`). The keep rules were set after the S5 figures existed
+        (S0.7 allows it; the spec says so). v2 is kept as the onboarding layer ("always built"),
+        although it beats v1 without the new model in only 1 of 2,880 E1 rows once probe cost is
+        counted. v4 is not kept (its matched saving against the fixed cascade equals v1's); S7 runs
+        it for C2. Candidates tried and not kept: the margin grid extended to m = 0.15, 0.20, 0.30
+        (never eligible), `router_v4_uacc` (accept on UNKNOWN), `router_v4_pool` (rescue classifier
+        on the all-eligible pool) and `router_v1_knn` (λ = ∞ in every fit, so equal to v1).
+      - Selection rule SR2: the cheapest candidate whose inner-fold CI lower bounds of the
+        acceptance gap against the best single model and CellBest-pred are both ≥ −2
+        (`router/sim/selection.py`, stream 46). Dry run of the nested pipeline on the headline
+        development split, seeds 0–4: 25 selections, no fallback. At the gate seed the selected
+        procedure saves 12.07% [6.79, 17.79] against the best single model at gap −0.51, and
+        −0.88% [−4.95, 1.88] against CellBest-pred. These are development figures: on them, gate
+        conditions (a) and (c)'s saving would not be met.
+      - Development fact recorded for S7: S2's LinUCB baseline beats the best single model on the
+        headline development split (85.64 against 85.13 acceptance, 9.6% cheaper); v1 does not.
+- [x] S5.6 Optional [M4.5, M5.5]: Fisher anchors on LLMRouterBench; Thompson sampling and the kNN
       memory residual, only under the conditions in §2.
+      - **Done 2026-11-30 (conditions measured; nothing beyond `router_v1_knn` built):** Thompson
+        sampling's condition is met (binding tests in every population and mode) but it was
+        skipped, since on the headline the ladder it acts on is never chosen. Prompt coverage is
+        100%, so the kNN residual was tried as `router_v1_knn` (not kept). Fisher anchors skipped:
+        the routing model has no item parameters, and LLMRouterBench is not a C1 corpus (S5 O3).
 - **Gate:** DP2 decided; the candidate list (v1–v4 and hyperparameter grids) and the per-fold
   selection rule are frozen and tagged in git before S7 (S0.6).
+  - **Passed 2026-11-30.** DP2 no. Tag `s7-freeze` (local, annotated) on `9e773e4`, the commit
+    that last changed `router/experiments/s7_frozen.json` (sha256 `d77674f3…8627`); merged in
+    `69e875e`; `s7_run.verify("s7-freeze")` passes on `main`. List (a): `router_v1` and
+    `router_v1_accept` over m ∈ {0, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30} (16 candidates).
+    List (b), the selection rule SR2, the S7 settings, streams 40–46, the cell predictor (frozen
+    S2.5 predictor on the headline, per-fold refit on `sensitivity` and all-eligible) and the
+    MiniLM pin are in `docs/research/S7_frozen.md`.
 
 ### S6 — Live pilot
 - [ ] S6.1 The §4a "before S6" fixes (sandbox limits, `<think>` stripping, true `tests_total`,
@@ -2434,3 +2463,15 @@ Two further reviews were checked against the data; all fixes approved by the use
 - S5 gate not passed: S5.5, the optional S5.6 and the candidate-list freeze remain. Carried into
   that brief: the matched point m = 0.10 is the top of the m grid; C2's saving is above 0 in only 9
   of 16 price runs; an accept-on-UNKNOWN classifier (V5) sits outside C2; σ_γ on the headline.
+
+### 2026-11-30 (S5.5 and S5.6 reviewed; candidate list frozen; S5 gate passed)
+
+- Reviewer session. S5.5 checkpoints 1 and 2 re-run (tests, byte-identical outputs) and their keep
+  decisions, selections and dry-run figures recomputed from the committed outputs.
+- Rulings: selection rule SR2 (CI lower bounds, as CLAIMS §1.1 judges the gate); keep rule K5 (d)
+  in SR2's terms; v4's keep rule A9-consistent (plan §2 text updated); cell predictor frozen on the
+  headline, refit per fold elsewhere.
+- No S5.5 candidate kept. The user approved the freeze; the reviewer tagged `s7-freeze` on
+  `9e773e4` (local, not pushed) and merged `s5-improve` (`69e875e`). 905 tests pass.
+- On development figures the frozen procedure does not meet gate conditions (a) and (c)'s saving.
+  S7 scores the gate once on the evaluation population.
