@@ -86,9 +86,11 @@ def shuffle_models(train: OutcomeMatrix, verifier, seed: int) -> tuple[OutcomeMa
 
 # --------------------------------------------------------------------------------- dev runner
 def run_dev(baseline, m: OutcomeMatrix, ctx: Context, folds: pd.Series, *, seed: int,
-            shuffle_seed: int | None = None, cruxeval_lenient: bool = False) -> pd.DataFrame:
+            shuffle_seed: int | None = None, cruxeval_lenient: bool = False,
+            verifier_scale: float = 1.0) -> pd.DataFrame:
     """Out-of-sample outcomes of `baseline` on the tasks of `folds` (one row per task). The frame's
-    attrs carry the baseline's labels and each fold's fitted table."""
+    attrs carry the baseline's labels and each fold's fitted table. `verifier_scale` multiplies the
+    scored verifier cost (S0.2's sweep; the fit reads `ctx.verifier_usd`, which the caller scales)."""
     if ctx.problem_of is None:
         raise ValueError("run_dev needs Context.problem_of")
     tasks = pd.Index(folds.index)
@@ -106,6 +108,7 @@ def run_dev(baseline, m: OutcomeMatrix, ctx: Context, folds: pd.Series, *, seed:
         content = None if ctx.content is None else ctx.content.reindex(test.tasks)
         res = replay(router, ReplayView.from_matrix(test, content), ctx.verifier, seed=seed)
         o = metrics.task_outcomes(res, test, cruxeval_lenient=cruxeval_lenient,
+                                  verifier_scale=verifier_scale,
                                   probe_usd=float(getattr(router, "probe_usd", 0.0)),
                                   n_probes=int(getattr(router, "n_probes", 0)))
         o["fold"] = int(f)

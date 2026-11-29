@@ -1,0 +1,71 @@
+{
+ "acrouter_covered": 67,
+ "comparators": [
+  "best_single",
+  "cellbest_pred",
+  "ruleA_escalate_pred",
+  "dimension_best_cost_aware",
+  "fixed_cascade_escalate",
+  "zero_loss_pred",
+  "zero_loss_true"
+ ],
+ "embedding": {
+  "repo": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+ },
+ "gate_seed": 0,
+ "margins": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1
+ ],
+ "max_losses": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "n_boot": 1000,
+ "population": {
+  "complete_case": 195,
+  "dev_tasks": 196,
+  "dropped_unavailable_by_family": {
+   "cruxeval": 1
+  },
+  "families": 3,
+  "no_text_scored": 0,
+  "problems": 180,
+  "scored": 195,
+  "with_x13_record": 195
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "shuffled_v4_ladder": [
+  {
+   "n_shuffles": 20,
+   "one_sided_check": "pass",
+   "policy": "router_v4_ladder",
+   "random_expected": 50.38461538461539,
+   "shuffled_mean": 46.564102564102555,
+   "shuffled_mean_hi": 49.72963437330468,
+   "shuffled_mean_lo": 43.39857075490043
+  },
+  {
+   "n_shuffles": 20,
+   "one_sided_check": "pass",
+   "policy": "router_v4_ladder_accept",
+   "random_expected": 50.38461538461539,
+   "shuffled_mean": 49.20512820512821,
+   "shuffled_mean_hi": 53.18441961181809,
+   "shuffled_mean_lo": 45.22583679843833
+  }
+ ],
+ "spec": "docs/research/S5_spec.md \u00a77, \u00a713.1-\u00a713.3"
+}

@@ -1,0 +1,25 @@
+{
+ "dp2_labels": "gt_probes",
+ "dp2_population": "headline",
+ "gate_seed": 0,
+ "k_grid": [
+  10,
+  25,
+  50,
+  100
+ ],
+ "n_boot": 1000,
+ "n_boot_dp2": 2000,
+ "n_problems": 355,
+ "n_tasks": 459,
+ "n_v3_fits_cached": 200,
+ "population": "all_eligible",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "spec": "docs/research/S5_spec.md \u00a75, \u00a712.3"
+}
