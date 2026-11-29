@@ -39,6 +39,7 @@ outer folds, `router/data/splits.py`), 100 and up to the S1.7 audit samples. S2 
 | 34 | `s5_e1_variant` | E1 one task per problem (`experiments/s5_e1.py`; S0.5, S5 spec §5, §12.3) |
 | 35 | `s5_e3_noise` | E3 simulated verifier noise (`experiments/s5_e3.py`; S5 spec §8, §13.4) |
 | 36 | `s5_s51_sim` | S5.1 σ_γ simulation (`experiments/s5_s51.py`; S5 spec §4, §12.4) |
+| 46 | `s7_select_boot` | SR2's inner cluster bootstrap, keyed by outer fold, and K5 (d) (`sim/selection.py`; S5.5 spec §9.5, §9.6) |
 | 12, 14-99 | unassigned | add a row here before using one; 12 and 14-19 are reserved for S3 |
 
 A seed is the fold assignment plus the stream order plus the probe draw (S0.8); `GATE_SEED` (0) is
@@ -79,17 +80,22 @@ STREAM_IDS = {
     "s5_e1_variant": 34,        # E1 one task per problem (S0.5; S5 spec §5, §12.3)
     "s5_e3_noise": 35,          # E3 simulated verifier noise (S5 spec §8, §13.4)
     "s5_s51_sim": 36,           # S5.1 sigma_gamma simulation (S5 spec §4, §12.4)
+    "s7_select_boot": 46,       # SR2's inner bootstrap and K5 (d) (S5.5 spec §9.5, §9.6)
 }
 STREAM_ID_MIN, STREAM_ID_MAX = 2, 99
 SEEDS = tuple(range(N_SEEDS))
 
 
-def rng(seed: int, stream: str | int) -> np.random.Generator:
-    """The generator for one named stream under one seed: `SeedSequence([seed, stream_id])`."""
+def rng(seed: int, stream: str | int, *key: int) -> np.random.Generator:
+    """The generator for one named stream under one seed: `SeedSequence([seed, stream_id])`, or
+    `SeedSequence([seed, stream_id, *key])` when a key is given (S5.5 spec §9.5: SR2 keys its
+    bootstrap by outer fold). Without a key every existing stream is unchanged."""
     sid = STREAM_IDS[stream] if isinstance(stream, str) else int(stream)
     if not STREAM_ID_MIN <= sid <= STREAM_ID_MAX:
         raise ValueError(f"stream id {sid} is outside S2's range {STREAM_ID_MIN}-{STREAM_ID_MAX}")
-    return np.random.default_rng(np.random.SeedSequence([int(seed), sid]))
+    if any(int(k) < 0 for k in key):
+        raise ValueError(f"stream keys are non-negative integers, got {key}")
+    return np.random.default_rng(np.random.SeedSequence([int(seed), sid, *(int(k) for k in key)]))
 
 
 # ------------------------------------------------------------------------------------ bootstrap
@@ -233,6 +239,9 @@ class CrossFitResult:
     seed: int
     candidates: tuple[str, ...]
     frozen_tag: str | None
+    selection: dict[int, dict] = field(default_factory=dict)   # outer fold -> the rule's record
+    reference_scores: pd.DataFrame | None = None   # the references' outer scores (outer_fold, reference)
+    dev: bool = False                # outer folds from `dev_folds` (the S7.1 dry run, S5.5 spec §9.5)
 
 
 class EvaluationPopulationRefused(PermissionError):
@@ -267,7 +276,8 @@ def _tag_resolves(tag: str) -> bool:
 def cross_fit(task_ids, candidates: Sequence[Candidate], select: SelectionRule, *,
               seed: int = GATE_SEED, problems: pd.DataFrame | None = None,
               splits: pd.DataFrame | None = None, frozen: bool = False,
-              tag: str | None = None) -> CrossFitResult:
+              tag: str | None = None, references: Sequence[Candidate] | None = None,
+              dev: bool = False) -> CrossFitResult:
     """Nested cross-fitting (S0.6, O7) over the tasks `task_ids`, under fold seed `seed`.
 
     For each outer fold k: the inner folds are the other `N_FOLDS - 1` outer folds. Each candidate
@@ -279,12 +289,27 @@ def cross_fit(task_ids, candidates: Sequence[Candidate], select: SelectionRule, 
     tables. `splits.r13_violations` runs first and any violation stops the run. The driver refuses
     tasks of the committed evaluation population unless `frozen=True` and `tag` names a git tag
     that exists (the frozen candidate list and selection rule, S0.6). S2 never passes them.
+
+    S5.5 spec §9.5:
+    - `references` (e.g. the best single model and CellBest-pred) are fitted and scored on the same
+      inner folds as the candidates and refitted on the four outer training folds; they are never
+      selectable. With references the rule is called as `select(inner, refs_inner, info)`, where
+      `info` holds `seed`, `outer_fold` and `problems` (task -> problem id of the inner tasks).
+      A rule may return a name or (name, record); records are kept per outer fold.
+    - `dev=True` is the S7.1 dry run on the development split: the outer folds are
+      `dev_folds(task_ids, seed)`, which refuses every evaluation task whatever `frozen` and `tag`
+      say. `frozen` and `tag` are not accepted with it.
     """
     problems = splits_mod.load_problems() if problems is None else problems
     splits = splits_mod.load_splits() if splits is None else splits
     task_ids = pd.Index(task_ids)
     if task_ids.has_duplicates:
         raise ValueError("duplicate task ids")
+    if dev:
+        if frozen or tag:
+            raise ValueError("the development dry run takes no frozen tag")
+        return _cross_fit_core(task_ids, candidates, select, seed=seed, problems=problems,
+                               splits=splits, references=references, dev=True, tag=None)
     if touches_evaluation_population(task_ids, problems):
         if not frozen or not tag:
             raise EvaluationPopulationRefused(
@@ -292,19 +317,29 @@ def cross_fit(task_ids, candidates: Sequence[Candidate], select: SelectionRule, 
                 "git tag of the frozen candidate list (S0.6, R14)")
         if not _tag_resolves(tag):
             raise EvaluationPopulationRefused(f"git tag {tag!r} does not exist")
+    return _cross_fit_core(task_ids, candidates, select, seed=seed, problems=problems,
+                           splits=splits, references=references, dev=False,
+                           tag=tag if frozen else None)
+
+
+def _cross_fit_core(task_ids, candidates, select, *, seed, problems, splits, references, dev,
+                    tag) -> CrossFitResult:
     viol = splits_mod.r13_violations(problems, splits)
     if viol:
         raise ValueError(f"R13 violations in the split tables: {viol[:3]} ...")
 
-    col = splits_mod.fold_column(seed)
     t = splits_mod.task_splits(problems, splits).set_index("task_id")
     missing = task_ids.difference(t.index)
     if len(missing):
         raise KeyError(f"{len(missing)} tasks are not in the problems table, e.g. {list(missing[:3])}")
     t = t.loc[task_ids]
-    if (t.split != splits_mod.EVAL).any() or t[col].isna().any():
-        raise ValueError("every task must have an outer fold (split == eval) under this seed")
-    fold = t[col].astype(int)
+    if dev:
+        fold = dev_folds(task_ids, seed, problems=problems, splits=splits).astype(int)
+    else:
+        col = splits_mod.fold_column(seed)
+        if (t.split != splits_mod.EVAL).any() or t[col].isna().any():
+            raise ValueError("every task must have an outer fold (split == eval) under this seed")
+        fold = t[col].astype(int)
     problem = t["problem_id"]
     folds = sorted(fold.unique())
     if folds != list(range(N_FOLDS)):
@@ -313,10 +348,14 @@ def cross_fit(task_ids, candidates: Sequence[Candidate], select: SelectionRule, 
     if len(set(names)) != len(names) or not names:
         raise ValueError("candidate names must be unique and non-empty")
     by_name = dict(zip(names, candidates))
+    references = list(references or [])
+    ref_names = [r.name for r in references]
+    if len(set(ref_names)) != len(ref_names) or set(ref_names) & set(names):
+        raise ValueError("reference names must be unique and distinct from the candidates")
 
     fits: list[dict] = []
 
-    def fit_and_score(cand, train_mask, test_mask, stage, k, j):
+    def fit_and_score(cand, train_mask, test_mask, stage, k, j, reference=False):
         train, test = task_ids[train_mask], task_ids[test_mask]
         train_p, test_p = set(problem[train_mask]), set(problem[test_mask])
         if train_p & test_p:
@@ -324,33 +363,57 @@ def cross_fit(task_ids, candidates: Sequence[Candidate], select: SelectionRule, 
         res = cand.fit(train).score(test)
         if not res.index.sort_values().equals(test.sort_values()):
             raise ValueError(f"candidate {cand.name} must score exactly the tasks it is given")
-        fits.append({"stage": stage, "outer_fold": k, "inner_fold": j, "candidate": cand.name,
-                     "train_problems": frozenset(train_p), "scored_problems": frozenset(test_p)})
+        rec = {"stage": stage, "outer_fold": k, "inner_fold": j, "candidate": cand.name,
+               "train_problems": frozenset(train_p), "scored_problems": frozenset(test_p)}
+        if reference:
+            rec["reference"] = True
+        fits.append(rec)
         return res.loc[test]
 
-    out, selected = [], {}
+    def inner_scores(cands, k, rest, reference=False):
+        out = {}
+        for cand in cands:
+            parts = []
+            for j in rest:
+                train = np.isin(f, [x for x in rest if x != j])
+                parts.append(fit_and_score(cand, train, f == j, "inner", k, j, reference))
+            out[cand.name] = pd.concat(parts)
+        return out
+
+    out, ref_out, selected, records = [], [], {}, {}
     f = fold.to_numpy()
     for k in folds:
         rest = [x for x in folds if x != k]
         if len(rest) != N_INNER_FOLDS:
             raise ValueError("inner folds must be the other outer folds (O7)")
-        inner = {}
-        for cand in candidates:
-            parts = []
-            for j in rest:
-                train = np.isin(f, [x for x in rest if x != j])
-                parts.append(fit_and_score(cand, train, f == j, "inner", k, j))
-            inner[cand.name] = pd.concat(parts)
-        chosen = select(inner)
+        inner = inner_scores(candidates, k, rest)
+        if references:
+            refs_inner = inner_scores(references, k, rest, reference=True)
+            inner_tasks = task_ids[np.isin(f, rest)]
+            info = {"seed": seed, "outer_fold": int(k), "problems": problem.loc[inner_tasks]}
+            got = select(inner, refs_inner, info)
+        else:
+            got = select(inner)
+        chosen, record = got if isinstance(got, tuple) else (got, None)
         if chosen not in by_name:
             raise ValueError(f"selection rule returned unknown candidate {chosen!r}")
         selected[k] = chosen
+        if record is not None:
+            records[k] = record
         res = fit_and_score(by_name[chosen], np.isin(f, rest), f == k, "outer", k, None)
         out.append(res.assign(outer_fold=k, candidate=chosen))
+        for r in references:
+            rr = fit_and_score(r, np.isin(f, rest), f == k, "outer", k, None, reference=True)
+            ref_out.append(rr.assign(outer_fold=k, reference=r.name))
     scores = pd.concat(out)
     scores = scores[["outer_fold", "candidate"] + [c for c in scores.columns
                                                     if c not in ("outer_fold", "candidate")]]
-    return CrossFitResult(scores, selected, fits, seed, tuple(names), tag if frozen else None)
+    refs = None
+    if ref_out:
+        refs = pd.concat(ref_out)
+        refs = refs[["outer_fold", "reference"] + [c for c in refs.columns
+                                                   if c not in ("outer_fold", "reference")]]
+    return CrossFitResult(scores, selected, fits, seed, tuple(names), tag, records, refs, dev)
 
 
 # ------------------------------------------------------- DP1a: the fit-free evaluation path (D3)
