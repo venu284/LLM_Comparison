@@ -32,6 +32,67 @@
   "acrouter_released"
  ],
  "cell_predictor": {
+  "by_population": {
+   "all_eligible": {
+    "cells_outside_predictor": [
+     "algorithm|bcb_algo2",
+     "algorithm|lcb",
+     "bug_fixing|swebench",
+     "code_completion|bcb_completion",
+     "code_completion|mbpp_completion",
+     "code_generation|bcb",
+     "code_generation|bcb_v014",
+     "code_generation|humaneval",
+     "code_generation|mbpp",
+     "data_science|bcb_ds",
+     "data_science|ds1000",
+     "multi_language|hex_cpp",
+     "multi_language|hex_go",
+     "multi_language|hex_java",
+     "multi_language|hex_js",
+     "multi_language|multiple_rs",
+     "multi_language|multiple_ts"
+    ],
+    "mode": "refit_per_training_fold",
+    "n_cells": 20,
+    "r10_view": "all_tasks",
+    "uses": [
+     "R10 view beside the gate",
+     "E1 on all_eligible"
+    ]
+   },
+   "headline": {
+    "cells_outside_predictor": [],
+    "mode": "frozen",
+    "n_cells": 3,
+    "r10_view": "headline (the gate's population)",
+    "uses": [
+     "S0.3 gate (the selected procedure)",
+     "SC2",
+     "E1 on the headline",
+     "E2",
+     "E3",
+     "C2",
+     "the price and verifier-cost sweeps",
+     "CRUXEval >= 0.8 sensitivity"
+    ]
+   },
+   "sensitivity": {
+    "cells_outside_predictor": [
+     "algorithm|lcb",
+     "bug_fixing|swebench",
+     "code_completion|mbpp_completion",
+     "code_generation|humaneval"
+    ],
+    "mode": "refit_per_training_fold",
+    "n_cells": 7,
+    "r10_view": "sensitivity",
+    "uses": [
+     "R10 view beside the gate",
+     "E1 on sensitivity"
+    ]
+   }
+  },
   "cells": [
    "code_completion|cruxeval",
    "code_completion|he_completion",
@@ -40,7 +101,7 @@
   "field": "content_text",
   "fit_sha256": "491159398f8787194bbad5d32f60a9b66cdc2f3a3ef8e4ea4d201a554881b8a7",
   "n_train": 196,
-  "s7_use": "recommended (i): the frozen S2.5 predictor for v1 and every predicted-cell comparator; to be confirmed by the reviewer before the tag (S4 P2 (a) vs CLAIMS O3)",
+  "readers": "every policy fitted on the population's context that reads predicted cells (cells.fit_predictor): v1 and v1 accept (list (a) and the traces), v2 and v3 (E1, through v1's fit_parts), v4, v4 accept and the forced ladder (through v1's fit_parts), and every _pred comparator (cellbest_pred, the _pred Rule A/B tables, zero_loss_pred)",
   "settings": "P0.6 make_classifier: TF-IDF word 1-2 + char_wb 2-5, LogisticRegression C=10, random_state 0",
   "sklearn_version": "1.9.1",
   "training_population": "headline development split (S2.5; user decision 2026-11-21)",

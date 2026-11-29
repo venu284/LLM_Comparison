@@ -22,7 +22,7 @@
   "router_v1_accept_m0.3"
  ],
  "manifest": "router/experiments/s7_frozen.json",
- "manifest_sha256": "498c86f87628d8904768f140e69ed6dcb8a0cf8188dbfcbaa4a2f616087992cb",
+ "manifest_sha256": "d77674f304bff49a1a91b2de66fec85805c40a37021c4d1f353b000333b68627",
  "n_tasks": 195,
  "population": "headline",
  "seeds": [

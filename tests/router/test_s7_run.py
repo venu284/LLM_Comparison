@@ -109,6 +109,89 @@ def test_dry_run_refuses_evaluation_tasks():
         s7_run.dev_dry_run(toy_manifest(), m, ctx, 0)
 
 
+# ------------------------------------------------- the cell predictor per population (mechanics)
+def _mechanics_manifest(**modes):
+    """The committed manifest's cell predictor, with list (a) cut to one v1 point per mode."""
+    man, _ = s7_run.load()
+    man = json.loads(json.dumps(man))
+    man["list_a"] = [e for e in man["list_a"] if e["name"] in ("router_v1", "router_v1_accept")]
+    for pop, mode in modes.items():
+        man["cell_predictor"]["by_population"][pop]["mode"] = mode
+    return man
+
+
+def _reads(monkeypatch, man, m, population, ctx):
+    """Fits every candidate and reference on four development folds and scores the fifth; returns
+    policy name -> the ids of the cell predictors it read. No figure is kept: on development tasks
+    the frozen predictor has seen the scored tasks."""
+    from router.baselines.cells import CellPredictor
+    seen, current = {}, [None]
+    orig = CellPredictor.predict_one
+
+    def spy(self, text):
+        seen.setdefault(current[0], set()).add(id(self))
+        return orig(self, text)
+    monkeypatch.setattr(CellPredictor, "predict_one", spy)
+    folds = stats.dev_folds(m.tasks, 0)
+    train, test = list(folds.index[folds != 0]), list(folds.index[folds == 0])
+    cands, refs = s7_run.candidates(man, m, ctx, 0, population=population)
+    for c in cands + refs:
+        current[0] = c.name
+        seen.setdefault(c.name, set())
+        c.fit(train).score(test)
+    return seen
+
+
+@pytest.mark.skipif(not HAVE_MANIFEST, reason="manifest not written yet")
+def test_each_policy_reads_the_predictor_the_field_names(monkeypatch):
+    from router.experiments.s4_v1 import inputs
+    from router.experiments.s5_e2 import context
+    d = inputs()
+    ctx = context(d, 0)
+    frozen = id(s7_run.frozen_cell_predictor()[0])
+    man = _mechanics_manifest()
+    assert s7_run.predictor_mode(man, "headline") == s7_run.FROZEN
+    assert s7_run.predictor_mode(man, "sensitivity") == s7_run.REFIT
+    readers = ("router_v1", "router_v1_accept", "cellbest_pred")
+
+    head = _reads(monkeypatch, man, d["mats"]["headline"], "headline", ctx)
+    assert set(head) == set(readers) | {"best_single"}
+    assert head["best_single"] == set()
+    for name in readers:
+        assert head[name] == {frozen}, name
+
+    sens = _reads(monkeypatch, man, d["mats"]["sensitivity"], "sensitivity", ctx)
+    assert sens["best_single"] == set()
+    for name in readers:
+        assert sens[name] and frozen not in sens[name], name
+
+    dev = _reads(monkeypatch, man, d["mats"]["headline"], s7_run.DEV_REFIT, ctx)
+    for name in readers:
+        assert dev[name] and frozen not in dev[name], name
+
+
+@pytest.mark.skipif(not HAVE_MANIFEST, reason="manifest not written yet")
+def test_a_changed_fingerprint_or_a_wrong_population_is_refused():
+    from router.experiments.s4_v1 import inputs
+    from router.experiments.s5_e2 import context
+    d = inputs()
+    ctx = context(d, 0)
+    head, sens = d["mats"]["headline"], d["mats"]["sensitivity"]
+    for key in s7_run.PREDICTOR_KEYS:
+        man = _mechanics_manifest()
+        man["cell_predictor"][key] = "changed"
+        with pytest.raises(s7_run.ManifestMismatch, match=key):
+            s7_run.candidates(man, head, ctx, 0, population="headline")
+        s7_run.candidates(man, sens, ctx, 0, population="sensitivity")   # refit: not read
+    man = _mechanics_manifest(sensitivity=s7_run.FROZEN)
+    with pytest.raises(s7_run.ManifestMismatch, match="not the frozen predictor's"):
+        s7_run.candidates(man, sens, ctx, 0, population="sensitivity")
+    with pytest.raises(s7_run.ManifestMismatch, match="by_population"):
+        s7_run.candidates(_mechanics_manifest(), head, ctx, 0, population="filtered")
+    with pytest.raises(s7_run.ManifestMismatch, match="mode"):
+        s7_run.candidates(_mechanics_manifest(headline="refit"), head, ctx, 0, population="headline")
+
+
 # ---------------------------------------------------------------- the committed manifest
 @pytest.mark.skipif(not HAVE_MANIFEST, reason="manifest not written yet")
 def test_manifest_matches_rulings_and_pins():
@@ -137,5 +220,22 @@ def test_manifest_matches_rulings_and_pins():
     assert man["cell_predictor"]["training_record_sha256"] == \
         s2["predictor"]["frozen"]["training_record_sha256"]
     assert man["cell_predictor"]["n_train"] == s2["predictor"]["frozen"]["n_train"]
+    # the cell predictor per population (spec change log 2026-11-30): frozen exactly where every
+    # cell of the view is one of the predictor's cells, refit per training fold elsewhere
+    from router.baselines.common import true_cells
+    from router.data.audit import build_views, load_release
+    cp = man["cell_predictor"]
+    assert "s7_use" not in cp
+    by_pop = cp["by_population"]
+    assert sorted(by_pop) == ["all_eligible", "headline", "sensitivity"]
+    views = build_views(load_release())
+    for pop, e in by_pop.items():
+        outside = sorted(set(true_cells(views[pop])) - set(cp["cells"]))
+        assert e["cells_outside_predictor"] == outside
+        assert e["mode"] == (s7_run.REFIT if outside else s7_run.FROZEN)
+        assert e["uses"] and e["r10_view"]
+    assert by_pop["headline"]["mode"] == s7_run.FROZEN
+    assert by_pop["sensitivity"]["mode"] == by_pop["all_eligible"]["mode"] == s7_run.REFIT
+    assert by_pop["all_eligible"]["r10_view"] == "all_tasks"
     stated = (REPO / "docs/research/S7_frozen.md").read_text()
     assert hashlib.sha256(raw).hexdigest() in stated

@@ -5,7 +5,9 @@ of the checkpoint 1 review. The machine-readable manifest is `router/experiments
 and the S7 code reads only that file (`router/experiments/s7_run.py`). This page explains it. Where
 the two differ, the JSON governs._
 
-**Manifest sha256:** `498c86f87628d8904768f140e69ed6dcb8a0cf8188dbfcbaa4a2f616087992cb` (`router/experiments/s7_frozen.json`, as committed).
+**Manifest sha256:** `d77674f304bff49a1a91b2de66fec85805c40a37021c4d1f353b000333b68627` (`router/experiments/s7_frozen.json`, as committed).
+It replaces `498c86f8…92cb` (commit `6484c82`), whose cell-predictor field was free text; see the
+S5.5 spec's change log, 2026-11-30.
 
 **The tag.** The reviewer tags the commit that last changed the JSON, after the user approves.
 `s7_run.verify(tag)` refuses to run S7 unless all of these hold:
@@ -116,19 +118,38 @@ the `content_text` field, P0.6's settings, and sklearn 1.9.1.
 - fit sha256 `491159398f8787194bbad5d32f60a9b66cdc2f3a3ef8e4ea4d201a554881b8a7`: the sha256 of its predicted probabilities on its training texts,
   rounded to 10⁻⁹.
 
-**Open for the reviewer before the tag: which reading S7 uses.** S4's P2 (a) has v1 and the
-predicted-cell comparators refit the predictor on each training fold of the scored population.
-CLAIMS O3 freezes this predictor with the candidate list.
-- **(i)** The frozen predictor for v1 and every predicted-cell comparator: `cellbest_pred`, the
-  `_pred` Rule A/B tables and `zero_loss_pred`. **This is recommended and recorded in the JSON's
-  `s7_use`.** It satisfies O3 and keeps P2's reason (the router and its comparators read the same
-  predictor).
-- **(ii)** The frozen predictor for the comparators only, with v1 refitting per fold (P2 (a)). This
-  breaks the parity that P2 was ruled for.
-- **(iii)** P2 (a) for all, with the frozen predictor only recorded. This does not satisfy O3.
+**Which predictor S7 reads, per population** (the JSON's `cell_predictor.by_population`; ruling of
+the checkpoint 2 review, S5.5 spec change log 2026-11-30). The setting covers the whole context, so
+the readers are every policy fitted on the population that reads predicted cells
+(`cells.fit_predictor`):
+- v1 and v1 accept (list (a) and the traces);
+- v2 and v3 in E1, through v1's `fit_parts`;
+- v4, v4 accept and the forced ladder, through v1's `fit_parts`;
+- every `_pred` comparator: `cellbest_pred`, the `_pred` Rule A/B tables and `zero_loss_pred`.
 
-The development dry run refits per training set, because its scored population is the predictor's
-training set.
+On one population they all read the same predictor.
+
+| Population (code name) | R10 view | Cells | Outside the predictor's cells | Mode | Used for |
+|---|---|---|---|---|---|
+| `headline` | the gate's population | 3 | none | `frozen` | the S0.3 gate, SC2, E1 on the headline, E2, E3, C2, the sweeps, the CRUXEval ≥ 0.8 sensitivity |
+| `sensitivity` | `sensitivity` | 7 | 4 | `refit_per_training_fold` | the R10 view beside the gate, E1 on `sensitivity` |
+| `all_eligible` | `all_tasks` | 20 | 17 | `refit_per_training_fold` | the R10 view beside the gate, E1 on `all_eligible` |
+
+- **The rule.** A population's mode is `frozen` exactly when every cell of its view is one of the
+  predictor's three cells. Otherwise it is `refit_per_training_fold`: S4's P2 (a), where every
+  reader refits the predictor on each training fold. The modes are derived by
+  `s7_manifest.by_population` from the views' task labels, not written by hand.
+- **The code.** `s7_run.candidates(..., population=)` reads the mode.
+  - Under `frozen`, it rebuilds the predictor and refuses a fingerprint that differs from the
+    JSON, before any fit. It also refuses a population with a cell outside the predictor's cells.
+    It then puts the predictor on the context (`Context.cell_predictor`), and `cells.fit_predictor`
+    returns it without fitting.
+  - Under `refit_per_training_fold`, nothing is put on the context.
+  - An unknown population is refused.
+- **The development dry run** refits per training set (`s7_run.DEV_REFIT`), because its scored
+  population is the predictor's training set.
+- **The tests.** `tests/router/test_s7_run.py` checks which predictor each reader uses under each
+  mode, on development tasks, and that a changed fingerprint is refused. It reports no figures.
 
 ## The embedding
 

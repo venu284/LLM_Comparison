@@ -7,6 +7,7 @@ Inputs read:
 - the K5 (d) verdicts: `out/s5_5_{uacc,pool,knn}_k5.csv`, gate seed;
 - `router/sim/selection.py` (sha256) and the commit that added it;
 - the S2.5 cell predictor's fingerprint (`s7_run.cell_predictor_fingerprint`);
+- the views' task labels, for the cell predictor's mode per population (`by_population`);
 - the MiniLM pin.
 
 Run from the repo root:  pipeline/venv/bin/python -m router.experiments.s7_manifest
@@ -31,6 +32,15 @@ OUT = REPO_ROOT / "router" / "experiments" / "out"
 SELECTION_PATH = "router/sim/selection.py"
 S7_STREAMS = {"s7_e1_random": 40, "s7_e1_stratified": 41, "s7_e1_variant": 42, "s7_probe_draw": 43,
               "s7_e3_noise": 44, "s7_label_shuffle": 45, "s7_select_boot": 46}
+S7_POPULATIONS = {              # code view name -> R10 label and what S7 scores there
+    "headline": {"r10_view": "headline (the gate's population)",
+                 "uses": ["S0.3 gate (the selected procedure)", "SC2", "E1 on the headline", "E2", "E3",
+                          "C2", "the price and verifier-cost sweeps", "CRUXEval >= 0.8 sensitivity"]},
+    "sensitivity": {"r10_view": "sensitivity",
+                    "uses": ["R10 view beside the gate", "E1 on sensitivity"]},
+    "all_eligible": {"r10_view": "all_tasks",
+                     "uses": ["R10 view beside the gate", "E1 on all_eligible"]},
+}
 CANDIDATE_FAMILIES = {          # K5 (d) family -> (constructor, mode, candidate file)
     "v4_uacc": ("RouterV4Uacc", "escalate", "uacc"),
     "v4_pool": ("RouterV4Pool", "escalate", "pool"),
@@ -138,9 +148,28 @@ def list_b(k5: dict, c2_v4: str) -> list[dict]:
     ]
 
 
-def build(c2_v4: str = "router_v4", s7_cell_predictor: str | None = None) -> dict:
+def by_population(predictor_cells: list) -> dict:
+    """The cell-predictor field per population S7 scores (S5.5 spec, change log 2026-11-30). The
+    mode is `frozen` exactly when every cell of the population's view is one of the frozen
+    predictor's cells, and `refit_per_training_fold` (P2 (a)) otherwise. The cells are read from
+    the views' task labels (dimension and family); no outcome is read."""
+    from router.baselines.common import true_cells
+    from router.data.audit import build_views, load_release
+    from router.experiments.s7_run import FROZEN, REFIT
+    views = build_views(load_release())
+    out = {}
+    for name, meta in S7_POPULATIONS.items():
+        cells = sorted(set(true_cells(views[name])))
+        outside = [c for c in cells if c not in predictor_cells]
+        out[name] = {**meta, "n_cells": len(cells), "cells_outside_predictor": outside,
+                     "mode": REFIT if outside else FROZEN}
+    return out
+
+
+def build(c2_v4: str = "router_v4") -> dict:
     from router.experiments.s7_run import cell_predictor_fingerprint
     k5, k4 = k5_verdicts(), k4_verdict()
+    fp = cell_predictor_fingerprint()
     sel_src = (REPO_ROOT / SELECTION_PATH).read_bytes()
     added = _git("log", "--diff-filter=A", "--format=%H", "--", SELECTION_PATH).splitlines()
     return {
@@ -184,9 +213,15 @@ def build(c2_v4: str = "router_v4", s7_cell_predictor: str | None = None) -> dic
         "streams_unchanged_from_s2": {"probe_draw": 3, "random_baseline": 5, "bootstrap_task": 6,
                                       "bootstrap_cluster": 7, "tie_break": 8, "route_mixture": 10},
         "baselines": [b.name for b in default_baselines(_models())] + ["acrouter_released"],
-        "cell_predictor": {**cell_predictor_fingerprint(),
+        "cell_predictor": {**fp,
                            "training_population": "headline development split (S2.5; user decision 2026-11-21)",
-                           "s7_use": s7_cell_predictor},
+                           "readers": "every policy fitted on the population's context that reads "
+                                      "predicted cells (cells.fit_predictor): v1 and v1 accept (list "
+                                      "(a) and the traces), v2 and v3 (E1, through v1's fit_parts), "
+                                      "v4, v4 accept and the forced ladder (through v1's fit_parts), "
+                                      "and every _pred comparator (cellbest_pred, the _pred Rule A/B "
+                                      "tables, zero_loss_pred)",
+                           "by_population": by_population(fp["cells"])},
         "embedding": {"repo": embeddings.MINILM_REPO, "revision": embeddings.MINILM_REVISION,
                       "files_sha256": dict(embeddings.MINILM_SHA256),
                       "loading": "safetensors only, trust_remote_code=False, offline"},
@@ -202,5 +237,5 @@ def write(obj: dict) -> bytes:
 
 if __name__ == "__main__":
     import sys
-    raw = write(build(*sys.argv[1:3]))
+    raw = write(build(*sys.argv[1:2]))
     print(hashlib.sha256(raw).hexdigest())
