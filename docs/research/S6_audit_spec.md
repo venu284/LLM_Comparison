@@ -126,6 +126,18 @@ judge whether the test is hard, or whether the check is good practice.
     that needs one particular field to be required is `ambiguous`. A test that only needs some
     field to fail validation on an empty body is `stated`.
 
+### Amendment 2 (2026-11-30, after the API and bugfix tasks, before any CSS verdict)
+
+14. **Rule 6 clarified.** When a source-text pattern accepts only one particular property, value
+    or syntax among several common ways to meet what the prompt states (for example
+    `min-height: 100vh` when the prompt says "fill the viewport height", which `height: 100vh` also
+    does), the test is `unstated`, as in rule 7: the specific form is a detail the prompt does not
+    give. When the pattern matches the direct, plain translation of the prompt's words, the test is
+    `stated`, even if a rarer equivalent would fail. `ambiguous` is kept for prompts whose own
+    wording can be read two ways. Re-check: no API or bugfix verdict depended on the old wording
+    (the bugfix source checks BF-004, BF-005 and BF-008 match text that the supplied code or the
+    plain fix contains).
+
 If a later case forces a change to these rules, the change is made in a separate amendment commit
 to this file, the tasks already classified are re-checked against it, and the amendment is listed
 in the handover Outcome.
