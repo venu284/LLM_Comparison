@@ -34,6 +34,12 @@ CALL_LOG = REPO_ROOT / "data" / "live" / "call_log.jsonl"
 KEY_PATTERNS = (re.compile(r"gsk_[A-Za-z0-9]{20,}"), re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}"),
                 re.compile(r"AIza[0-9A-Za-z_-]{30,}"), re.compile(r"postgres(ql)?://\S+"))
 RATELIMIT_PREFIX = "x-ratelimit-"
+ORG_ID = re.compile(r"org_[A-Za-z0-9]{10,}")
+
+
+def redact(text: str) -> str:
+    """Account identifiers in provider error text are not logged."""
+    return ORG_ID.sub("org_<redacted>", text)
 
 
 class StopRule(Exception):
@@ -42,6 +48,11 @@ class StopRule(Exception):
 
 class SizeRefused(Exception):
     """The provider refused the request as too large for its token limit."""
+
+
+class OtpmRefused(SizeRefused):
+    """Groq's free-plan refusal of a request whose expected output exceeds the output-tokens-per-
+    minute limit (no retry-after; not a cap refusal: observed at checkpoint 3, spec §10.4 record)."""
 
 
 class QuotaExhausted(Exception):
@@ -212,7 +223,7 @@ class Ledger:
 
     def append(self, rec: dict) -> dict:
         rec = {"utc": now_utc(), **rec}
-        line = json.dumps(rec, sort_keys=True, ensure_ascii=False)
+        line = redact(json.dumps(rec, sort_keys=True, ensure_ascii=False))
         if any(p.search(line) for p in KEY_PATTERNS):
             raise ValueError("refusing to log a key-like string")
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -350,7 +361,8 @@ def call_with_retries(clients: Clients, model: Model, body: dict, *, max_attempt
         if status == 200:
             return data, rl, attempt
         if is_size_refusal(status, data, headers):
-            raise SizeRefused(json.dumps(data)[:500] if isinstance(data, dict) else str(data)[:500])
+            msg = redact(json.dumps(data)[:500] if isinstance(data, dict) else str(data)[:500])
+            raise (OtpmRefused if "OTPM" in msg else SizeRefused)(msg)
         if status == 429 or status >= 500 or status == 0:
             wait = parse_duration(headers.get("retry-after")) if "retry-after" in headers else 0.0
             if wait > max_wait_s:

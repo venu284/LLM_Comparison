@@ -110,7 +110,7 @@ def cmd_score(out: str = "s6_pilot", cache: C.Cache | None = None) -> None:
             g = R.grade(t, None, expected)
             outputs.append(R.output_row(k, g, fm, None, executed=False, **common))
             tests += R.test_rows(k, g)
-            log.append(dict(k, started_utc=_now(), executed=False, key=key,
+            log.append(dict(k, started_utc=_now(), executed=False, cache_key=key,
                             failure_reason=ex.failure_reason))
             print(f"{m.model_id} {t} r{r} {fm}", flush=True)
             continue
@@ -121,7 +121,7 @@ def cmd_score(out: str = "s6_pilot", cache: C.Cache | None = None) -> None:
         outputs.append(R.output_row(k, g, fm, rerr, executed=True, **common))
         tests += R.test_rows(k, g)
         reports.append((k, res.get("report")))
-        log.append(_log_entry(k, res, started, executed=True, key=key, args=res.get("args")))
+        log.append(_log_entry(k, res, started, executed=True, cache_key=key, args=res.get("args")))
         print(f"{m.model_id} {t} r{r} {fm} {g.collected}/{len(expected)}", flush=True)
     extractor.cleanup()
     R.write_collection(out_dir, outputs, tests, log, manifest=manifest, reports=reports)

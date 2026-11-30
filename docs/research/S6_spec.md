@@ -929,6 +929,30 @@ calibration models; P9's full-suite ground truth (`full_pass`); P9's run-1 disag
 where the five models' run-1 `hidden_pass` values are not all equal). Label: "DP3 (S6 pilot): yes /
 no — 20 tasks, 2 runs, 5 models; pilot scale".
 
+
+### 10.8 Observed during collection (2026-11-30)
+- **Groq checks its tokens-per-minute limit on tokens used, not on the cap:** the probe's requests
+  at 8,192 plus a 341-token prompt were accepted under an 8,000 TPM header. `C` = 8,192 for all five
+  models. The collector paces on the previous call's tokens.
+- **Qwen's reasoning:** the probe without `reasoning_effort` returned no reasoning (no `<think>`, no
+  reasoning tokens), so the rule pinned `reasoning_effort: "none"` for Qwen. Qwen runs in its
+  non-thinking mode in this collection.
+- **A free-plan limit on Qwen's output tokens per minute (OTPM) of 1,000**, seen only in error text,
+  not in any header. Groq refuses a request whose *expected* output (its own estimate, which moved
+  between requests: "Requested 906", then "Requested 1225") exceeds 1,000, with a 429 and no
+  `retry-after`. The same request retried after a minute at the same cap was accepted, so the
+  refusal is transient and not a refusal of the cap. Handling (added after the first refusal, before
+  any pilot output was executed): wait 65 s and retry, at most 3 tries per cell; a cell still
+  refused is logged `cell_missing` and left out. Missing Qwen cells would not be missing at random
+  (Groq refuses requests it expects to be long); their number and the tasks DP3's complete-case rule
+  drops are reported.
+- **The Groq account is on the free plan:** the error text says "Upgrade to Dev Tier". This settles
+  §10.6's caveat: Groq's $0 is the free plan.
+- **Account ids are redacted:** provider error text names the Groq organisation id; the call log
+  writes `org_<redacted>` in its place (the first error lines were rewritten after every collector
+  had stopped, with a backup and an unchanged line count), and a test scans the cache and the stored
+  files for the pattern.
+
 ---
 
 ## Change log
@@ -989,3 +1013,9 @@ no — 20 tasks, 2 runs, 5 models; pilot scale".
   `anthropic-version: 2023-06-01` (no SDK installed). P6's exploratory replay is not in the
   go-ahead list and is left for later. The Google budget's hard-cap status is unknown; the
   session's stop rule is the hard cap (deviation from S0.9's console cap, labelled).
+- **2026-11-30, checkpoint 3, during collection (after the rulings, before any pilot output was
+  executed).** §10.8 added: Groq's TPM check counts used tokens (cap 8,192 kept); Qwen pinned at
+  `reasoning_effort: "none"` by the probe rule; Qwen's free-plan OTPM limit of 1,000 on Groq's
+  estimate of expected output, transient, handled by a bounded retry (65 s, 3 tries, then
+  `cell_missing`); the free plan confirmed; organisation ids redacted in the call log. The reason
+  for the change is the undocumented OTPM refusal met during collection; no ruled setting changed.

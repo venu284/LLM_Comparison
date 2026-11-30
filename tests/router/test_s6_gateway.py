@@ -326,3 +326,31 @@ def test_pilot_draw_is_four_per_category_and_matches_the_committed_file():
     assert d == L.draw_pilot()
     if L.PILOT_FILE.exists():
         assert json.loads(L.PILOT_FILE.read_text(encoding="utf-8")) == d
+
+
+def test_org_ids_are_redacted_in_the_log(tmp_path):
+    led = G.Ledger(tmp_path / "l.jsonl")
+    led.append({"error": "Request too large in organization `org_01abcdefghijklmnop` on OTPM"})
+    text = (tmp_path / "l.jsonl").read_text()
+    assert "org_01abcdefghij" not in text and "org_<redacted>" in text
+
+
+def test_otpm_refusal_is_retried_then_marked_missing(env, monkeypatch):
+    monkeypatch.setattr(L, "task_files", lambda: {t: None for t in ["API-001", "CSS-001"]})
+    monkeypatch.setattr(L, "prompt_of", lambda t: f"prompt {t}")
+    otpm = {"error": {"message": "Request too large for model on output tokens per minute (OTPM): "
+                                 "Limit 1000, Requested 1225"}}
+    c, s = clients(lambda r: httpx.Response(429, json=otpm))
+    out = L.cmd_groq(c, env["ledger"], env["cache"], sleep=lambda s: None, clock=lambda: 0.0,
+                     models=["qwen/qwen3.8-27b"], pilot_only=True)
+    assert out["qwen/qwen3.8-27b"]["stopped"] is None and out["qwen/qwen3.8-27b"]["left"] == 0
+    missing = [l for l in env["ledger"].lines() if l["kind"] == "cell_missing"]
+    assert len(missing) == 4 and len(s.requests) == 4 * L.OTPM_MAX_TRIES
+
+
+def test_no_org_id_in_stored_live_files():
+    live = REPO_ROOT / "data" / "live"
+    files = sorted((live / "cache").glob("*/*.json")) if (live / "cache").exists() else []
+    files += sorted(live.glob("s6_*.json"))
+    for f in files:
+        assert not G.ORG_ID.search(f.read_text(encoding="utf-8")), f

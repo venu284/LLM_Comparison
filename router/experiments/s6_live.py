@@ -362,8 +362,12 @@ def groq_queue(tasks_all: list[str], pilot: list[str]) -> list[tuple[str, int]]:
     return cells(pilot) + cells(sealed)
 
 
+OTPM_WAIT_S = 65.0
+OTPM_MAX_TRIES = 3
+
+
 def cmd_groq(clients=None, ledger=None, cache=None, sleep=time.sleep, pilot_only=False,
-             clock=time.monotonic) -> dict:
+             clock=time.monotonic, models=None) -> dict:
     st = settings()
     clients, ledger, cache = clients or _clients(), ledger or G.Ledger(approved_usd=APPROVED_USD), cache or C.Cache()
     pilot = pilot_tasks()
@@ -371,7 +375,8 @@ def cmd_groq(clients=None, ledger=None, cache=None, sleep=time.sleep, pilot_only
     if pilot_only:
         q_all = cells(pilot)
     state = {}
-    for mid in registry.GROQ:
+    tries: dict = {}
+    for mid in (models or registry.GROQ):
         m = model(mid, st)
         q = [c for c in q_all if not cache.has(C.cache_key(G.ident(m, prompt_of(c[0]), c[0], c[1], st["cap"])))]
         state[mid] = {"m": m, "q": q, "not_before": 0.0, "stopped": None, "served": 0}
@@ -392,6 +397,18 @@ def cmd_groq(clients=None, ledger=None, cache=None, sleep=time.sleep, pilot_only
             ledger.append({"kind": "collection_stop", "provider": "groq", "model_id": s["m"].model_id,
                            "reason": s["stopped"], "paid": False, "cost_usd": 0.0})
             _say(f"{s['m'].model_id}: stopped ({s['stopped']}); {len(s['q'])} cells left")
+            continue
+        except G.OtpmRefused as e:
+            n = tries[(s["m"].model_id, t, r)] = tries.get((s["m"].model_id, t, r), 0) + 1
+            if n < OTPM_MAX_TRIES:
+                s["q"].insert(0, (t, r))
+                s["not_before"] = clock() + OTPM_WAIT_S
+                _say(f"{s['m'].model_id} {t} r{r}: OTPM refusal {n}, waiting {OTPM_WAIT_S:.0f}s")
+            else:
+                ledger.append({"kind": "cell_missing", "provider": "groq", "model_id": s["m"].model_id,
+                               "task_id": t, "run_index": r, "reason": f"OTPM refusal x{n}: {str(e)[:300]}",
+                               "paid": False, "cost_usd": 0.0})
+                _say(f"{s['m'].model_id} {t} r{r}: missing after {n} OTPM refusals")
             continue
         except (G.ProviderError, G.SizeRefused) as e:
             s["stopped"] = f"{type(e).__name__}: {str(e)[:200]}"
@@ -458,9 +475,10 @@ def main(argv=None) -> int:
     p.add_argument("cmd", choices=["draw", "check-models", "probe", "opus-submit", "opus-collect",
                                    "gemini", "groq", "seal", "status"])
     p.add_argument("--pilot-only", action="store_true")
+    p.add_argument("--models", nargs="*")
     a = p.parse_args(argv)
     if a.cmd == "groq":
-        cmd_groq(pilot_only=a.pilot_only)
+        cmd_groq(pilot_only=a.pilot_only, models=a.models)
     elif a.cmd == "check-models":
         return 0 if cmd_check_models() else 3
     else:
