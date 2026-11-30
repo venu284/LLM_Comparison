@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "FE-004",
+  "temperature": 0.2
+ },
+ "key": "7b91d61b747fdb89daa2deeaf69b23f32b9ff83e01b2342a00365c778e28d69a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:53:23+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002457,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "FE-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 251,
+  "tokens_in": 234,
+  "tokens_out": 351,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React from 'react';\n\ntype GreetingCardProps = {\n  name?: string;\n  age?: number;\n};\n\nconst GreetingCard: React.FC<GreetingCardProps> = ({ name = \"Stranger\", age }) => (\n  <div>\n    <h2>Hello, {name}!</h2>\n    {age !== undefined && <p>You are {age} years old.</p>}\n  </div>\n);\n\nexport default GreetingCard;",
+     "reasoning": "We need to output a single complete file, presumably a .jsx or .tsx file. No markdown. Provide code only. Should be a functional component with default export. Use default props? In functional component, we can set default value via destructuring: const GreetingCard = ({ name = \"Stranger\", age }: { name?: string; age?: number }) => { ... }. Then render h2 with Hello, {name}! and conditionally render age paragraph if age !== undefined. Return code.\n\nWe need to output only code, no explanations, no markdown fences.\n\nProbably file name not required. Just code.\n\nLet's produce TypeScript? Not specified. Could be JavaScript. Use PropTypes? Not needed. Use default export.\n\nI'll output:\n\nimport React from 'react';\n\ntype GreetingCardProps = {\n  name?: string;\n  age?: number;\n};\n\nconst GreetingCard: React.FC<GreetingCardProps> = ({ name = \"Stranger\", age }) => (\n  <div>\n    <h2>Hello, {name}!</h2>\n    {age !== undefined && <p>You are {age} years old.</p>}\n  </div>\n);\n\nexport default GreetingCard;\n\nThat's a complete file. No markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064803,
+  "id": "chatcmpl-31534e4a-c512-410a-919a-988ed8c4b435",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "usage": {
+   "completion_time": 0.730112425,
+   "completion_tokens": 351,
+   "completion_tokens_details": {
+    "reasoning_tokens": 251
+   },
+   "prompt_time": 0.020290599,
+   "prompt_tokens": 234,
+   "queue_time": 0.226553868,
+   "total_time": 0.750403024,
+   "total_tokens": 585
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwvxryecbs1v19vmp5mv7e",
+   "seed": 2007483346
+  }
+ }
+}

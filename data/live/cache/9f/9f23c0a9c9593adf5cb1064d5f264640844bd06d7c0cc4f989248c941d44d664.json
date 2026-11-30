@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-011",
+  "temperature": 0.2
+ },
+ "key": "9f23c0a9c9593adf5cb1064d5f264640844bd06d7c0cc4f989248c941d44d664",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:50:09+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00033772,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 452,
+  "tokens_in": 251,
+  "tokens_out": 1063,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\napp.use(express.json());\n\nconst webhooks = new Map();\n\nfunction generateId() {\n  return crypto.randomUUID();\n}\n\napp.post('/webhooks', (req, res) => {\n  const id = generateId();\n  const webhook = {\n    id,\n    payload: req.body,\n    status: 'queued',\n    retryCount: 0,\n    createdAt: new Date().toISOString()\n  };\n  webhooks.set(id, webhook);\n  res.status(201).json(webhook);\n});\n\napp.get('/webhooks', (req, res) => {\n  res.json(Array.from(webhooks.values()));\n});\n\napp.get('/webhooks/:id', (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) return res.status(404).json({ error: 'Webhook not found' });\n  res.json(webhook);\n});\n\nasync function processWebhookInternal(id) {\n  const webhook = webhooks.get(id);\n  if (!webhook) throw new Error('Webhook not found');\n  if (webhook.status === 'processed' || webhook.status === 'dead') return;\n  const processFn = app.get('processWebhook');\n  if (typeof processFn !== 'function') throw new Error('processWebhook not set');\n  webhook.status = 'processing';\n  try {\n    await processFn(webhook.payload);\n    webhook.status = 'processed';\n  } catch (e) {\n    webhook.retryCount += 1;\n    if (webhook.retryCount >= 3) {\n      webhook.status = 'dead';\n    } else {\n      webhook.status = 'failed';\n    }\n  }\n}\n\napp.post('/webhooks/:id/process', async (req, res) => {\n  const id = req.params.id;\n  const webhook = webhooks.get(id);\n  if (!webhook) return res.status(404).json({ error: 'Webhook not found' });\n  try {\n    await processWebhookInternal(id);\n    res.json(webhooks.get(id));\n  } catch (e) {\n    res.status(500).json({ error: e.message });\n  }\n});\n\napp.post('/webhooks/:id/retry', async (req, res) => {\n  const id = req.params.id;\n  const webhook = webhooks.get(id);\n  if (!webhook) return res.status(404).json({ error: 'Webhook not found' });\n  if (webhook.status !== 'failed') return res.status(400).json({ error: 'Webhook not in failed state' });\n  if (webhook.retryCount >= 3) return res.status(400).json({ error: 'Maximum retries reached' });\n  try {\n    await processWebhookInternal(id);\n    res.json(webhooks.get(id));\n  } catch (e) {\n    res.status(500).json({ error: e.message });\n  }\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to produce a single file Express app with routes as specified. In-memory store: maybe an array or object mapping id to webhook object. Each webhook has id, status, retryCount, timestamp, payload maybe. POST /webhooks: create new webhook with status 'queued', retryCount 0, timestamp now, store payload from body. Return created webhook with id.\n\nGET /webhooks: list all.\n\nGET /webhooks/:id: return specific.\n\nPOST /webhooks/:id/process: triggers processing via processWebhook function. Should update status accordingly: maybe 'processing', then on success set 'processed', on failure set 'failed' and increment retryCount? But also need retry logic: POST /webhooks/:id/retry: if status is 'failed' and retryCount < 3, call processWebhook again, increment retryCount. If retryCount reaches 3, set status 'dead'.\n\nAlso maybe processWebhook returns a promise. We'll assume it returns a promise that resolves on success, rejects on failure.\n\nImplement processWebhook injection: app.set('processWebhook', fn). In code, we can get via app.get('processWebhook').\n\nWe need to handle missing processWebhook: maybe throw error.\n\nImplement routes.\n\nReturn JSON responses.\n\nEdge cases: invalid id: 404.\n\nImplement status transitions: initial 'queued', after process attempt: if success: 'processed', else: 'failed'.\n\nRetry route: only if status 'failed' and retryCount < 3. On retry, call processWebhook again. On success: 'processed', else: increment retryCount. If retryCount >=3 after increment: set status 'dead'.\n\nAlso maybe we want to allow POST /webhooks/:id/process to start processing regardless of status? Probably only if status is 'queued' or 'failed'? We'll just allow if status not 'processed' or 'dead'.\n\nImplement timestamp: maybe createdAt.\n\nReturn created webhook with id.\n\nUse uuid for id: use crypto.randomUUID().\n\nLet's write code.\n\nAlso need to parse JSON body: express.json().\n\nReturn status codes: 201 for create, 200 for others, 404 for not found, 400 for bad request.\n\nImplement.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064609,
+  "id": "chatcmpl-f87964ba-bceb-407c-858b-5a8a57a86e91",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ef00694abe",
+  "usage": {
+   "completion_time": 1.158780121,
+   "completion_tokens": 1063,
+   "completion_tokens_details": {
+    "reasoning_tokens": 452
+   },
+   "prompt_time": 0.012302901,
+   "prompt_tokens": 251,
+   "queue_time": 0.178508852,
+   "total_time": 1.171083022,
+   "total_tokens": 1314
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwp026e75abmz6g27whks6",
+   "seed": 828672705
+  }
+ }
+}

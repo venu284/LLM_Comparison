@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-012",
+  "temperature": 0.2
+ },
+ "key": "9a53cc7aaa9e19c7ef589d4eb8da4969b681a20b213939dfd36de7da8f8484a0",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:52:18+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00039375,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 847,
+  "tokens_in": 238,
+  "tokens_out": 1253,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Accordion</title>\n<style>\nbody{font-family:Arial, sans-serif; max-width:600px; margin:20px auto;}\n.accordion{border:1px solid #ccc; border-radius:4px;}\n.accordion input{display:none;}\n.accordion label{display:block; padding:15px; cursor:pointer; background:#f7f7f7; border-bottom:1px solid #ccc;}\n.accordion label:hover{background:#eaeaea;}\n.accordion .content{max-height:0; overflow:hidden; transition:max-height 0.3s ease; padding:0 15px; border-bottom:1px solid #ccc;}\n.accordion input:checked + label{font-weight:bold; background:#d0e8ff;}\n.accordion input:checked + label + .content{max-height:500px; padding:15px;}\n</style>\n</head>\n<body>\n<div class=\"accordion\">\n<input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n<label for=\"section1\">Section 1</label>\n<div class=\"content\">\n<p>Content for section 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n</div>\n\n<input type=\"radio\" name=\"accordion\" id=\"section2\">\n<label for=\"section2\">Section 2</label>\n<div class=\"content\">\n<p>Content for section 2. Phasellus vehicula justo eget diam posuere sollicitudin.</p>\n</div>\n\n<input type=\"radio\" name=\"accordion\" id=\"section3\">\n<label for=\"section3\">Section 3</label>\n<div class=\"content\">\n<p>Content for section 3. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.</p>\n</div>\n</div>\n</body>\n</html>",
+     "reasoning": "We need to produce an HTML file with embedded CSS. Use hidden radio inputs with same name. Use labels to toggle. Use CSS to show content when radio checked. Use max-height transition. Only one open at a time: radio ensures that. Need to style active label bold and different background. Provide 3 sections. Use hidden radio inputs. Use CSS to hide inputs. Use label for each. Use .content div. Use transition on max-height. Need to set max-height large enough to contain content. Use overflow hidden. Provide border-bottom and padding. Provide active label style: maybe background color lightblue and font-weight bold.\n\nWe need to ensure that clicking label toggles radio. Use input type radio with id. Label for attribute. Use CSS: input[type=radio] {display:none;} .content {max-height:0; overflow:hidden; transition:max-height 0.3s ease;}. When input:checked + label + .content {max-height:500px;} But need to structure: input, label, content. So each section: input, label, content. Use sibling selectors: input:checked + label + .content. That works. For active label style: input:checked + label {font-weight:bold; background-color: #e0e0e0;}.\n\nAlso border-bottom and padding for content. Maybe add border-bottom to content or label? The requirement: Sections should have a border-bottom and padding. So maybe content has border-bottom and padding. Or the whole section container. We'll give border-bottom to content. Also maybe label has padding. Provide some margin.\n\nLet's craft HTML:\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Accordion</title>\n<style>\nbody{font-family:Arial, sans-serif; max-width:600px; margin:20px auto;}\n.accordion{border:1px solid #ccc; border-radius:4px;}\n.accordion input{display:none;}\n.accordion label{display:block; padding:15px; cursor:pointer; background:#f7f7f7; border-bottom:1px solid #ccc;}\n.accordion label:hover{background:#eaeaea;}\n.accordion .content{max-height:0; overflow:hidden; transition:max-height 0.3s ease; padding:0 15px; border-bottom:1px solid #ccc;}\n.accordion input:checked + label{font-weight:bold; background:#d0e8ff;}\n.accordion input:checked + label + .content{max-height:500px; padding:15px;}\n</style>\n</head>\n<body>\n<div class=\"accordion\">\n<input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n<label for=\"section1\">Section 1</label>\n<div class=\"content\">\n<p>Content for section 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>\n</div>\n\n<input type=\"radio\" name=\"accordion\" id=\"section2\">\n<label for=\"section2\">Section 2</label>\n<div class=\"content\">\n<p>Content for section 2. Phasellus vehicula justo eget diam posuere sollicitudin.</p>\n</div>\n\n<input type=\"radio\" name=\"accordion\" id=\"section3\">\n<label for=\"section3\">Section 3</label>\n<div class=\"content\">\n<p>Content for section 3. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.</p>\n</div>\n</div>\n</body>\n</html>\n\nCheck: The first section is checked by default. The content of first will have max-height 500px. The others will be collapsed. The border-bottom of content ensures separation. The label has border-bottom too. Might double border. But okay.\n\nBut requirement: Sections should have a border-bottom and padding. We have border-bottom on content and label. Might be okay. The active label becomes bold and different background. We set that.\n\nAlso ensure only one open at a time: radio ensures.\n\nAlso ensure smooth max-height transition: we set transition.\n\nAll good.\n\nReturn only code. No markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064738,
+  "id": "chatcmpl-afd47f8e-2600-4c91-ad0e-bb6f4a023ea3",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d3e146e1a5",
+  "usage": {
+   "completion_time": 1.3383845650000001,
+   "completion_tokens": 1253,
+   "completion_tokens_details": {
+    "reasoning_tokens": 847
+   },
+   "prompt_time": 0.011619498,
+   "prompt_tokens": 238,
+   "queue_time": 0.17931388,
+   "total_time": 1.350004063,
+   "total_tokens": 1491
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwsxc7epp9345ycxkkqt3r",
+   "seed": 1113956530
+  }
+ }
+}

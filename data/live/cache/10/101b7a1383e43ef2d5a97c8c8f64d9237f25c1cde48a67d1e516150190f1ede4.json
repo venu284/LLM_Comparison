@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-011",
+  "temperature": 0.2
+ },
+ "key": "101b7a1383e43ef2d5a97c8c8f64d9237f25c1cde48a67d1e516150190f1ede4",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:12+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00098325,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 1187,
+  "tokens_in": 215,
+  "tokens_out": 1585,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type EventMap = {\n  [event: string]: unknown;\n};\n\nexport class TypedEventEmitter<T extends EventMap> {\n  private listeners = new Map<keyof T, Set<(payload: unknown) => void>>();\n\n  on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this {\n    let set = this.listeners.get(event);\n    if (!set) {\n      set = new Set<(payload: unknown) => void>();\n      this.listeners.set(event, set);\n    }\n    set.add(listener as (payload: unknown) => void);\n    return this;\n  }\n\n  off<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this {\n    const set = this.listeners.get(event);\n    if (set) {\n      set.delete(listener as (payload: unknown) => void);\n      if (set.size === 0) {\n        this.listeners.delete(event);\n      }\n    }\n    return this;\n  }\n\n  once<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this {\n    const wrapper = (payload: T[K]) => {\n      listener(payload);\n      this.off(event, wrapper);\n    };\n    this.on(event, wrapper);\n    return this;\n  }\n\n  emit<K extends keyof T>(event: K, payload: T[K]): boolean {\n    const set = this.listeners.get(event);\n    if (!set) {\n      return false;\n    }\n    for (const fn of set) {\n      (fn as (payload: T[K]) => void)(payload);\n    }\n    return true;\n  }\n}\n\nexport interface AppEvents extends EventMap {\n  'user:login': { userId: string; name: string };\n  'user:logout': { userId: string };\n  'error': { message: string; code?: number };\n}",
+     "reasoning": "We need to output a single TypeScript file that exports EventMap, TypedEventEmitter<T extends EventMap>, and a sample AppEvents map with events: 'user:login', 'user:logout', 'error'. Provide type-safe payloads. Implement on, off, emit, once. No any. Use generics. Ensure strict compile.\n\nDefine EventMap as a mapping from string keys to payload types. Could be generic interface: type EventMap = Record<string, unknown>. But we need to export it.\n\nImplement class TypedEventEmitter<T extends EventMap>.\n\nWe need internal storage: Map<keyof T, Set<listener>>. Listener type: (payload: T[K]) => void. For once, we need wrapper.\n\nImplement methods:\n\non<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this\n\noff<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this\n\nemit<K extends keyof T>(event: K, payload: T[K]): boolean (maybe returns true if listeners exist). We'll just return boolean.\n\nonce<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this\n\nImplementation details: Use Map<keyof T, Set<Function>> but need proper typing.\n\nDefine private listeners = new Map<keyof T, Set<(payload: any) => void>> but avoid any. Use generic: Map<keyof T, Set<(payload: T[keyof T]) => void>> but that loses specific type per event. Could store as Map<string, Set<Function>> and cast.\n\nSimpler: Use a Map<string, Set<(...args: any[]) => void>> but any not allowed. Use unknown? But we need to call with correct payload.\n\nWe can store as Map<keyof T, Set<(payload: unknown) => void>> and cast when invoking.\n\nBut we need type safety for external API; internal can be less strict.\n\nDefine type Listener<E> = (payload: E) => void;\n\nclass TypedEventEmitter<T extends EventMap> {\n  private listeners = new Map<keyof T, Set<Listener<any>>>();\n\nBut any not allowed. Use unknown: Set<Listener<unknown>>. However Listener<unknown> expects unknown param; we can call with payload as unknown.\n\nImplementation:\n\nprivate getListeners<K extends keyof T>(event: K): Set<Listener<T[K]>> {\n   let set = this.listeners.get(event) as Set<Listener<T[K]>> | undefined;\n   if (!set) {\n      set = new Set();\n      this.listeners.set(event, set as unknown as Set<Listener<any>>);\n   }\n   return set;\n}\n\nBut casting needed.\n\nSimplify: Use Map<keyof T, Set<Function>> and cast each time. Since internal any not exported, maybe okay but any is prohibited globally? The constraint: \"Do not use any\". So we cannot use any anywhere. Use unknown and casts.\n\nDefine listeners: private listeners = new Map<keyof T, Set<unknown>>();\n\nBut Set<unknown> cannot store functions. Use Set<(payload: unknown) => void>. That's fine.\n\nprivate listeners = new Map<keyof T, Set<(payload: unknown) => void>>();\n\nWhen adding listener: const set = this.listeners.get(event) ?? new Set(); this.listeners.set(event, set); set.add(listener as (payload: unknown) => void);\n\nWhen emitting: const set = this.listeners.get(event); if (!set) return false; for (const fn of set) { (fn as (payload: T[K]) => void)(payload); } return true;\n\nonce: create wrapper that removes after first call.\n\nImplement off: remove listener from set.\n\nNow define EventMap type:\n\nexport type EventMap = {\n  [event: string]: unknown;\n};\n\nDefine sample AppEvents:\n\nexport interface AppEvents extends EventMap {\n  'user:login': { userId: string; name: string };\n  'user:logout': { userId: string };\n  'error': { message: string; code?: number };\n}\n\nExport TypedEventEmitter generic.\n\nAlso export a concrete emitter instance? Not required.\n\nMake sure to export class.\n\nNow produce final code. Ensure no any.\n\nCheck for any usage: we used unknown and casts but not any.\n\nPotential compile errors: Map<keyof T, Set<(payload: unknown) => void>>; key type is keyof T which may be string | number | symbol. That's fine.\n\nWhen we do this.listeners.set(event, set as unknown as Set<(payload: unknown) => void>); Actually set is Set<(payload: T[K]) => void>. We need to cast to Set<(payload: unknown) => void>. Use as unknown as Set<(payload: unknown) => void>.\n\nImplementation details:\n\non<K extends keyof T>(event: K, listener: (payload: T[K]) => void): this {\n   let set = this.listeners.get(event);\n   if (!set) {\n      set = new Set<(payload: unknown) => void>();\n      this.listeners.set(event, set);\n   }\n   set.add(listener as (payload: unknown) => void);\n   return this;\n}\n\noff similar: remove.\n\nonce: wrapper = (payload: T[K]) => { listener(payload); this.off(event, wrapper as any); } but need type safety.\n\nDefine wrapper: const wrapper = (payload: T[K]) => { listener(payload); this.off(event, wrapper as (payload: T[K]) => void); };\n\nBut off expects same type; we can call this.off(event, wrapper as any). Avoid any. Use generic: this.off(event, wrapper as (payload: T[K]) => void);\n\nWorks.\n\nNow code.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065212,
+  "id": "chatcmpl-42aeb292-9c3f-41bb-813c-1383e7cb626d",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_69334c0be3",
+  "usage": {
+   "completion_time": 3.330800994,
+   "completion_tokens": 1585,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1187
+   },
+   "prompt_time": 0.027726659,
+   "prompt_tokens": 215,
+   "queue_time": 0.224389763,
+   "total_time": 3.358527653,
+   "total_tokens": 1800
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px8avne0ga5phjgnqf5xxh",
+   "seed": 1615405679
+  }
+ }
+}

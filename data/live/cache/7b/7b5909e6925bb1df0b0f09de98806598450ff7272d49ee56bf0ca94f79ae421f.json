@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-007",
+  "temperature": 0.2
+ },
+ "key": "7b5909e6925bb1df0b0f09de98806598450ff7272d49ee56bf0ca94f79ae421f",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:49:10+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00033607,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 479,
+  "tokens_in": 257,
+  "tokens_out": 1056,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nfunction validate(schema) {\n  return (req, res, next) => {\n    const errors = [];\n    const body = req.body || {};\n\n    for (const field in schema) {\n      const rules = schema[field];\n      const value = body[field];\n\n      const isPresent = value !== undefined && value !== null && value !== '';\n\n      if (rules.required && !isPresent) {\n        errors.push({ field, message: `${field} is required` });\n        continue;\n      }\n\n      if (!isPresent) continue; // skip further checks if not required and not present\n\n      if (rules.type === 'string') {\n        if (typeof value !== 'string') {\n          errors.push({ field, message: `${field} must be a string` });\n          continue;\n        }\n        if (rules.minLength && value.length < rules.minLength) {\n          errors.push({ field, message: `${field} must be at least ${rules.minLength} characters` });\n        }\n      } else if (rules.type === 'number') {\n        const num = typeof value === 'number' ? value : Number(value);\n        if (isNaN(num)) {\n          errors.push({ field, message: `${field} must be a number` });\n          continue;\n        }\n        if (rules.min !== undefined && num < rules.min) {\n          errors.push({ field, message: `${field} must be at least ${rules.min}` });\n        }\n        if (rules.max !== undefined && num > rules.max) {\n          errors.push({ field, message: `${field} must be at most ${rules.max}` });\n        }\n      } else if (rules.type === 'email') {\n        if (typeof value !== 'string') {\n          errors.push({ field, message: `${field} must be a string` });\n          continue;\n        }\n        const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n        if (!emailRegex.test(value)) {\n          errors.push({ field, message: `${field} must be a valid email` });\n        }\n      }\n    }\n\n    if (errors.length) {\n      return res.status(400).json({ errors });\n    }\n    next();\n  };\n}\n\nconst registerSchema = {\n  name: { required: true, type: 'string', minLength: 3 },\n  email: { required: true, type: 'email' },\n  age: { required: true, type: 'number', min: 0, max: 120 }\n};\n\napp.post('/register', validate(registerSchema), (req, res) => {\n  res.json({ message: 'Registered successfully' });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to produce a single file Express app with custom validation middleware. Must export app. Use schema format. Validate email with regex. Return 400 with errors array. Apply to POST /register with schema for name, email, age. Let's design.\n\nSchema: name: required true, type string, minLength maybe? email: required true, type email, maybe minLength? age: required false? But spec says schema for name, email, age. We'll set required true for all? Age maybe number. Provide min, max? We'll set min 0, max 120.\n\nImplement validate(schema) returns middleware(req, res, next). It loops over schema keys. For each field, get value from req.body. Validate required: if missing or empty string? For string type, check typeof value === 'string'. For number, check typeof value === 'number' or numeric string? We'll parse. For email, use regex. For minLength, check string length. For min, max for number. Collect errors. If errors length > 0, return res.status(400).json({ errors }). else next().\n\nEdge: req.body may be string values. We'll treat numbers as string convertible. For number type, we can attempt to parseFloat and check isNaN. For email, regex.\n\nImplement route: app.post('/register', validate(schema), (req,res)=>{ res.json({ message: 'Registered' }); });\n\nNeed body parser: express.json().\n\nExport app.\n\nLet's craft code.\n\nAlso ensure to handle missing body. Use express.json().\n\nEmail regex: simple: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.\n\nReturn errors array with objects: { field: fieldName, message: '...' }.\n\nMessage: For required missing: `${field} is required`. For type mismatch: `${field} must be a ${type}`. For email: `${field} must be a valid email`. For minLength: `${field} must be at least ${minLength} characters`. For min: `${field} must be at least ${min}`. For max: `${field} must be at most ${max}`.\n\nImplement.\n\nEdge: For number type, if value is string numeric, parseFloat. If not numeric, error.\n\nAlso if required false and missing, skip validations.\n\nLet's code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064550,
+  "id": "chatcmpl-69c06f9a-f790-4707-a7cd-60ac6ca0b629",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a4315eb300",
+  "usage": {
+   "completion_time": 1.132359142,
+   "completion_tokens": 1056,
+   "completion_tokens_details": {
+    "reasoning_tokens": 479
+   },
+   "prompt_time": 0.01269993,
+   "prompt_tokens": 257,
+   "queue_time": 0.145667556,
+   "total_time": 1.145059072,
+   "total_tokens": 1313
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwm6peejpvn8b82s8h2k16",
+   "seed": 2070416201
+  }
+ }
+}

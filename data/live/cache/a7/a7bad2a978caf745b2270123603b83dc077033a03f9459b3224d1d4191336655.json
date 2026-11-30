@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "API-007",
+  "temperature": 0.2
+ },
+ "key": "a7bad2a978caf745b2270123603b83dc077033a03f9459b3224d1d4191336655",
+ "meta": {
+  "attempts": 3,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:50:08+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.002684,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 205,
+  "tokens_out": 630,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nfunction validate(schema) {\n  return (req, res, next) => {\n    const errors = [];\n\n    for (const [field, rules] of Object.entries(schema)) {\n      const value = req.body[field];\n\n      if (rules.required && (value === undefined || value === null || value === '')) {\n        errors.push({ field, message: `${field} is required` });\n        continue;\n      }\n\n      if (value === undefined || value === null || value === '') {\n        continue;\n      }\n\n      if (rules.type === 'string' && typeof value !== 'string') {\n        errors.push({ field, message: `${field} must be a string` });\n        continue;\n      }\n\n      if (rules.type === 'number' && (typeof value !== 'number' || isNaN(value))) {\n        errors.push({ field, message: `${field} must be a number` });\n        continue;\n      }\n\n      if (rules.type === 'email') {\n        const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n        if (typeof value !== 'string' || !emailRegex.test(value)) {\n          errors.push({ field, message: `${field} must be a valid email` });\n          continue;\n        }\n      }\n\n      if (rules.minLength !== undefined && typeof value === 'string' && value.length < rules.minLength) {\n        errors.push({ field, message: `${field} must be at least ${rules.minLength} characters long` });\n      }\n\n      if (rules.min !== undefined && typeof value === 'number' && value < rules.min) {\n        errors.push({ field, message: `${field} must be at least ${rules.min}` });\n      }\n\n      if (rules.max !== undefined && typeof value === 'number' && value > rules.max) {\n        errors.push({ field, message: `${field} must be at most ${rules.max}` });\n      }\n    }\n\n    if (errors.length > 0) {\n      return res.status(400).json({ errors });\n    }\n\n    next();\n  };\n}\n\nconst registerSchema = {\n  name: {\n    required: true,\n    type: 'string',\n    minLength: 2\n  },\n  email: {\n    required: true,\n    type: 'email'\n  },\n  age: {\n    required: true,\n    type: 'number',\n    min: 1,\n    max: 150\n  }\n};\n\napp.post('/register', validate(registerSchema), (req, res) => {\n  res.status(201).json({ message: 'User registered successfully', data: req.body });\n});\n\nmodule.exports = app;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064608,
+  "id": "chatcmpl-469e0ddd-1412-4e6a-8eff-a7f137717551",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c14f15bfae",
+  "usage": {
+   "completion_time": 1.396040506,
+   "completion_tokens": 630,
+   "prompt_time": 0.016707285,
+   "prompt_tokens": 205,
+   "queue_time": 0.442182995,
+   "total_time": 1.412747791,
+   "total_tokens": 835
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwnxv7ecktzkwmbw6hpqkw",
+   "seed": 1615837428
+  }
+ }
+}

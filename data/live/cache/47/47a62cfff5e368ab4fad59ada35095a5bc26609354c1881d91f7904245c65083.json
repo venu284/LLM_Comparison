@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-009",
+  "temperature": 0.2
+ },
+ "key": "47a62cfff5e368ab4fad59ada35095a5bc26609354c1881d91f7904245c65083",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:25+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00043162,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 1034,
+  "tokens_in": 259,
+  "tokens_out": 1374,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "html,\nbody {\n  margin: 0;\n  height: 100%;\n  box-sizing: border-box;\n}\n\n*, *::before, *::after {\n  box-sizing: inherit;\n}\n\n.container {\n  display: grid;\n  grid-template-areas:\n    \"header header header\"\n    \"sidebar-left main sidebar-right\"\n    \"footer footer footer\";\n  grid-template-columns: 200px 1fr 200px;\n  grid-template-rows: 60px 1fr 60px;\n  height: 100vh;\n}\n\n.header   { grid-area: header; }\n.sidebar-left  { grid-area: sidebar-left; }\n.main     { grid-area: main; }\n.sidebar-right { grid-area: sidebar-right; }\n.footer   { grid-area: footer; }\n\n@media (max-width: 768px) {\n  .container {\n    grid-template-areas:\n      \"header header header\"\n      \"main main main\"\n      \"sidebar-left sidebar-left sidebar-left\"\n      \"sidebar-right sidebar-right sidebar-right\"\n      \"footer footer footer\";\n    grid-template-columns: 1fr;\n    grid-template-rows: 60px 1fr auto auto 60px;\n  }\n}\n\n@media (max-width: 480px) {\n  .sidebar-left,\n  .sidebar-right {\n    display: none;\n  }\n  .container {\n    grid-template-areas:\n      \"header header header\"\n      \"main main main\"\n      \"footer footer footer\";\n    grid-template-columns: 1fr;\n    grid-template-rows: 60px 1fr 60px;\n  }\n}",
+     "reasoning": "We need to output CSS only. Provide CSS for layout. Use grid container maybe body or .wrapper. We'll create .container with grid. Use grid-template-areas. Provide media queries. Hide sidebars below 480px. Provide full viewport height: height: 100vh; or min-height: 100vh; Use html, body {margin:0; height:100%;}. Use .container {display:grid; grid-template-areas: \"header header header\" \"sidebar-left main sidebar-right\" \"footer footer footer\"; grid-template-columns: 200px 1fr 200px; grid-template-rows: 60px 1fr 60px; height:100vh;}. Then assign each element to area. For below 768px: grid-template-areas: \"header header header\" \"main main main\" \"sidebar-left sidebar-left sidebar-left\" \"sidebar-right sidebar-right sidebar-right\" \"footer footer footer\"; grid-template-columns: 1fr; grid-template-rows: 60px 1fr 200px 200px 60px? Actually sidebars stack below main, each full width. So we can set grid-template-areas accordingly. But easier: use grid-template-areas: \"header header header\" \"main main main\" \"sidebar-left sidebar-left sidebar-left\" \"sidebar-right sidebar-right sidebar-right\" \"footer footer footer\"; grid-template-columns: 1fr; grid-template-rows: 60px 1fr 200px 200px 60px; But we might want sidebars to be 200px tall? They are sidebars, but stacking below main, each full width. Height maybe auto. We can set grid-auto-rows: auto. But we can just set grid-template-rows: 60px 1fr auto auto 60px. But we can set grid-template-rows: 60px 1fr auto auto 60px. But we might not need to specify 200px. We'll just let them auto. But we can set grid-template-rows: 60px 1fr auto auto 60px. That will allow sidebars to size automatically. But we might want them to be 200px tall? Not necessary. We'll just let them auto.\n\nFor below 480px: hide sidebars: .sidebar-left, .sidebar-right {display:none;} Also adjust grid-template-areas to exclude them. But if we hide them, grid will still allocate space? If display:none, grid will ignore them. So we can keep same grid-template-areas. But we might need to adjust grid-template-areas to not include them. But we can just keep same but they are not present. But grid-template-areas referencing them will still allocate space? Actually if element is display:none, it is removed from layout, so grid-template-areas will ignore them. But we need to adjust grid-template-areas to not include them to avoid empty area. But we can keep them; grid will ignore them. But we might want to set grid-template-areas: \"header header header\" \"main main main\" \"footer footer footer\". That will be simpler. So in media query below 480px, set grid-template-areas accordingly.\n\nAlso we need to set .sidebar-left, .sidebar-right {grid-area: sidebar-left; etc}. Provide CSS.\n\nLet's craft final CSS.\n\nWe need to output a single CSS file. No explanations. No markdown. So just CSS code.\n\nLet's write:\n\nhtml, body {margin:0; height:100%;}\n\n.container {display:grid; grid-template-areas:\"header header header\" \"sidebar-left main sidebar-right\" \"footer footer footer\"; grid-template-columns:200px 1fr 200px; grid-template-rows:60px 1fr 60px; height:100vh;}\n\n.header {grid-area:header;}\n.sidebar-left {grid-area:sidebar-left;}\n.main {grid-area:main;}\n.sidebar-right {grid-area:sidebar-right;}\n.footer {grid-area:footer;}\n\n@media (max-width:768px) {\n  .container {\n    grid-template-areas:\n      \"header header header\"\n      \"main main main\"\n      \"sidebar-left sidebar-left sidebar-left\"\n      \"sidebar-right sidebar-right sidebar-right\"\n      \"footer footer footer\";\n    grid-template-columns:1fr;\n    grid-template-rows:60px 1fr auto auto 60px;\n  }\n}\n\n@media (max-width:480px) {\n  .sidebar-left, .sidebar-right {display:none;}\n  .container {\n    grid-template-areas:\n      \"header header header\"\n      \"main main main\"\n      \"footer footer footer\";\n    grid-template-columns:1fr;\n    grid-template-rows:60px 1fr 60px;\n  }\n}\n\nAlso maybe set .sidebar-left, .sidebar-right {width:200px;} but grid handles width. But we can set min-width:200px? Not necessary.\n\nAdd box-sizing: border-box; for all.\n\nLet's produce final CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065165,
+  "id": "chatcmpl-6bec4b30-03d6-4285-b80d-712fc2944edc",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a12402de73",
+  "usage": {
+   "completion_time": 1.4371214,
+   "completion_tokens": 1374,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1034
+   },
+   "prompt_time": 0.01584756,
+   "prompt_tokens": 259,
+   "queue_time": 0.22072744,
+   "total_time": 1.45296896,
+   "total_tokens": 1633
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px6ymfectb9jwtf116m6vs",
+   "seed": 591406344
+  }
+ }
+}

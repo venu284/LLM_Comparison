@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "CSS-012",
+  "temperature": 0.2
+ },
+ "key": "133939f393ffc1674a14d4d7303fb0c9ef376c622c20db098ed10d594f22e312",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:52:24+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0036176,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 187,
+  "tokens_out": 867,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>CSS Accordion</title>\n    <style>\n        body {\n            font-family: Arial, sans-serif;\n            max-width: 600px;\n            margin: 40px auto;\n            padding: 0 20px;\n            background-color: #f4f4f9;\n        }\n\n        .accordion {\n            background-color: #fff;\n            border-radius: 8px;\n            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);\n            overflow: hidden;\n        }\n\n        .accordion-item {\n            border-bottom: 1px solid #ddd;\n        }\n\n        .accordion-item:last-child {\n            border-bottom: none;\n        }\n\n        /* Hide the radio inputs */\n        .accordion-item input[type=\"radio\"] {\n            display: none;\n        }\n\n        /* Style the labels */\n        .accordion-item label {\n            display: block;\n            padding: 15px 20px;\n            cursor: pointer;\n            font-weight: normal;\n            background-color: #f9f9f9;\n            transition: background-color 0.3s ease, font-weight 0.3s ease;\n            user-select: none;\n        }\n\n        /* Style the content */\n        .accordion-item .content {\n            max-height: 0;\n            overflow: hidden;\n            transition: max-height 0.3s ease-out;\n            background-color: #fff;\n        }\n\n        .accordion-item .content-inner {\n            padding: 15px 20px;\n            color: #333;\n            line-height: 1.6;\n        }\n\n        /* Active state: Bold label and different background */\n        .accordion-item input[type=\"radio\"]:checked + label {\n            font-weight: bold;\n            background-color: #e0e0e0;\n        }\n\n        /* Expand content when radio is checked */\n        .accordion-item input[type=\"radio\"]:checked ~ .content {\n            max-height: 200px; /* Adjust this value based on content height */\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"accordion\">\n        <div class=\"accordion-item\">\n            <input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n            <label for=\"section1\">Section 1</label>\n            <div class=\"content\">\n                <div class=\"content-inner\">\n                    <p>This is the content for Section 1. It expands when the label is clicked.</p>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"accordion-item\">\n            <input type=\"radio\" name=\"accordion\" id=\"section2\">\n            <label for=\"section2\">Section 2</label>\n            <div class=\"content\">\n                <div class=\"content-inner\">\n                    <p>This is the content for Section 2. Clicking this label will close Section 1 and open this one.</p>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"accordion-item\">\n            <input type=\"radio\" name=\"accordion\" id=\"section3\">\n            <label for=\"section3\">Section 3</label>\n            <div class=\"content\">\n                <div class=\"content-inner\">\n                    <p>This is the content for Section 3. Only one section can be open at a time.</p>\n                </div>\n            </div>\n        </div>\n    </div>\n\n</body>\n</html>",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064744,
+  "id": "chatcmpl-ce5841b7-30a6-44aa-b130-ad66aaa1a3e5",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 2.6889224609999998,
+   "completion_tokens": 867,
+   "prompt_time": 0.01898638,
+   "prompt_tokens": 187,
+   "queue_time": 0.814913422,
+   "total_time": 2.707908841,
+   "total_tokens": 1054
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwt1p5et19zfe1mjvgjvft",
+   "seed": 211375486
+  }
+ }
+}

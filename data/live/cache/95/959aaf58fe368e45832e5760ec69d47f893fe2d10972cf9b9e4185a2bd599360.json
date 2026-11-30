@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-004",
+  "temperature": 0.2
+ },
+ "key": "959aaf58fe368e45832e5760ec69d47f893fe2d10972cf9b9e4185a2bd599360",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:55:09+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002973,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 306,
+  "tokens_in": 226,
+  "tokens_out": 439,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type StringRecord = Record<string, string>;\n\nexport function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  return items.reduce((acc, item) => {\n    const groupKey = String(item[key]);\n    if (!acc[groupKey]) {\n      acc[groupKey] = [];\n    }\n    acc[groupKey].push(item);\n    return acc;\n  }, {} as Record<string, T[]>);\n}\n\nexport function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map(item => item[key]);\n}",
+     "reasoning": "We need to output a TypeScript file with exports: StringRecord type alias as Record<string, string>. Also export function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> that groups items by the selected key. Should use generics, no any. Also export function pluck<T, K extends keyof T>(items: T[], key: K): T[K][].\n\nImplementation: groupBy: iterate items, get value = item[key]; need to convert to string for record key. Since key type is keyof T, value could be any type; but we need Record<string, T[]>; we can coerce to string via String(value). Ensure strictness: value may be undefined or null; String(undefined) => \"undefined\". Acceptable.\n\nImplementation:\n\nexport type StringRecord = Record<string, string>;\n\nexport function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  return items.reduce((acc, item) => {\n    const groupKey = String(item[key]);\n    if (!acc[groupKey]) {\n      acc[groupKey] = [];\n    }\n    acc[groupKey].push(item);\n    return acc;\n  }, {} as Record<string, T[]>);\n}\n\nexport function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map(item => item[key]);\n}\n\nMake sure no any. Use generic constraints.\n\nReturn only code, no markdown.\n\nLet's produce final answer.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064909,
+  "id": "chatcmpl-362c4865-710f-46de-890d-db9143d2cd67",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_854fa9be4c",
+  "usage": {
+   "completion_time": 0.947817731,
+   "completion_tokens": 439,
+   "completion_tokens_details": {
+    "reasoning_tokens": 306
+   },
+   "prompt_time": 0.063947757,
+   "prompt_tokens": 226,
+   "queue_time": 0.698608587,
+   "total_time": 1.011765488,
+   "total_tokens": 665
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwz447e2t962xaepv9ph5z",
+   "seed": 314312163
+  }
+ }
+}

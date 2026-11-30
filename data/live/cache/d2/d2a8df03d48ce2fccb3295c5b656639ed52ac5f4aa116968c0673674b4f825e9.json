@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-004",
+  "temperature": 0.2
+ },
+ "key": "d2a8df03d48ce2fccb3295c5b656639ed52ac5f4aa116968c0673674b4f825e9",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:46+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0001485,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 108,
+  "tokens_in": 234,
+  "tokens_out": 189,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React from 'react';\n\nfunction GreetingCard({ name = 'Stranger', age }) {\n  return (\n    <div>\n      <h2>Hello, {name}!</h2>\n      {typeof age === 'number' && <p>You are {age} years old.</p>}\n    </div>\n  );\n}\n\nexport default GreetingCard;",
+     "reasoning": "We need to output a single file with React functional component GreetingCard, default export, handling optional props, default name \"Stranger\". Should display h2 with Hello, {name}! and paragraph only if age provided. Use TypeScript? Not specified. Could be JS. We'll include PropTypes? Not required. Use default parameters. Provide default export. No markdown. Just code. Probably include import React from 'react';. Provide component. Use destructuring with default name. Age optional. Conditionally render. Return only code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065186,
+  "id": "chatcmpl-5b10f37e-3343-4208-979a-a93de1650e1d",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_87b3c396db",
+  "usage": {
+   "completion_time": 0.397811324,
+   "completion_tokens": 189,
+   "completion_tokens_details": {
+    "reasoning_tokens": 108
+   },
+   "prompt_time": 0.00989244,
+   "prompt_tokens": 234,
+   "queue_time": 0.180572641,
+   "total_time": 0.407703764,
+   "total_tokens": 423
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px7kz8efqvwzmqd002hxh4",
+   "seed": 2093553622
+  }
+ }
+}

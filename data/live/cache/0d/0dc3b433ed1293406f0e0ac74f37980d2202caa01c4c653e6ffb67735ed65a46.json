@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-011",
+  "temperature": 0.2
+ },
+ "key": "0dc3b433ed1293406f0e0ac74f37980d2202caa01c4c653e6ffb67735ed65a46",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:55:21+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00049283,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 1233,
+  "tokens_in": 215,
+  "tokens_out": 1589,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type EventMap = Record<string, unknown>;\n\nexport class TypedEventEmitter<T extends EventMap> {\n  private listeners: { [K in keyof T]?: Array<(payload: T[K]) => void> } = {};\n\n  on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    if (!this.listeners[event]) {\n      this.listeners[event] = [];\n    }\n    this.listeners[event]!.push(listener);\n  }\n\n  off<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const listeners = this.listeners[event];\n    if (!listeners) return;\n    const index = listeners.indexOf(listener);\n    if (index !== -1) {\n      listeners.splice(index, 1);\n    }\n    if (listeners.length === 0) {\n      delete this.listeners[event];\n    }\n  }\n\n  emit<K extends keyof T>(event: K, payload: T[K]): void {\n    const listeners = this.listeners[event];\n    if (!listeners) return;\n    const listenersCopy = [...listeners];\n    for (const listener of listenersCopy) {\n      listener(payload);\n    }\n  }\n\n  once<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const wrapper = (payload: T[K]) => {\n      this.off(event, wrapper);\n      listener(payload);\n    };\n    this.on(event, wrapper);\n  }\n}\n\nexport type AppEvents = {\n  'user:login': { userId: string; timestamp: Date };\n  'user:logout': { userId: string; timestamp: Date };\n  error: Error;\n};",
+     "reasoning": "We need to implement a type-safe event emitter in TypeScript. Export EventMap type, TypedEventEmitter<T extends EventMap>, and a sample AppEvents map with user:login, user:logout, error events. Provide methods on, off, emit, once. Use generics for payloads. No any. Must compile under tsc strict. Provide a single file with code only.\n\nWe need to define EventMap as a generic mapping from string event names to payload types. For example:\n\nexport type EventMap = Record<string, any>; but we cannot use any. Instead we can define generic type:\n\nexport type EventMap = Record<string, unknown>; but unknown is allowed. But we need to enforce that T extends EventMap. So we can define:\n\nexport type EventMap = Record<string, unknown>;\n\nBut we might want to restrict to string keys. That's fine.\n\nThen define class TypedEventEmitter<T extends EventMap>.\n\nWe need to store listeners: Map<keyof T, Set<Function>>? But we need type safety: each event name has a specific payload type. So we can store listeners as Map<keyof T, Set<(payload: T[keyof T]) => void>>? But we need to differentiate per event. We can use a Map<keyof T, Set<Listener>> where Listener is a generic function type.\n\nSimpler: Use an object of arrays: private listeners: { [K in keyof T]?: Array<(payload: T[K]) => void> }.\n\nImplement on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void.\n\noff<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void.\n\nemit<K extends keyof T>(event: K, payload: T[K]): void.\n\nonce<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void.\n\nImplementation: For once, we can create a wrapper that removes itself after first call.\n\nEdge cases: If no listeners, do nothing.\n\nAlso need to export sample AppEvents map with events: 'user:login', 'user:logout', 'error'.\n\nDefine:\n\nexport type AppEvents = {\n  'user:login': { userId: string; timestamp: Date };\n  'user:logout': { userId: string; timestamp: Date };\n  error: Error;\n};\n\nBut we need to export the map type, not instance. So we can export type AppEvents = { ... }.\n\nAlso maybe export a sample emitter instance? Not required.\n\nWe need to ensure no any. Use unknown for generic.\n\nImplementation details:\n\nclass TypedEventEmitter<T extends EventMap> {\n  private listeners: { [K in keyof T]?: Array<(payload: T[K]) => void> } = {};\n\n  on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    if (!this.listeners[event]) {\n      this.listeners[event] = [];\n    }\n    this.listeners[event]!.push(listener);\n  }\n\n  off<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const listeners = this.listeners[event];\n    if (!listeners) return;\n    const index = listeners.indexOf(listener);\n    if (index !== -1) {\n      listeners.splice(index, 1);\n    }\n    if (listeners.length === 0) {\n      delete this.listeners[event];\n    }\n  }\n\n  emit<K extends keyof T>(event: K, payload: T[K]): void {\n    const listeners = this.listeners[event];\n    if (!listeners) return;\n    // Copy to avoid mutation during iteration\n    const listenersCopy = [...listeners];\n    for (const listener of listenersCopy) {\n      listener(payload);\n    }\n  }\n\n  once<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const wrapper = (payload: T[K]) => {\n      this.off(event, wrapper);\n      listener(payload);\n    };\n    this.on(event, wrapper);\n  }\n}\n\nBut wrapper type: (payload: T[K]) => void. But we need to refer to wrapper inside off. Since wrapper is defined inside once, we can call this.off(event, wrapper). But off expects listener: (payload: T[K]) => void. wrapper matches.\n\nBut we need to ensure that wrapper is typed correctly. In TS, wrapper is a function with same signature. So fine.\n\nEdge: The wrapper variable is defined after the function. But we can define wrapper as const wrapper = (payload: T[K]) => { ... }.\n\nBut we need to refer to wrapper inside itself? No.\n\nOk.\n\nNow we need to export EventMap, TypedEventEmitter, AppEvents.\n\nAlso we might want to export a sample emitter instance? Not required.\n\nBut we might want to export a type alias for event names: keyof AppEvents.\n\nBut not necessary.\n\nNow compile under tsc strict noEmit. Ensure no any. Use unknown.\n\nDefine EventMap as Record<string, unknown>.\n\nBut we might want to restrict to string keys. That's fine.\n\nBut we need to ensure that T extends EventMap. So T extends Record<string, unknown>.\n\nOk.\n\nNow we need to export all required types and classes.\n\nLet's produce final code.\n\nAlso we might want to add JSDoc comments? Not necessary.\n\nEdge: In off, we use delete this.listeners[event]; but event is of type K extends keyof T. The index signature of listeners is [K in keyof T]?: Array<...>. So this.listeners[event] is typed as Array<...> | undefined. Delete is fine.\n\nBut TypeScript may complain about using delete on property with computed key? It's fine.\n\nNow we need to ensure no any. We used unknown.\n\nNow we need to ensure that we don't use any in the code. We didn't.\n\nNow we need to export all required types and classes.\n\nOk.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064921,
+  "id": "chatcmpl-000ddaf8-479c-421e-b9ba-c768887e671b",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a8c584dda7",
+  "usage": {
+   "completion_time": 1.8339074069999999,
+   "completion_tokens": 1589,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1233
+   },
+   "prompt_time": 0.010441715,
+   "prompt_tokens": 215,
+   "queue_time": 0.221385374,
+   "total_time": 1.8443491220000001,
+   "total_tokens": 1804
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwzg5de6cs9v9fsf9rek6h",
+   "seed": 1595990647
+  }
+ }
+}

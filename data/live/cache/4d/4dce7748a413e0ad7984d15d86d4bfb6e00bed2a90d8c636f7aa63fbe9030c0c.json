@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-001",
+  "temperature": 0.2
+ },
+ "key": "4dce7748a413e0ad7984d15d86d4bfb6e00bed2a90d8c636f7aa63fbe9030c0c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:50:28+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002811,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "BF-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 232,
+  "tokens_in": 314,
+  "tokens_out": 390,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n\n  const increment = () => {\n    setCount(prev => prev + 1);\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n    setCount(prev => prev - 1);\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}",
+     "reasoning": "We need to fix bug: useState returns count and setCount. Currently only count is destructured. Need to include setCount. Then increment should call setCount(prev => prev + 1). Similarly decrement. Also ensure count never goes below 0. Keep rest same.\n\nConstraints: preserve existing functionality, not rewrite entire component. So modify minimal.\n\nReturn full file content.\n\nLet's produce:\n\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n\n  const increment = () => {\n    setCount(prev => prev + 1);\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n    setCount(prev => prev - 1);\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nThat's it.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064628,
+  "id": "chatcmpl-4837cc3f-76f2-40ca-8dac-9370e86008e6",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8ea50c0161",
+  "usage": {
+   "completion_time": 0.809543565,
+   "completion_tokens": 390,
+   "completion_tokens_details": {
+    "reasoning_tokens": 232
+   },
+   "prompt_time": 0.014994489,
+   "prompt_tokens": 314,
+   "queue_time": 0.147180172,
+   "total_time": 0.824538054,
+   "total_tokens": 704
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwpjd3ebxsj4nqnsbszgzm",
+   "seed": 772249206
+  }
+ }
+}

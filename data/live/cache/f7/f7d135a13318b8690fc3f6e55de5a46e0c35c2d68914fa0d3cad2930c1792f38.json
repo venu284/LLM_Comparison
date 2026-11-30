@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-009",
+  "temperature": 0.2
+ },
+ "key": "f7d135a13318b8690fc3f6e55de5a46e0c35c2d68914fa0d3cad2930c1792f38",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:51:42+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00025223,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 341,
+  "tokens_in": 259,
+  "tokens_out": 776,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "html, body {\n  margin: 0;\n  height: 100%;\n  font-family: sans-serif;\n}\n\n.grid {\n  display: grid;\n  grid-template-areas:\n    \"header header header\"\n    \"sidebar-left main sidebar-right\"\n    \"footer footer footer\";\n  grid-template-columns: 200px 1fr 200px;\n  grid-template-rows: 60px 1fr 60px;\n  height: 100vh;\n}\n\nheader {\n  grid-area: header;\n  background: #f8f8f8;\n  line-height: 60px;\n  text-align: center;\n}\n\n.sidebar-left {\n  grid-area: sidebar-left;\n  background: #e8e8e8;\n  padding: 10px;\n}\n\n.main {\n  grid-area: main;\n  background: #fff;\n  padding: 10px;\n  overflow-y: auto;\n}\n\n.sidebar-right {\n  grid-area: sidebar-right;\n  background: #e8e8e8;\n  padding: 10px;\n}\n\nfooter {\n  grid-area: footer;\n  background: #f8f8f8;\n  line-height: 60px;\n  text-align: center;\n}\n\n/* Breakpoint for tablets and small laptops */\n@media (max-width: 768px) {\n  .grid {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"sidebar-left\"\n      \"sidebar-right\"\n      \"footer\";\n    grid-template-columns: 1fr;\n    grid-template-rows: 60px 1fr auto auto 60px;\n  }\n\n  .sidebar-left,\n  .sidebar-right {\n    width: 100%;\n  }\n}\n\n/* Breakpoint for mobile phones */\n@media (max-width: 480px) {\n  .sidebar-left,\n  .sidebar-right {\n    display: none;\n  }\n\n  .grid {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"footer\";\n    grid-template-rows: 60px 1fr 60px;\n  }\n}",
+     "reasoning": "We need to output CSS file only. Use CSS Grid. Provide breakpoints. Use viewport height: height: 100vh; or grid container height: 100vh. We'll create a container .grid or body. Use grid-template-areas. Provide media queries.\n\nLet's craft:\n\nbody, html {margin:0; height:100%;}\n\n.grid {display:grid; grid-template-areas:\"header header header\" \"sidebar-left main sidebar-right\" \"footer footer footer\"; grid-template-columns:200px 1fr 200px; grid-template-rows:60px 1fr 60px; height:100vh;}\n\nheader {grid-area:header;}\n.sidebar-left {grid-area:sidebar-left;}\n.main {grid-area:main;}\n.sidebar-right {grid-area:sidebar-right;}\nfooter {grid-area:footer;}\n\n@media (max-width:768px) {\n  .grid {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"sidebar-left\"\n      \"sidebar-right\"\n      \"footer\";\n    grid-template-columns:1fr;\n    grid-template-rows:60px 1fr auto auto 60px;\n  }\n  .sidebar-left, .sidebar-right {width:100%;}\n}\n\n@media (max-width:480px) {\n  .sidebar-left, .sidebar-right {display:none;}\n  .grid {\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"footer\";\n    grid-template-rows:60px 1fr 60px;\n  }\n}\n\nAlso ensure .sidebar-left and .sidebar-right width 200px default. But when hidden, no width.\n\nLet's produce final CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064702,
+  "id": "chatcmpl-2ed4bfb2-f198-410c-8a21-4045f06ee04e",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9340e7d14d",
+  "usage": {
+   "completion_time": 0.833419931,
+   "completion_tokens": 776,
+   "completion_tokens_details": {
+    "reasoning_tokens": 341
+   },
+   "prompt_time": 0.012731964,
+   "prompt_tokens": 259,
+   "queue_time": 0.179669683,
+   "total_time": 0.846151895,
+   "total_tokens": 1035
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwrv67ew09mqp0xmnbvnkf",
+   "seed": 1797218214
+  }
+ }
+}

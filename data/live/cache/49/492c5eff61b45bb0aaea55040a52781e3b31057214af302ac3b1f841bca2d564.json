@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "FE-007",
+  "temperature": 0.2
+ },
+ "key": "492c5eff61b45bb0aaea55040a52781e3b31057214af302ac3b1f841bca2d564",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:04:34+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0013256,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 202,
+  "tokens_out": 291,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\ninterface Section {\n  title: string;\n  content: string;\n}\n\ninterface AccordionProps {\n  sections: Section[];\n}\n\nconst Accordion: React.FC<AccordionProps> = ({ sections }) => {\n  const [openIndex, setOpenIndex] = useState<number | null>(null);\n\n  const handleClick = (index: number) => {\n    setOpenIndex(prev => (prev === index ? null : index));\n  };\n\n  return (\n    <div>\n      {sections.map((section, index) => (\n        <div key={index} data-testid={`section-${index}`}>\n          <button\n            onClick={() => handleClick(index)}\n            style={{\n              width: '100%',\n              textAlign: 'left',\n              padding: '10px',\n              background: 'none',\n              border: 'none',\n              cursor: 'pointer',\n              fontSize: '16px',\n            }}\n          >\n            {section.title}\n          </button>\n          {openIndex === index && (\n            <div style={{ padding: '10px' }}>{section.content}</div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n};\n\nexport default Accordion;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065474,
+  "id": "chatcmpl-a34d8d11-7780-4b05-adc7-a51c934dd75a",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_fea14bdc83",
+  "usage": {
+   "completion_time": 0.582248984,
+   "completion_tokens": 291,
+   "prompt_time": 0.015258263,
+   "prompt_tokens": 202,
+   "queue_time": 0.92545953,
+   "total_time": 0.597507247,
+   "total_tokens": 493
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxgcj7e5trk4hnwf45acae",
+   "seed": 2082347124
+  }
+ }
+}

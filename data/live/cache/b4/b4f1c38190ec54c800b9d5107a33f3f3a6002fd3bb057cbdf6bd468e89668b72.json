@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "CSS-009",
+  "temperature": 0.2
+ },
+ "key": "b4f1c38190ec54c800b9d5107a33f3f3a6002fd3bb057cbdf6bd468e89668b72",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:25+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0017944,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 218,
+  "tokens_out": 405,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 0;\n}\n\n.holy-grail {\n  display: grid;\n  grid-template-columns: 200px 1fr 200px;\n  grid-template-rows: 60px 1fr 60px;\n  grid-template-areas:\n    \"header header header\"\n    \"sidebar-left main sidebar-right\"\n    \"footer footer footer\";\n  height: 100vh;\n}\n\n.header {\n  grid-area: header;\n}\n\n.sidebar-left {\n  grid-area: sidebar-left;\n}\n\n.main {\n  grid-area: main;\n}\n\n.sidebar-right {\n  grid-area: sidebar-right;\n}\n\n.footer {\n  grid-area: footer;\n}\n\n@media (max-width: 768px) {\n  .holy-grail {\n    grid-template-columns: 1fr;\n    grid-template-rows: 60px auto auto auto 60px;\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"sidebar-left\"\n      \"sidebar-right\"\n      \"footer\";\n    height: auto;\n    min-height: 100vh;\n  }\n\n  .sidebar-left,\n  .sidebar-right {\n    width: 100%;\n  }\n}\n\n@media (max-width: 480px) {\n  .holy-grail {\n    grid-template-rows: 60px auto 60px;\n    grid-template-areas:\n      \"header\"\n      \"main\"\n      \"footer\";\n  }\n\n  .sidebar-left,\n  .sidebar-right {\n    display: none;\n  }\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065345,
+  "id": "chatcmpl-dc2dd330-1f82-49cb-8377-1f9ef2e04548",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c14f15bfae",
+  "usage": {
+   "completion_time": 0.896469,
+   "completion_tokens": 405,
+   "prompt_time": 0.015821359,
+   "prompt_tokens": 218,
+   "queue_time": 1.240578089,
+   "total_time": 0.912290359,
+   "total_tokens": 623
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcea6e1s97v6y0b4khjac",
+   "seed": 136199482
+  }
+ }
+}
