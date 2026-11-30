@@ -15,6 +15,7 @@ Phase 5 `runs` table or `data/phase5_results.csv`.
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 from dataclasses import dataclass
@@ -61,6 +62,33 @@ def _pw_tests(report: dict) -> list[tuple[tuple[str, ...], str]]:
     for file_suite in report.get("suites", []):   # the top-level suite is the file; its title is dropped
         _pw_walk(file_suite, (), rows)
     return rows
+
+
+def durations_from_result(task_id: str, res: dict | None) -> dict[str, float]:
+    """Reported duration in ms per collected test id (Jest `duration`; Playwright: the last
+    attempt's `duration`). For the collection log only (spec §2.3, §1.8), never a CSV."""
+    report = (res or {}).get("report")
+    out: dict[str, float] = {}
+    if not report:
+        return out
+    if res.get("runner") == "playwright":
+        def walk(suite, prefix):
+            for spec in suite.get("specs", []):
+                for t in spec.get("tests", []):
+                    rs = t.get("results", [])
+                    if rs and rs[-1].get("duration") is not None:
+                        out[test_id(task_id, prefix + (spec["title"],))] = float(rs[-1]["duration"])
+            for child in suite.get("suites", []):
+                walk(child, prefix + (child["title"],))
+        for file_suite in report.get("suites", []):
+            walk(file_suite, ())
+    else:
+        for f in report.get("testResults", []):
+            for a in f.get("assertionResults", []):
+                if a.get("duration") is not None:
+                    path = tuple(a.get("ancestorTitles", [])) + (a["title"],)
+                    out[test_id(task_id, path)] = float(a["duration"])
+    return out
 
 
 def tests_from_result(res: dict) -> list[tuple[tuple[str, ...], str]]:
@@ -130,7 +158,11 @@ OUTPUT_KEY = ("collection", "task_id", "model_name", "run_number")
 OUTPUT_COLUMNS = OUTPUT_KEY + (
     "source", "extraction_method", "extraction_success", "think_stripped", "executed",
     "tests_expected", "tests_collected", "tests_unexpected", "n_passed", "n_failed", "n_skipped",
-    "n_error", "full_pass", "failure_mode", "runner_error", "llm_error", "image_tag", "reused_from")
+    "n_error", "full_pass", "hidden_pass", "visible_pass_f0.1", "visible_pass_f0.2",
+    "visible_pass_f0.3", "visible_pass_f0.4", "failure_mode", "runner_error", "llm_error",
+    "image_tag", "reused_from")
+SPLIT_COLUMNS = ("hidden_pass", "visible_pass_f0.1", "visible_pass_f0.2", "visible_pass_f0.3",
+                 "visible_pass_f0.4")
 TEST_COLUMNS = OUTPUT_KEY + ("test_id", "state", "expected")
 
 
@@ -153,6 +185,32 @@ def output_row(key: dict, graded: Graded | None, failure_mode: str, runner_error
     return {c: row.get(c, "") for c in OUTPUT_COLUMNS}
 
 
+def split_fields(task: dict, states: dict) -> dict:
+    """The spec §2.2 split fields for one output from its per-test states and the task's manifest
+    entry. Only `passed` counts. A nominal level with no visible test (k = 0) is None, never true."""
+    passed = lambda ids: all(states.get(t) == "passed" for t in ids)
+    out = {"hidden_pass": passed(task["hidden"])}
+    for f, k in sorted(task["k_at_nominal_f"].items()):
+        out[f"visible_pass_f{f}"] = passed(task["visible_order"][:k]) if k else None
+    return out
+
+
+def add_split_fields(outputs: Iterable[dict], tests: Iterable[dict], manifest: dict) -> list[dict]:
+    """Fill the split fields of each output row from the expected test rows (pure function of
+    `tests.csv` and the manifest). An output with no test rows gets hidden_pass = false."""
+    states: dict = {}
+    for t in tests:
+        if str(t["expected"]).lower() == "true":
+            states.setdefault(tuple(str(t[k]) for k in OUTPUT_KEY), {})[t["test_id"]] = t["state"]
+    out = []
+    for o in outputs:
+        task = manifest["tasks"][o["task_id"]]
+        o = dict(o)
+        o.update(split_fields(task, states.get(tuple(str(o[k]) for k in OUTPUT_KEY), {})))
+        out.append(o)
+    return out
+
+
 def test_rows(key: dict, graded: Graded) -> list[dict]:
     rows = [dict(key, test_id=t, state=s, expected=True) for t, s in graded.states.items()]
     rows += [dict(key, test_id=t, state=s, expected=False) for t, s in graded.unexpected.items()]
@@ -165,14 +223,24 @@ def _csv_bytes(rows: Iterable[dict], columns: Sequence[str], sort_key: Sequence[
     w = csv.DictWriter(buf, fieldnames=list(columns), lineterminator="\n")
     w.writeheader()
     for r in rows:
-        w.writerow({k: ("true" if v is True else "false" if v is False else v) for k, v in r.items()})
+        w.writerow({k: ("true" if v is True else "false" if v is False else "" if v is None else v)
+                    for k, v in r.items()})
     return buf.getvalue().encode("utf-8")
 
 
 def write_collection(out_dir: Path, outputs: Iterable[dict], tests: Iterable[dict],
-                     log: Iterable[dict] = ()) -> None:
-    """Write the collection's files. The two CSVs are byte-reproducible from the same inputs."""
+                     log: Iterable[dict] = (), manifest: dict | None = None,
+                     reports: Iterable[tuple[dict, dict | None]] = ()) -> None:
+    """Write the collection's files. The two CSVs are byte-reproducible from the same inputs.
+    With a split manifest the split fields are filled (spec §2.2); with reports, the raw reporter
+    JSON is stored as reports.jsonl.gz (spec §1.8)."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    tests = list(tests)
+    if manifest is not None:
+        outputs = add_split_fields(outputs, tests, manifest)
+    reports = list(reports)
+    if reports:
+        (out_dir / "reports.jsonl.gz").write_bytes(reports_bytes(reports))
     (out_dir / "outputs.csv").write_bytes(
         _csv_bytes(outputs, OUTPUT_COLUMNS, OUTPUT_KEY))
     (out_dir / "tests.csv").write_bytes(
@@ -182,3 +250,19 @@ def write_collection(out_dir: Path, outputs: Iterable[dict], tests: Iterable[dic
         with open(out_dir / "collection_log.jsonl", "a", encoding="utf-8") as fh:
             for entry in log:
                 fh.write(json.dumps(entry, sort_keys=True) + "\n")
+
+
+def reports_bytes(reports: Iterable[tuple[dict, dict | None]]) -> bytes:
+    """gzip of one JSON line per output, {key, report}, sorted by key, mtime 0: byte-reproducible."""
+    lines = sorted(json.dumps({"key": {k: key[k] for k in OUTPUT_KEY}, "report": rep},
+                              sort_keys=True, ensure_ascii=False)
+                   for key, rep in reports)
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0, filename="") as gz:
+        gz.write(("\n".join(lines) + "\n").encode("utf-8"))
+    return buf.getvalue()
+
+
+def read_reports(path: Path) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return [json.loads(l) for l in fh if l.strip()]

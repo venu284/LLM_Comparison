@@ -74,6 +74,30 @@ class Limits:
     tmpfs_size: str = "512m"
     timeout_s: float = 120.0     # in-container limit on the test command
     wall_s: float = 180.0        # host-side limit on the whole container
+    profile: str = "p5"          # spec §1.8: "p5" (S6.6 settings) or "live"
+    pw_timeout_ms: int | None = None   # Playwright per-test timeout; required by "live"
+
+    def __post_init__(self):
+        if self.profile not in ("p5", "live"):
+            raise ValueError(f"unknown profile {self.profile!r}")
+        if self.profile == "live" and (self.pw_timeout_ms is None or self.pw_timeout_ms < 10_000):
+            raise ValueError("the live profile needs pw_timeout_ms >= 10000 (spec §1.8)")
+        if self.profile == "p5" and self.pw_timeout_ms is not None:
+            raise ValueError("the p5 profile keeps Playwright's default timeout")
+
+
+def live_limits(pw_timeout_ms: int) -> Limits:
+    """The spec §1.8 live profile: the §1.1 limits, Jest --forceExit, Playwright --timeout."""
+    return Limits(profile="live", pw_timeout_ms=int(pw_timeout_ms))
+
+
+def payload_for(task_id: str, code: str, limits: Limits, benchmark_dir: Path = BENCHMARK_DIR) -> dict:
+    """The stdin payload for boot.js. The p5 payload is exactly the S6.6 one (no profile keys)."""
+    payload = {"task_id": task_id, "target": target_path(task_id, benchmark_dir), "code": code,
+               "timeout_s": limits.timeout_s}
+    if limits.profile != "p5":
+        payload.update(profile=limits.profile, pw_timeout_ms=limits.pw_timeout_ms)
+    return payload
 
 
 # ------------------------------------------------------------------------------------ tasks
@@ -225,8 +249,7 @@ def run_code(task_id: str, code: str, *, image: str, limits: Limits = Limits(),
     name = f"s6-{uuid.uuid4().hex[:12]}"
     args = docker_args(task_id, image, name, limits)
     check_args(args)
-    payload = {"task_id": task_id, "target": target_path(task_id, benchmark_dir), "code": code,
-               "timeout_s": limits.timeout_s}
+    payload = payload_for(task_id, code, limits, benchmark_dir)
     t0 = time.monotonic()
     try:
         r = run(args, input=json.dumps(payload), capture_output=True, text=True,
