@@ -47,6 +47,7 @@ outer folds, `router/data/splits.py`), 100 and up to the S1.7 audit samples. S2 
 | 45 | `s7_label_shuffle` | S7 one-sided shuffled-label check on evaluation scores (S5.5 spec §5; S5 counterpart 11) |
 | 46 | `s7_select_boot` | SR2's inner cluster bootstrap, keyed by outer fold, and K5 (d) (`sim/selection.py`; S5.5 spec §9.5, §9.6) |
 | 50 | `s6_test_split` | S6.3 hidden/visible test split, keyed by task index (`live/testsplit.py`; S6 spec §3) |
+| 51 | `s6_pilot_tasks` | S6 pilot task draw, keyed by category index (`experiments/s6_live.py`; S6 spec §6.1, §10.3) |
 | 52 | `s6_dp3_boot` | DP3 cluster bootstrap over the S6 pilot tasks, key 0 (`live/dp3.py`; S6 spec §7, §10.7) |
 | 12, 14-99 | unassigned | add a row here before using one; 12 and 14-19 are reserved for S3 |
 
@@ -96,6 +97,7 @@ STREAM_IDS = {
     "s7_label_shuffle": 45,     # S7 shuffled-label check on evaluation scores (S5.5 spec §5)
     "s7_select_boot": 46,       # SR2's inner bootstrap and K5 (d) (S5.5 spec §9.5, §9.6)
     "s6_test_split": 50,        # S6.3 hidden/visible test split (S6 spec §3.1); S6 uses 50-59
+    "s6_pilot_tasks": 51,       # S6 pilot task draw (S6 spec §6.1, §10.3)
     "s6_dp3_boot": 52,          # DP3 bootstrap over the S6 pilot tasks (S6 spec §7, §10.7)
 }
 STREAM_ID_MIN, STREAM_ID_MAX = 2, 99

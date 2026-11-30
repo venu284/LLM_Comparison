@@ -316,3 +316,13 @@ def test_no_key_pattern_in_stored_live_files():
     for f in files:
         text = f.read_text(encoding="utf-8")
         assert not any(p.search(text) for p in G.KEY_PATTERNS), f
+
+
+def test_pilot_draw_is_four_per_category_and_matches_the_committed_file():
+    from router.sim import stats
+    assert stats.STREAM_IDS["s6_pilot_tasks"] == 51
+    d = L.draw_pilot()
+    assert len(d["tasks"]) == 20 and all(len(v) == 4 for v in d["by_category"].values())
+    assert d == L.draw_pilot()
+    if L.PILOT_FILE.exists():
+        assert json.loads(L.PILOT_FILE.read_text(encoding="utf-8")) == d
