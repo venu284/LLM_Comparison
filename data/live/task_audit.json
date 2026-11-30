@@ -5091,7 +5091,7 @@
         "verdict": "unstated",
         "imports": "named exports filterByStatus, Status, StatusFilter, StatusItem",
         "prompt_evidence": "Define and export an enum `Status` ... Define and export a type `StatusFilter` ... Export a function `filterByStatus(items, filter)`",
-        "note": "The test imports a type `StatusItem`, which the prompt never names; the shared `items: StatusItem[]` fixture needs it. Under type-checked compilation the whole file depends on it."
+        "note": "The test imports a type `StatusItem`, which the prompt never names; the shared `items: StatusItem[]` fixture needs it. Under type-checked compilation the whole file depends on it (rule 15). Stated tests in the same file that can depend on it: enum has the four required values; StatusFilter accepts a single status; StatusFilter accepts an array of statuses; solution uses no any types."
       }
     },
     "TS-003": {
@@ -5121,7 +5121,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports ApiError, ApiResponse, PaginatedResponse, createErrorResponse, createSuccessResponse",
-        "prompt_evidence": "Define and export `ApiResponse<T>` ... Define and export `PaginatedResponse<T>` ... Define and export `ApiError` ... Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`"
+        "prompt_evidence": "Define and export `ApiResponse<T>` ... Define and export `PaginatedResponse<T>` ... Define and export `ApiError` ... Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`",
+        "note": "Rule 15: the typed literals in two tests use `timestamp: new Date()`; if `timestamp` is typed otherwise (string or number), the file fails to compile. Stated tests in the same file that can depend on it: ApiError includes the required fields; createSuccessResponse returns a success wrapper; createErrorResponse returns an ApiError; generics work with multiple data shapes; solution uses no any types."
       }
     },
     "TS-006": {
@@ -5131,7 +5132,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports OrderState, transition",
-        "prompt_evidence": "Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`"
+        "prompt_evidence": "Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`",
+        "note": "Rule 15: the state and action fixtures fix unstated shapes (status/type discriminants, date fields). Stated tests in the same file that can depend on it: solution uses no any types."
       }
     },
     "TS-007": {
@@ -5141,7 +5143,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports Circle, Rectangle, Triangle, area, describe, isCircle, isRectangle, isTriangle",
-        "prompt_evidence": "Define and export `Shape` as a discriminated union of `Circle`, `Rectangle`, and `Triangle` ... Export all required types and functions"
+        "prompt_evidence": "Define and export `Shape` as a discriminated union of `Circle`, `Rectangle`, and `Triangle` ... Export all required types and functions",
+        "note": "Rule 15: the Circle/Rectangle/Triangle fixtures fix unstated shapes (kind, radius, width, height, base). Stated tests in the same file that can depend on it: solution uses no any types."
       }
     },
     "TS-008": {
@@ -5151,7 +5154,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports ExtractStrings, IsString, Nullable, pickStrings",
-        "prompt_evidence": "Define and export `Nullable<T>`, `IsString<T>`, and `ExtractStrings<T>` ... Export `pickStrings<T>(obj: T): ExtractStrings<T>`"
+        "prompt_evidence": "Define and export `Nullable<T>`, `IsString<T>`, and `ExtractStrings<T>` ... Export `pickStrings<T>(obj: T): ExtractStrings<T>`",
+        "note": "Rule 15: under the ambiguous reading Nullable<T> = T | null, the Nullable test's literal is a type error and the file fails to compile. Stated tests in the same file that can depend on it: IsString resolves to true for string; IsString resolves to false for non-string types; ExtractStrings keeps only string properties; pickStrings returns only string-valued properties; pickStrings works with empty objects; solution uses no any types."
       }
     },
     "TS-009": {
@@ -5161,7 +5165,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports Entity, InMemoryRepository, Repository",
-        "prompt_evidence": "Export `Entity`, `Repository<T extends Entity>`, and `InMemoryRepository<T extends Entity>`"
+        "prompt_evidence": "Export `Entity`, `Repository<T extends Entity>`, and `InMemoryRepository<T extends Entity>`",
+        "note": "Rule 15: the tests access `created.createdAt` and `updatedAt`; if the timestamp fields are named or typed differently, the file fails to compile. Stated tests in the same file that can depend on it: implements the Repository interface; findAll returns created items; findById returns the matching item; update changes fields on the item; solution uses no any types."
       }
     },
     "TS-010": {
@@ -5181,7 +5186,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports AppEvents, TypedEventEmitter",
-        "prompt_evidence": "Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map"
+        "prompt_evidence": "Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map",
+        "note": "Rule 15: the AppEvents payload literals fix unstated shapes. Stated tests in the same file that can depend on it: solution uses no any types."
       }
     },
     "TS-012": {
@@ -5201,7 +5207,8 @@
       "contract": {
         "verdict": "stated",
         "imports": "named exports Context, Pipeline, loggerMiddleware, transformMiddleware",
-        "prompt_evidence": "Export `Context<T>`, `Middleware<T, U>`, and a `Pipeline` class ... Also export `loggerMiddleware` and `transformMiddleware`"
+        "prompt_evidence": "Export `Context<T>`, `Middleware<T, U>`, and a `Pipeline` class ... Also export `loggerMiddleware` and `transformMiddleware`",
+        "note": "Rule 15: the Context literals and (ctx, next) middleware signatures fix unstated shapes. Stated tests in the same file that can depend on it: solution uses no any types."
       }
     }
   }
