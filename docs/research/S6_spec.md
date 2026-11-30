@@ -500,6 +500,11 @@ Facts that change the S0.9 plan:
   `temperature`; on `2026-10-21` it is a 400. Which header the gateway's call path sends is
   confirmed in S6.4 by a stubbed-transport test, not assumed.
 
+Opus's `temperature` is decided per call path: the Batch API may go through a different client
+from LiteLLM's messages client, with a different version header, where `temperature` is a 400.
+Each path's header is confirmed at S6.4 by a stubbed-transport test, and `temperature_sent` is
+recorded per call.
+
 **Free-tier quotas.** Groq's public rate-limit page shows only the **Developer plan** base limits
 (for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`: 30 RPM, 1K RPD, 8K TPM, 200K
 TPD) and says the free-tier values are on the account's limits page. Google's rate-limit page gave
@@ -533,17 +538,21 @@ prior) and `gemini-3.1-flash-lite` (Google; a new family and provider, no siblin
 - Met: 4 free models (SC5 needs 3); families GPT-OSS, Qwen, Gemini, Claude; providers Groq, Google,
   Anthropic; reasoning models (both GPT-OSS, Qwen); a published paid price for every model; the 3×
   gap on the calibration ladder.
-- **Missed:** a code-specialised model. And the free calibration models come from one provider
-  (Groq); Google enters only as a held-out model. The held-out models sit inside the ladder's price
+- **Missed:** a code-specialised model. The free calibration models come from one provider
+  (Groq); Google enters only as a held-out model. **The S0.9 tier table does not hold:** the
+  cheapest calibration rung, gpt-oss-120b, is the ≥ 100B MoE of the *Large open* row; the middle
+  rung, qwen3.8-27b (27B dense), is below the *Mid* row's 30–70B; no *Small*-tier model is in
+  calibration (gpt-oss-20b, the only one, is held out). Price order and size order disagree on the
+  free models, so the ladder follows price. The held-out models sit inside the ladder's price
   range (gpt-oss-20b at 0.30, below the bottom rung; gemini at 1.50, between rungs 1 and 2), so the
   3× rule holds for the ladder but not for the pool as a whole.
 
 (b) **All five free models in the calibration pool**, ordered by price: gpt-oss-20b 0.30 →
 gpt-oss-120b 0.60 (×2.0) → gemini-3.1-flash-lite 1.50 (×2.5) → qwen3.8-27b 4.00 (×2.67) → Opus 25
 (×6.25), with no free model held out, or one held out from the middle.
-- Met: two free providers in calibration; SC5.
-- Missed: the 3× gap at three neighbours, the code-specialised model, and the held-out models (S0.9
-  asks for 1–2).
+- Met: two free providers in calibration; SC5; a *Small* model (gpt-oss-20b) in calibration.
+- Missed: the 3× gap at three neighbours, the code-specialised model, the held-out models (S0.9
+  asks for 1–2), and the *Mid* row (qwen3.8-27b is 27B; gemini's size is not published).
 
 (c) **Add a paid code-specialised model** (Mistral Codestral on pay-as-you-go) to (a).
 - Met: every requirement, if its price and id are confirmed.
@@ -552,7 +561,8 @@ gpt-oss-120b 0.60 (×2.0) → gemini-3.1-flash-lite 1.50 (×2.5) → qwen3.8-27b
 
 **Rec. (a).** It keeps a clean 3-rung ladder and the S0.9 held-out design. The code-specialised
 requirement cannot be met by a free model with what is confirmed today; (c) can be added later if the
-user confirms Codestral's price and accepts the spend. This is a change to CLAIMS S0.9 for the
+user confirms Codestral's price and accepts the spend. This is a change to CLAIMS S0.9 (the
+code-specialised model, the tier table, and free calibration models from one provider) for the
 reviewer and user to rule (proposed text in the brief's Outcome), not a choice made here.
 
 ### 4.3 What every model's registry entry records (S6.4)
@@ -572,6 +582,17 @@ explicitly where the API takes them (GPT-OSS `reasoning_effort` default, not sta
 read from the first response and then pinned); Opus 4.6 **without thinking** (on 4.6 thinking is off
 unless set). Phase 5's 4,096 cap truncated 13 of 65 Qwen3-32B answers, 11 of them inside
 `<think>`, so a reasoning model needs more room; one cap for every model keeps the comparison fair.
+**Unconfirmed collision with Groq's TPM.** The Developer-plan figure for all three Groq models is
+8K TPM. Neither the rate-limit page nor the errors page says whether a request's `max_tokens` counts
+against TPM before generation (read 2026-11-29; the only stated error is 429). If it does, every
+request at 8,192 plus ~215 prompt tokens exceeds 8K and is refused, and the free tier may be lower.
+So (a) holds only if the console's TPM for each Groq model is at least about 8.5K, or the provider
+counts only generated tokens. Otherwise the choice is between:
+- **(a′) 4,096 for every model** (one cap, Phase 5's value): fits, but brings back truncation of
+  reasoning models (13 of 65 Qwen3-32B answers in Phase 5), reported as `truncated_output`;
+- **(a″) a cap per provider** (Groq 4,096 or what TPM allows, Opus and Gemini 8,192): less
+  truncation, but the cap differs between models, which DP3's comparison then carries.
+The user reads the TPM from the Groq console (§9) and rules among (a), (a′), (a″).
 (b) `max_tokens` 4096 as in Phase 5. Comparable to Phase 5, but it truncates reasoning models.
 (c) Opus with adaptive thinking. Its outputs grow and the worst-case spend doubles at the same cap.
 
@@ -695,14 +716,17 @@ the pools barely overlap.
 - **Ground truth:** `hidden_pass` (§2.2), the S0.1 live acceptance. An output that did not run counts
   as a fail. The full-suite pass is a sensitivity check.
 - **Models:** the calibration pool (§4.2 (a): gpt-oss-120b, qwen3.8-27b, Opus). Held-out models are
-  a sensitivity check (all five models).
+  a sensitivity check (all five models). **This narrows CLAIMS' "the live pool (free models plus the
+  paid top model)" to two free models**, while SC5 asks for three; the plain reading, all five
+  models, is option (e) below.
 - **Tasks:** the 20 pilot tasks. A cell still missing after the §8 retries (no response) drops its
   task from every model's count (complete cases); the number dropped is reported.
 - **Prices for ties:** the published prices of §4.1 (output, then input, then model id).
 - **Best single model `b`:** the highest run-1 acceptance `A_m1 = mean_t y(m, t, 1)`; ties go to the
   cheaper model.
 - **Oracle choice:** per task, the cheapest model that passes on run 1; if none passes on run 1,
-  `b`.
+  `b`. This is the cheap-sufficiency reading: it moves away from `b` on tasks where `b` also passed,
+  so a cheaper model's run-2 miss there lowers `G`. The headroom reading is option (f) below.
 - **Routing gap:** `G = 100 × (mean_t y(choice_t, t, 2) − A_b2)`, in points. This is O14 as written:
   choose on run 1, score on run 2.
 - **Run-to-run SD:** per model `s_m = 100 × |A_m1 − A_m2| / √2` (the SD of its two run-level
@@ -720,7 +744,11 @@ the pools barely overlap.
   the disagreement is reported; DP3 is not re-decided.
 
 Options for the user on single elements: (b) average both directions as the primary `G`; (c) SD from
-`b` alone; (d) decide on the CI lower bound of `G` instead of the point estimate.
+`b` alone; (d) decide on the CI lower bound of `G` instead of the point estimate; (e) all five pool
+models in the primary count (the plain reading of CLAIMS DP3); (f) the oracle keeps `b` on every
+task where `b` passes on run 1, and otherwise takes the cheapest run-1 passer, so `G` measures pure
+acceptance headroom over `b`. (a) and (f) measure different things, cheap sufficiency and
+headroom; the user picks one before any pilot number exists, and the other is reported.
 
 ---
 
@@ -805,3 +833,10 @@ Options for the user on single elements: (b) average both directions as the prim
   the free-tier quotas are not on the public pages. P1 therefore proposes a CLAIMS S0.9 change (no
   code-specialised model) for the reviewer and user to rule. Stream ids 51 and 52 are reserved here
   and registered in the commits that first use them.
+- **2026-11-30, checkpoint 2 (deviation, labelled).** `router/experiments/s6_projection.py` and its
+  output files were written and run before §5 was committed; they went in with §5 in one commit. The
+  projection is arithmetic on Phase 5's stored token counts and calls nothing. Also added after a
+  review pass and before the stop: P1's misses now include the S0.9 tier table; P2 states the
+  unconfirmed collision of `max_tokens` 8192 with Groq's 8K TPM and the fallbacks; §4.1 says Opus's
+  `temperature` is decided per call path; §7 adds options (e) all five models and (f) the headroom
+  tie-break.
