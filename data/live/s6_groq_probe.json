@@ -1,0 +1,115 @@
+{
+ "cap": 8192,
+ "header_meaning": {
+  "requests_per_minute": "not observable from the API",
+  "tokens_per_day": "not observable from the API",
+  "x-ratelimit-limit-requests": "requests per day (Groq rate-limit page)",
+  "x-ratelimit-limit-tokens": "tokens per minute (Groq rate-limit page)"
+ },
+ "probe_prompt_bytes": 1158,
+ "probe_task": "BF-009",
+ "qwen_probe_reasoning_present": false,
+ "qwen_reasoning_effort": "none",
+ "results": [
+  {
+   "accepted_cap": 8192,
+   "attempts": [
+    {
+     "attempt": 1,
+     "cap": 8192,
+     "cost_usd": 0.0,
+     "error": null,
+     "finish": "stop",
+     "kind": "probe",
+     "model_id": "openai/gpt-oss-20b",
+     "paid": false,
+     "provider": "groq",
+     "ratelimit": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-remaining-tokens": "7381",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-reset-tokens": "4.642s"
+     },
+     "reasoning_present": true,
+     "returned_model": "openai/gpt-oss-20b",
+     "size_refused": false,
+     "status": 200,
+     "think_tag_in_content": false,
+     "thoughts": 543,
+     "tokens_in": 341,
+     "tokens_out": 759
+    }
+   ],
+   "model_id": "openai/gpt-oss-20b"
+  },
+  {
+   "accepted_cap": 8192,
+   "attempts": [
+    {
+     "attempt": 1,
+     "cap": 8192,
+     "cost_usd": 0.0,
+     "error": null,
+     "finish": "stop",
+     "kind": "probe",
+     "model_id": "openai/gpt-oss-120b",
+     "paid": false,
+     "provider": "groq",
+     "ratelimit": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-remaining-tokens": "7507",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-reset-tokens": "3.697s"
+     },
+     "reasoning_present": true,
+     "returned_model": "openai/gpt-oss-120b",
+     "size_refused": false,
+     "status": 200,
+     "think_tag_in_content": false,
+     "thoughts": 125,
+     "tokens_in": 341,
+     "tokens_out": 346
+    }
+   ],
+   "model_id": "openai/gpt-oss-120b"
+  },
+  {
+   "accepted_cap": 8192,
+   "attempts": [
+    {
+     "attempt": 1,
+     "cap": 8192,
+     "cost_usd": 0.0,
+     "error": null,
+     "finish": "stop",
+     "kind": "probe",
+     "model_id": "qwen/qwen3.8-27b",
+     "paid": false,
+     "provider": "groq",
+     "ratelimit": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-remaining-tokens": "7588",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-reset-tokens": "3.09s"
+     },
+     "reasoning_present": false,
+     "returned_model": "qwen/qwen3.8-27b",
+     "size_refused": false,
+     "status": 200,
+     "think_tag_in_content": false,
+     "thoughts": 0,
+     "tokens_in": 314,
+     "tokens_out": 228
+    }
+   ],
+   "model_id": "qwen/qwen3.8-27b"
+  }
+ ],
+ "rule": "S6 spec \u00a710.4"
+}

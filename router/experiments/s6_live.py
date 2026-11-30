@@ -406,7 +406,8 @@ def cmd_groq(clients=None, ledger=None, cache=None, sleep=time.sleep, pilot_only
                 and l.get("kind") == "call" and l.get("status") == 200]
         if last:
             rl = last[-1].get("ratelimit") or {}
-            need = last[-1].get("tokens_in", 400) + st["cap"]
+            # The probe showed Groq checks TPM on tokens used, not on the cap (spec §10.4 record).
+            need = last[-1].get("tokens_in", 400) + last[-1].get("tokens_out", 0)
             rem_t = rl.get("x-ratelimit-remaining-tokens")
             if rem_t is not None and float(rem_t) < need:
                 nb = max(nb, clock() + G.parse_duration(rl.get("x-ratelimit-reset-tokens")) + 0.5)
