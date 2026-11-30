@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "TS-004",
+  "temperature": 0.2
+ },
+ "key": "ba871f4d78888ad405974594bf28d5cb93dfa03876e649cde70d61c48b386b17",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00027275,
+  "date_utc": "2026-11-30T18:57:23+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00027275,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 167,
+  "tokens_out": 154,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "export type StringRecord = Record<string, string>;\n\nexport function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  return items.reduce((acc, item) => {\n    const groupKey = String(item[key]);\n    if (!acc[groupKey]) {\n      acc[groupKey] = [];\n    }\n    acc[groupKey].push(item);\n    return acc;\n  }, {} as Record<string, T[]>);\n}\n\nexport function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map((item) => item[key]);\n}",
+       "thoughtSignature": "ErYBCrMBAVjVB3uIsXpMPSqdEPgYIsUEmtOwojJoax9iRPlxPWaLgtShvBrKOaNfZsGQPZIZWrY9egKCgmVvcRD0t13obT5uTPgJ+VOdpJtC4bFr1L8JZOYYNT/Sr4e5vlQiuQSTWCL8vhbA8uEVEVdD74pnSBvj8D9ilZ9ndzVUq/VpSuJr8FClq1uTf4iXTcLp+dVlu+6UDi5cBmc40Q5yrqHjYGVLSqeiFQdSX9etzuwh0xJZxIQ="
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "EscNa5uODNGiytMPlfPGuQU",
+  "usageMetadata": {
+   "candidatesTokenCount": 154,
+   "promptTokenCount": 167,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 167
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 321
+  }
+ }
+}

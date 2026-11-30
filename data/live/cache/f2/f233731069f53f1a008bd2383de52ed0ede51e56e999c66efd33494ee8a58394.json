@@ -1,0 +1,80 @@
+{
+ "ident": {
+  "api_version": "2023-06-01",
+  "endpoint": "messages.batches",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "claude-opus-4-6",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "anthropic",
+  "reasoning": {},
+  "run_index": 2,
+  "task_id": "TS-004",
+  "temperature": 0.2
+ },
+ "key": "f233731069f53f1a008bd2383de52ed0ede51e56e999c66efd33494ee8a58394",
+ "meta": {
+  "batch_id": "msgbatch_01U4aAbsEf8ggQ6xQSATQvRv",
+  "cost_usd": 0.0025025,
+  "date_utc": "2026-11-30T18:51:02+00:00",
+  "finish": "end_turn",
+  "model_id": "claude-opus-4-6",
+  "notional_cost_usd": 0.0025025,
+  "provider": "anthropic",
+  "returned_model": "claude-opus-4-6",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 186,
+  "tokens_out": 163,
+  "truncated_output": false
+ },
+ "request": {
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "claude-opus-4-6",
+  "temperature": 0.2
+ },
+ "response": {
+  "container": null,
+  "content": [
+   {
+    "text": "export type StringRecord = Record<string, string>;\n\nexport function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  const result: Record<string, T[]> = {};\n  for (const item of items) {\n    const groupKey = String(item[key]);\n    if (!result[groupKey]) {\n      result[groupKey] = [];\n    }\n    result[groupKey].push(item);\n  }\n  return result;\n}\n\nexport function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map((item) => item[key]);\n}",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "id": "msg_011ChZcY52idAirbnLgVjEJ8",
+  "model": "claude-opus-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 186,
+   "output_tokens": 163,
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ }
+}

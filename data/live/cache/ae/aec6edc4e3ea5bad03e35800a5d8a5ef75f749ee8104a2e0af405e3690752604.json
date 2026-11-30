@@ -1,0 +1,109 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "API-007",
+  "temperature": 0.2
+ },
+ "key": "aec6edc4e3ea5bad03e35800a5d8a5ef75f749ee8104a2e0af405e3690752604",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00096225,
+  "date_utc": "2026-11-30T18:49:29+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00096225,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 201,
+  "tokens_out": 608,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "citationMetadata": {
+     "citationSources": [
+      {
+       "endIndex": 408,
+       "license": "",
+       "startIndex": 86,
+       "uri": "https://github.com/chhinchhatilm2050/express-homework"
+      },
+      {
+       "endIndex": 848,
+       "license": "",
+       "startIndex": 540,
+       "uri": "https://github.com/Bilal1912/SafeGuardBilalsv"
+      }
+     ]
+    },
+    "content": {
+     "parts": [
+      {
+       "text": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nconst validate = (schema) => {\n  return (req, res, next) => {\n    const errors = [];\n    const body = req.body;\n\n    for (const field in schema) {\n      const rules = schema[field];\n      const value = body[field];\n\n      if (rules.required && (value === undefined || value === null || value === '')) {\n        errors.push({ field, message: `${field} is required` });\n        continue;\n      }\n\n      if (value !== undefined && value !== null) {\n        if (rules.type === 'string' && typeof value !== 'string') {\n          errors.push({ field, message: `${field} must be a string` });\n        } else if (rules.type === 'number' && typeof value !== 'number') {\n          errors.push({ field, message: `${field} must be a number` });\n        } else if (rules.type === 'email') {\n          const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n          if (!emailRegex.test(value)) {\n            errors.push({ field, message: `${field} must be a valid email` });\n          }\n        }\n\n        if (rules.type === 'string' && rules.minLength && value.length < rules.minLength) {\n          errors.push({ field, message: `${field} must be at least ${rules.minLength} characters` });\n        }\n\n        if (rules.type === 'number') {\n          if (rules.min !== undefined && value < rules.min) {\n            errors.push({ field, message: `${field} must be at least ${rules.min}` });\n          }\n          if (rules.max !== undefined && value > rules.max) {\n            errors.push({ field, message: `${field} must be at most ${rules.max}` });\n          }\n        }\n      }\n    }\n\n    if (errors.length > 0) {\n      return res.status(400).json({ errors });\n    }\n    next();\n  };\n};\n\nconst registerSchema = {\n  name: { required: true, type: 'string', minLength: 2 },\n  email: { required: true, type: 'email' },\n  age: { required: true, type: 'number', min: 18 }\n};\n\napp.post('/register', validate(registerSchema), (req, res) => {\n  res.status(200).json({ message: 'Registration successful' });\n});\n\nmodule.exports = app;",
+       "thoughtSignature": "ErYBCrMBAVjVB3uK+lm0oG934CnYMbmbN1xwVjINVTbrOtTeWlrgayQIS6jOMtGXW/pXZAz8ekmmnnkE+eUp7nuMadEgqQ8hqh57hIW+fm2SK3rCGsL4wqKImrBTxuj5mxes+sSDbacNt6sw18QYTX8ymLIU5Rs40Q4wdstnj5UXkzzuxAOOcufz8Mo0AMPG7ZwTD1sMIL36bPRPFxpEm+T1ruRiUEakDGyemvB/rv7FmaERimJ7o/c="
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "N8UNa_eSDrquwbUPqOT1yQM",
+  "usageMetadata": {
+   "candidatesTokenCount": 608,
+   "promptTokenCount": 201,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 201
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 809
+  }
+ }
+}

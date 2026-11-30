@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "FE-007",
+  "temperature": 0.2
+ },
+ "key": "1f63e00fb0b0d2770d3c4c4be4f95aca48748ef1059c632695572b6b51fa22fe",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0003165,
+  "date_utc": "2026-11-30T18:56:42+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.0003165,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 192,
+  "tokens_out": 179,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "import React, { useState } from 'react';\n\nexport default function Accordion({ sections }) {\n  const [openIndex, setOpenIndex] = useState(null);\n\n  const toggleSection = (index) => {\n    setOpenIndex(openIndex === index ? null : index);\n  };\n\n  return (\n    <div>\n      {sections.map((section, index) => (\n        <div key={index} data-testid={`section-${index}`}>\n          <div \n            onClick={() => toggleSection(index)} \n            style={{ cursor: 'pointer' }}\n          >\n            {section.title}\n          </div>\n          {openIndex === index && (\n            <div>\n              {section.content}\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3uPXj80C8yDthq/QtfDYRBWXbj5m7nFzDfRvp5Z53A2WR5fttZnaSjF6uvG7HDLVU/JYG/V2VzYx4PHqRb1psmSAy5r2y8IPkNMoRi0GtybL8eqLEVkQU07SsUZgk15A3Oio2vmiacDcFiX2cnukZvNU8eys4h0COtJqiYllAcr/RX01ej8p40GysK2aIKzCAT5s1VrSXf3ynanAsegVM3tvDWT48w9Mry2kJfi3j5R"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "6MYNa6W9LcmTytMPwdbRQQ",
+  "usageMetadata": {
+   "candidatesTokenCount": 179,
+   "promptTokenCount": 192,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 192
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 371
+  }
+ }
+}

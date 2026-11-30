@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "CSS-012",
+  "temperature": 0.2
+ },
+ "key": "1aa0f276d8c8491dd24ac5c2ff95bbaec2425d92f1cdfa218cc9f3bc5cdcaa63",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0009895,
+  "date_utc": "2026-11-30T18:55:47+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.0009895,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 178,
+  "tokens_out": 630,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>CSS Accordion</title>\n<style>\n  .accordion {\n    width: 100%;\n    max-width: 600px;\n    margin: 20px auto;\n    border: 1px solid #ccc;\n    font-family: sans-serif;\n  }\n  .accordion-item {\n    border-bottom: 1px solid #ccc;\n  }\n  .accordion-item:last-child {\n    border-bottom: none;\n  }\n  .accordion-input {\n    display: none;\n  }\n  .accordion-label {\n    display: block;\n    padding: 15px;\n    cursor: pointer;\n    background-color: #f4f4f4;\n    transition: background 0.3s;\n  }\n  .content {\n    max-height: 0;\n    overflow: hidden;\n    transition: max-height 0.3s ease-out;\n    background: #fff;\n  }\n  .content-inner {\n    padding: 15px;\n  }\n  .accordion-input:checked + .accordion-label {\n    background-color: #e0e0e0;\n    font-weight: bold;\n  }\n  .accordion-input:checked ~ .content {\n    max-height: 200px;\n  }\n</style>\n</head>\n<body>\n\n<div class=\"accordion\">\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section1\" class=\"accordion-input\">\n    <label for=\"section1\" class=\"accordion-label\">Section 1</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">Content for section 1 goes here.</div>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section2\" class=\"accordion-input\">\n    <label for=\"section2\" class=\"accordion-label\">Section 2</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">Content for section 2 goes here.</div>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section3\" class=\"accordion-input\">\n    <label for=\"section3\" class=\"accordion-label\">Section 3</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">Content for section 3 goes here.</div>\n    </div>\n  </div>\n</div>\n\n</body>\n</html>",
+       "thoughtSignature": "ErcBCrQBAVjVB3vxyGIswvmWi3G7wAPW3lhhm0nEvrxMAvPyZt2TqPblsFb9yR8zDUphJuJ3dDicK5iolawQLhtIJEEAGikFBNsPTIdi6N+jGbHVff8T2l+UlCSdE0aPFnXDaV6FwbbWdZEb3gzU4sjzkseMDayOesYybhRvBpNitboRS2at3Ah7Z06eANX+5bG9TqUfBb3ehgKuGhrfBQYi6YQ+Anii60DrRwSWGrCedpKQzyqxtRaU"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "scYNa_LPGIiZiLMPyMmPmQU",
+  "usageMetadata": {
+   "candidatesTokenCount": 630,
+   "promptTokenCount": 178,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 178
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 808
+  }
+ }
+}

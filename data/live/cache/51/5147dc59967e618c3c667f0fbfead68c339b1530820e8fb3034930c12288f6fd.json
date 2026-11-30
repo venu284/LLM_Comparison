@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "FE-008",
+  "temperature": 0.2
+ },
+ "key": "5147dc59967e618c3c667f0fbfead68c339b1530820e8fb3034930c12288f6fd",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0003565,
+  "date_utc": "2026-11-30T18:52:22+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.0003565,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "FE-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 220,
+  "tokens_out": 201,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "import React, { useState } from 'react';\n\nexport default function StarRating() {\n  const [rating, setRating] = useState(0);\n  const [hover, setHover] = useState(0);\n\n  return (\n    <div>\n      <div>\n        {[1, 2, 3, 4, 5].map((n) => (\n          <span\n            key={n}\n            data-testid={`star-${n}`}\n            onClick={() => setRating(n)}\n            onMouseEnter={() => setHover(n)}\n            onMouseLeave={() => setHover(0)}\n            style={{ cursor: 'pointer', fontSize: '24px' }}\n          >\n            {n <= (hover || rating) ? '★' : '☆'}\n          </span>\n        ))}\n      </div>\n      <p>Rating: {rating}/5</p>\n    </div>\n  );\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3t1u/L7Ek7MxICPatob3Eu1uiH1ODJqZxtGbUQ4nLydOubXldQ8E2/Vyr8P+7f9HGIZogOhCK7F5tLitJyOk8EM36n8/QIJBqrhLYh3PxHU8yqRcBHUMhkHcweYVeji1QuVgd1x8TDNoi0SUz3CbCVoPyibLq8RdUv6eu/o8LwGFAtha2cZszcNSOTR+YaC98aFgM4Vm9vT6c/rH0FCGK4o71l1/rT81VY3Gp/gXDX5"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "5cUNa6j9EvyOytMP45T-mAY",
+  "usageMetadata": {
+   "candidatesTokenCount": 201,
+   "promptTokenCount": 220,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 220
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 421
+  }
+ }
+}

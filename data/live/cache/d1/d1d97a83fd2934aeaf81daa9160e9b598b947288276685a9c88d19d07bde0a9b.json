@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "CSS-009",
+  "temperature": 0.2
+ },
+ "key": "d1d97a83fd2934aeaf81daa9160e9b598b947288276685a9c88d19d07bde0a9b",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0006385,
+  "date_utc": "2026-11-30T18:50:49+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.0006385,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 208,
+  "tokens_out": 391,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "body, html {\n  margin: 0;\n  padding: 0;\n  height: 100%;\n}\n\n.container {\n  display: grid;\n  min-height: 100vh;\n  grid-template-areas: \n    \"header header header\"\n    \"sidebar-left main sidebar-right\"\n    \"footer footer footer\";\n  grid-template-rows: 60px 1fr 60px;\n  grid-template-columns: 200px 1fr 200px;\n}\n\n.header { grid-area: header; }\n.sidebar-left { grid-area: sidebar-left; }\n.main { grid-area: main; }\n.sidebar-right { grid-area: sidebar-right; }\n.footer { grid-area: footer; }\n\n@media (max-width: 767px) {\n  .container {\n    grid-template-areas: \n      \"header\"\n      \"main\"\n      \"sidebar-left\"\n      \"sidebar-right\"\n      \"footer\";\n    grid-template-rows: 60px 1fr auto auto 60px;\n    grid-template-columns: 1fr;\n  }\n}\n\n@media (max-width: 479px) {\n  .container {\n    grid-template-areas: \n      \"header\"\n      \"main\"\n      \"footer\";\n    grid-template-rows: 60px 1fr 60px;\n    grid-template-columns: 1fr;\n  }\n  .sidebar-left, .sidebar-right {\n    display: none;\n  }\n}",
+       "thoughtSignature": "ErYBCrMBAVjVB3sj1IPK7CHNpFvwnuw2/wgcMhC6dzXadpCSf9QlwC9B3didPlpqVlhYjew2ZDh7jac3hwJ3LBZ87pXltwK2/pkNA4eMdW7fg1xVHkkToAi81uWftwroarLGTXOHTAi9h2N1UYj+40VeKrS+la1udJkwcw6NdG3RPx0CtSn/6e/7CPOQ6aPFwADAdUEPPNByCArA1p9JKG2xoIWypocPdJy+loJSYjMJQN6c/zMQbWM="
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "iMUNa8-DB-KA1sgPw-mP2Q8",
+  "usageMetadata": {
+   "candidatesTokenCount": 391,
+   "promptTokenCount": 208,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 208
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 599
+  }
+ }
+}

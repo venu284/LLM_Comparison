@@ -1,0 +1,1287 @@
+{
+ "anthropic_version": "2023-06-01",
+ "batch_id": "msgbatch_01U4aAbsEf8ggQ6xQSATQvRv",
+ "ended": true,
+ "items": {
+  "201664e6302685890b320398e30ee6df8ffc92d7177ff2aa15f59c4fad848897": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "CSS-012",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104365
+  },
+  "2284fa56c03699e0ecf7f25474d935a65bcc67fb9e1ef245b6a0022066740af1": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "CSS-012",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104365
+  },
+  "2727007803c5898ac0ec542c8e3b0231001d19fa1bd6285e7952c3967dbc2026": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "CSS-009",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10435
+  },
+  "3f17b72c77c698f802e05dbe8f6f0fd352b88e85449da1da6f12e8ef99b0df48": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "API-002",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1038625
+  },
+  "4122038c61f2ded7454801ea1fef89e557a9852ad2ac89f43b8eed1f8165f431": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "TS-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104045
+  },
+  "448c30dba599e0835a5eb0a6ab5c6cee7ac2b4b5674cc56e1659e416c701fc10": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "TS-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10395
+  },
+  "4b639d6e1d072b4a2611b47c0e719584ab7fd9a1dc2f12110205b6abec6ab22b": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "BF-001",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1049725
+  },
+  "4e3e49327a3b794d930e80130f58f1306840fba825b4299b647bbd907eb3db7a": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (\u2605), stars above should be empty (\u2606). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: \u2605, Empty star: \u2606\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "FE-008",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (\u2605), stars above should be empty (\u2606). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: \u2605, Empty star: \u2606\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104515
+  },
+  "559df7fad05e887f0f2fb8bf0de0ac38fff866da3d1a85699db33399c8efb3a5": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "BF-001",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A counter component uses a local increment/decrement mutation instead of updating React state, so the display never changes.\n\nCODE:\nimport React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count] = useState(0);\n\n  const increment = () => {\n    let nextCount = count;\n    nextCount++;\n  };\n\n  const decrement = () => {\n    if (count === 0) {\n      return;\n    }\n\n    let nextCount = count;\n    nextCount--;\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button type=\"button\" onClick={increment}>\n        Increment\n      </button>\n      <button type=\"button\" onClick={decrement}>\n        Decrement\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1049725
+  },
+  "56f329a1a7105c04a99b87ff7604c527b173fd14599ea7825ae02cb38551a1fc": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "FE-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104085
+  },
+  "5c724656facdca711edb4e5f14b0cb780704eaad753f723b4ac76aa043728529": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "TS-001",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104215
+  },
+  "5fae2c063eb9a4e24a811bba036d92d015acdd273b4e9f54945c333be104ce33": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "CSS-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10441
+  },
+  "60b7715575f52b977b27897a7528efd98d936fa7554072aa00a398de4017fc7a": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "TS-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104045
+  },
+  "60ea80b533a93b5a6ea80dfeb370172cb83bde0d60bae1128a82ca536d848430": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A timer component captures a stale `count` value inside `setInterval`, so the displayed value updates once and then stops incrementing.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const intervalId = window.setInterval(() => {\n      setCount(count + 1);\n    }, 1000);\n\n    return () => window.clearInterval(intervalId);\n  }, []);\n\n  return <div data-testid=\"count\">{count}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "BF-005",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A timer component captures a stale `count` value inside `setInterval`, so the displayed value updates once and then stops incrementing.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const intervalId = window.setInterval(() => {\n      setCount(count + 1);\n    }, 1000);\n\n    return () => window.clearInterval(intervalId);\n  }, []);\n\n  return <div data-testid=\"count\">{count}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104485
+  },
+  "6e52c02e9270ce190b8529d279b0eba58b4519e6883fbf2dbd42a31739dbcd3c": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "CSS-013",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10462
+  },
+  "75d0be2f627359963486e2cbecaebc066c5d8c844906aa424da44fa2cb3355cc": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "FE-006",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1043475
+  },
+  "83b8c6f36ae20b86c5a1d11bff713c7d6b4bbc00df4034f799b8c8642a58b52e": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "FE-006",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1043475
+  },
+  "87b4ca38f2647acd7898444663bf4c3e2c35ebb1588a2e153c176825d690f720": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "TS-001",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104215
+  },
+  "882c3a55ca8cab363de3165ccfa2626665ece8b5cae38270f856338a41ef56aa": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "API-011",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1043775
+  },
+  "894cd9471e87d0361efd185cdd268429927e8b0a4ab84aa589502e3296dbff8d": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "TS-011",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.103825
+  },
+  "8b8c127fc032a45d2f2bb14e0adf0f5ae43f056478d580b63095ebd5d66c3798": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "CSS-013",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10462
+  },
+  "8f90d0174a9b295ce907d28a174128a8bb3261e27a3a2f9d88cafef917443653": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "BF-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10499
+  },
+  "9173795a0efaba2cf5dcfe281fd1caebe62fcdf767a12bbdfce52dd73ad6e327": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "API-007",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104395
+  },
+  "9b28055100e358d36ce90ac7049c0cb2dd7623951bcfa69c542b666b3ebc5b5e": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "CSS-009",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10435
+  },
+  "9ecc5d7bdec9dd9f673e04b88ad4afc1b702fdc3cb06ee3c10d1236afb170661": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "API-002",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1038625
+  },
+  "ab4124ad660e87bb9429309e3fb4fde1b076c1536dcc01ed1d764998f2fbffdc": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "FE-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `GreetingCard` that accepts props `name` (string) and `age` (number). It should display \"Hello, {name}!\" in an h2 tag and \"You are {age} years old.\" in a paragraph. If no name is provided, display \"Hello, Stranger!\". If age is not provided, do not render the age paragraph.\n\nCONSTRAINTS:\n- Functional component\n- Default export\n- Props: `name` (optional string), `age` (optional number)\n- Default name: \"Stranger\"\n- Conditionally render age paragraph\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104085
+  },
+  "b5687fe7d6bed2c899fa1d043ccc138a31076ac0718d2d7554fbf2caa4ce1158": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (\u2605), stars above should be empty (\u2606). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: \u2605, Empty star: \u2606\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "FE-008",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (\u2605), stars above should be empty (\u2606). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: \u2605, Empty star: \u2606\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104515
+  },
+  "bd82e74d9ad5701b5b40d2cbd0eb4730e5ae11495a0f098dca065e6b9d1ec527": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "FE-007",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10439
+  },
+  "c539308616f27e2ae41db293215f3979542aafee550438c767c605318bd2e363": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "TS-011",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.103825
+  },
+  "c57b879e1d2b07dce231c8aad0c89c77be2ae0027bd32836297d0c37d607c2da": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "API-006",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10424
+  },
+  "c787945c453e83b10d4548852bc36b0f8f768aeac4cdfc8bc8d794f8b8bce1a4": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "BF-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1038925
+  },
+  "d0c74ee7a49f64694ed906caeb67a60d7e0391cbc0bd2f5d1e8915b0e9f5f7ba": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "API-007",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom validation middleware. Create a `validate` middleware function that accepts a schema object and returns middleware. The schema format is `{ fieldName: { required: boolean, type: 'string'|'number'|'email', minLength?: number, min?: number, max?: number } }`. Apply it to POST `/register` with a schema for `name`, `email`, and `age`. Return status 400 with `{ \"errors\": [{ \"field\": \"name\", \"message\": \"...\" }] }` when validation fails.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom middleware\n- Validate email with a regex\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104395
+  },
+  "d322d3bcba7c9c62ac3661bb2abb5f2943d6c5c1d325f179fa0661412eefa3ee": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A timer component captures a stale `count` value inside `setInterval`, so the displayed value updates once and then stops incrementing.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const intervalId = window.setInterval(() => {\n      setCount(count + 1);\n    }, 1000);\n\n    return () => window.clearInterval(intervalId);\n  }, []);\n\n  return <div data-testid=\"count\">{count}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "BF-005",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A timer component captures a stale `count` value inside `setInterval`, so the displayed value updates once and then stops incrementing.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function Timer() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const intervalId = window.setInterval(() => {\n      setCount(count + 1);\n    }, 1000);\n\n    return () => window.clearInterval(intervalId);\n  }, []);\n\n  return <div data-testid=\"count\">{count}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.104485
+  },
+  "dad080aa98b2f831e13e8a5b1ce5835cd51eb1e58242e8d46c055bbc261a9a6d": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "BF-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1038925
+  },
+  "e95c24383916f80cfdbbef95ee708a67cb78eae0478079bd1b12e8b44d620c42": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "API-011",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.1043775
+  },
+  "ebb40fa09f8542baab6949ed897cfd99c91f87c2a4892a3e2a8b41731d82293d": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "BF-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10499
+  },
+  "ee91c4fadc024d4722fc29443c40a003fc907a513ef0c550e7aaa6c0dcc6634f": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 1,
+    "task_id": "CSS-010",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10441
+  },
+  "f0ff5fa22873cfdf0a5d8d686b7cc49ee796f442b0cbd25cd88ea72295b9dd90": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "API-006",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10424
+  },
+  "f233731069f53f1a008bd2383de52ed0ede51e56e999c66efd33494ee8a58394": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "TS-004",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10395
+  },
+  "ffaf22e45a4b94046d4a24d814cb465b8a1a371e02b4f400729f5705e280696c": {
+   "ident": {
+    "api_version": "2023-06-01",
+    "endpoint": "messages.batches",
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model_id": "claude-opus-4-6",
+    "prompt_template_version": "phase5-user-prompt-v1",
+    "provider": "anthropic",
+    "reasoning": {},
+    "run_index": 2,
+    "task_id": "FE-007",
+    "temperature": 0.2
+   },
+   "request": {
+    "max_tokens": 8192,
+    "messages": [
+     {
+      "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+      "role": "user"
+     }
+    ],
+    "model": "claude-opus-4-6",
+    "temperature": 0.2
+   },
+   "worst_usd": 0.10439
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "BF-010",
+  "temperature": 0.2
+ },
+ "key": "57e396ca755cdf9ccbedc5bb626aeeea7e27702c9581ca29d376612243543de7",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00032775,
+  "date_utc": "2026-11-30T18:55:05+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00032775,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "BF-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 261,
+  "tokens_out": 175,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "import React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n    return () => {\n      window.removeEventListener('resize', handleResize);\n    };\n  }, []);\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}",
+       "thoughtSignature": "ErYBCrMBAVjVB3vrlkiMk7GsDpgm8tLvd4vyd8iJFCBgja5ND7v2/xmk8WiLriV63VijTpSIjsUablFc7xjT2B6oQaMvWutL8/AARacahq1NI0knC7cPm0Glm1U6v7+Tg6Ucg7kjNPpI7vEU4lj/C9Q7a3SWHTjTfE7aWKY63Tp/yNsdrXZSMLtThkQJ97E8ymC24V0FMcUABOU5zvfapaoaoWUkZ+Kn+HIhMNZz4xq/B3Ebc6EXUs8="
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "iMYNa7DRB4aiuMYP_5yj2A8",
+  "usageMetadata": {
+   "candidatesTokenCount": 175,
+   "promptTokenCount": 261,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 261
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 436
+  }
+ }
+}
