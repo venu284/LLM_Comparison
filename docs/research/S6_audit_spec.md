@@ -111,6 +111,21 @@ judge whether the test is hard, or whether the check is good practice.
 10. **Parameterized tests.** A `test.each` or loop-generated title maps to the code that generates
     it; each generated id is judged on its own row of data.
 
+### Amendment 1 (2026-11-30, after reading API-001 to API-007, before writing any verdict)
+
+11. **Default success status.** When the prompt names no success status, a check for `200` is
+    `stated` for a request that creates nothing, because `200` is the framework default and the
+    prompt gives no reason to choose another code. For a request that creates something (a POST
+    that adds a record, registers a user and so on), a `200` or `201` check is `unstated` unless the
+    prompt names the code, because both are common.
+12. **Ids and seed data.** "Auto-increment the id" does not state the first id. A test that needs
+    the first id to be `1` (directly, or by requesting `/x/1`) is `unstated`, with a note that `1`
+    is the usual convention. Seed data that the prompt does not give (prices, names, ids of
+    seeded records) checked by value is `unstated`.
+13. **Required fields.** When the prompt lists fields without saying which are required, a test
+    that needs one particular field to be required is `ambiguous`. A test that only needs some
+    field to fail validation on an empty body is `stated`.
+
 If a later case forces a change to these rules, the change is made in a separate amendment commit
 to this file, the tasks already classified are re-checked against it, and the amendment is listed
 in the handover Outcome.
