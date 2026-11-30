@@ -2475,3 +2475,15 @@ Two further reviews were checked against the data; all fixes approved by the use
   `9e773e4` (local, not pushed) and merged `s5-improve` (`69e875e`). 905 tests pass.
 - On development figures the frozen procedure does not meet gate conditions (a) and (c)'s saving.
   S7 scores the gate once on the evaluation population.
+
+### 2026-11-30 (S6 checkpoints 1 and 2 reviewed; CLAIMS A10)
+
+- Reviewer session, branch `s6-live` not merged. Checkpoints 1 and 2 re-run (982 and 1005 tests
+  pass; `s7_run.verify` passes) and their key numbers recomputed from the committed outputs.
+- Checkpoint 1: re-running the 325 stored Phase 5 responses through the fixed runner shows Phase 5's
+  extractor took Qwen3-32B's `<think>` reasoning as code. With it stripped, Phase 6's RQ1 effect is
+  not significant (χ² p 1.9 × 10⁻⁵ to 0.40). API-013 and CSS-012 are not defective tasks. The
+  erratum note and the S6.6 note follow at the S6 merge.
+- Checkpoint 2: live pool, settings and spend plan. CLAIMS A10 (S0.9 for the live pool). The user
+  approved the rulings and a $5.00 pilot limit across Anthropic and Gemini; the free models are
+  also collected on all 65 tasks, with the 45 non-pilot tasks sealed until S7.2.
