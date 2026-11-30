@@ -138,6 +138,16 @@ judge whether the test is hard, or whether the check is good practice.
     (the bugfix source checks BF-004, BF-005 and BF-008 match text that the supplied code or the
     plain fix contains).
 
+### Amendment 3 (2026-11-30, after all 65 tasks were classified; annotation only)
+
+15. **Compile coupling in TypeScript test files.** If the harness type-checks a `.ts` test file
+    (the harness configuration is outside the reading scope, so this is conditional), one type
+    error fails every test in the file. Where a TypeScript test file depends at compile time on an
+    unstated or ambiguous type detail (an export name, a field name or type, a fixture shape), the
+    task's `contract.note` names that detail and lists the `stated` tests in the same file whose
+    result can depend on it. This rule only annotates: no per-test or contract verdict changes,
+    because it was written after every task had been seen.
+
 If a later case forces a change to these rules, the change is made in a separate amendment commit
 to this file, the tasks already classified are re-checked against it, and the amendment is listed
 in the handover Outcome.
