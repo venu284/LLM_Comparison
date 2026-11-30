@@ -3,7 +3,8 @@
 _Written 2026-11-29 on branch `s6-live` (from `main` at `a9e8530`), before any S6 code or run.
 Brief: `.claude/handover/2026-11-30-s6-live-pilot.md`. Status: **§1–§3 ruled at the checkpoint 1
 review (2026-11-30: S1, S2 (a), S3 (a), S4 (a)); §1.8 (the live-run settings) added after that
-ruling. §4–§9 drafted for the checkpoint 2 review (open points P1–P7); not yet ruled.** Each section is committed before
+ruling. §4–§9 drafted for the checkpoint 2 review (open points P1–P7), ruled at that review
+(2026-11-30, with P8 and P9 added); §10 records the rulings and the checkpoint 3 settings.** Each section is committed before
 the code or run it governs. A change after a ruling needs a dated entry in the change log (last
 section) giving the reason._
 
@@ -794,6 +795,142 @@ headroom; the user picks one before any pilot number exists, and the other is re
 
 ---
 
+## 10. Checkpoint 3: the rulings in force and the collection settings
+
+Ruled at the reviewer check of checkpoint 2 (2026-11-30, approved by the user; CLAIMS A10 on `main`
+as `806b066`). This section fixes what §4–§8 left open, before any code that uses it and before any
+live call.
+
+### 10.1 Rulings
+- **P1 (a), under CLAIMS A10.** Calibration: `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` (Groq) and
+  `claude-opus-4-6` (Anthropic). Held out: `openai/gpt-oss-20b` (Groq) and `gemini-3.1-flash-lite`
+  (Google).
+- **P8 (new).** The three Groq models are collected on all 65 tasks × 2 runs in checkpoint 3. The
+  45 non-pilot tasks' responses are cached and **sealed**: not executed, not scored and not read by
+  any analysis until S7.2. `s6_pilot` reads only the 20 pilot task ids (tested). Gemini and Opus
+  collect the 20 pilot tasks only.
+- **P2.** One output cap `C` for every model: 8,192 if Groq accepts it, otherwise the largest single
+  cap Groq accepts for every model, at least 4,096 (§10.4). Truncated outputs are reported as
+  `truncated_output`. Temperature 0.2 where accepted; Opus without thinking.
+- **P3 (a).** Opus through the Batch API, R = 2, pilot runs reused in S7.2. **Pilot limit $5.00,
+  combined across Anthropic and Gemini.** S7.2's amount is requested after DP3.
+- **P4 (a), P5 (a), P6 (a)** as recommended. P6's exploratory replay of the frozen procedure is not
+  in the checkpoint 3 go-ahead list; it is left for a later step and gates nothing.
+- **P7: (a) with (e) and (f).** Models: all five pool models (primary); the three calibration
+  models are a sensitivity check. Oracle: (f) headroom; (a) cheap sufficiency reported beside it.
+  The rest as §7 (a).
+- **P9 (new), report-only lines beside DP3:** DP3's figures with full-suite pass as ground truth,
+  and the number of pilot tasks on which the five models disagree on run 1.
+- **Gemini is billed** (the user, 2026-11-30): a paid Tier 1 project with no free tier; standard
+  (synchronous) calls; inside the $5.00 combined limit.
+
+### 10.2 Model ids, endpoints and request settings
+| Model | Endpoint (raw HTTPS, `httpx`) | Output cap field | Reasoning / thinking sent | Price $/M in / out used for cost |
+|---|---|---|---|---|
+| `openai/gpt-oss-20b` | Groq `POST /openai/v1/chat/completions` | `max_completion_tokens` | `reasoning_effort: "medium"` | 0.075 / 0.30 (notional, §10.6) |
+| `openai/gpt-oss-120b` | same | same | `reasoning_effort: "medium"` | 0.15 / 0.60 (notional) |
+| `qwen/qwen3.8-27b` | same | same | pinned from the probe (§10.4) | 0.80 / 4.00 (notional) |
+| `gemini-3.1-flash-lite` | Google `POST /v1beta/models/<id>:generateContent` | `generationConfig.maxOutputTokens` | `thinkingConfig.thinkingLevel: "minimal"` | 0.25 / 1.50 |
+| `claude-opus-4-6` | Anthropic `POST /v1/messages/batches`, `anthropic-version: 2023-06-01` | `max_tokens` | none (no `thinking` field) | batch 2.50 / 12.50 |
+
+- **Prompt:** the task file's `prompt` as one user message, no system prompt (Phase 5's).
+- **Temperature 0.2** on every model. Each provider's page accepts it (Groq range 0–2; Gemini
+  3.1 Flash-Lite is not among the models where it is ignored; Opus 4.6 on `2023-06-01`).
+  `temperature_sent` is recorded per call.
+- **Groq:** `max_tokens` is deprecated in favour of `max_completion_tokens` (API reference, read
+  2026-11-30), so the cap goes in that field. GPT-OSS's reasoning comes back in `message.reasoning`
+  and counts against the cap. `reasoning_format` is not sent (Qwen's default is `raw`: reasoning in
+  `<think>` tags inside the content, stripped by the extractor, §1.4).
+- **GPT-OSS `reasoning_effort`:** the API reference states `"medium"` as the default; the reasoning
+  page's table lists a value `default` that it says only Qwen supports. `"medium"` is pinned.
+- **Qwen `reasoning_effort`:** the pages conflict (the API reference: default `none`; the reasoning
+  page's table: `default`). The probe (§10.4) sends none and records whether the response reasons
+  (a `<think>` block in the content or reasoning tokens in usage); every later call sends the
+  observed value explicitly (`default` if it reasoned, `none` if not).
+- **Gemini thinking:** on by default at `minimal` for 3.1 Flash-Lite (thinking page); sent
+  explicitly. Thinking tokens are billed at the output price. The page says the output cap includes
+  thought tokens for the Interactions API but does not say so for `generateContent`, so each call is
+  checked (§10.5).
+- **Anthropic client:** raw HTTPS through `httpx` (already installed), not the `anthropic` SDK. The
+  SDK is not installed; `pipeline/venv` is shared with the main checkout; and an SDK release that
+  sends `2026-10-21` makes `temperature` a 400. The header is fixed in code and asserted by a stubbed
+  test on the batch-create request. Same client style for all three providers, so one stub transport
+  tests them all.
+- **Model ids are checked before any generation request** through each provider's free model
+  listing (Groq `GET /openai/v1/models`, Google `GET /v1beta/models/<id>`, Anthropic
+  `GET /v1/models/<id>`). A missing id stops the run (the go-ahead's retirement stop). Each
+  response's returned `model` (or `modelVersion`) is stored per call.
+
+### 10.3 The pilot draw
+§6.1 (a): per category, sort the 13 task ids, permute with `stats.rng(0, "s6_pilot_tasks",
+category_index)` (stream id 51, registered in the draw's commit), take the first 4. Written to
+`data/live/s6_pilot_tasks.json` and committed before any live call.
+
+### 10.4 The Groq probe (settles P2 and the pacing)
+- One probe per Groq model, at `max_completion_tokens` 8,192, with the **longest** of the 65 task
+  prompts (BF-009, 1,158 bytes), so a cap that counts against TPM is tested at its worst. No
+  `reasoning_effort` on the probe. Probe responses are logged (status, headers, usage, finish
+  reason) and not cached; their code is not read or executed.
+- The `x-ratelimit-*` headers are recorded in `data/live/s6_groq_probe.json`. Groq documents
+  `x-ratelimit-limit-requests` as requests **per day** and `x-ratelimit-limit-tokens` as tokens
+  **per minute**; no header gives requests per minute or tokens per day, so those two are recorded
+  as not observable from the API (the Developer-plan page figures are 30 RPM and 200K TPD).
+- **A size refusal** (an error that names the request as too large for the token limit, HTTP 413 or
+  400/429 without `retry-after`) steps the cap down through 7,168, 6,144, 5,120, 4,096 on the
+  refusing model; `C` is the largest value every Groq model accepts. A refusal at 4,096 stops the run
+  (the go-ahead's stop). **A transient 429** (with `retry-after`) is waited out once and retried.
+- `C` is settled before the Opus batch or any Gemini call, and applies to all five models.
+
+### 10.5 The stop rule in practice (§5.2 made concrete)
+- One ledger, `data/live/call_log.jsonl`, over Anthropic and Gemini; approved amount **$5.00** for
+  the pilot; `LIVE_BUDGET_USD` checked over all stages.
+- Worst case per request = UTF-8 bytes of the prompt × input price + `C` × output price, at the
+  price path used (batch prices for Opus). The Opus batch commits its 40 requests' worst case at
+  submission; each Gemini call adds its own. Before each submission or call:
+  `committed = spent + pending worst cases + this request's worst case ≤ $5.00`, else not sent.
+  With `C` = 8,192 the pilot's bound is at most $4.72 (Opus 40 × $0.1053, Gemini 40 × $0.0126, at
+  the longest prompt).
+- **Per-call bound checks:** each returned item's actual cost ≤ its worst case, and for Gemini
+  candidates + thoughts tokens ≤ `C`. A failed check stops all paid calls (the bound has broken)
+  and is reported.
+- Gemini pacing: Tier 1 limits for this model are shown only in the AI Studio console, which the
+  session cannot read, so calls start at 5 per minute and back off on 429 (`retry-after` if given,
+  else exponential), up to 5 attempts per key. The limits met are recorded.
+- The batch is polled (not resubmitted) until it ends; items that error are logged and retried in
+  a new batch only if the stop rule allows.
+- Whether the Google budget enforces a hard cap or only alerts is not known to the session; the
+  session's stop rule is the hard cap. Deviation from S0.9's "hard cap in the provider console",
+  logged as such. The Anthropic console cap ($5) is in place (the user).
+
+### 10.6 The Groq collection and the seal
+- Order: the 20 pilot tasks × 2 runs × 3 models first, then the 45 sealed tasks. Pacing from the
+  probe's headers (`x-ratelimit-remaining-tokens`, `x-ratelimit-reset-tokens`); a 429's
+  `retry-after` is honoured. A `retry-after` above 15 minutes (the daily quota) ends that model's
+  collection for the session with a logged reason; the collector resumes from the cache.
+- The collector prints only key, status, tokens and finish reason, never response text.
+- The seal: `data/live/s6_sealed_manifest.json` lists every sealed cache key with the SHA-256 of
+  its cache file; `s6_pilot` refuses any task id outside the pilot draw.
+- **$0 rests on the Groq account being on the free plan**, which the reviewer section does not
+  confirm. Each Groq call's notional cost at the published price is logged next to `cost_usd = 0`.
+- Truncation: Groq `finish_reason: "length"`, Anthropic `stop_reason: "max_tokens"`, Gemini
+  `finishReason: "MAX_TOKENS"` all map to `truncated_output = true`.
+
+### 10.7 The DP3 computation (pre-registered in code)
+`router/live/dp3.py` is committed with tests on synthetic matrices before any pilot output is
+executed. Primary: models (e) all five; ground truth `hidden_pass`; `b` = highest run-1 acceptance,
+ties to the cheaper model (published output price, then input, then id); oracle (f): `b` where `b`
+passes on run 1, else the cheapest run-1 passer, else `b`; `G = 100 × (mean_t y(choice_t, t, 2) −
+A_b2)`; `s_m = 100 × |A_m1 − A_m2| / √2`, `SD = sqrt(mean_m s_m²)`; **yes if `G > 2 × SD`**. A task
+missing any cell is dropped from every model (complete cases), and the count is reported. CIs: 95%
+cluster bootstrap over tasks, `N_BOOT` = 1000, `stats.rng(0, "s6_dp3_boot", 0)` (stream 52,
+registered in that commit), the whole computation re-run in each resample. Reported beside it, none
+changing the verdict: the reversed direction and the mean of both; oracle (a); the three
+calibration models; P9's full-suite ground truth (`full_pass`); P9's run-1 disagreement count (tasks
+where the five models' run-1 `hidden_pass` values are not all equal). Label: "DP3 (S6 pilot): yes /
+no — 20 tasks, 2 runs, 5 models; pilot scale".
+
+---
+
 ## Change log
 
 - **2026-11-29, before any ruling, before the code commit.** §1.2 (a): the base is reached through
@@ -840,3 +977,15 @@ headroom; the user picks one before any pilot number exists, and the other is re
   unconfirmed collision of `max_tokens` 8192 with Groq's 8K TPM and the fallbacks; §4.1 says Opus's
   `temperature` is decided per call path; §7 adds options (e) all five models and (f) the headroom
   tie-break.
+- **2026-11-30, checkpoint 3, before any code or live call.** The reviewer's checkpoint 2 rulings
+  recorded as §10: P1 (a) under CLAIMS A10; P8 (the Groq models on all 65 tasks, 45 sealed); P2
+  (one cap, 8,192 or the largest Groq accepts, at least 4,096); P3 (a) with a $5.00 pilot limit
+  combined across Anthropic and Gemini; P4–P6 (a); P7 (a) with (e) all five models and (f) the
+  headroom oracle; P9 (two report-only lines); Gemini billed at Tier 1. Settings fixed from the
+  provider pages read 2026-11-30: Groq's cap field is `max_completion_tokens`; Groq's rate-limit
+  headers give requests per day and tokens per minute only; the two Qwen `reasoning_effort`
+  defaults conflict and the probe pins the observed one; GPT-OSS pinned at `medium`; Gemini
+  thinking pinned at `minimal` with a per-call bound check; the Anthropic path is raw HTTPS with
+  `anthropic-version: 2023-06-01` (no SDK installed). P6's exploratory replay is not in the
+  go-ahead list and is left for later. The Google budget's hard-cap status is unknown; the
+  session's stop rule is the hard cap (deviation from S0.9's console cap, labelled).
