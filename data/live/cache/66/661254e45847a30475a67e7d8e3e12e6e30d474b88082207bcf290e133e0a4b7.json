@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: Authentication middleware is mounted after the protected route, so requests reach the route handler before authentication runs.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\napp.use(auth);\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-006",
+  "temperature": 0.2
+ },
+ "key": "661254e45847a30475a67e7d8e3e12e6e30d474b88082207bcf290e133e0a4b7",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:07:15+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00022065,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 198,
+  "tokens_in": 259,
+  "tokens_out": 303,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: Authentication middleware is mounted after the protected route, so requests reach the route handler before authentication runs.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\napp.use(auth);\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.use(auth);\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to fix bug: auth middleware should be mounted before protected route. So move app.use(auth) before route definition. But constraints: do not rewrite entire module, but we can reorder lines. Provide full file with corrected order.\n\nCurrent file:\n\nconst express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\napp.use(auth);\n\nmodule.exports = app;\n\nFix: place app.use(auth) before app.get('/protected',...). Also maybe need to apply auth only to protected routes, but requirement is to mount before protected route. So:\n\napp.use(auth);\n\napp.get('/protected', ...);\n\nReturn full file.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065635,
+  "id": "chatcmpl-ce72e73d-789d-4856-9dd2-70de64dbf7b3",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_998410db10",
+  "usage": {
+   "completion_time": 0.641853151,
+   "completion_tokens": 303,
+   "completion_tokens_details": {
+    "reasoning_tokens": 198
+   },
+   "prompt_time": 0.084471524,
+   "prompt_tokens": 259,
+   "queue_time": 0.249475587,
+   "total_time": 0.726324675,
+   "total_tokens": 562
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxn9xne40vmnxh569b48bt",
+   "seed": 487667369
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-002",
+  "temperature": 0.2
+ },
+ "key": "f678d39188d858672e74db627e722d1405001f492d9a8214e1c84669c541f145",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:04:10+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.000147,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 80,
+  "tokens_in": 216,
+  "tokens_out": 191,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export enum Status {\n  Pending = \"Pending\",\n  Active = \"Active\",\n  Inactive = \"Inactive\",\n  Archived = \"Archived\",\n}\n\nexport type StatusFilter = Status | readonly Status[];\n\nexport function filterByStatus<T extends { status: Status }>(items: readonly T[], filter: StatusFilter): T[] {\n  const filterSet = Array.isArray(filter) ? new Set(filter) : new Set([filter]);\n  return items.filter((item) => filterSet.has(item.status));\n}",
+     "reasoning": "We need to output a TypeScript file with enum Status, type StatusFilter = Status | Status[], function filterByStatus<T extends { status: Status }>(items: T[], filter: StatusFilter): T[] that returns items where item.status matches filter (if filter is array, includes). No any. Use strict. Export everything. Ensure generic typing. Provide code only, no markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065450,
+  "id": "chatcmpl-ed2c4821-bbd2-4930-98cd-0fbc6a6768bd",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_27194a498a",
+  "usage": {
+   "completion_time": 0.396163355,
+   "completion_tokens": 191,
+   "completion_tokens_details": {
+    "reasoning_tokens": 80
+   },
+   "prompt_time": 0.011467479,
+   "prompt_tokens": 216,
+   "queue_time": 0.232264807,
+   "total_time": 0.407630834,
+   "total_tokens": 407
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxfp4hek7at231vzmzrxkz",
+   "seed": 1043199068
+  }
+ }
+}

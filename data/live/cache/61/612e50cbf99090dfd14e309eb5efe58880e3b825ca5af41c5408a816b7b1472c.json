@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with comprehensive error handling. Add a request logger middleware that stores method, path, and timestamp in an in-memory array accessible through GET `/logs`. Add a global error handler returning `{ \"error\": { \"message\": string, \"code\": string, \"status\": number } }`. Implement custom error classes `NotFoundError`, `ValidationError`, and `UnauthorizedError`. Add the following test routes: GET `/test/not-found`, GET `/test/validation`, GET `/test/unauthorized`, and GET `/test/unknown`.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom error classes\n- Use a 4-argument global error handler\n- Log requests in-memory\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-013",
+  "temperature": 0.2
+ },
+ "key": "612e50cbf99090dfd14e309eb5efe58880e3b825ca5af41c5408a816b7b1472c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:33+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00060788,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "API-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 1545,
+  "tokens_in": 265,
+  "tokens_out": 1960,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with comprehensive error handling. Add a request logger middleware that stores method, path, and timestamp in an in-memory array accessible through GET `/logs`. Add a global error handler returning `{ \"error\": { \"message\": string, \"code\": string, \"status\": number } }`. Implement custom error classes `NotFoundError`, `ValidationError`, and `UnauthorizedError`. Add the following test routes: GET `/test/not-found`, GET `/test/validation`, GET `/test/unauthorized`, and GET `/test/unknown`.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement custom error classes\n- Use a 4-argument global error handler\n- Log requests in-memory\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\nconst logs = [];\n\nclass AppError extends Error {\n  constructor(message, code, status) {\n    super(message);\n    this.code = code;\n    this.status = status;\n  }\n}\n\nclass NotFoundError extends AppError {\n  constructor(message = 'Not Found') {\n    super(message, 'NOT_FOUND', 404);\n    this.name = 'NotFoundError';\n  }\n}\n\nclass ValidationError extends AppError {\n  constructor(message = 'Validation Error') {\n    super(message, 'VALIDATION_ERROR', 400);\n    this.name = 'ValidationError';\n  }\n}\n\nclass UnauthorizedError extends AppError {\n  constructor(message = 'Unauthorized') {\n    super(message, 'UNAUTHORIZED', 401);\n    this.name = 'UnauthorizedError';\n  }\n}\n\napp.use((req, res, next) => {\n  logs.push({\n    method: req.method,\n    path: req.path,\n    timestamp: new Date().toISOString()\n  });\n  next();\n});\n\napp.get('/logs', (req, res) => {\n  res.json(logs);\n});\n\napp.get('/test/not-found', (req, res, next) => {\n  next(new NotFoundError('Resource not found'));\n});\n\napp.get('/test/validation', (req, res, next) => {\n  next(new ValidationError('Invalid input data'));\n});\n\napp.get('/test/unauthorized', (req, res, next) => {\n  next(new UnauthorizedError('Access denied'));\n});\n\napp.get('/test/unknown', (req, res, next) => {\n  next(new Error('Unknown error occurred'));\n});\n\napp.use((err, req, res, next) => {\n  const status = err.status || 500;\n  const code = err.code || 'INTERNAL_SERVER_ERROR';\n  const message = err.message || 'Internal Server Error';\n  res.status(status).json({ error: { message, code, status } });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to produce a single file Express app with the described features. Let's design.\n\nWe need to create custom error classes: NotFoundError, ValidationError, UnauthorizedError. Each should extend Error and have message, code, status.\n\nWe need request logger middleware that stores method, path, timestamp in an in-memory array accessible via GET /logs. So we create logs array, push objects.\n\nWe need global error handler with 4 arguments: (err, req, res, next). It returns JSON: { error: { message, code, status } }. For unknown errors, maybe default code 'INTERNAL_SERVER_ERROR', status 500.\n\nTest routes:\n\nGET /test/not-found => throw new NotFoundError('Resource not found', 'NOT_FOUND', 404) maybe.\n\nGET /test/validation => throw new ValidationError('Invalid input', 'VALIDATION_ERROR', 400)\n\nGET /test/unauthorized => throw new UnauthorizedError('Unauthorized', 'UNAUTHORIZED', 401)\n\nGET /test/unknown => throw new Error('Unknown error') or maybe throw new Error('Something went wrong').\n\nAlso we need to export app.\n\nAlso we need to use express.json? Not necessary.\n\nAlso we need to log requests before route handling. So app.use(logger). Then define routes.\n\nAlso we need to handle 404 for unknown routes? Not necessary but we can.\n\nAlso we need to handle unknown errors: global error handler.\n\nAlso we need to set up the logs array accessible via GET /logs. So route GET /logs returns logs array.\n\nAlso we need to ensure that logs array is accessible to the route. We'll define logs = [].\n\nAlso we need to ensure that the error handler uses err.status or default 500.\n\nAlso we need to set err.code maybe.\n\nLet's implement custom error classes:\n\nclass AppError extends Error { constructor(message, code, status) { super(message); this.code = code; this.status = status; } }\n\nThen NotFoundError extends AppError.\n\nAlso we need to set name property maybe.\n\nImplementation:\n\nclass NotFoundError extends AppError { constructor(message = 'Not Found') { super(message, 'NOT_FOUND', 404); this.name = 'NotFoundError'; } }\n\nSimilarly for ValidationError (400) and UnauthorizedError (401).\n\nNow the logger middleware:\n\nconst logs = [];\n\napp.use((req, res, next) => { logs.push({ method: req.method, path: req.path, timestamp: new Date().toISOString() }); next(); });\n\nNow route GET /logs: res.json(logs);\n\nNow test routes:\n\napp.get('/test/not-found', (req, res, next) => { next(new NotFoundError()); });\n\napp.get('/test/validation', (req, res, next) => { next(new ValidationError('Invalid data')); });\n\napp.get('/test/unauthorized', (req, res, next) => { next(new UnauthorizedError()); });\n\napp.get('/test/unknown', (req, res, next) => { next(new Error('Unknown error')); });\n\nAlso we can add a catch-all 404 route: app.use((req, res, next) => { next(new NotFoundError('Route not found')); });\n\nBut not required.\n\nNow global error handler:\n\napp.use((err, req, res, next) => { const status = err.status || 500; const code = err.code || 'INTERNAL_SERVER_ERROR'; const message = err.message || 'Internal Server Error'; res.status(status).json({ error: { message, code, status } }); });\n\nAlso we need to export app: module.exports = app;\n\nAlso we need to require express: const express = require('express'); const app = express();\n\nAlso we might need to set app.set('json spaces', 2) but not necessary.\n\nAlso we need to ensure that the error handler is after all routes.\n\nAlso we might want to use express.Router? Not necessary.\n\nEdge: For GET /logs, we might want to return logs array but maybe we want to clone to avoid modifications? Not necessary.\n\nAlso we might want to ensure that logs array is not mutated by client. But not necessary.\n\nAlso we might want to handle unknown errors: if err instanceof AppError? But we can just use err.status.\n\nAlso we might want to set err.code for generic errors: 'INTERNAL_SERVER_ERROR'.\n\nNow produce final code.\n\nLet's produce final file:\n\nconst express = require('express');\nconst app = express();\n\nconst logs = [];\n\nclass AppError extends Error {\n  constructor(message, code, status) {\n    super(message);\n    this.code = code;\n    this.status = status;\n  }\n}\n\nclass NotFoundError extends AppError {\n  constructor(message = 'Not Found') {\n    super(message, 'NOT_FOUND', 404);\n    this.name = 'NotFoundError';\n  }\n}\n\nclass ValidationError extends AppError {\n  constructor(message = 'Validation Error') {\n    super(message, 'VALIDATION_ERROR', 400);\n    this.name = 'ValidationError';\n  }\n}\n\nclass UnauthorizedError extends AppError {\n  constructor(message = 'Unauthorized') {\n    super(message, 'UNAUTHORIZED', 401);\n    this.name = 'UnauthorizedError';\n  }\n}\n\napp.use((req, res, next) => {\n  logs.push({\n    method: req.method,\n    path: req.path,\n    timestamp: new Date().toISOString()\n  });\n  next();\n});\n\napp.get('/logs', (req, res) => {\n  res.json(logs);\n});\n\napp.get('/test/not-found', (req, res, next) => {\n  next(new NotFoundError('Resource not found'));\n});\n\napp.get('/test/validation', (req, res, next) => {\n  next(new ValidationError('Invalid input data'));\n});\n\napp.get('/test/unauthorized', (req, res, next) => {\n  next(new UnauthorizedError('Access denied'));\n});\n\napp.get('/test/unknown', (req, res, next) => {\n  next(new Error('Unknown error occurred'));\n});\n\napp.use((err, req, res, next) => {\n  const status = err.status || 500;\n  const code = err.code || 'INTERNAL_SERVER_ERROR';\n  const message = err.message || 'Internal Server Error';\n  res.status(status).json({ error: { message, code, status } });\n});\n\nmodule.exports = app;\n\nCheck: We didn't add a catch-all 404 route. But we have NotFoundError route. But unknown routes will go to global error handler with status 500. But maybe we want to handle 404 for unknown routes. But not required.\n\nBut we might want to add a 404 route: app.use((req, res, next) => { next(new NotFoundError('Route not found')); });\n\nBut not required.\n\nBut the test routes include /test/unknown which throws generic error. Good.\n\nAlso we need to ensure that the error handler is 4-argument. Yes.\n\nAlso we need to ensure that the logs array is accessible via GET /logs. Yes.\n\nAlso we need to ensure that the request logger logs method, path, timestamp. Yes.\n\nAlso we need to ensure that the error handler returns JSON with error object containing message, code, status. Yes.\n\nAlso we need to ensure that the custom error classes have code and status. Yes.\n\nEdge: For generic Error thrown in /test/unknown, err.status is undefined, err.code undefined. So status 500, code 'INTERNAL_SERVER_ERROR', message 'Unknown error occurred'. Good.\n\nNow produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065353,
+  "id": "chatcmpl-933bc9fb-ef94-49ef-b51e-7d534a38efc2",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_5979a0e1b7",
+  "usage": {
+   "completion_time": 2.015534081,
+   "completion_tokens": 1960,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1545
+   },
+   "prompt_time": 0.015367703,
+   "prompt_tokens": 265,
+   "queue_time": 0.076019012,
+   "total_time": 2.030901784,
+   "total_tokens": 2225
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcngqe428dfajfd449kys",
+   "seed": 1706490770
+  }
+ }
+}

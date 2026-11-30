@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Counter` that displays a number (starting at 0) and two buttons: \"Increment\" (+1) and \"Decrement\" (-1). The count should never go below 0. Display the current count in an element with `data-testid=\"count\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Count cannot go below 0\n- Buttons labeled exactly \"Increment\" and \"Decrement\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-001",
+  "temperature": 0.2
+ },
+ "key": "94972a5e883a016322c9d74ab22e2a858698b29b1fe72ff02ba91505b3475b11",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:08:07+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00021825,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 185,
+  "tokens_in": 207,
+  "tokens_out": 312,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Counter` that displays a number (starting at 0) and two buttons: \"Increment\" (+1) and \"Decrement\" (-1). The count should never go below 0. Display the current count in an element with `data-testid=\"count\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Count cannot go below 0\n- Buttons labeled exactly \"Increment\" and \"Decrement\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n\n  const increment = () => setCount(prev => prev + 1);\n  const decrement = () => setCount(prev => Math.max(prev - 1, 0));\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button onClick={increment}>Increment</button>\n      <button onClick={decrement}>Decrement</button>\n    </div>\n  );\n}",
+     "reasoning": "We need to output a single complete file with React functional component Counter, default export, using useState, count never below 0, two buttons labeled exactly \"Increment\" and \"Decrement\". Display count in element with data-testid=\"count\". No markdown. Just code. Probably need import React, { useState } from 'react'; Then export default function Counter() { const [count, setCount] = useState(0); const increment = () => setCount(prev => prev + 1); const decrement = () => setCount(prev => Math.max(prev - 1, 0)); return ( <div> <div data-testid=\"count\">{count}</div> <button onClick={increment}>Increment</button> <button onClick={decrement}>Decrement</button> </div> ); } Ensure default export. That's it. Provide file content. Probably .jsx. No markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065687,
+  "id": "chatcmpl-f35973a5-3e36-4db2-8c83-ffa18ffa53cb",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_b1dd3e7a63",
+  "usage": {
+   "completion_time": 0.661450354,
+   "completion_tokens": 312,
+   "completion_tokens_details": {
+    "reasoning_tokens": 185
+   },
+   "prompt_time": 0.008306187,
+   "prompt_tokens": 207,
+   "queue_time": 0.085317127,
+   "total_time": 0.669756541,
+   "total_tokens": 519
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxpxa6e0crhjnzq3ctszh2",
+   "seed": 1850107381
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `ApiResponse<T>` with `data`, `status`, `message`, and `timestamp`. Define and export `PaginatedResponse<T>` that extends `ApiResponse<T[]>` with a `pagination` object containing `page`, `limit`, `total`, and `totalPages`. Define and export `ApiError` with `status`, `code`, `message`, and optional `details`. Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`.\n\nCONSTRAINTS:\n- Use TypeScript generics and interfaces\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-005",
+  "temperature": 0.2
+ },
+ "key": "564a4243de265ce8b63e0df92b1e357d1d4d12c8f786299b2d4e2277cf9cedd9",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:09:49+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00030345,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 238,
+  "tokens_in": 267,
+  "tokens_out": 439,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `ApiResponse<T>` with `data`, `status`, `message`, and `timestamp`. Define and export `PaginatedResponse<T>` that extends `ApiResponse<T[]>` with a `pagination` object containing `page`, `limit`, `total`, and `totalPages`. Define and export `ApiError` with `status`, `code`, `message`, and optional `details`. Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`.\n\nCONSTRAINTS:\n- Use TypeScript generics and interfaces\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface ApiResponse<T> {\n  data: T;\n  status: number;\n  message: string;\n  timestamp: number;\n}\n\nexport interface PaginatedResponse<T> extends ApiResponse<T[]> {\n  pagination: {\n    page: number;\n    limit: number;\n    total: number;\n    totalPages: number;\n  };\n}\n\nexport interface ApiError {\n  status: number;\n  code: string;\n  message: string;\n  details?: unknown;\n}\n\nexport function createSuccessResponse<T>(data: T): ApiResponse<T> {\n  return {\n    data,\n    status: 200,\n    message: 'Success',\n    timestamp: Date.now(),\n  };\n}\n\nexport function createErrorResponse(\n  status: number,\n  code: string,\n  message: string,\n  details?: unknown\n): ApiError {\n  return {\n    status,\n    code,\n    message,\n    ...(details !== undefined && { details }),\n  };\n}",
+     "reasoning": "We need to output a single TypeScript file with exports: interfaces/types and functions. Use generics, no any. Ensure timestamp type maybe number or string? Use Date? Probably number (epoch). Provide createSuccessResponse returns ApiResponse with timestamp set to Date.now(). Provide createErrorResponse returns ApiError with status, code, message, maybe details undefined.\n\nDefine ApiResponse<T> interface with data: T; status: number; message: string; timestamp: number;\n\nPaginatedResponse<T> extends ApiResponse<T[]> and adds pagination: { page: number; limit: number; total: number; totalPages: number; };\n\nApiError interface with status: number; code: string; message: string; details?: unknown; but cannot use any, maybe unknown.\n\nExport all.\n\nImplement functions.\n\nMake sure generic constraints: createSuccessResponse<T>(data: T): ApiResponse<T> returns { data, status: 200, message: 'Success', timestamp: Date.now() }.\n\ncreateErrorResponse(status: number, code: string, message: string): ApiError returns { status, code, message }.\n\nAll exported.\n\nNo extra code.\n\nLet's produce.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065789,
+  "id": "chatcmpl-432e2e1b-ff24-459a-92f1-191d27f710e0",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4de1d6a1ee",
+  "usage": {
+   "completion_time": 0.918359301,
+   "completion_tokens": 439,
+   "completion_tokens_details": {
+    "reasoning_tokens": 238
+   },
+   "prompt_time": 0.011260217,
+   "prompt_tokens": 267,
+   "queue_time": 0.201407792,
+   "total_time": 0.929619518,
+   "total_tokens": 706
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxt0n7enfst3xxefe3ekq9",
+   "seed": 2105041518
+  }
+ }
+}

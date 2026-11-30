@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with full CRUD for a `users` resource stored in-memory. Implement GET `/users`, GET `/users/:id`, POST `/users`, PUT `/users/:id`, and DELETE `/users/:id`. POST requires `name` and `email`. PUT allows partial updates. Auto-increment the `id`. Return 404 with `{ \"error\": \"User not found\" }` for missing users and 400 for an invalid POST body.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Auto-increment `id`\n- Use proper status codes: 200, 201, 204, 400, 404\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "API-005",
+  "temperature": 0.2
+ },
+ "key": "55a954288b5a6a456a62db24dcb0ee13b8b0730267344a9151c432084b2f3ad0",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:23:17+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0021016,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 222,
+  "tokens_out": 481,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with full CRUD for a `users` resource stored in-memory. Implement GET `/users`, GET `/users/:id`, POST `/users`, PUT `/users/:id`, and DELETE `/users/:id`. POST requires `name` and `email`. PUT allows partial updates. Auto-increment the `id`. Return 404 with `{ \"error\": \"User not found\" }` for missing users and 400 for an invalid POST body.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Auto-increment `id`\n- Use proper status codes: 200, 201, 204, 400, 404\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nlet users = [];\nlet nextId = 1;\n\napp.get('/users', (req, res) => {\n  res.status(200).json(users);\n});\n\napp.get('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const user = users.find(u => u.id === id);\n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  res.status(200).json(user);\n});\n\napp.post('/users', (req, res) => {\n  const { name, email } = req.body || {};\n  if (!name || !email) {\n    return res.status(400).json({ error: 'name and email are required' });\n  }\n  const user = { id: nextId++, name, email };\n  users.push(user);\n  res.status(201).json(user);\n});\n\napp.put('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const index = users.findIndex(u => u.id === id);\n  if (index === -1) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  const { name, email } = req.body || {};\n  if (name !== undefined) users[index].name = name;\n  if (email !== undefined) users[index].email = email;\n  res.status(200).json(users[index]);\n});\n\napp.delete('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const index = users.findIndex(u => u.id === id);\n  if (index === -1) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  users.splice(index, 1);\n  res.status(204).send();\n});\n\nmodule.exports = app;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066597,
+  "id": "chatcmpl-fc287b6d-ce5c-46d2-a129-68bb6878c1f9",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 1.5742950530000002,
+   "completion_tokens": 481,
+   "prompt_time": 0.022276616,
+   "prompt_tokens": 222,
+   "queue_time": 0.044640111,
+   "total_time": 1.596571669,
+   "total_tokens": 703
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyjn97e99bcwggamkzetb5",
+   "seed": 233868364
+  }
+ }
+}

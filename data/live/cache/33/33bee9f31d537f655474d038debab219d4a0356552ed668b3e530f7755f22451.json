@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A `useMemo` calculation depends on a newly created object, so the memo invalidates on every rerender even when the real inputs have not changed.\n\nCODE:\nimport React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = { multiplier };\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-013",
+  "temperature": 0.2
+ },
+ "key": "33bee9f31d537f655474d038debab219d4a0356552ed668b3e530f7755f22451",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:10:34+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00018435,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 355,
+  "tokens_in": 334,
+  "tokens_out": 531,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A `useMemo` calculation depends on a newly created object, so the memo invalidates on every rerender even when the real inputs have not changed.\n\nCODE:\nimport React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = { multiplier };\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = useMemo(() => ({ multiplier }), [multiplier]);\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}",
+     "reasoning": "We need to fix bug: useMemo depends on options object which is recreated each render. Should use multiplier directly or memoize options. We can use useMemo for options or use useMemo for total with dependencies [items, multiplier, onCalculate]. So change options to use useMemo or just use multiplier. Also onCalculate is a function prop; if it's stable? Could be new each render. But we can't change that. But we can keep onCalculate in dependencies. The bug is options. So modify: const options = useMemo(() => ({ multiplier }), [multiplier]); Then use options.multiplier. Or just use multiplier directly. Let's keep minimal change: replace options with useMemo. Also we can remove options from dependencies. So final code:\n\nimport React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = useMemo(() => ({ multiplier }), [multiplier]);\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nBut options is memoized; still new object only when multiplier changes. That solves. Alternatively, we could remove options and use multiplier directly. But keep minimal.\n\nReturn code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065834,
+  "id": "chatcmpl-0808aa86-8065-4916-af69-f2bb7f4809b9",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_f102a3179c",
+  "usage": {
+   "completion_time": 0.573127869,
+   "completion_tokens": 531,
+   "completion_tokens_details": {
+    "reasoning_tokens": 355
+   },
+   "prompt_time": 0.018934581,
+   "prompt_tokens": 334,
+   "queue_time": 0.083619095,
+   "total_time": 0.59206245,
+   "total_tokens": 865
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxvd3wev8rkhfzc8jn1wp6",
+   "seed": 899599081
+  }
+ }
+}

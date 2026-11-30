@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that implements a key-value store persisted to a JSON file named `store.json`. Implement PUT `/store/:key`, GET `/store/:key`, DELETE `/store/:key`, and GET `/store`. All mutations must persist to disk. On startup, load existing data from the file or create an empty store if the file does not exist.\n\nCONSTRAINTS:\n- Use Express.js\n- Use the `fs` module for persistence\n- Persist data in a JSON file\n- Handle concurrent writes safely\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-010",
+  "temperature": 0.2
+ },
+ "key": "fcfbe6ea4f5a51f4fafa32e123f8b272ff748992da411eb1c243e8b157c3be4f",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:01:32+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00046545,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "API-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 271,
+  "tokens_in": 227,
+  "tokens_out": 719,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that implements a key-value store persisted to a JSON file named `store.json`. Implement PUT `/store/:key`, GET `/store/:key`, DELETE `/store/:key`, and GET `/store`. All mutations must persist to disk. On startup, load existing data from the file or create an empty store if the file does not exist.\n\nCONSTRAINTS:\n- Use Express.js\n- Use the `fs` module for persistence\n- Persist data in a JSON file\n- Handle concurrent writes safely\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst fs = require('fs');\nconst path = require('path');\n\nconst STORE_FILE = path.join(__dirname, 'store.json');\nconst app = express();\napp.use(express.json());\n\nlet store = {};\nlet writeLock = Promise.resolve();\n\nfunction loadStore() {\n  return fs.promises.readFile(STORE_FILE, 'utf8')\n    .then(data => {\n      store = JSON.parse(data);\n    })\n    .catch(err => {\n      if (err.code === 'ENOENT') {\n        store = {};\n        return persistStore();\n      } else {\n        throw err;\n      }\n    });\n}\n\nfunction persistStore() {\n  const data = JSON.stringify(store, null, 2);\n  // Queue writes to avoid race conditions\n  writeLock = writeLock.then(() => fs.promises.writeFile(STORE_FILE, data, 'utf8'));\n  return writeLock;\n}\n\n// Routes\napp.put('/store/:key', async (req, res) => {\n  const key = req.params.key;\n  const value = req.body;\n  store[key] = value;\n  await persistStore();\n  res.status(200).json({ key, value });\n});\n\napp.get('/store/:key', (req, res) => {\n  const key = req.params.key;\n  if (Object.prototype.hasOwnProperty.call(store, key)) {\n    res.json({ key, value: store[key] });\n  } else {\n    res.status(404).json({ error: 'Key not found' });\n  }\n});\n\napp.delete('/store/:key', async (req, res) => {\n  const key = req.params.key;\n  if (Object.prototype.hasOwnProperty.call(store, key)) {\n    delete store[key];\n    await persistStore();\n    res.status(204).end();\n  } else {\n    res.status(404).json({ error: 'Key not found' });\n  }\n});\n\napp.get('/store', (req, res) => {\n  res.json(store);\n});\n\n// Initialize store before handling requests\nloadStore().catch(err => {\n  console.error('Failed to load store:', err);\n});\n\nmodule.exports = app",
+     "reasoning": "We need to output a single file code for an Express app implementing a key-value store persisted to store.json. Must handle concurrent writes safely. Use fs module. Use writeFile with atomic? Could use fs.promises and a queue to serialize writes. Simpler: use a write lock via a promise chain. We'll implement a simple in-memory store loaded from file at startup. For each mutation, update in-memory and write file using fs.writeFile with JSON.stringify. To handle concurrent writes, we can use a write queue: maintain a promise that resolves after previous write. Use async function that awaits previous write.\n\nImplement routes:\n\nPUT /store/:key - body JSON? We'll accept raw text? Usually JSON with value field. We'll accept any JSON body and store as value. Use express.json().\n\nGET /store/:key - return value or 404.\n\nDELETE /store/:key - delete key, respond 204 or 200.\n\nGET /store - return entire store.\n\nExport app.\n\nAlso need to ensure file exists: on startup, try readFile, if error ENOENT, set store = {} and write empty file.\n\nImplement concurrency: Use a simple writeLock promise that is initially resolved. For each write, set writeLock = writeLock.then(() => fs.promises.writeFile(...)). This ensures sequential writes.\n\nLet's code.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065292,
+  "id": "chatcmpl-8587e786-8566-42f0-a350-bf1491577e1c",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+   "completion_time": 1.508885236,
+   "completion_tokens": 719,
+   "completion_tokens_details": {
+    "reasoning_tokens": 271
+   },
+   "prompt_time": 0.011004938,
+   "prompt_tokens": 227,
+   "queue_time": 0.222665896,
+   "total_time": 1.519890174,
+   "total_tokens": 946
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxatpqeh1rpqm14j6ja4tr",
+   "seed": 33018656
+  }
+ }
+}

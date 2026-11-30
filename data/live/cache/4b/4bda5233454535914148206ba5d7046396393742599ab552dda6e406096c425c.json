@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for notification badges and pill-shaped tags. `.badge` should be a 20px by 20px circle with centered white text, a red background, `border-radius: 50%`, and absolute positioning. `.pill` should be a rounded capsule with `padding: 4px 12px`, `border-radius: 9999px`, a light gray background, and `font-size: 14px`. Include `.pill--success`, `.pill--warning`, and `.pill--danger` background color variants.\n\nCONSTRAINTS:\n- Return a single CSS file\n- `.badge` must be circular and absolutely positioned\n- `.pill` must be capsule-shaped with the specified padding and radius\n- Include success, warning, and danger variants\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-004",
+  "temperature": 0.2
+ },
+ "key": "4bda5233454535914148206ba5d7046396393742599ab552dda6e406096c425c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:11:45+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00016447,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 272,
+  "tokens_in": 265,
+  "tokens_out": 482,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for notification badges and pill-shaped tags. `.badge` should be a 20px by 20px circle with centered white text, a red background, `border-radius: 50%`, and absolute positioning. `.pill` should be a rounded capsule with `padding: 4px 12px`, `border-radius: 9999px`, a light gray background, and `font-size: 14px`. Include `.pill--success`, `.pill--warning`, and `.pill--danger` background color variants.\n\nCONSTRAINTS:\n- Return a single CSS file\n- `.badge` must be circular and absolutely positioned\n- `.pill` must be capsule-shaped with the specified padding and radius\n- Include success, warning, and danger variants\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".badge {\n  position: absolute;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  background: #ff0000;\n  color: #ffffff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 12px;\n  line-height: 1;\n  text-align: center;\n  padding: 0;\n}\n\n.pill {\n  display: inline-block;\n  padding: 4px 12px;\n  border-radius: 9999px;\n  background: #e9ecef;\n  font-size: 14px;\n  color: #212529;\n}\n\n.pill--success {\n  background: #28a745;\n  color: #ffffff;\n}\n\n.pill--warning {\n  background: #ffc107;\n  color: #212529;\n}\n\n.pill--danger {\n  background: #dc3545;\n  color: #ffffff;\n}",
+     "reasoning": "We need to output CSS code only. Provide .badge and .pill classes with variants. Ensure .badge is 20x20, border-radius 50%, background red (#ff0000 or similar), color white, text centered. Use display flex? For centering, use flexbox or line-height. Use absolute positioning: position: absolute; top: 0; right: 0; maybe? But just set position: absolute; width:20px; height:20px; border-radius:50%; background:red; color:white; display:flex; align-items:center; justify-content:center; font-size:12px; line-height:1; etc.\n\nFor .pill: display inline-block; padding:4px 12px; border-radius:9999px; background:#f0f0f0; font-size:14px; color:inherit maybe. Provide variants: .pill--success {background: #28a745; color:white;} .pill--warning {background:#ffc107; color:#212529;} .pill--danger {background:#dc3545; color:white;}\n\nAlso maybe set text color for default .pill: color:#212529; background:#e9ecef; etc.\n\nReturn CSS file. No markdown. Just code. Ensure no extra spaces? It's fine.\n\nLet's craft final CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065905,
+  "id": "chatcmpl-d39941b7-7dbd-4474-b2fb-54bc614e378b",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_996f667773",
+  "usage": {
+   "completion_time": 0.530192566,
+   "completion_tokens": 482,
+   "completion_tokens_details": {
+    "reasoning_tokens": 272
+   },
+   "prompt_time": 0.021077329,
+   "prompt_tokens": 265,
+   "queue_time": 0.040054928,
+   "total_time": 0.551269895,
+   "total_tokens": 747
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxxjgpeenasc07k1y754qq",
+   "seed": 436431740
+  }
+ }
+}

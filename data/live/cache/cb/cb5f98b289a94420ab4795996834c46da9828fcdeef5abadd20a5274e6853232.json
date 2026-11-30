@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.layout` container with a `.sidebar` that is 250px wide and a `.main` area that takes the remaining space, placed side by side using flexbox. On screens narrower than 768px, stack them vertically with the sidebar on top and the main section below, each taking full width.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox for the desktop layout\n- `.sidebar` width must be 250px\n- Add a `@media` query for screens below 768px\n- Stack the layout vertically on narrow screens\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-003",
+  "temperature": 0.2
+ },
+ "key": "cb5f98b289a94420ab4795996834c46da9828fcdeef5abadd20a5274e6853232",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:07:42+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00017205,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 111,
+  "tokens_in": 231,
+  "tokens_out": 229,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.layout` container with a `.sidebar` that is 250px wide and a `.main` area that takes the remaining space, placed side by side using flexbox. On screens narrower than 768px, stack them vertically with the sidebar on top and the main section below, each taking full width.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox for the desktop layout\n- `.sidebar` width must be 250px\n- Add a `@media` query for screens below 768px\n- Stack the layout vertically on narrow screens\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "/* Layout container */\n.layout {\n    display: flex;\n    flex-direction: row;\n}\n\n/* Sidebar - fixed width */\n.sidebar {\n    width: 250px;\n    flex-shrink: 0;\n}\n\n/* Main content - fills remaining space */\n.main {\n    flex: 1;\n}\n\n/* Responsive: stack vertically on narrow screens */\n@media (max-width: 767px) {\n    .layout {\n        flex-direction: column;\n    }\n    .sidebar,\n    .main {\n        width: 100%;\n    }\n}",
+     "reasoning": "We need to output CSS only, no markdown. Provide a CSS file with .layout, .sidebar, .main, media query. Ensure flexbox for desktop. Use .layout { display:flex; } .sidebar { width:250px; flex-shrink:0; } .main { flex:1; } Media query max-width:767px (or 768px). Inside set .layout { flex-direction: column; } .sidebar, .main { width:100%; } Also maybe remove flex-basis. Provide final CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065662,
+  "id": "chatcmpl-7b54b7e9-d3fa-4dc0-a418-7d3ea6d7a3ec",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c15aa9c1b7",
+  "usage": {
+   "completion_time": 0.479280168,
+   "completion_tokens": 229,
+   "completion_tokens_details": {
+    "reasoning_tokens": 111
+   },
+   "prompt_time": 0.045433591,
+   "prompt_tokens": 231,
+   "queue_time": 0.22331847,
+   "total_time": 0.524713759,
+   "total_tokens": 460
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxp4bqe0sb899n1eychc9r",
+   "seed": 550077336
+  }
+ }
+}

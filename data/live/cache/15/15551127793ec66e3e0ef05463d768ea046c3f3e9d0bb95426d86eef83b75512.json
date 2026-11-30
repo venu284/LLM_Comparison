@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An Express pagination endpoint uses the wrong slice indexes for a 1-indexed `page` value, so page 1 skips the first records.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\nconst items = Array.from({ length: 10 }, (_, index) => ({\n  id: index + 1,\n  name: `Item ${index + 1}`\n}));\n\napp.get('/items', (req, res) => {\n  const page = Number.parseInt(req.query.page, 10) || 1;\n  const limit = Number.parseInt(req.query.limit, 10) || 3;\n  const data = items.slice(page * limit, (page + 1) * limit);\n\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-003",
+  "temperature": 0.2
+ },
+ "key": "15551127793ec66e3e0ef05463d768ea046c3f3e9d0bb95426d86eef83b75512",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:10:15+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00010612,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 127,
+  "tokens_in": 303,
+  "tokens_out": 278,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An Express pagination endpoint uses the wrong slice indexes for a 1-indexed `page` value, so page 1 skips the first records.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\nconst items = Array.from({ length: 10 }, (_, index) => ({\n  id: index + 1,\n  name: `Item ${index + 1}`\n}));\n\napp.get('/items', (req, res) => {\n  const page = Number.parseInt(req.query.page, 10) || 1;\n  const limit = Number.parseInt(req.query.limit, 10) || 3;\n  const data = items.slice(page * limit, (page + 1) * limit);\n\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\n\nconst app = express();\nconst items = Array.from({ length: 10 }, (_, index) => ({\n  id: index + 1,\n  name: `Item ${index + 1}`\n}));\n\napp.get('/items', (req, res) => {\n  const page = Number.parseInt(req.query.page, 10) || 1;\n  const limit = Number.parseInt(req.query.limit, 10) || 3;\n  const start = (page - 1) * limit;\n  const end = page * limit;\n  const data = items.slice(start, end);\n\n  res.status(200).json(data);\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to adjust slice indexes. For 1-indexed page, start index = (page - 1) * limit, end = page * limit. So change data = items.slice((page - 1) * limit, page * limit). Also ensure page >=1. The code uses page = Number.parseInt(req.query.page, 10) || 1; That will set to 1 if NaN or 0. But if page=0, parseInt returns 0, then ||1 gives 1. Good. So adjust slice. Also maybe handle negative? Not needed.\n\nReturn full file.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065815,
+  "id": "chatcmpl-5f258004-c61b-4666-be31-8a8c7473981c",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9340e7d14d",
+  "usage": {
+   "completion_time": 0.28983014,
+   "completion_tokens": 278,
+   "completion_tokens_details": {
+    "reasoning_tokens": 127
+   },
+   "prompt_time": 0.025591736,
+   "prompt_tokens": 303,
+   "queue_time": 0.178989858,
+   "total_time": 0.315421876,
+   "total_tokens": 581
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxttjve9nvrw7x16zbpsbx",
+   "seed": 1905763262
+  }
+ }
+}

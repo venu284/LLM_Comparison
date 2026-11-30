@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.flip-card` that is 300px by 200px with `.flip-card-inner`, `.flip-card-front`, and `.flip-card-back`. The front is visible by default with a blue background. The back is green, contains the text `Back Side`, and is revealed on hover by rotating 180 degrees on the Y axis using CSS 3D transforms. Use `perspective: 1000px` on the outer container and a 600ms transition.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- The card must be 300px by 200px\n- Use CSS 3D transforms for the flip interaction\n- Use `perspective: 1000px`\n- Use a 600ms transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-011",
+  "temperature": 0.2
+ },
+ "key": "3ab2006a2645e339b42ddfd2d537ffbde243ccc9030b39beb983204a9c9f0963",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:38+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0003591,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 129,
+  "tokens_in": 274,
+  "tokens_out": 530,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.flip-card` that is 300px by 200px with `.flip-card-inner`, `.flip-card-front`, and `.flip-card-back`. The front is visible by default with a blue background. The back is green, contains the text `Back Side`, and is revealed on hover by rotating 180 degrees on the Y axis using CSS 3D transforms. Use `perspective: 1000px` on the outer container and a 600ms transition.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- The card must be 300px by 200px\n- Use CSS 3D transforms for the flip interaction\n- Use `perspective: 1000px`\n- Use a 600ms transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Flip Card</title>\n<style>\n  body {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100vh;\n    margin: 0;\n    background: #f0f0f0;\n  }\n  .flip-card {\n    width: 300px;\n    height: 200px;\n    perspective: 1000px;\n  }\n  .flip-card-inner {\n    position: relative;\n    width: 100%;\n    height: 100%;\n    transition: transform 600ms;\n    transform-style: preserve-3d;\n  }\n  .flip-card:hover .flip-card-inner {\n    transform: rotateY(180deg);\n  }\n  .flip-card-front,\n  .flip-card-back {\n    position: absolute;\n    width: 100%;\n    height: 100%;\n    backface-visibility: hidden;\n    border-radius: 8px;\n    overflow: hidden;\n  }\n  .flip-card-front {\n    background: #007bff;\n    color: white;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    font-size: 1.5rem;\n  }\n  .flip-card-back {\n    background: #28a745;\n    color: white;\n    transform: rotateY(180deg);\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    font-size: 1.5rem;\n  }\n</style>\n</head>\n<body>\n<div class=\"flip-card\">\n  <div class=\"flip-card-inner\">\n    <div class=\"flip-card-front\">\n      Front Side\n    </div>\n    <div class=\"flip-card-back\">\n      Back Side\n    </div>\n  </div>\n</div>\n</body>\n</html>",
+     "reasoning": "We need to output a single HTML file with embedded CSS, containing a flip card with specified dimensions, perspective, transition, etc. No markdown, just raw code. Ensure HTML structure, style in <style>. Use .flip-card container with perspective, .flip-card-inner with transition and transform-style preserve-3d, .flip-card-front and back with backface-visibility hidden, front blue, back green with text \"Back Side\". On hover of .flip-card, .flip-card-inner rotates Y 180deg. Provide dimensions 300x200. Use 600ms transition. Provide maybe body centering. Return only code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065358,
+  "id": "chatcmpl-042cf37f-d2c2-478b-a195-15d2916ff0e2",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_69334c0be3",
+  "usage": {
+   "completion_time": 1.119074241,
+   "completion_tokens": 530,
+   "completion_tokens_details": {
+    "reasoning_tokens": 129
+   },
+   "prompt_time": 0.021329222,
+   "prompt_tokens": 274,
+   "queue_time": 0.222047404,
+   "total_time": 1.140403463,
+   "total_tokens": 804
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcvc7eb7vv92mhmj2sm3r",
+   "seed": 274793681
+  }
+ }
+}

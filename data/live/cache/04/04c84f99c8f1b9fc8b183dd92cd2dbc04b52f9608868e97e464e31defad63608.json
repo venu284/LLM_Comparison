@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `FormWizard` with 3 steps. Step 1 has Name and Email inputs. Step 2 has Address and City inputs. Step 3 is a review page showing all entered data. Include \"Previous\" and \"Next\" buttons, with no Previous button on step 1 and a \"Submit\" button instead of Next on step 3. Show a step indicator in the format \"Step X of 3\". Validate that all fields in the current step are non-empty before allowing Next. Show inline error text \"This field is required\" for empty fields on Next click. On submit, call the `onSubmit` prop with the form data object.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 3 steps with specific fields per step\n- Step indicator \"Step X of 3\"\n- Validation: non-empty fields required before advancing\n- Inline error messages \"This field is required\"\n- \"Submit\" button on step 3 calls `onSubmit` prop\n- `onSubmit` receives `{ name, email, address, city }`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-010",
+  "temperature": 0.2
+ },
+ "key": "04c84f99c8f1b9fc8b183dd92cd2dbc04b52f9608868e97e464e31defad63608",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:13:12+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00040658,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 178,
+  "tokens_in": 337,
+  "tokens_out": 1271,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `FormWizard` with 3 steps. Step 1 has Name and Email inputs. Step 2 has Address and City inputs. Step 3 is a review page showing all entered data. Include \"Previous\" and \"Next\" buttons, with no Previous button on step 1 and a \"Submit\" button instead of Next on step 3. Show a step indicator in the format \"Step X of 3\". Validate that all fields in the current step are non-empty before allowing Next. Show inline error text \"This field is required\" for empty fields on Next click. On submit, call the `onSubmit` prop with the form data object.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 3 steps with specific fields per step\n- Step indicator \"Step X of 3\"\n- Validation: non-empty fields required before advancing\n- Inline error messages \"This field is required\"\n- \"Submit\" button on step 3 calls `onSubmit` prop\n- `onSubmit` receives `{ name, email, address, city }`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst FormWizard = ({ onSubmit }) => {\n  const [step, setStep] = useState(1);\n  const [formData, setFormData] = useState({\n    name: '',\n    email: '',\n    address: '',\n    city: '',\n  });\n  const [errors, setErrors] = useState({});\n\n  const handleChange = (e) => {\n    const { name, value } = e.target;\n    setFormData((prev) => ({ ...prev, [name]: value }));\n    setErrors((prev) => ({ ...prev, [name]: '' }));\n  };\n\n  const validateStep = () => {\n    const fieldsToValidate = step === 1 ? ['name', 'email'] : ['address', 'city'];\n    const newErrors = {};\n    fieldsToValidate.forEach((field) => {\n      if (!formData[field].trim()) {\n        newErrors[field] = 'This field is required';\n      }\n    });\n    setErrors(newErrors);\n    return Object.keys(newErrors).length === 0;\n  };\n\n  const handleNext = () => {\n    if (validateStep()) {\n      setStep((prev) => prev + 1);\n    }\n  };\n\n  const handlePrevious = () => {\n    setStep((prev) => prev - 1);\n  };\n\n  const handleSubmit = () => {\n    if (validateStep()) {\n      onSubmit(formData);\n    }\n  };\n\n  return (\n    <div style={{ maxWidth: '400px', margin: '0 auto' }}>\n      <h2>Step {step} of 3</h2>\n      {step === 1 && (\n        <div>\n          <div style={{ marginBottom: '1rem' }}>\n            <label>\n              Name:\n              <input\n                type=\"text\"\n                name=\"name\"\n                value={formData.name}\n                onChange={handleChange}\n                style={{ display: 'block', width: '100%', marginTop: '0.5rem' }}\n              />\n            </label>\n            {errors.name && (\n              <div style={{ color: 'red', fontSize: '0.8rem' }}>{errors.name}</div>\n            )}\n          </div>\n          <div style={{ marginBottom: '1rem' }}>\n            <label>\n              Email:\n              <input\n                type=\"email\"\n                name=\"email\"\n                value={formData.email}\n                onChange={handleChange}\n                style={{ display: 'block', width: '100%', marginTop: '0.5rem' }}\n              />\n            </label>\n            {errors.email && (\n              <div style={{ color: 'red', fontSize: '0.8rem' }}>{errors.email}</div>\n            )}\n          </div>\n        </div>\n      )}\n      {step === 2 && (\n        <div>\n          <div style={{ marginBottom: '1rem' }}>\n            <label>\n              Address:\n              <input\n                type=\"text\"\n                name=\"address\"\n                value={formData.address}\n                onChange={handleChange}\n                style={{ display: 'block', width: '100%', marginTop: '0.5rem' }}\n              />\n            </label>\n            {errors.address && (\n              <div style={{ color: 'red', fontSize: '0.8rem' }}>{errors.address}</div>\n            )}\n          </div>\n          <div style={{ marginBottom: '1rem' }}>\n            <label>\n              City:\n              <input\n                type=\"text\"\n                name=\"city\"\n                value={formData.city}\n                onChange={handleChange}\n                style={{ display: 'block', width: '100%', marginTop: '0.5rem' }}\n              />\n            </label>\n            {errors.city && (\n              <div style={{ color: 'red', fontSize: '0.8rem' }}>{errors.city}</div>\n            )}\n          </div>\n        </div>\n      )}\n      {step === 3 && (\n        <div>\n          <h3>Review Your Information</h3>\n          <p>\n            <strong>Name:</strong> {formData.name}\n          </p>\n          <p>\n            <strong>Email:</strong> {formData.email}\n          </p>\n          <p>\n            <strong>Address:</strong> {formData.address}\n          </p>\n          <p>\n            <strong>City:</strong> {formData.city}\n          </p>\n        </div>\n      )}\n      <div style={{ marginTop: '1.5rem' }}>\n        {step > 1 && (\n          <button type=\"button\" onClick={handlePrevious} style={{ marginRight: '0.5rem' }}>\n            Previous\n          </button>\n        )}\n        {step < 3 && (\n          <button type=\"button\" onClick={handleNext}>\n            Next\n          </button>\n        )}\n        {step === 3 && (\n          <button type=\"button\" onClick={handleSubmit}>\n            Submit\n          </button>\n        )}\n      </div>\n    </div>\n  );\n};\n\nexport default FormWizard;",
+     "reasoning": "We need to output a single file React component. Should be default export. Use useState. Manage step, form data, errors. Provide Next, Previous, Submit. Validate non-empty. Show inline error messages. Step indicator. Use simple JSX. No external libraries. Use functional component. Should accept onSubmit prop. Provide default export.\n\nEdge: On Next click, validate current step fields. If any empty, set errors for those fields. If all valid, move to next step. On Previous, just decrement step. On Submit, call onSubmit with data.\n\nWe need to maintain errors state per field. Could use object mapping field names to error string. On change, clear error for that field.\n\nImplement fields: name, email, address, city.\n\nReturn component.\n\nLet's craft code.\n\nWe need to import React, useState. Use default export.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065992,
+  "id": "chatcmpl-0f72ccb7-6138-471b-83b2-de45e7e1610f",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+   "completion_time": 1.340867787,
+   "completion_tokens": 1271,
+   "completion_tokens_details": {
+    "reasoning_tokens": 178
+   },
+   "prompt_time": 0.017711501,
+   "prompt_tokens": 337,
+   "queue_time": 0.075417119,
+   "total_time": 1.358579288,
+   "total_tokens": 1608
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py06age52tnspxbffg5ygg",
+   "seed": 2006932219
+  }
+ }
+}

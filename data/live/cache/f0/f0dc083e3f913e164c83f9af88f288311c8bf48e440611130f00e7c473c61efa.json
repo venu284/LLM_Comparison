@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A `useMemo` calculation depends on a newly created object, so the memo invalidates on every rerender even when the real inputs have not changed.\n\nCODE:\nimport React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = { multiplier };\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "BF-013",
+  "temperature": 0.2
+ },
+ "key": "f0dc083e3f913e164c83f9af88f288311c8bf48e440611130f00e7c473c61efa",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:13:51+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0008792,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 294,
+  "tokens_out": 161,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A `useMemo` calculation depends on a newly created object, so the memo invalidates on every rerender even when the real inputs have not changed.\n\nCODE:\nimport React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n  const options = { multiplier };\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * options.multiplier;\n  }, [items, options, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useMemo, useState } from 'react';\n\nexport default function Summary({ items, multiplier = 1, onCalculate = () => {} }) {\n  const [ticks, setTicks] = useState(0);\n\n  const total = useMemo(() => {\n    onCalculate();\n    return items.reduce((sum, item) => sum + item, 0) * multiplier;\n  }, [items, multiplier, onCalculate]);\n\n  return (\n    <div>\n      <div data-testid=\"total\">{total}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066031,
+  "id": "chatcmpl-6f4046e6-45e6-4e79-bfea-177082bb94f0",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 0.629273426,
+   "completion_tokens": 161,
+   "prompt_time": 0.022835141,
+   "prompt_tokens": 294,
+   "queue_time": 0.039529412,
+   "total_time": 0.652108567,
+   "total_tokens": 455
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py1cxxe4wb7ejgh8jcpesa",
+   "seed": 1834753928
+  }
+ }
+}

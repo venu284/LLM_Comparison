@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-007",
+  "temperature": 0.2
+ },
+ "key": "80490d1c6a28419e62218abe51e16ca55656c0ee1d6ecca387f7a7b6bbb319da",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:11:54+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.000228,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 433,
+  "tokens_in": 260,
+  "tokens_out": 695,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".nav {\n  display: flex;\n  background: #2c3e50;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.nav-item {\n  position: relative;\n  padding: 1rem 1.5rem;\n  color: #fff;\n  text-decoration: none;\n  cursor: pointer;\n}\n\n.nav-item:hover {\n  color: #fff;\n}\n\n.dropdown {\n  position: absolute;\n  top: 100%;\n  left: 0;\n  background: #fff;\n  border: 1px solid #ccc;\n  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);\n  min-width: 150px;\n  opacity: 0;\n  visibility: hidden;\n  transition: opacity 150ms ease-in-out;\n  z-index: 1000;\n}\n\n.nav-item:hover .dropdown {\n  opacity: 1;\n  visibility: visible;\n}\n\n.dropdown-item {\n  display: block;\n  padding: 0.5rem 1rem;\n  color: #333;\n  text-decoration: none;\n}\n\n.dropdown-item:hover {\n  background: #f5f5f5;\n}",
+     "reasoning": "We need to output CSS code only. Provide styles for .nav, .nav-item, .dropdown, .dropdown-item, hover states, transitions. Use dark background #2c3e50, white text. Dropdown hidden by default: display:none or opacity:0? Use opacity transition 150ms. Use absolute positioning relative to .nav-item. Ensure .nav-item position:relative. Provide .dropdown with white background, border, box-shadow. .dropdown-item hover styling: maybe background #f0f0f0 or change color. Provide transition for opacity. Use .nav-item:hover .dropdown { opacity:1; visibility:visible; } Use visibility hidden/visible to avoid layout shift. Provide initial .dropdown { opacity:0; visibility:hidden; transition: opacity 150ms ease-in-out; } Also maybe set pointer-events:none when hidden. Provide .dropdown-item style: padding, display:block, color:inherit, text-decoration:none. On hover: background #e0e0e0. Provide .nav { display:flex; background:#2c3e50; padding:0; margin:0; list-style:none; } .nav-item { position:relative; padding:1rem; color:white; text-decoration:none; } .nav-item a maybe. But just style .nav-item. Provide .dropdown { position:absolute; top:100%; left:0; background:white; border:1px solid #ccc; box-shadow:0 2px 5px rgba(0,0,0,0.15); min-width:150px; z-index:1000; } Provide .dropdown-item { padding:0.5rem 1rem; color:#333; text-decoration:none; display:block; } .dropdown-item:hover { background:#f5f5f5; } Ensure .nav-item:hover .dropdown { opacity:1; visibility:visible; } Also maybe .nav-item:hover .dropdown { pointer-events:auto; } Provide .dropdown { pointer-events:none; } But not necessary.\n\nReturn only CSS code. No markdown. Provide a single file. Let's craft final CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065914,
+  "id": "chatcmpl-a1007f7a-6dcf-455b-af20-1dad95909ee1",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9340e7d14d",
+  "usage": {
+   "completion_time": 0.73341901,
+   "completion_tokens": 695,
+   "completion_tokens_details": {
+    "reasoning_tokens": 433
+   },
+   "prompt_time": 0.014792814,
+   "prompt_tokens": 260,
+   "queue_time": 0.179797563,
+   "total_time": 0.748211824,
+   "total_tokens": 955
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxxth0eesaxaen1kwdmdy9",
+   "seed": 240071405
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.spinner` loading animation. It should be a 40px circle with a 4px solid light gray border and a blue `border-top-color` of `#3498db`. Use `@keyframes spin` to rotate 360 degrees infinitely with a linear timing function and a 1 second duration. Center the spinner in its `.spinner-container` parent using flexbox.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Define `@keyframes spin`\n- Use a circular border-based spinner\n- Animate it infinitely with a 1 second linear rotation\n- Center the spinner with flexbox on `.spinner-container`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "CSS-006",
+  "temperature": 0.2
+ },
+ "key": "4a5a31bc1668bd341fc5afa470785388eba3842d67699f4ca9a638621a34171d",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:14:22+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0007176,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 197,
+  "tokens_out": 140,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.spinner` loading animation. It should be a 40px circle with a 4px solid light gray border and a blue `border-top-color` of `#3498db`. Use `@keyframes spin` to rotate 360 degrees infinitely with a linear timing function and a 1 second duration. Center the spinner in its `.spinner-container` parent using flexbox.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Define `@keyframes spin`\n- Use a circular border-based spinner\n- Animate it infinitely with a 1 second linear rotation\n- Center the spinner with flexbox on `.spinner-container`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".spinner-container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.spinner {\n  width: 40px;\n  height: 40px;\n  border: 4px solid #d3d3d3;\n  border-top-color: #3498db;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}\n\n@keyframes spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066062,
+  "id": "chatcmpl-255aa20c-9e18-4552-b694-f3cce723bbf7",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 0.243610972,
+   "completion_tokens": 140,
+   "prompt_time": 0.016955751,
+   "prompt_tokens": 197,
+   "queue_time": 0.466974565,
+   "total_time": 0.260566723,
+   "total_tokens": 337
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py2bx0e0stanmp881c87fs",
+   "seed": 201982935
+  }
+ }
+}

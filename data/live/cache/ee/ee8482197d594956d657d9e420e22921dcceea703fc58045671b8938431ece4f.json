@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom rate limiter middleware. The middleware should limit each IP to a configurable number of requests per time window. Apply it to all routes with a maximum of 5 requests per 60 seconds. When the limit is exceeded, return 429 with `{ \"error\": \"Too many requests\", \"retryAfter\": <seconds remaining> }`. Add a GET `/api/data` endpoint that returns `{ \"message\": \"Success\" }`. Set the `X-RateLimit-Remaining` header on every response.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement a custom middleware without external rate-limiter packages\n- Track limits per IP\n- Make the limit configuration reusable\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-008",
+  "temperature": 0.2
+ },
+ "key": "ee8482197d594956d657d9e420e22921dcceea703fc58045671b8938431ece4f",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:29+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00038625,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "API-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 290,
+  "tokens_in": 263,
+  "tokens_out": 578,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a custom rate limiter middleware. The middleware should limit each IP to a configurable number of requests per time window. Apply it to all routes with a maximum of 5 requests per 60 seconds. When the limit is exceeded, return 429 with `{ \"error\": \"Too many requests\", \"retryAfter\": <seconds remaining> }`. Add a GET `/api/data` endpoint that returns `{ \"message\": \"Success\" }`. Set the `X-RateLimit-Remaining` header on every response.\n\nCONSTRAINTS:\n- Use Express.js\n- Implement a custom middleware without external rate-limiter packages\n- Track limits per IP\n- Make the limit configuration reusable\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\nfunction rateLimiter({ windowMs, max }) {\n  const ipStore = new Map();\n\n  return (req, res, next) => {\n    const now = Date.now();\n    const ip = req.ip || req.connection.remoteAddress;\n\n    let record = ipStore.get(ip);\n\n    if (!record || now > record.resetTime) {\n      record = {\n        count: 0,\n        resetTime: now + windowMs,\n      };\n      ipStore.set(ip, record);\n    }\n\n    if (record.count >= max) {\n      const retryAfterSec = Math.ceil((record.resetTime - now) / 1000);\n      res.set('X-RateLimit-Remaining', 0);\n      res.status(429).json({ error: 'Too many requests', retryAfter: retryAfterSec });\n      return;\n    }\n\n    record.count += 1;\n    const remaining = max - record.count;\n    res.set('X-RateLimit-Remaining', remaining);\n    next();\n  };\n}\n\n// Apply rate limiter globally: 5 requests per 60 seconds\napp.use(rateLimiter({ windowMs: 60 * 1000, max: 5 }));\n\napp.get('/api/data', (req, res) => {\n  res.json({ message: 'Success' });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file with Express app, custom rate limiter middleware, configurable, applied globally, limit 5 per 60 seconds, return 429 with JSON error and retryAfter seconds remaining. Also set X-RateLimit-Remaining header on every response. Export app.\n\nImplementation: Use in-memory store: Map of IP to { count, resetTime }. On each request, check if current time > resetTime then reset count and set new resetTime = now + windowMs. Then if count < limit, increment and allow, set header remaining = limit - count. If count >= limit, compute retryAfter = Math.ceil((resetTime - now)/1000). Return 429 with JSON.\n\nMake middleware configurable: function rateLimiter(options) { const { windowMs, max } = options; return function(req,res,next){...}}.\n\nApply globally: app.use(rateLimiter({ windowMs: 60000, max:5 }));\n\nAdd GET /api/data.\n\nExport app.\n\nAlso need to set header on every response, even after 429? The middleware will send response directly for limit exceeded, but still set header? Should include header maybe. We'll set header before sending.\n\nImplementation details: Use res.set('X-RateLimit-Remaining', remaining). For exceeded, remaining = 0.\n\nEdge: Need to compute remaining after increment.\n\nLet's code.\n\nAlso need to require express.\n\nReturn only code, no markdown.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065229,
+  "id": "chatcmpl-96ebb268-d74c-40c6-8532-3228c6a14e54",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_19b184c447",
+  "usage": {
+   "completion_time": 1.242711079,
+   "completion_tokens": 578,
+   "completion_tokens_details": {
+    "reasoning_tokens": 290
+   },
+   "prompt_time": 0.015099339,
+   "prompt_tokens": 263,
+   "queue_time": 0.085315797,
+   "total_time": 1.257810418,
+   "total_tokens": 841
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px8x98ebna691tm39pr6e3",
+   "seed": 251731475
+  }
+ }
+}

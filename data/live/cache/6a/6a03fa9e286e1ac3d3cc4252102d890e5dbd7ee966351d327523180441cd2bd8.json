@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an order lifecycle state machine using discriminated unions. Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`. Implement valid transitions for pending to confirmed, confirmed to shipped with a tracking number, shipped to delivered, and cancellation for non-delivered orders with a reason. Invalid transitions should throw an Error.\n\nCONSTRAINTS:\n- Use discriminated unions\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "TS-006",
+  "temperature": 0.2
+ },
+ "key": "6a03fa9e286e1ac3d3cc4252102d890e5dbd7ee966351d327523180441cd2bd8",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:35:44+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.00196,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 175,
+  "tokens_out": 455,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an order lifecycle state machine using discriminated unions. Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`. Implement valid transitions for pending to confirmed, confirmed to shipped with a tracking number, shipped to delivered, and cancellation for non-delivered orders with a reason. Invalid transitions should throw an Error.\n\nCONSTRAINTS:\n- Use discriminated unions\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type OrderState =\n  | { kind: \"pending\" }\n  | { kind: \"confirmed\" }\n  | { kind: \"shipped\"; trackingNumber: string }\n  | { kind: \"delivered\" }\n  | { kind: \"cancelled\"; reason: string };\n\nexport type OrderAction =\n  | { type: \"confirm\" }\n  | { type: \"ship\"; trackingNumber: string }\n  | { type: \"deliver\" }\n  | { type: \"cancel\"; reason: string };\n\nexport function transition(state: OrderState, action: OrderAction): OrderState {\n  switch (state.kind) {\n    case \"pending\": {\n      if (action.type === \"confirm\") {\n        return { kind: \"confirmed\" };\n      }\n      if (action.type === \"cancel\") {\n        return { kind: \"cancelled\", reason: action.reason };\n      }\n      throw new Error(`Invalid transition: cannot ${action.type} from pending`);\n    }\n    case \"confirmed\": {\n      if (action.type === \"ship\") {\n        return { kind: \"shipped\", trackingNumber: action.trackingNumber };\n      }\n      if (action.type === \"cancel\") {\n        return { kind: \"cancelled\", reason: action.reason };\n      }\n      throw new Error(`Invalid transition: cannot ${action.type} from confirmed`);\n    }\n    case \"shipped\": {\n      if (action.type === \"deliver\") {\n        return { kind: \"delivered\" };\n      }\n      if (action.type === \"cancel\") {\n        return { kind: \"cancelled\", reason: action.reason };\n      }\n      throw new Error(`Invalid transition: cannot ${action.type} from shipped`);\n    }\n    case \"delivered\": {\n      throw new Error(`Invalid transition: cannot ${action.type} from delivered`);\n    }\n    case \"cancelled\": {\n      throw new Error(`Invalid transition: cannot ${action.type} from cancelled`);\n    }\n  }\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796067344,
+  "id": "chatcmpl-b630f37e-6335-4a7e-8eb1-d909774f5a6d",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_596c4e73bb",
+  "usage": {
+   "completion_time": 1.151453007,
+   "completion_tokens": 455,
+   "prompt_time": 0.010702197,
+   "prompt_tokens": 175,
+   "queue_time": 0.105263322,
+   "total_time": 1.162155204,
+   "total_tokens": 630
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pz9eczewsr7a4m7x3jn3pp",
+   "seed": 841401193
+  }
+ }
+}

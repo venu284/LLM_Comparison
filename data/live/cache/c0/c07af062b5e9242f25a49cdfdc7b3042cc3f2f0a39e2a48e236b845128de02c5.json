@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "TS-002",
+  "temperature": 0.2
+ },
+ "key": "c07af062b5e9242f25a49cdfdc7b3042cc3f2f0a39e2a48e236b845128de02c5",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:34:27+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0005928,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 166,
+  "tokens_out": 115,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export enum Status {\n  Pending = 'Pending',\n  Active = 'Active',\n  Inactive = 'Inactive',\n  Archived = 'Archived',\n}\n\nexport type StatusFilter = Status | Status[];\n\nexport interface Item {\n  status: Status;\n}\n\nexport function filterByStatus<T extends Item>(items: T[], filter: StatusFilter): T[] {\n  const statuses: Status[] = Array.isArray(filter) ? filter : [filter];\n  return items.filter(item => statuses.includes(item.status));\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796067267,
+  "id": "chatcmpl-de0d3404-0311-4e09-92fb-700032b53a72",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 0.447092705,
+   "completion_tokens": 115,
+   "prompt_time": 0.014781051,
+   "prompt_tokens": 166,
+   "queue_time": 0.055474736,
+   "total_time": 0.461873756,
+   "total_tokens": 281
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pz7471eyvaymxc6f9xvrns",
+   "seed": 1513918308
+  }
+ }
+}

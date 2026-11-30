@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Counter` that displays a number (starting at 0) and two buttons: \"Increment\" (+1) and \"Decrement\" (-1). The count should never go below 0. Display the current count in an element with `data-testid=\"count\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Count cannot go below 0\n- Buttons labeled exactly \"Increment\" and \"Decrement\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "FE-001",
+  "temperature": 0.2
+ },
+ "key": "0a8d56e5d71475a9a16cf5dd92400081ba0cf9da11cd2611b34d559b420faa69",
+ "meta": {
+  "attempts": 3,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:29:46+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.000752,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 155,
+  "tokens_out": 157,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Counter` that displays a number (starting at 0) and two buttons: \"Increment\" (+1) and \"Decrement\" (-1). The count should never go below 0. Display the current count in an element with `data-testid=\"count\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Count cannot go below 0\n- Buttons labeled exactly \"Increment\" and \"Decrement\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst Counter = () => {\n  const [count, setCount] = useState(0);\n\n  const handleIncrement = () => {\n    setCount((prev) => prev + 1);\n  };\n\n  const handleDecrement = () => {\n    setCount((prev) => (prev > 0 ? prev - 1 : 0));\n  };\n\n  return (\n    <div>\n      <div data-testid=\"count\">{count}</div>\n      <button onClick={handleIncrement}>Increment</button>\n      <button onClick={handleDecrement}>Decrement</button>\n    </div>\n  );\n};\n\nexport default Counter;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066986,
+  "id": "chatcmpl-94759ee4-7a4e-43e8-af8c-7350fc5bf7db",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 0.501429883,
+   "completion_tokens": 157,
+   "prompt_time": 0.010412835,
+   "prompt_tokens": 155,
+   "queue_time": 0.201489862,
+   "total_time": 0.511842718,
+   "total_tokens": 312
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyyhfdebj9t993fm75vsrc",
+   "seed": 649736463
+  }
+ }
+}

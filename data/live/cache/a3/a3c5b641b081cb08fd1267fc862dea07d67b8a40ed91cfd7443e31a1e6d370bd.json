@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "FE-013",
+  "temperature": 0.2
+ },
+ "key": "a3c5b641b081cb08fd1267fc862dea07d67b8a40ed91cfd7443e31a1e6d370bd",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:04:07+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00068205,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 205,
+  "tokens_in": 311,
+  "tokens_out": 1059,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useRef } from 'react';\n\nfunction Modal({ isOpen, onClose, title, children }) {\n  const overlayRef = useRef(null);\n  const dialogRef = useRef(null);\n\n  // Close on Escape key\n  useEffect(() => {\n    if (!isOpen) return;\n\n    const handleKeyDown = (e) => {\n      if (e.key === 'Escape') {\n        e.stopPropagation();\n        onClose();\n      } else if (e.key === 'Tab') {\n        const focusable = dialogRef.current.querySelectorAll(\n          'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n        );\n        if (focusable.length === 0) {\n          e.preventDefault();\n          return;\n        }\n        const first = focusable[0];\n        const last = focusable[focusable.length - 1];\n        if (e.shiftKey) {\n          if (document.activeElement === first) {\n            e.preventDefault();\n            last.focus();\n          }\n        } else {\n          if (document.activeElement === last) {\n            e.preventDefault();\n            first.focus();\n          }\n        }\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n    return () => document.removeEventListener('keydown', handleKeyDown);\n  }, [isOpen, onClose]);\n\n  // Focus first element on open\n  useEffect(() => {\n    if (!isOpen) return;\n    const timer = setTimeout(() => {\n      const focusable = dialogRef.current.querySelectorAll(\n        'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n      );\n      if (focusable.length) {\n        focusable[0].focus();\n      } else {\n        dialogRef.current.focus();\n      }\n    }, 0);\n    return () => clearTimeout(timer);\n  }, [isOpen]);\n\n  // Click backdrop to close\n  const handleOverlayClick = (e) => {\n    if (e.target === overlayRef.current) {\n      onClose();\n    }\n  };\n\n  if (!isOpen) return null;\n\n  return (\n    <div\n      ref={overlayRef}\n      onClick={handleOverlayClick}\n      style={{\n        position: 'fixed',\n        inset: 0,\n        backgroundColor: 'rgba(0,0,0,0.5)',\n        display: 'flex',\n        alignItems: 'center',\n        justifyContent: 'center',\n        zIndex: 1000,\n      }}\n    >\n      <div\n        ref={dialogRef}\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby=\"modal-title\"\n        tabIndex=\"-1\"\n        style={{\n          background: '#fff',\n          borderRadius: '4px',\n          maxWidth: '90%',\n          maxHeight: '90%',\n          overflow: 'auto',\n          position: 'relative',\n          padding: '1.5rem',\n          boxShadow: '0 2px 10px rgba(0,0,0,0.2)',\n        }}\n      >\n        <button\n          onClick={onClose}\n          aria-label=\"Close\"\n          style={{\n            position: 'absolute',\n            top: '0.5rem',\n            right: '0.5rem',\n            background: 'transparent',\n            border: 'none',\n            fontSize: '1.5rem',\n            cursor: 'pointer',\n            lineHeight: 1,\n          }}\n        >\n          &times;\n        </button>\n        {title && (\n          <h2 id=\"modal-title\" style={{ marginTop: 0 }}>\n            {title}\n          </h2>\n        )}\n        <div>{children}</div>\n      </div>\n    </div>\n  );\n}\n\nexport default Modal;",
+     "reasoning": "We need to output a single file containing a React functional component Modal with the described behavior. Use useEffect, useRef. Implement focus trap: on mount when isOpen true, find focusable elements inside modal, focus first, add keydown listener for Tab to cycle, also Escape to close. Backdrop click: onClick on overlay that checks if target is overlay (or use stopPropagation on modal). Provide close button.\n\nWe need default export.\n\nWe'll write code in JavaScript (or TypeScript?). Probably JavaScript. Use React import.\n\nImplement focusable selector: 'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'.\n\nAdd useEffect to add event listeners when isOpen, cleanup.\n\nAlso need to prevent scrolling maybe not required.\n\nReturn null if not open.\n\nImplement overlay div with style maybe simple.\n\nOk produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065447,
+  "id": "chatcmpl-396bf318-1e70-4207-b706-793172d1aaeb",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "usage": {
+   "completion_time": 2.226135632,
+   "completion_tokens": 1059,
+   "completion_tokens_details": {
+    "reasoning_tokens": 205
+   },
+   "prompt_time": 0.017433062,
+   "prompt_tokens": 311,
+   "queue_time": 0.22263144,
+   "total_time": 2.243568694,
+   "total_tokens": 1370
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxfhkxemstqehnb4hphnbk",
+   "seed": 1665185871
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `CharCounter` that renders a textarea and a character count display below it. The character count should update in real-time as the user types. Maximum 200 characters. When the user exceeds 200 characters, show the count in red by adding a class `over-limit`. Display format: \"X / 200\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Max 200 characters\n- Display format: \"{count} / 200\"\n- Add class `over-limit` when count > 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "FE-003",
+  "temperature": 0.2
+ },
+ "key": "1ed695e99d36b28b3dbf15d6cab93f067220cf429d897d69f47a8b28b0d100aa",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:47+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002385,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 217,
+  "tokens_in": 226,
+  "tokens_out": 341,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `CharCounter` that renders a textarea and a character count display below it. The character count should update in real-time as the user types. Maximum 200 characters. When the user exceeds 200 characters, show the count in red by adding a class `over-limit`. Display format: \"X / 200\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Max 200 characters\n- Display format: \"{count} / 200\"\n- Add class `over-limit` when count > 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nfunction CharCounter() {\n  const [text, setText] = useState('');\n  const max = 200;\n  const count = text.length;\n\n  const handleChange = (e) => setText(e.target.value);\n\n  return (\n    <div>\n      <textarea value={text} onChange={handleChange} />\n      <div className={count > max ? 'over-limit' : ''}>{count} / {max}</div>\n    </div>\n  );\n}\n\nexport default CharCounter;",
+     "reasoning": "We need to output a single complete file with React functional component CharCounter, default export. Should include import React, useState. Provide textarea with onChange updating state. Show count. Add class over-limit when count > 200. Also enforce max length? Not required but can set maxLength attribute maybe not needed. Provide style? Not needed. Just class.\n\nReturn only code, no markdown. So plain text file content.\n\nProbably:\n\nimport React, { useState } from 'react';\n\nfunction CharCounter() {\n  const [text, setText] = useState('');\n  const max = 200;\n  const count = text.length;\n  const handleChange = (e) => setText(e.target.value);\n  return (\n    <div>\n      <textarea value={text} onChange={handleChange} />\n      <div className={count > max ? 'over-limit' : ''}>{count} / {max}</div>\n    </div>\n  );\n}\n\nexport default CharCounter;\n\nThat's it. Ensure no extra spaces. Provide as a file.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065367,
+  "id": "chatcmpl-de60f14a-7c57-4d92-9597-6b8e237321d3",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c15aa9c1b7",
+  "usage": {
+   "completion_time": 0.708142367,
+   "completion_tokens": 341,
+   "completion_tokens_details": {
+    "reasoning_tokens": 217
+   },
+   "prompt_time": 0.013880146,
+   "prompt_tokens": 226,
+   "queue_time": 0.221685218,
+   "total_time": 0.722022513,
+   "total_tokens": 567
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxd49be6bsk0rym9mdqy8j",
+   "seed": 631598927
+  }
+ }
+}

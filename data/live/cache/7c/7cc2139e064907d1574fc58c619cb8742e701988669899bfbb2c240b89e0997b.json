@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with full CRUD for a `users` resource stored in-memory. Implement GET `/users`, GET `/users/:id`, POST `/users`, PUT `/users/:id`, and DELETE `/users/:id`. POST requires `name` and `email`. PUT allows partial updates. Auto-increment the `id`. Return 404 with `{ \"error\": \"User not found\" }` for missing users and 400 for an invalid POST body.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Auto-increment `id`\n- Use proper status codes: 200, 201, 204, 400, 404\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-005",
+  "temperature": 0.2
+ },
+ "key": "7cc2139e064907d1574fc58c619cb8742e701988669899bfbb2c240b89e0997b",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:52+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00040785,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 145,
+  "tokens_in": 259,
+  "tokens_out": 615,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with full CRUD for a `users` resource stored in-memory. Implement GET `/users`, GET `/users/:id`, POST `/users`, PUT `/users/:id`, and DELETE `/users/:id`. POST requires `name` and `email`. PUT allows partial updates. Auto-increment the `id`. Return 404 with `{ \"error\": \"User not found\" }` for missing users and 400 for an invalid POST body.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Auto-increment `id`\n- Use proper status codes: 200, 201, 204, 400, 404\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nlet users = [];\nlet nextId = 1;\n\n// GET /users - list all users\napp.get('/users', (req, res) => {\n  res.status(200).json(users);\n});\n\n// GET /users/:id - get a single user\napp.get('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const user = users.find(u => u.id === id);\n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  res.status(200).json(user);\n});\n\n// POST /users - create a new user\napp.post('/users', (req, res) => {\n  const { name, email } = req.body;\n  if (!name || !email) {\n    return res.status(400).json({ error: 'Name and email are required' });\n  }\n  const newUser = { id: nextId++, name, email };\n  users.push(newUser);\n  res.status(201).json(newUser);\n});\n\n// PUT /users/:id - update an existing user (partial)\napp.put('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const user = users.find(u => u.id === id);\n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  const { name, email } = req.body;\n  if (name !== undefined) user.name = name;\n  if (email !== undefined) user.email = email;\n  res.status(200).json(user);\n});\n\n// DELETE /users/:id - delete a user\napp.delete('/users/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const index = users.findIndex(u => u.id === id);\n  if (index === -1) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  users.splice(index, 1);\n  res.sendStatus(204);\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file code for Express app with CRUD. No markdown. Provide code only. Ensure proper status codes. Use body-parser (express.json). In-memory array. Auto-increment id variable. Implement routes. Return 404 JSON error. POST validation: require name and email, else 400 with error message maybe. Provide 201 with created user. GET all returns array. GET by id returns user. PUT partial updates: find user, if not 404, update fields if provided. Return 200 with updated user. DELETE returns 204 no content. Export app. Also need to listen? Not required; just export. Provide module.exports = app. Ensure using express. Provide code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065552,
+  "id": "chatcmpl-6c242439-d29c-4ec3-8ed6-4da110ef4f51",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_86dc843b12",
+  "usage": {
+   "completion_time": 1.286910447,
+   "completion_tokens": 615,
+   "completion_tokens_details": {
+    "reasoning_tokens": 145
+   },
+   "prompt_time": 0.012388765,
+   "prompt_tokens": 259,
+   "queue_time": 0.223197371,
+   "total_time": 1.299299212,
+   "total_tokens": 874
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjrzjesd97ax8g6rdecz2",
+   "seed": 963048268
+  }
+ }
+}

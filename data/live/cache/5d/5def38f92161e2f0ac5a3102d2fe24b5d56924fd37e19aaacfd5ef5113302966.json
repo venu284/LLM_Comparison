@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DataTable` that takes a prop `data` (array of objects with `id`, `name`, `email`, `role`) and `pageSize` (number, default 5). Render a table with columns Name, Email, Role. Implement pagination with \"Previous\" and \"Next\" buttons and a \"Page X of Y\" display. Add column header sorting so clicking a column header sorts by that column and toggles ascending or descending. The currently sorted column header should show ▲ or ▼. Previous is disabled on page 1 and Next is disabled on the last page.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `data` (array), `pageSize` (number, default 5)\n- Table with Name, Email, Role columns\n- Pagination: Previous/Next buttons + \"Page X of Y\"\n- Column sorting: click header to sort asc/desc\n- Show ▲ or ▼ on the sorted column\n- Disable Previous on page 1, Next on last page\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-009",
+  "temperature": 0.2
+ },
+ "key": "5def38f92161e2f0ac5a3102d2fe24b5d56924fd37e19aaacfd5ef5113302966",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:08:28+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0008259,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 387,
+  "tokens_in": 330,
+  "tokens_out": 1294,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DataTable` that takes a prop `data` (array of objects with `id`, `name`, `email`, `role`) and `pageSize` (number, default 5). Render a table with columns Name, Email, Role. Implement pagination with \"Previous\" and \"Next\" buttons and a \"Page X of Y\" display. Add column header sorting so clicking a column header sorts by that column and toggles ascending or descending. The currently sorted column header should show ▲ or ▼. Previous is disabled on page 1 and Next is disabled on the last page.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `data` (array), `pageSize` (number, default 5)\n- Table with Name, Email, Role columns\n- Pagination: Previous/Next buttons + \"Page X of Y\"\n- Column sorting: click header to sort asc/desc\n- Show ▲ or ▼ on the sorted column\n- Disable Previous on page 1, Next on last page\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState, useMemo } from 'react';\n\nfunction DataTable({ data, pageSize = 5 }) {\n  const [currentPage, setCurrentPage] = useState(1);\n  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });\n\n  const sortedData = useMemo(() => {\n    if (!sortConfig.key) return data;\n    const sorted = [...data].sort((a, b) => {\n      const aVal = a[sortConfig.key];\n      const bVal = b[sortConfig.key];\n      if (aVal < bVal) return sortConfig.direction === 'asc' ? -1 : 1;\n      if (aVal > bVal) return sortConfig.direction === 'asc' ? 1 : -1;\n      return 0;\n    });\n    return sorted;\n  }, [data, sortConfig]);\n\n  const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));\n\n  const currentData = useMemo(() => {\n    const start = (currentPage - 1) * pageSize;\n    return sortedData.slice(start, start + pageSize);\n  }, [sortedData, currentPage, pageSize]);\n\n  const requestSort = (key) => {\n    setSortConfig((prev) => {\n      if (prev.key === key) {\n        return { key, direction: prev.direction === 'asc' ? 'desc' : 'asc' };\n      }\n      return { key, direction: 'asc' };\n    });\n    setCurrentPage(1);\n  };\n\n  const getHeaderLabel = (key, label) => {\n    if (sortConfig.key !== key) return label;\n    return `${label} ${sortConfig.direction === 'asc' ? '▲' : '▼'}`;\n  };\n\n  const goPrevious = () => setCurrentPage((p) => Math.max(p - 1, 1));\n  const goNext = () => setCurrentPage((p) => Math.min(p + 1, totalPages));\n\n  return (\n    <div>\n      <table style={{ borderCollapse: 'collapse', width: '100%' }}>\n        <thead>\n          <tr>\n            <th\n              style={{ cursor: 'pointer', borderBottom: '1px solid #ccc', textAlign: 'left' }}\n              onClick={() => requestSort('name')}\n            >\n              {getHeaderLabel('name', 'Name')}\n            </th>\n            <th\n              style={{ cursor: 'pointer', borderBottom: '1px solid #ccc', textAlign: 'left' }}\n              onClick={() => requestSort('email')}\n            >\n              {getHeaderLabel('email', 'Email')}\n            </th>\n            <th\n              style={{ cursor: 'pointer', borderBottom: '1px solid #ccc', textAlign: 'left' }}\n              onClick={() => requestSort('role')}\n            >\n              {getHeaderLabel('role', 'Role')}\n            </th>\n          </tr>\n        </thead>\n        <tbody>\n          {currentData.map((item) => (\n            <tr key={item.id}>\n              <td style={{ padding: '8px 0' }}>{item.name}</td>\n              <td style={{ padding: '8px 0' }}>{item.email}</td>\n              <td style={{ padding: '8px 0' }}>{item.role}</td>\n            </tr>\n          ))}\n          {currentData.length === 0 && (\n            <tr>\n              <td colSpan=\"3\" style={{ textAlign: 'center', padding: '8px 0' }}>\n                No data available.\n              </td>\n            </tr>\n          )}\n        </tbody>\n      </table>\n      <div style={{ marginTop: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>\n        <button onClick={goPrevious} disabled={currentPage === 1}>\n          Previous\n        </button>\n        <span>\n          Page {currentPage} of {totalPages}\n        </span>\n        <button onClick={goNext} disabled={currentPage === totalPages}>\n          Next\n        </button>\n      </div>\n    </div>\n  );\n}\n\nexport default DataTable;",
+     "reasoning": "We need to output a single file with React functional component DataTable, default export. Use useState. Implement sorting and pagination. Use default pageSize=5. Show table with Name, Email, Role. Sorting toggles asc/desc. Show arrow in header. Pagination controls.\n\nWe need to handle props: data, pageSize default 5. Use default param or defaultProps.\n\nImplementation steps:\n\n- const [currentPage, setCurrentPage] = useState(1);\n- const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });\n\n- sortedData = React.useMemo(() => { if (!sortConfig.key) return data; const sorted = [...data].sort((a,b)=> { if (a[sortConfig.key] < b[sortConfig.key]) return sortConfig.direction==='asc'?-1:1; if (a[sortConfig.key] > b[sortConfig.key]) return sortConfig.direction==='asc'?1:-1; return 0;}); return sorted; }, [data, sortConfig]);\n\n- totalPages = Math.ceil(sortedData.length / pageSize);\n\n- currentData = sortedData.slice((currentPage-1)*pageSize, currentPage*pageSize);\n\n- handleHeaderClick = (key) => { setSortConfig(prev => { if (prev.key===key) { return { key, direction: prev.direction==='asc'?'desc':'asc'}; } else { return { key, direction: 'asc'}; } }); setCurrentPage(1); };\n\n- Buttons: disabled accordingly.\n\n- Show arrow: if sortConfig.key===key then (sortConfig.direction==='asc' ? ' ▲' : ' ▼').\n\n- Export default DataTable.\n\nMake sure to import React, { useState, useMemo }.\n\nWrite as a .jsx file.\n\nNo extra explanation.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065708,
+  "id": "chatcmpl-c9c48a98-61e2-4113-8a3f-8d6cb4c69a05",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_90620edd96",
+  "usage": {
+   "completion_time": 2.717206875,
+   "completion_tokens": 1294,
+   "completion_tokens_details": {
+    "reasoning_tokens": 387
+   },
+   "prompt_time": 0.015572697,
+   "prompt_tokens": 330,
+   "queue_time": 0.085991813,
+   "total_time": 2.732779572,
+   "total_tokens": 1624
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxqfbye7fsfb9j2scbpnb5",
+   "seed": 1844268071
+  }
+ }
+}

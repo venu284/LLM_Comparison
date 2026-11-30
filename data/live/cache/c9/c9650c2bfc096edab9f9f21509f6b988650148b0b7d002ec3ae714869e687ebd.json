@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with JWT authentication. Implement POST `/auth/register`, POST `/auth/login`, and GET `/auth/profile`. Registration accepts `{ name, email, password }`, stores the user with a hashed password using `bcryptjs`, and returns the created user without the password. Store registered users in `app.locals.users` so they are accessible for verification. Login verifies credentials and returns a JWT token. Profile is protected and requires `Authorization: Bearer <token>`. Use `process.env.JWT_SECRET` with a default of `test-secret`. Tokens expire in 1 hour.\n\nCONSTRAINTS:\n- Use Express.js\n- Use `bcryptjs` for password hashing\n- Use `jsonwebtoken` for JWT handling\n- Store users in `app.locals.users`\n- Use `process.env.JWT_SECRET` with a default fallback\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-009",
+  "temperature": 0.2
+ },
+ "key": "c9650c2bfc096edab9f9f21509f6b988650148b0b7d002ec3ae714869e687ebd",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:21+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00025928,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "API-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 199,
+  "tokens_in": 289,
+  "tokens_out": 792,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with JWT authentication. Implement POST `/auth/register`, POST `/auth/login`, and GET `/auth/profile`. Registration accepts `{ name, email, password }`, stores the user with a hashed password using `bcryptjs`, and returns the created user without the password. Store registered users in `app.locals.users` so they are accessible for verification. Login verifies credentials and returns a JWT token. Profile is protected and requires `Authorization: Bearer <token>`. Use `process.env.JWT_SECRET` with a default of `test-secret`. Tokens expire in 1 hour.\n\nCONSTRAINTS:\n- Use Express.js\n- Use `bcryptjs` for password hashing\n- Use `jsonwebtoken` for JWT handling\n- Store users in `app.locals.users`\n- Use `process.env.JWT_SECRET` with a default fallback\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst bcrypt = require('bcryptjs');\nconst jwt = require('jsonwebtoken');\n\nconst app = express();\napp.use(express.json());\n\napp.locals.users = [];\nlet nextUserId = 1;\n\nconst JWT_SECRET = process.env.JWT_SECRET || 'test-secret';\n\napp.post('/auth/register', async (req, res) => {\n  const { name, email, password } = req.body;\n  if (!name || !email || !password) {\n    return res.status(400).json({ error: 'Name, email, and password are required.' });\n  }\n  const existing = app.locals.users.find(u => u.email === email);\n  if (existing) {\n    return res.status(400).json({ error: 'Email already registered.' });\n  }\n  const hashed = await bcrypt.hash(password, 10);\n  const user = { id: nextUserId++, name, email, password: hashed };\n  app.locals.users.push(user);\n  const { password: _, ...userWithoutPassword } = user;\n  res.status(201).json(userWithoutPassword);\n});\n\napp.post('/auth/login', async (req, res) => {\n  const { email, password } = req.body;\n  if (!email || !password) {\n    return res.status(400).json({ error: 'Email and password are required.' });\n  }\n  const user = app.locals.users.find(u => u.email === email);\n  if (!user) {\n    return res.status(401).json({ error: 'Invalid credentials.' });\n  }\n  const match = await bcrypt.compare(password, user.password);\n  if (!match) {\n    return res.status(401).json({ error: 'Invalid credentials.' });\n  }\n  const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1h' });\n  res.json({ token });\n});\n\nconst authenticate = (req, res, next) => {\n  const auth = req.headers.authorization;\n  if (!auth || !auth.startsWith('Bearer ')) {\n    return res.status(401).json({ error: 'Missing or invalid Authorization header.' });\n  }\n  const token = auth.slice(7);\n  jwt.verify(token, JWT_SECRET, (err, payload) => {\n    if (err) return res.status(401).json({ error: 'Invalid or expired token.' });\n    req.user = payload;\n    next();\n  });\n};\n\napp.get('/auth/profile', authenticate, (req, res) => {\n  const user = app.locals.users.find(u => u.id === req.user.id);\n  if (!user) return res.status(404).json({ error: 'User not found.' });\n  const { password: _, ...userWithoutPassword } = user;\n  res.json(userWithoutPassword);\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to produce a single file Express app with routes. Use bcryptjs, jsonwebtoken. Use app.locals.users as array. Need to handle registration: check if email exists? Not specified but we can just push. Return user without password. Use bcrypt.hashSync or async? Use async/await. Use express.json middleware.\n\nLogin: find user by email, compare password with bcrypt.compare. If ok, sign token with payload { id: user.id, email: user.email } maybe. Use JWT_SECRET env var default 'test-secret'. ExpiresIn: '1h'.\n\nProfile: middleware to verify token. Use Authorization header. If valid, find user by id or email and return user without password.\n\nNeed to export app.\n\nAlso need to set up user id. Could use incremental id.\n\nImplement error handling: return 400 for missing fields, 401 for unauthorized.\n\nReturn JSON responses.\n\nLet's craft code.\n\nAlso need to require dotenv? Not necessary.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065341,
+  "id": "chatcmpl-2a035377-e4da-42b9-ae88-b59941ab0799",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d23c14756c",
+  "usage": {
+   "completion_time": 0.826565963,
+   "completion_tokens": 792,
+   "completion_tokens_details": {
+    "reasoning_tokens": 199
+   },
+   "prompt_time": 0.014186401,
+   "prompt_tokens": 289,
+   "queue_time": 0.075049112,
+   "total_time": 0.840752364,
+   "total_tokens": 1081
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcbaje0795dsmb4kjaxe8",
+   "seed": 736359592
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with API versioning using `Express.Router`. Implement GET `/api/v1/users`, GET `/api/v2/users`, POST `/api/v2/users`, and GET `/api/version`. V1 returns users with only `name`. V2 returns `name`, `email`, and `createdAt`, plus a `meta` object. Both versions share the same in-memory user store.\n\nCONSTRAINTS:\n- Use Express.js and `Express.Router`\n- Share a single in-memory user store between versions\n- Keep v1 read-only\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-012",
+  "temperature": 0.2
+ },
+ "key": "fbad545ab1c8ac45627e531f3e08468db8821b966df0fd354e84027d5fc16fcb",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:29+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00020355,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "API-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 256,
+  "tokens_in": 234,
+  "tokens_out": 620,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with API versioning using `Express.Router`. Implement GET `/api/v1/users`, GET `/api/v2/users`, POST `/api/v2/users`, and GET `/api/version`. V1 returns users with only `name`. V2 returns `name`, `email`, and `createdAt`, plus a `meta` object. Both versions share the same in-memory user store.\n\nCONSTRAINTS:\n- Use Express.js and `Express.Router`\n- Share a single in-memory user store between versions\n- Keep v1 read-only\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\n// In-memory user store\nconst users = [\n  { name: 'Alice', email: 'alice@example.com', createdAt: new Date('2023-01-01') },\n  { name: 'Bob', email: 'bob@example.com', createdAt: new Date('2023-02-01') }\n];\n\n// V1 router (read-only)\nconst v1Router = express.Router();\nv1Router.get('/users', (req, res) => {\n  const result = users.map(u => ({ name: u.name }));\n  res.json(result);\n});\napp.use('/api/v1', v1Router);\n\n// V2 router (read-write)\nconst v2Router = express.Router();\nv2Router.get('/users', (req, res) => {\n  const result = users.map(u => ({\n    name: u.name,\n    email: u.email,\n    createdAt: u.createdAt\n  }));\n  res.json({ data: result, meta: { count: result.length } });\n});\nv2Router.post('/users', (req, res) => {\n  const { name, email } = req.body;\n  if (!name || !email) {\n    return res.status(400).json({ error: 'name and email are required' });\n  }\n  const newUser = { name, email, createdAt: new Date() };\n  users.push(newUser);\n  res.status(201).json(newUser);\n});\napp.use('/api/v2', v2Router);\n\n// API version endpoint\napp.get('/api/version', (req, res) => {\n  res.json({ version: 'v2' });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file code. Express app with routers for v1 and v2. In-memory store: array of user objects with name, email, createdAt. v1 GET /api/v1/users returns array of {name}. v2 GET /api/v2/users returns array of {name,email,createdAt} plus meta object? The requirement: \"returns name, email, and createdAt, plus a meta object.\" So response should include meta: maybe {count: users.length}. Also POST /api/v2/users to add new user: expects body with name, email. createdAt set to new Date(). Return created user? Probably return the created user. GET /api/version returns current API version? Maybe return {version: 'v2'}? But spec: GET /api/version. Could return {version: 'v2'} or maybe list available versions. We'll just return {version: 'v2'}.\n\nWe need to use Express.Router. Share same store. Keep v1 read-only: no POST.\n\nImplement body parsing: express.json().\n\nExport app.\n\nLet's craft code.\n\nEdge: ensure meta object in v2 GET: maybe {meta: {count: users.length}}.\n\nReturn JSON.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065348,
+  "id": "chatcmpl-ede9e2b0-c17a-4c23-8dc8-72973f9178ba",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+   "completion_time": 0.665048484,
+   "completion_tokens": 620,
+   "completion_tokens_details": {
+    "reasoning_tokens": 256
+   },
+   "prompt_time": 0.011308582,
+   "prompt_tokens": 234,
+   "queue_time": 0.076166316,
+   "total_time": 0.676357066,
+   "total_tokens": 854
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcjmdenhtkv7799h4d40y",
+   "seed": 81271541
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `DeepPartial<T>`, `DeepReadonly<T>`, and `DeepRequired<T>` for nested object structures. Export `deepMerge<T>(target: T, source: DeepPartial<T>): T` that recursively merges source into target while skipping `undefined` values.\n\nCONSTRAINTS:\n- Use recursive TypeScript types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-012",
+  "temperature": 0.2
+ },
+ "key": "f63e4268099f6bd02e46cae4a0e262d4a6bacf5ef9d154ef457ad418e4ab02bb",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:16:38+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00070365,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 1809,
+  "tokens_in": 214,
+  "tokens_out": 2292,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `DeepPartial<T>`, `DeepReadonly<T>`, and `DeepRequired<T>` for nested object structures. Export `deepMerge<T>(target: T, source: DeepPartial<T>): T` that recursively merges source into target while skipping `undefined` values.\n\nCONSTRAINTS:\n- Use recursive TypeScript types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type DeepPartial<T> = T extends Function\n  ? T\n  : T extends Array<infer U>\n  ? Array<DeepPartial<U>>\n  : T extends object\n  ? { [P in keyof T]?: DeepPartial<T[P]> }\n  : T;\n\nexport type DeepReadonly<T> = T extends Function\n  ? T\n  : T extends Array<infer U>\n  ? ReadonlyArray<DeepReadonly<U>>\n  : T extends object\n  ? { readonly [P in keyof T]: DeepReadonly<T[P]> }\n  : T;\n\nexport type DeepRequired<T> = T extends Function\n  ? T\n  : T extends Array<infer U>\n  ? Array<DeepRequired<U>>\n  : T extends object\n  ? { [P in keyof T]-?: DeepRequired<T[P]> }\n  : T;\n\nexport function deepMerge<T>(target: T, source: DeepPartial<T>): T {\n  if (source === undefined || source === null) {\n    return target;\n  }\n\n  if (Array.isArray(source)) {\n    return source as unknown as T;\n  }\n\n  if (typeof source === 'object' && source !== null) {\n    if (typeof target !== 'object' || target === null) {\n      return source as unknown as T;\n    }\n\n    const result = { ...(target as Record<string, unknown>) } as Record<string, unknown>;\n\n    for (const key in source) {\n      if (!Object.prototype.hasOwnProperty.call(source, key)) continue;\n      const srcVal = (source as Record<string, unknown>)[key];\n      if (srcVal === undefined) continue;\n      const tgtVal = (target as Record<string, unknown>)[key];\n\n      if (Array.isArray(srcVal)) {\n        result[key] = srcVal;\n      } else if (typeof srcVal === 'object' && srcVal !== null) {\n        if (typeof tgtVal === 'object' && tgtVal !== null) {\n          result[key] = deepMerge(tgtVal, srcVal);\n        } else {\n          result[key] = srcVal;\n        }\n      } else {\n        result[key] = srcVal;\n      }\n    }\n\n    return result as unknown as T;\n  }\n\n  return source as unknown as T;\n}",
+     "reasoning": "We need to write a TypeScript file that defines and exports three recursive types: DeepPartial<T>, DeepReadonly<T>, DeepRequired<T>. Also export a function deepMerge<T>(target: T, source: DeepPartial<T>): T that recursively merges source into target while skipping undefined values.\n\nConstraints: compile under tsc strict noEmit. So we need to ensure types are correct. Use recursive types.\n\nDeepPartial<T> should recursively make all properties optional and also recursively apply to nested objects. For arrays, we need to handle arrays: DeepPartial<T[]>? Usually we treat arrays as arrays of DeepPartial of element type. Similarly for readonly arrays. For functions? Usually we leave them as is. We'll implement generic.\n\nDeepReadonly<T> recursively makes all properties readonly and nested objects readonly. For arrays, we need to make readonly arrays of DeepReadonly of element type.\n\nDeepRequired<T> recursively makes all properties required and nested objects required. For arrays, we need to apply to element type.\n\nAlso deepMerge function: recursively merges source into target, skipping undefined values. Should return T. Implementation: function deepMerge<T>(target: T, source: DeepPartial<T>): T { ... }.\n\nWe need to handle objects, arrays, primitives. For arrays, we might replace the array entirely if source array is defined? Usually merging arrays is tricky; we can just replace if source is defined. But requirement: recursively merges source into target while skipping undefined values. For arrays, we can treat as replace if source defined. But we can also merge element-wise if both arrays. But simpler: if source is array, replace target array with source array. But we need to skip undefined values inside array? Not necessary.\n\nImplementation: function deepMerge(target, source) { if source is undefined return target; if source is null? treat as replace? We'll treat null as replace. If source is object and target is object, iterate keys of source, for each key, if source[key] is undefined skip; else if both target[key] and source[key] are objects (and not arrays), recursively merge; else set target[key] = source[key]. For arrays, we can just assign source array. For primitives, assign.\n\nWe need to ensure type safety: target: T, source: DeepPartial<T>. We'll cast to any inside function for recursion.\n\nEdge: target may be undefined? But target is T, so not undefined. But T could be object or primitive. We'll handle accordingly.\n\nWe need to export all types and function.\n\nLet's write code.\n\nWe need to use recursive conditional types:\n\ntype DeepPartial<T> = T extends Function ? T :\n  T extends Array<infer U> ? Array<DeepPartial<U>> :\n  T extends object ? { [P in keyof T]?: DeepPartial<T[P]> } :\n  T;\n\nSimilarly for DeepReadonly:\n\ntype DeepReadonly<T> = T extends Function ? T :\n  T extends Array<infer U> ? ReadonlyArray<DeepReadonly<U>> :\n  T extends object ? { readonly [P in keyof T]: DeepReadonly<T[P]> } :\n  T;\n\nDeepRequired:\n\ntype DeepRequired<T> = T extends Function ? T :\n  T extends Array<infer U> ? Array<DeepRequired<U>> :\n  T extends object ? { [P in keyof T]-?: DeepRequired<T[P]> } :\n  T;\n\nBut we need to ensure that for objects we remove optional modifier: -? ensures required.\n\nNow deepMerge implementation:\n\nfunction deepMerge<T>(target: T, source: DeepPartial<T>): T {\n  if (source === undefined || source === null) {\n    return target;\n  }\n  // If source is array\n  if (Array.isArray(source)) {\n    // Replace target with source array\n    return source as unknown as T;\n  }\n  // If source is object\n  if (typeof source === 'object' && source !== null) {\n    // Ensure target is object\n    if (typeof target !== 'object' || target === null) {\n      // Replace target with source\n      return source as unknown as T;\n    }\n    const result = { ...(target as any) } as any;\n    for (const key of Object.keys(source) as (keyof typeof source)[]) {\n      const srcVal = source[key];\n      if (srcVal === undefined) continue;\n      const tgtVal = (target as any)[key];\n      if (Array.isArray(srcVal)) {\n        result[key] = srcVal;\n      } else if (typeof srcVal === 'object' && srcVal !== null) {\n        if (typeof tgtVal === 'object' && tgtVal !== null) {\n          result[key] = deepMerge(tgtVal, srcVal);\n        } else {\n          result[key] = srcVal;\n        }\n      } else {\n        result[key] = srcVal;\n      }\n    }\n    return result as T;\n  }\n  // Primitive\n  return source as unknown as T;\n}\n\nBut we need to handle functions: if source is function, just assign.\n\nAlso we need to handle that source may be undefined for some keys; we skip.\n\nEdge: if source is object but target is not object, we replace.\n\nReturn type T.\n\nWe need to export all.\n\nLet's write file.\n\nAlso we need to ensure no 'any' except where explicitly required by prompt constraint. We used 'any' in result variable. We can avoid 'any' by using generic type. But we can cast to unknown then to T. We used 'any' for result. We can use 'Record<string, any>'? But we can use 'any' for result? The prompt says \"Do not use any except where explicitly required by the prompt constraint\". We didn't have any constraint requiring any. So we should avoid any. We can use 'unknown' and type assertions.\n\nLet's rewrite to avoid any.\n\nWe can use 'const result = { ...(target as unknown as Record<string, unknown>) } as unknown as T;'\n\nBut we need to iterate keys of source. We can use 'keyof typeof source' but that may be string | number | symbol. We'll cast to string.\n\nWe can use 'for (const key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { ... } }'\n\nBut we need to preserve type of key: keyof typeof source. We'll cast.\n\nLet's write:\n\nfunction deepMerge<T>(target: T, source: DeepPartial<T>): T {\n  if (source === undefined || source === null) {\n    return target;\n  }\n  if (Array.isArray(source)) {\n    return source as unknown as T;\n  }\n  if (typeof source === 'object' && source !== null) {\n    if (typeof target !== 'object' || target === null) {\n      return source as unknown as T;\n    }\n    const result = { ...(target as unknown as Record<string, unknown>) } as unknown as T;\n    for (const key in source) {\n      if (!Object.prototype.hasOwnProperty.call(source, key)) continue;\n      const srcVal = (source as any)[key];\n      if (srcVal === undefined) continue;\n      const tgtVal = (target as any)[key];\n      if (Array.isArray(srcVal)) {\n        (result as any)[key] = srcVal;\n      } else if (typeof srcVal === 'object' && srcVal !== null) {\n        if (typeof tgtVal === 'object' && tgtVal !== null) {\n          (result as any)[key] = deepMerge(tgtVal, srcVal);\n        } else {\n          (result as any)[key] = srcVal;\n        }\n      } else {\n        (result as any)[key] = srcVal;\n      }\n    }\n    return result;\n  }\n  return source as unknown as T;\n}\n\nWe still use 'any' for accessing properties. We can avoid 'any' by using generics: const srcVal = (source as Record<string, unknown>)[key]; But source is DeepPartial<T>, which may have keys of T. We can cast to Record<string, unknown>.\n\nLet's rewrite:\n\nconst srcVal = (source as Record<string, unknown>)[key];\n\nSimilarly tgtVal.\n\nBut we need to assign to result: (result as Record<string, unknown>)[key] = ...;\n\nLet's implement.\n\nAlso we need to import nothing.\n\nLet's produce final code.\n\nCheck for strictness: we used 'as unknown as T' which is fine.\n\nWe used 'as Record<string, unknown>'.\n\nWe used 'key in source' loop; key type string.\n\nWe used 'Object.prototype.hasOwnProperty.call(source, key)'.\n\nNow compile.\n\nEdge: DeepPartial<T> may be undefined for some keys; we skip.\n\nNow produce final file.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066198,
+  "id": "chatcmpl-b492f9cc-eb42-4312-926b-6f0694134f05",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_8d13edce1d",
+  "usage": {
+   "completion_time": 2.485078884,
+   "completion_tokens": 2292,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1809
+   },
+   "prompt_time": 0.012193386,
+   "prompt_tokens": 214,
+   "queue_time": 0.169808245,
+   "total_time": 2.49727227,
+   "total_tokens": 2506
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py6ehfewsvh8gfbe0p69mp",
+   "seed": 428912569
+  }
+ }
+}

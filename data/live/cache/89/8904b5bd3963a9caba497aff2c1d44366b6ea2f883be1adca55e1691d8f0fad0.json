@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `ToggleSwitch` that renders a button. When clicked, it toggles between showing \"ON\" and \"OFF\" text. The button text should display the current state. It starts in the \"OFF\" state. Add a `data-testid=\"toggle-btn\"` to the button.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Initial state is \"OFF\"\n- Button text shows current state (\"ON\" or \"OFF\")\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "FE-002",
+  "temperature": 0.2
+ },
+ "key": "8904b5bd3963a9caba497aff2c1d44366b6ea2f883be1adca55e1691d8f0fad0",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:15:42+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0005264,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 158,
+  "tokens_out": 100,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `ToggleSwitch` that renders a button. When clicked, it toggles between showing \"ON\" and \"OFF\" text. The button text should display the current state. It starts in the \"OFF\" state. Add a `data-testid=\"toggle-btn\"` to the button.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Initial state is \"OFF\"\n- Button text shows current state (\"ON\" or \"OFF\")\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst ToggleSwitch = () => {\n  const [isOn, setIsOn] = useState(false);\n\n  const handleClick = () => {\n    setIsOn(!isOn);\n  };\n\n  return (\n    <button data-testid=\"toggle-btn\" onClick={handleClick}>\n      {isOn ? 'ON' : 'OFF'}\n    </button>\n  );\n};\n\nexport default ToggleSwitch;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066142,
+  "id": "chatcmpl-5f5f017f-e220-49c8-a1d5-5e019f0dd20c",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_fea14bdc83",
+  "usage": {
+   "completion_time": 0.189802529,
+   "completion_tokens": 100,
+   "prompt_time": 0.011422925,
+   "prompt_tokens": 158,
+   "queue_time": 0.218318691,
+   "total_time": 0.201225454,
+   "total_tokens": 258
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py4se5e90t6127zxfy16gn",
+   "seed": 793580109
+  }
+ }
+}

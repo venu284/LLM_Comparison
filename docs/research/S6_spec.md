@@ -948,6 +948,9 @@ no — 20 tasks, 2 runs, 5 models; pilot scale".
   drops are reported.
 - **The Groq account is on the free plan:** the error text says "Upgrade to Dev Tier". This settles
   §10.6's caveat: Groq's $0 is the free plan.
+- **The sealed collection finished in the session:** all three Groq models on the 45 non-pilot tasks
+  x 2 runs (270 entries in `data/live/s6_sealed_manifest.json`). Two Qwen cells were refused three
+  times each and logged `cell_missing`; a second pass collected both.
 - **Account ids are redacted:** provider error text names the Groq organisation id; the call log
   writes `org_<redacted>` in its place (the first error lines were rewritten after every collector
   had stopped, with a backup and an unchanged line count), and a test scans the cache and the stored
@@ -1013,8 +1016,9 @@ no — 20 tasks, 2 runs, 5 models; pilot scale".
   `anthropic-version: 2023-06-01` (no SDK installed). P6's exploratory replay is not in the
   go-ahead list and is left for later. The Google budget's hard-cap status is unknown; the
   session's stop rule is the hard cap (deviation from S0.9's console cap, labelled).
-- **2026-11-30, checkpoint 3, during collection (after the rulings, before any pilot output was
-  executed).** §10.8 added: Groq's TPM check counts used tokens (cap 8,192 kept); Qwen pinned at
+- **2026-11-30, checkpoint 3, during collection (after the rulings; written before any pilot output
+  was executed, committed in `e641e8c` after scoring had started; nothing in it depends on a pilot
+  result).** §10.8 added: Groq's TPM check counts used tokens (cap 8,192 kept); Qwen pinned at
   `reasoning_effort: "none"` by the probe rule; Qwen's free-plan OTPM limit of 1,000 on Groq's
   estimate of expected output, transient, handled by a bounded retry (65 s, 3 tries, then
   `cell_missing`); the free plan confirmed; organisation ids redacted in the call log. The reason

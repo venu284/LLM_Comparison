@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-002",
+  "temperature": 0.2
+ },
+ "key": "88e84a510230bb1ab27d939c891e022e2d93363d064a26c9317af71d842e842a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:09:43+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0001974,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 167,
+  "tokens_in": 216,
+  "tokens_out": 275,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an enum `Status` with values `Pending`, `Active`, `Inactive`, and `Archived`. Define and export a type `StatusFilter` that can be either a single `Status` or an array of `Status`. Export a function `filterByStatus(items, filter)` that filters items matching the status or statuses.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export the enum, type, and function\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export enum Status {\n  Pending,\n  Active,\n  Inactive,\n  Archived,\n}\n\nexport type StatusFilter = Status | readonly Status[];\n\nexport function filterByStatus<T extends { status: Status }>(\n  items: readonly T[],\n  filter: StatusFilter\n): T[] {\n  const isArray = Array.isArray(filter);\n  return items.filter((item) =>\n    isArray ? (filter as readonly Status[]).includes(item.status) : item.status === filter\n  );\n}",
+     "reasoning": "We need to output a TypeScript file with enum Status, type StatusFilter = Status | Status[], function filterByStatus(items, filter). Items presumably have a status property. Need generic typing: items: Array<{status: Status}> maybe generic T extends {status: Status}. Return same type array.\n\nNo any. Use strict. So define:\n\nexport enum Status { Pending, Active, Inactive, Archived }\n\nexport type StatusFilter = Status | readonly Status[];\n\nfunction filterByStatus<T extends {status: Status}>(items: readonly T[], filter: StatusFilter): T[] { ... }\n\nImplementation: if filter is array, check includes; else compare.\n\nNeed to handle readonly array? Use Array.isArray.\n\nReturn new array.\n\nMake sure to export function.\n\nAll in one file.\n\nNo extra code.\n\nLet's craft.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065783,
+  "id": "chatcmpl-19011d3f-b8d9-4afe-bc39-6687cc644f26",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c868cf1eaa",
+  "usage": {
+   "completion_time": 0.585466786,
+   "completion_tokens": 275,
+   "completion_tokens_details": {
+    "reasoning_tokens": 167
+   },
+   "prompt_time": 0.010867778,
+   "prompt_tokens": 216,
+   "queue_time": 0.085738669,
+   "total_time": 0.596334564,
+   "total_tokens": 491
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxstr9erwtvbgjavy49ta0",
+   "seed": 1722003967
+  }
+ }
+}

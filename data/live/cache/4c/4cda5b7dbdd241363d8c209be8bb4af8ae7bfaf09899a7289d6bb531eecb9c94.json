@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.layout` container with a `.sidebar` that is 250px wide and a `.main` area that takes the remaining space, placed side by side using flexbox. On screens narrower than 768px, stack them vertically with the sidebar on top and the main section below, each taking full width.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox for the desktop layout\n- `.sidebar` width must be 250px\n- Add a `@media` query for screens below 768px\n- Stack the layout vertically on narrow screens\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "CSS-003",
+  "temperature": 0.2
+ },
+ "key": "4cda5b7dbdd241363d8c209be8bb4af8ae7bfaf09899a7289d6bb531eecb9c94",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:28:08+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0006248,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 186,
+  "tokens_out": 119,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.layout` container with a `.sidebar` that is 250px wide and a `.main` area that takes the remaining space, placed side by side using flexbox. On screens narrower than 768px, stack them vertically with the sidebar on top and the main section below, each taking full width.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox for the desktop layout\n- `.sidebar` width must be 250px\n- Add a `@media` query for screens below 768px\n- Stack the layout vertically on narrow screens\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".layout {\n  display: flex;\n  flex-direction: row;\n}\n\n.sidebar {\n  width: 250px;\n  flex-shrink: 0;\n}\n\n.main {\n  flex-grow: 1;\n}\n\n@media (max-width: 767px) {\n  .layout {\n    flex-direction: column;\n  }\n\n  .sidebar {\n    width: 100%;\n  }\n\n  .main {\n    width: 100%;\n  }\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066888,
+  "id": "chatcmpl-8a3d26a7-0158-41cf-b057-029052a1ec18",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.348241293,
+   "completion_tokens": 119,
+   "prompt_time": 0.018674428,
+   "prompt_tokens": 186,
+   "queue_time": 0.234400571,
+   "total_time": 0.366915721,
+   "total_tokens": 305
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyvhzdenjb5y2fy8cz42ff",
+   "seed": 1444091177
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async Express route awaits a failing promise but does not forward the error to Express, so the request can hang instead of returning a JSON 500 response.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res) => {\n  const getData = app.get('getData');\n  const data = await getData();\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-011",
+  "temperature": 0.2
+ },
+ "key": "ee345ddc7f16e9c0bf1ddfab3851ed6880b568d12551c583bcd0e467c060cf9a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:03:33+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00010635,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 190,
+  "tokens_in": 250,
+  "tokens_out": 292,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async Express route awaits a failing promise but does not forward the error to Express, so the request can hang instead of returning a JSON 500 response.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res) => {\n  const getData = app.get('getData');\n  const data = await getData();\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res, next) => {\n  try {\n    const getData = app.get('getData');\n    const data = await getData();\n    res.status(200).json(data);\n  } catch (err) {\n    next(err);\n  }\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to modify the code to catch errors from async route and forward to Express error handler. In Express, if an async route throws, you can use try/catch and next(err). But the route signature is (req, res) only, no next. We can add next param. Or use a wrapper. The simplest: add next param and use try/catch.\n\nAlso, app.get('getData') returns async function. But if getData throws, we catch.\n\nSo modify route: app.get('/data', async (req, res, next) => { try { const getData = app.get('getData'); const data = await getData(); res.status(200).json(data); } catch (err) { next(err); } });\n\nAlso ensure that the route has next param. That should forward error.\n\nAlso ensure that the app has error handler? Not required.\n\nReturn the complete file.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065413,
+  "id": "chatcmpl-0984958e-55a1-448b-8233-f856519be4f8",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_feb9b278f1",
+  "usage": {
+   "completion_time": 0.311461064,
+   "completion_tokens": 292,
+   "completion_tokens_details": {
+    "reasoning_tokens": 190
+   },
+   "prompt_time": 0.018558547,
+   "prompt_tokens": 250,
+   "queue_time": 0.136630143,
+   "total_time": 0.330019611,
+   "total_tokens": 542
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxej8me9zr6pt44qt21fgd",
+   "seed": 2114523933
+  }
+ }
+}

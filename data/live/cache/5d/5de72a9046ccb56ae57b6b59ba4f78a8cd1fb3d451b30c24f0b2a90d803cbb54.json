@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DataTable` that takes a prop `data` (array of objects with `id`, `name`, `email`, `role`) and `pageSize` (number, default 5). Render a table with columns Name, Email, Role. Implement pagination with \"Previous\" and \"Next\" buttons and a \"Page X of Y\" display. Add column header sorting so clicking a column header sorts by that column and toggles ascending or descending. The currently sorted column header should show ▲ or ▼. Previous is disabled on page 1 and Next is disabled on the last page.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `data` (array), `pageSize` (number, default 5)\n- Table with Name, Email, Role columns\n- Pagination: Previous/Next buttons + \"Page X of Y\"\n- Column sorting: click header to sort asc/desc\n- Show ▲ or ▼ on the sorted column\n- Disable Previous on page 1, Next on last page\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "FE-009",
+  "temperature": 0.2
+ },
+ "key": "5de72a9046ccb56ae57b6b59ba4f78a8cd1fb3d451b30c24f0b2a90d803cbb54",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:16:33+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0030208,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 276,
+  "tokens_out": 700,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DataTable` that takes a prop `data` (array of objects with `id`, `name`, `email`, `role`) and `pageSize` (number, default 5). Render a table with columns Name, Email, Role. Implement pagination with \"Previous\" and \"Next\" buttons and a \"Page X of Y\" display. Add column header sorting so clicking a column header sorts by that column and toggles ascending or descending. The currently sorted column header should show ▲ or ▼. Previous is disabled on page 1 and Next is disabled on the last page.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `data` (array), `pageSize` (number, default 5)\n- Table with Name, Email, Role columns\n- Pagination: Previous/Next buttons + \"Page X of Y\"\n- Column sorting: click header to sort asc/desc\n- Show ▲ or ▼ on the sorted column\n- Disable Previous on page 1, Next on last page\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState, useMemo } from 'react';\n\nconst DataTable = ({ data, pageSize = 5 }) => {\n  const [currentPage, setCurrentPage] = useState(1);\n  const [sortColumn, setSortColumn] = useState(null);\n  const [sortDirection, setSortDirection] = useState('asc');\n\n  const sortedData = useMemo(() => {\n    if (!sortColumn) return data;\n    return [...data].sort((a, b) => {\n      const valA = a[sortColumn];\n      const valB = b[sortColumn];\n      if (valA < valB) return sortDirection === 'asc' ? -1 : 1;\n      if (valA > valB) return sortDirection === 'asc' ? 1 : -1;\n      return 0;\n    });\n  }, [data, sortColumn, sortDirection]);\n\n  const totalPages = Math.ceil(sortedData.length / pageSize);\n  const startIndex = (currentPage - 1) * pageSize;\n  const endIndex = startIndex + pageSize;\n  const paginatedData = sortedData.slice(startIndex, endIndex);\n\n  const handleSort = (column) => {\n    if (sortColumn === column) {\n      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');\n    } else {\n      setSortColumn(column);\n      setSortDirection('asc');\n    }\n    setCurrentPage(1);\n  };\n\n  const handlePrevious = () => {\n    if (currentPage > 1) {\n      setCurrentPage(currentPage - 1);\n    }\n  };\n\n  const handleNext = () => {\n    if (currentPage < totalPages) {\n      setCurrentPage(currentPage + 1);\n    }\n  };\n\n  const getSortIndicator = (column) => {\n    if (sortColumn !== column) return '';\n    return sortDirection === 'asc' ? ' ▲' : ' ▼';\n  };\n\n  return (\n    <div>\n      <table>\n        <thead>\n          <tr>\n            <th onClick={() => handleSort('name')}>Name{getSortIndicator('name')}</th>\n            <th onClick={() => handleSort('email')}>Email{getSortIndicator('email')}</th>\n            <th onClick={() => handleSort('role')}>Role{getSortIndicator('role')}</th>\n          </tr>\n        </thead>\n        <tbody>\n          {paginatedData.map((item) => (\n            <tr key={item.id}>\n              <td>{item.name}</td>\n              <td>{item.email}</td>\n              <td>{item.role}</td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      <div>\n        <button onClick={handlePrevious} disabled={currentPage === 1}>\n          Previous\n        </button>\n        <span> Page {currentPage} of {totalPages} </span>\n        <button onClick={handleNext} disabled={currentPage === totalPages}>\n          Next\n        </button>\n      </div>\n    </div>\n  );\n};\n\nexport default DataTable;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066193,
+  "id": "chatcmpl-e96338bf-4d46-4179-b97f-5571c9dab90e",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 1.721451858,
+   "completion_tokens": 700,
+   "prompt_time": 0.023226591,
+   "prompt_tokens": 276,
+   "queue_time": 0.098085557,
+   "total_time": 1.744678449,
+   "total_tokens": 976
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py69zhej583h4tfbbtnerz",
+   "seed": 1866934995
+  }
+ }
+}

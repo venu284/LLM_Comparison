@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a single GET `/health` endpoint that returns `{ \"status\": \"ok\", \"timestamp\": <current ISO timestamp> }` with status 200. Export the app.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Return a JSON response\n- Use status code 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-001",
+  "temperature": 0.2
+ },
+ "key": "889e9c00daabd1b10e2e7044cf87114058b4726763d9dbb3a2f270438a9e631a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:08:51+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 6.36e-05,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 102,
+  "tokens_in": 184,
+  "tokens_out": 166,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a single GET `/health` endpoint that returns `{ \"status\": \"ok\", \"timestamp\": <current ISO timestamp> }` with status 200. Export the app.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Return a JSON response\n- Use status code 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.get('/health', (req, res) => {\n  res.status(200).json({\n    status: 'ok',\n    timestamp: new Date().toISOString()\n  });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file code. Express app with GET /health returning JSON with status ok and timestamp ISO. Use module.exports = app. No markdown. Just code. Let's write. Use express import. Node environment. Use const express = require('express'); const app = express(); app.get('/health', (req, res) => { res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() }); }); module.exports = app; That's it.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065731,
+  "id": "chatcmpl-1fb93dc9-f1c8-4876-8e34-b841b4f708c2",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_f102a3179c",
+  "usage": {
+   "completion_time": 0.173691894,
+   "completion_tokens": 166,
+   "completion_tokens_details": {
+    "reasoning_tokens": 102
+   },
+   "prompt_time": 0.009425936,
+   "prompt_tokens": 184,
+   "queue_time": 0.083625498,
+   "total_time": 0.18311783,
+   "total_tokens": 350
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxr8q4evcsv2r2ec3t91hp",
+   "seed": 2018397195
+  }
+ }
+}
