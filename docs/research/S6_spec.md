@@ -1,9 +1,11 @@
 # S6 spec: the live pilot (pre-registration)
 
 _Written 2026-11-29 on branch `s6-live` (from `main` at `a9e8530`), before any S6 code or run.
-Brief: `.claude/handover/2026-11-30-s6-live-pilot.md`. Status: **§1–§3 drafted for the checkpoint 1
-review; not yet ruled.** Each section is committed before the code or run it governs. A change after
-a ruling needs a dated entry in the change log (last section) giving the reason._
+Brief: `.claude/handover/2026-11-30-s6-live-pilot.md`. Status: **§1–§3 ruled at the checkpoint 1
+review (2026-11-30: S1, S2 (a), S3 (a), S4 (a)); §1.8 (the live-run settings) added after that
+ruling. §4–§8 (checkpoint 2) are added in later commits.** Each section is committed before
+the code or run it governs. A change after a ruling needs a dated entry in the change log (last
+section) giving the reason._
 
 Sources read: plan §1 (goals, C3, DP3, SC5), §3 (layout, reuse rule), §4 S6 and S7.2–S7.3, §4a, §6
 (R1–R16); CLAIMS S0.1, S0.2, S0.8, S0.9, §3 (DP3), C3, SC5, O14, the constants table;
@@ -15,7 +17,7 @@ Sources read: plan §1 (goals, C3, DP3, SC5), §3 (layout, reuse rule), §4 S6 a
 `router/experiments/s7_frozen.json` and `s7_run.verify`.
 
 Open points list their options and a recommendation (**rec.**). Rules already in force are marked
-**(fixed)** with their source. Sections §4–§7 (live pool, spend plan, pilot, DP3's rule, cache and
+**(fixed)** with their source. Sections §4–§8 (live pool, spend plan, pilot, DP3's rule, cache and
 call log) are written at checkpoint 2.
 
 ---
@@ -70,7 +72,7 @@ called before every start). A test asserts both on the built command, with no Do
 - `/tmp` (Jest cache via `--cacheDirectory`, the reporter JSON, Playwright's `--output`, `HOME`);
 - `/dev/shm` stays Docker's default tmpfs, sized with `--shm-size 1g` as Phase 5 did (chromium).
 
-**Limits. Open point S1 (rec. (a)).**
+**Limits. Open point S1 (rec. (a)). Ruled 2026-11-30: (a), with the live-run settings of §1.8.**
 (a) `--cpus 2 --memory 2g --pids-limit 512`; an in-container timeout of **120 s** on the test
 command, and a host wall limit of 180 s after which the container is killed by name. The measured
 duration is recorded per output, so the count of outputs that would have exceeded Phase 5's 60 s
@@ -80,7 +82,8 @@ a hung candidate.
 
 ### 1.2 The image: a derived image built from the local Phase 5 image, tagged by content hash (§4a item 7)
 
-**Open point S2 (rec. (a)).**
+**Open point S2 (rec. (a)). Ruled 2026-11-30: (a).** A rebuild anywhere else is logged as a
+deviation.
 (a) **Derived image, no download.** `benchmark/Dockerfile.s6` starts `FROM` the local Phase 5 image
 and adds one layer. BuildKit resolves `FROM sha256:<id>` against a registry (tried 2026-11-29: "pull
 access denied"), so the Dockerfile names the local tag `llm-webdev-benchmark:s6-base`, which
@@ -106,6 +109,32 @@ repo-relative path and bytes). The image is built when that tag is missing, and 
 any timing starts (§4a item 6). A change to any copied file changes the tag and forces a rebuild.
 A test checks that the hash changes when one byte of a test file changes and does not change when
 an uncopied file does.
+
+**The base, as recorded 2026-11-30** (the S2 ruling asks for it here). Image id
+`sha256:518d463199dda9f649a0f5d8c6df49f118c43ea46c2c138fcceb2d76fd4f6fc9`, 16 layers (`RootFS.Layers`,
+in order):
+
+```
+06dbd32a0ef94a7dff6c2d8afa5a3ed83c165f8c629c1a9fd6f3451d3ec9be37
+5d35a8bde478e4cea566a1e2ac4fa78c1ddbe03095a2e856695e16d699eb00e1
+ddd993a13f56ad4c23fc40ba5f46ea9b10b7177c9acbfb7bf5ea3c3f9c45c220
+360eb4ed985bd00dffb3981cc27990079c7211b6c7855753e8a3ee8eb813fe30
+3c9d5e10afb785dd643750be9b20898fafdb71f43edb85760ed93b2c686789b5
+c33392d4d7e7dab87f99d0092f31bae79b563cb069fbbd57dbfbcba6340b2a0b
+d4a9321a6ef4adf8f42097a70d6141bed364442433e2e2c4b57e1c6e4098fb88
+c33777471a549a9700a202ed7c962aa655af85d9b4c209f8ce2ee5f060cfa1ed
+1237ce715ac4b98da28a6a773156f87261050fbb537d9b517369658c9d9459af
+568078a9f724d6c4e16f84d2fc512d629c1e52f072f7b5315086d127f50e15b5
+bcdc388da4c27b117cf1ca4e23cb0a5e29fb88ee701d356b6a981fe61ae049a6
+6c523e03bbcc013ecdfc2a76eaa5c6baf9f16acd85f9ed798c04d362c2430715
+48bd7c5a94dac94cafe37b874701fc0b9ca7da6596846d266e55e9caefa70cef
+60d404ab4d315aea276c149905bf03fdd0001424eac3f1fdc88e64abd1eb35f5
+861297fe418068fbfcfdb1fc860de0d1e475865f36872419ef274f94ee6ef1af
+058f3d265b1df6a9e4f19f0472393a361b8be597e78777aa82c69aead04cb2c8
+```
+
+The S6.6 image `llm-webdev-benchmark:s6-a96b0134b726` (id `sha256:9a9411e7…10c1eb`, 27 layers) starts
+with these 16. `ensure_image` checks this prefix on every build (§1.2 (a)).
 
 ### 1.3 The boot program and the reporters (S6.2 inputs)
 
@@ -173,6 +202,48 @@ each live-pool model accepts it is confirmed from provider documentation at chec
 into the registry (§4). Tests stub `litellm.acompletion` (no network) and assert the keyword is
 absent for a model marked unsupported and present otherwise. No API call is made in S6.1.
 
+### 1.8 The live-run settings (S1 ruling, 2026-11-30)
+
+Two settings profiles, passed to `boot.js` in the payload as `"profile"`. The Jest and Playwright
+config files are not edited, so the profile lives in `boot.js` (which the image hash covers), and the
+S6.6 settings stay reproducible.
+
+| | `p5` (S6.6, Phase 5-comparable) | `live` (S6.4 onward: the pilot, S7.2) |
+|---|---|---|
+| Container and host limits | 120 s in the container, 180 s on the host | the same |
+| Jest | as §1.3 | as §1.3 plus `--forceExit` |
+| Playwright per-test timeout | the default, 30 s | `--timeout=<T_PW ms>`, `T_PW` below |
+| Used by | `s6_reference`, `s6_rerun_*`, `s6_diag_long_timeout` (as run; not re-run) | every new collection from here on, and the reference rerun below |
+
+A payload without `"profile"` means `p5`, so the S6.6 commands are unchanged. A unit test (no
+Docker) asserts that the `live` profile's command carries `--forceExit` (Jest) and
+`--timeout=<T_PW ms>` (Playwright), and that `p5` carries neither.
+
+**`T_PW`, the Playwright per-test timeout (rule fixed before the measurement).**
+`T_PW = max(10 s, ceil(5 × d_max))`, rounded up to the whole second, where `d_max` is the largest
+per-test duration reported by the reporters (Jest `assertionResults[].duration`, Playwright
+`results[].duration` of the final attempt) over **all 505 tests** of the 65 reference solutions.
+The Playwright-only maximum is reported next to it. Taking the maximum over all 505 tests (not only
+CSS-010–013) is the literal reading of "the slowest reference test" and can only make `T_PW` larger.
+
+**The timing run, `s6_reference_timing`.** The 65 reference solutions under the `p5` profile,
+recording each test's reported duration. It reads no model output and makes no API call. The host
+is kept awake for the run (`caffeinate -i`), and a run whose in-container `elapsed_s` exceeds its
+host `container_s` by more than 5 s is flagged as touched by host sleep and repeated; durations
+from a flagged run are not used. `T_PW` and `d_max` are written into this section with the run's
+commit.
+
+**The live reference rerun, `s6_reference_live`.** The 65 reference solutions under the `live`
+profile. It must pass 65 of 65 with every collected id equal to the manifest's ids for that task
+(505 in all, §3.3). A reference that fails, or a changed id set, stops the step: it is reported, and
+no live call is made until it is resolved and ruled.
+
+**Durations and raw reports.** Durations go to `collection_log.jsonl` only (§2.3 keeps them out of
+the CSVs). From these two runs on, each run's raw reporter JSON is stored as
+`data/live/<collection>/reports.jsonl.gz`: one line per output, `{key, report}`, sorted by key,
+written with gzip `mtime = 0` so the file is byte-reproducible. (The reviewer ruled this from
+checkpoint 3; starting with these runs costs nothing and lets `tests.csv` be rebuilt from storage.)
+
 ---
 
 ## 2. Structured results (S6.2) and the Phase 5 re-run (S6.6)
@@ -209,9 +280,22 @@ stored with its state; it is never graded. Only `passed` counts as a pass in any
 **Per output** (one row): `collection`, `task_id`, `model_name`, `run_number`, `source`,
 `extraction_method`, `extraction_success`, `think_stripped`, `executed`, `tests_expected`,
 `tests_collected`, `tests_unexpected`, counts per state, `full_pass` (every expected test passed),
-`hidden_pass` and `visible_pass` (the §3 split at the recorded fraction; filled at analysis time),
+`hidden_pass` and `visible_pass_f0.1` … `visible_pass_f0.4` (the §3 split, below),
 `failure_mode`, `runner_error` (short class, e.g. `timeout`, `suite_load`, `docker`), `llm_error`,
 `image_tag`.
+
+**The split fields** (added at checkpoint 2, as the reviewer ruled):
+- `hidden_pass`: every test in the task's hidden pool has state `passed`. It does not depend on f.
+- `visible_pass_f<x>` for nominal `x` in {0.1, 0.2, 0.3, 0.4} (S4 (a)): every test in the visible
+  set at that level (`k` = the largest with `k/n ≤ x`, §3.2) has state `passed`. **When `k = 0` the
+  field is empty (no verifier signal), never true:** "all of zero tests passed" would be a vacuous
+  pass and would count as a false pass in C3's curve.
+- `error`, `skipped` and a missing test count as not passed. An output that was not executed
+  (`extraction_failed`, `empty_response`, `llm_error`) has `hidden_pass = false` and every
+  `visible_pass_f<x>` with `k ≥ 1` false: the verifier sees no passing test.
+- The fields are a pure function of `tests.csv` and the manifest. The existing collections
+  (`s6_reference`, `s6_rerun_*`, `s6_diag_long_timeout`) get them by a rebuild from their own
+  `tests.csv`, with no execution; every other column stays byte-identical, and a test checks it.
 
 **`failure_mode`** for new runs: `passed`, `tests_failed`, `suite_error` (the suite did not load or
 collected nothing, e.g. a compile or import error in the candidate), `timeout`, `runner_error`
@@ -295,7 +379,7 @@ the **hidden pool**; the rest, in permutation order, is the **visible order**. T
 level `k` is the first `k` ids of the visible order (nested, so a larger set always contains a
 smaller one). The visible fraction is `f = k / n`, where `n` is the task's collected test count.
 
-**Open point S3: the hidden pool size (rec. (a)).** The size sets how strict live ground truth is:
+**Open point S3: the hidden pool size (rec. (a)). Ruled 2026-11-30: (a), as built.** The size sets how strict live ground truth is:
 a larger hidden pool is closer to "the full suite passes"; a smaller one leaves room for more
 visible levels. The full-suite pass is stored as well and reported as a sensitivity check under
 every option.
@@ -314,7 +398,8 @@ every option.
 - **Rejected:** grading on the complement of the visible set. The ground truth would then change
   with f, and no pool would be reserved first.
 
-**Open point S4: pooling f across tasks (rec. (a)).**
+**Open point S4: pooling f across tasks (rec. (a)). Ruled 2026-11-30: (a),** with the number of
+tasks that have at least one visible test reported at each f (18 at 0.1).
 (a) Report the curve at the nominal grid {0.1, 0.2, 0.3, 0.4}. Each task contributes at the largest
 `k` with `k/n ≤` the nominal value. The achievable `f` per task is recorded in the manifest, and the
 analysis states the mean achieved `f` per nominal level.
@@ -389,3 +474,11 @@ test ids, with options S3 (a) and S4 (a) (the recommendations; not yet ruled, se
   cannot be rebuilt from a stored report; one output's per-test result is recomputed by running
   it again in the sandbox. Proposed: from checkpoint 3 on, store each run's report (compressed)
   next to the cache.
+- **2026-11-30, the checkpoint 1 rulings, before any code that uses them.** S1 ruled (a) plus the
+  live-run settings, written as the new §1.8: Jest `--forceExit`, a Playwright per-test timeout
+  set by a rule fixed here before the timing run, and a 65/65 reference rerun under those settings.
+  S2 ruled (a), with the base's image id and 16 layers recorded in §1.2. S3 (a) and S4 (a) ruled as
+  built, so the manifest (`1b402381…`) stands unchanged. §2.2: `visible_pass` is written as one field
+  per nominal f, and a level with no visible test is empty, not true; the existing collections get
+  the split fields by a rebuild from `tests.csv`. The raw reports are stored from the two §1.8 runs
+  on (the ruling said from checkpoint 3). The accepted deviations stand as labelled above.
