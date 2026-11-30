@@ -3,7 +3,7 @@
 _Written 2026-11-29 on branch `s6-live` (from `main` at `a9e8530`), before any S6 code or run.
 Brief: `.claude/handover/2026-11-30-s6-live-pilot.md`. Status: **§1–§3 ruled at the checkpoint 1
 review (2026-11-30: S1, S2 (a), S3 (a), S4 (a)); §1.8 (the live-run settings) added after that
-ruling. §4–§8 (checkpoint 2) are added in later commits.** Each section is committed before
+ruling. §4–§9 drafted for the checkpoint 2 review (open points P1–P7); not yet ruled.** Each section is committed before
 the code or run it governs. A change after a ruling needs a dated entry in the change log (last
 section) giving the reason._
 
@@ -17,8 +17,8 @@ Sources read: plan §1 (goals, C3, DP3, SC5), §3 (layout, reuse rule), §4 S6 a
 `router/experiments/s7_frozen.json` and `s7_run.verify`.
 
 Open points list their options and a recommendation (**rec.**). Rules already in force are marked
-**(fixed)** with their source. Sections §4–§8 (live pool, spend plan, pilot, DP3's rule, cache and
-call log) are written at checkpoint 2.
+**(fixed)** with their source. Sections §4–§9 (live pool, spend plan, pilot, DP3's rule, cache and
+call log, the user's pre-call checklist) were written at checkpoint 2, before any live call.
 
 ---
 
@@ -459,6 +459,313 @@ test ids, with options S3 (a) and S4 (a) (the recommendations; not yet ruled, se
 
 ---
 
+## 4. The live pool (S0.9, SC5; S6.4)
+
+### 4.1 What the provider pages say (read 2026-11-29; nothing from memory)
+
+Every fact below was read from the page named, on 2026-11-29. "Not confirmed" means the public page
+did not show it; it is not filled from memory or third-party sites.
+
+| Model id | Provider | Status on the page | Size (page) | Published paid price, $/M in / out | Reasoning | Code-specialised | Source |
+|---|---|---|---|---|---|---|---|
+| `openai/gpt-oss-20b` | Groq | production | 20B MoE, 3.6B active | 0.075 / 0.30 | yes (low/medium/high) | no | console.groq.com/docs/models; /docs/model/openai/gpt-oss-20b |
+| `openai/gpt-oss-120b` | Groq | production | not stated (120B in the name) | 0.15 / 0.60 | yes (low/medium/high) | no | console.groq.com/docs/models; /docs/model/openai/gpt-oss-120b |
+| `qwen/qwen3.8-27b` | Groq | **preview** ("not intended for production use") | 27B | 0.80 / 4.00 | yes (thinking mode, `reasoning_effort`) | no ("strong agentic coding", not labelled code-specialised) | console.groq.com/docs/model/qwen/qwen3.8-27b |
+| `gemini-3.1-flash-lite` | Google AI Studio | free tier: yes | not published | 0.25 / 1.50 (text) | not checked | no | aistudio.google.com/docs/pricing |
+| `gemini-2.5-flash-lite` | Google AI Studio | free tier: yes | not published | 0.10 / 0.40 (text) | not checked | no | aistudio.google.com/docs/pricing |
+| `gemini-3.5-flash-lite` | Google AI Studio | free tier: yes | not published | 0.30 / 2.50 | not checked | no | aistudio.google.com/docs/pricing |
+| `claude-opus-4-6` | Anthropic | **active, retirement "not sooner than February 5, 2027"** | — | 5 / 25; batch 2.50 / 12.50; cache hit 0.50 | adaptive thinking, off unless set (from the Anthropic API reference cached 2026-11-03, not re-read this session) | no | platform.claude.com/docs/en/about-claude/pricing; /model-deprecations |
+
+Facts that change the S0.9 plan:
+- **Four of the five Phase 5 models are gone for free and developer accounts.** Groq's deprecations
+  page lists `qwen/qwen3-32b` and `meta-llama/llama-4-scout-17b-16e-instruct` shut down 2026-07-17,
+  and `llama-3.1-8b-instant` and `llama-3.3-70b-versatile` shut down 2026-08-16 ("apply to free and
+  developer-tier usage"; the Llama ids still appear as production with "Contact Sales", so no
+  published price). Only `openai/gpt-oss-120b` carries over, so **the live pool cannot repeat
+  Phase 5's pool**, and Phase 5 rows link to the live pool through GPT-OSS-120B only.
+- Groq's preview models turn over quickly: `qwen/qwen3.6-27b` was shut down 2026-09-14 in favour of
+  `qwen/qwen3.8-27b`. A collection on a preview model must finish while the id is served.
+- `minimaxai/minimax-m2.7` (Groq, preview, 229B MoE, described as built for software engineering)
+  is marked Enterprise-only with no price, so it is not usable.
+- **Mistral:** "Free mode … doesn't include API access" (docs.mistral.ai/deployment/ai-studio/tier).
+  Codestral 25.08's API id and price were not shown (docs.mistral.ai models page; mistral.ai/pricing
+  lists only Mistral Large at $0.5 / $1.5). Devstral ids are listed as retired.
+- **Cerebras:** `gpt-oss-120b` and `qwen-3.8-27b`, the same two models as Groq. Access is a one-time
+  $5 credit that needs a payment method and expires after 30 days; per-token prices were not
+  readable (www.cerebras.ai/pricing). It adds a provider, not a model.
+- **OpenRouter:** the catalogue page and the API listing did not render a usable list of `:free`
+  models (two fetches). Not confirmed.
+- **Anthropic API version:** the installed LiteLLM 1.83.3 sends `anthropic-version: 2023-06-01` in
+  its Anthropic client (7 occurrences in `litellm/llms/anthropic/`). On that version Opus 4.6 accepts
+  `temperature`; on `2026-10-21` it is a 400. Which header the gateway's call path sends is
+  confirmed in S6.4 by a stubbed-transport test, not assumed.
+
+**Free-tier quotas.** Groq's public rate-limit page shows only the **Developer plan** base limits
+(for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`: 30 RPM, 1K RPD, 8K TPM, 200K
+TPD) and says the free-tier values are on the account's limits page. Google's rate-limit page gave
+free-tier figures for none of the models above. **The free-tier quotas are not confirmed; the user
+reads them from each console before calls start (§9 checklist).**
+
+**Terms.**
+- Groq Services Agreement: no clause on benchmarking or publishing results; §4.2 says Groq does not
+  use inputs or outputs for training; §6.3(e) forbids using the service to build competing offerings.
+- Gemini API terms: unpaid services' prompts and responses are used "to provide, improve, and
+  develop" Google's products and may be read by human reviewers; "You may not use the Services to
+  develop models that compete with the Services"; no clause on benchmarking; 18+; in the EEA,
+  Switzerland and the UK only paid services may be offered to users.
+- Anthropic's commercial terms were not read in this session (the paid top model is fixed by S0.9).
+
+No term read forbids running a benchmark and publishing its results. Fitting a router's calibration
+tables on outputs is not training a competing model, but that reading is the user's to accept.
+
+### 4.2 The S0.9 requirements against the candidates
+
+The price of a rung is the published output price (input in brackets), the order `prices.price_order`
+uses. "Neighbouring rungs" is read as consecutive models of the calibration ladder in price order.
+
+**Open point P1: the live pool (rec. (a)).** No option meets every S0.9 requirement, because no
+free code-specialised model was confirmed on any provider page. Each option lists what it misses.
+
+(a) **Calibration ladder:** `openai/gpt-oss-120b` (Groq, free) → `qwen/qwen3.8-27b` (Groq, free,
+preview) → `claude-opus-4-6` (paid). Gaps: ×6.7 [×5.3] and ×6.25 [×6.25].
+**Held out (2):** `openai/gpt-oss-20b` (Groq; sibling of gpt-oss-120b, so onboarding with a sibling
+prior) and `gemini-3.1-flash-lite` (Google; a new family and provider, no sibling).
+- Met: 4 free models (SC5 needs 3); families GPT-OSS, Qwen, Gemini, Claude; providers Groq, Google,
+  Anthropic; reasoning models (both GPT-OSS, Qwen); a published paid price for every model; the 3×
+  gap on the calibration ladder.
+- **Missed:** a code-specialised model. And the free calibration models come from one provider
+  (Groq); Google enters only as a held-out model. The held-out models sit inside the ladder's price
+  range (gpt-oss-20b at 0.30, below the bottom rung; gemini at 1.50, between rungs 1 and 2), so the
+  3× rule holds for the ladder but not for the pool as a whole.
+
+(b) **All five free models in the calibration pool**, ordered by price: gpt-oss-20b 0.30 →
+gpt-oss-120b 0.60 (×2.0) → gemini-3.1-flash-lite 1.50 (×2.5) → qwen3.8-27b 4.00 (×2.67) → Opus 25
+(×6.25), with no free model held out, or one held out from the middle.
+- Met: two free providers in calibration; SC5.
+- Missed: the 3× gap at three neighbours, the code-specialised model, and the held-out models (S0.9
+  asks for 1–2).
+
+(c) **Add a paid code-specialised model** (Mistral Codestral on pay-as-you-go) to (a).
+- Met: every requirement, if its price and id are confirmed.
+- Missed now: its id and price were not published on the pages read, Mistral has no free API, and its
+  spend comes out of the same $20 (§5).
+
+**Rec. (a).** It keeps a clean 3-rung ladder and the S0.9 held-out design. The code-specialised
+requirement cannot be met by a free model with what is confirmed today; (c) can be added later if the
+user confirms Codestral's price and accepts the spend. This is a change to CLAIMS S0.9 for the
+reviewer and user to rule (proposed text in the brief's Outcome), not a choice made here.
+
+### 4.3 What every model's registry entry records (S6.4)
+
+`router/live/registry.py`, one entry per model: model id, provider, family, sibling of (if any),
+role (`calibration` / `held_out` / `paid_top`), rung, published paid price with source URL and access
+date (read through `router/data/prices.py`, the single price source, R7), free-tier quota as read by
+the user, `temperature_supported`, the reasoning setting sent, `max_tokens`, and the date range of
+the collection. The `model` field each response returns is stored per call, since a provider can
+change the weights behind an id without changing the id.
+
+**Request settings (open point P2, rec. (a)).**
+(a) The Phase 5 prompt (the task file's `prompt` as one user message, no system prompt);
+`temperature` 0.2 where the model accepts it (Phase 5's value), omitted and recorded otherwise;
+**`max_tokens` 8192 for every model**; reasoning settings at each provider's default, sent
+explicitly where the API takes them (GPT-OSS `reasoning_effort` default, not stated on the page, is
+read from the first response and then pinned); Opus 4.6 **without thinking** (on 4.6 thinking is off
+unless set). Phase 5's 4,096 cap truncated 13 of 65 Qwen3-32B answers, 11 of them inside
+`<think>`, so a reasoning model needs more room; one cap for every model keeps the comparison fair.
+(b) `max_tokens` 4096 as in Phase 5. Comparable to Phase 5, but it truncates reasoning models.
+(c) Opus with adaptive thinking. Its outputs grow and the worst-case spend doubles at the same cap.
+
+---
+
+## 5. The spend plan (projection) and the stop rule
+
+### 5.1 Projection from measured token counts
+
+`python -m router.experiments.s6_projection` writes `data/live/s6_spend_projection/` from the 324
+Phase 5 rows with a response. **These are projections.** The token counts were measured with each
+Phase 5 model's tokenizer; Opus 4.6 uses Anthropic's earlier tokenizer, and no paid-model count
+exists until a call is made (token counting is itself an API call, not used here).
+
+Measured (`token_stats.csv`): prompt tokens mean 215, max 341; output tokens mean 755, p90 2,251,
+max 4,096. By model, the output mean runs from 251 (Llama-3.3-70B) to 2,352 (Qwen3-32B, a reasoning
+model; 13 of its 65 answers hit 4,096).
+
+Worst case per Opus call = 341 input tokens × $5/M + `max_tokens` × $25/M:
+
+| `max_tokens` | Worst case per call | Calls in $20 | Batch (×0.5) per call |
+|---|---|---|---|
+| 4,096 | $0.1041 | 192 | $0.0521 |
+| 8,192 | $0.2065 | 96 | $0.1033 |
+| 16,000 | $0.4017 | 49 | $0.2009 |
+
+Paid calls by plan (pilot = 20 tasks × 2 runs = 40 calls; S7.2 = 65 tasks × R runs; with reuse, the
+pilot's 2 runs count as S7.2's runs 1–2 on those 20 tasks):
+
+| R in S7.2 | Pilot reused | Opus calls | Worst, 8,192, standard | Worst, 8,192, batch | Worst, 4,096, standard | Projection at measured means (all models / longest model), standard |
+|---|---|---|---|---|---|---|
+| 2 | yes | 130 | $26.85 | **$13.42** | $13.53 | $2.59 / $7.78 |
+| 2 | no | 170 | $35.11 | $17.55 | $17.70 | $3.39 / $10.18 |
+| 3 | yes | 195 | $40.27 | $20.13 | $20.30 | $3.89 / $11.67 |
+| 3 | no | 235 | $48.53 | $24.26 | $24.46 | $4.69 / $14.07 |
+
+Free models cost $0; their limit is quota, not money. At Phase 5's per-call token use, one run of
+65 tasks needs about 65 × (215 + 755) ≈ 63K tokens for a short-output model and about
+65 × (193 + 2,352) ≈ 165K for a Qwen-like reasoning model, against Groq's 200K TPD Developer-plan
+figure (free-tier figure not confirmed). So a reasoning model's runs may take one day each.
+
+**Open point P3: the spend plan (rec. (a)).**
+(a) **Opus through the Batch API, `max_tokens` 8192, R = 2, pilot reused.** Worst case $13.42 for
+pilot plus S7.2, within $20 with $6.58 to spare. The pilot alone: 40 calls, worst case **$4.13**.
+(b) Standard API, `max_tokens` 4096, R = 2, pilot reused: worst case $13.53, but Opus would be
+capped at a different `max_tokens` from the free models, or all models at 4,096 (P2 (b)).
+(c) R = 3 needs batch and leaves $0 headroom at 8,192 ($20.13 worst case): not recommended unless
+the stop rule is allowed to end S7.2's third run early.
+
+**Approval is per stage.** This checkpoint asks for the pilot only: **$5.00** (the pilot's $4.13
+worst case, rounded up). S7.2's amount is asked for after DP3, from the pilot's measured costs.
+
+### 5.2 The stop rule (fixed)
+
+- Before each paid request (or batch submission), the gateway computes
+  `committed = spent + Σ worst_case(request)`, where `spent` is the sum of costs already logged
+  from returned usage, and `worst_case = bytes(prompt) × input price + max_tokens × output price`.
+  The UTF-8 byte count bounds the token count from above for any BPE tokenizer, so no token-count
+  call is needed.
+- If `committed` exceeds the approved amount for the stage, the request is not sent and the
+  collection stops with a logged reason. The same check runs against `LIVE_BUDGET_USD` ($20) over
+  all stages.
+- A failed paid request with no usage is logged at its worst case until the provider's usage
+  report says otherwise.
+- The hard cap in the Anthropic console is set by the user (the brief: ask, do not assume) at or
+  below the approved amount.
+- Tests on a stubbed provider: a request that would cross the amount is not sent; the running total
+  equals the sum of logged costs; a batch whose worst case crosses the amount is not submitted.
+
+---
+
+## 6. The pilot (S6.5)
+
+### 6.1 Tasks (open point P4, rec. (a))
+
+(a) **20 tasks, 4 per category** (the 5 categories have 13 tasks each). Per category, sort the task
+ids, permute them with `stats.rng(GATE_SEED = 0, "s6_pilot_tasks", category_index)`, stream id
+**51**, where `category_index` is the position in the sorted category list, and take the first 4.
+The draw is committed (task list and stream registration) before any live call.
+(b) A simple random draw of 20 of the 65. A category could get 1 task.
+
+### 6.2 Runs and models
+
+- **2 runs per task** (`DP3_MIN_RUNS_PER_TASK`), every model in the pool (calibration and held out),
+  so the pilot's 20 × 5 × 2 cells form a complete block of the S7.2 matrix.
+- Each output runs once through the sandbox under the `live` profile (§1.8); the hidden/visible
+  split (§3) is applied afterwards. Every response is cached before it is executed (§8).
+
+### 6.3 Overlap with S7.2 (open point P5, rec. (a))
+
+SC5 needs every model × all 65 tasks in S7.2, so the pilot tasks cannot be left out of S7.2. The
+choice is whether the pilot's responses are reused.
+(a) **Reuse:** the pilot's runs 1–2 are S7.2's runs 1–2 on those 20 tasks; S7.2 collects the other
+45 tasks × 2 runs. This saves 40 paid calls (worst case $4.13, §5.1).
+- Effect on S7.2/S7.3: the 65-task noise-corrected oracle and false-pass curve include 20 tasks
+  whose outcomes were seen at DP3, so the S7.3 gap is not independent of DP3's.
+- Effect on C3: none of the pilot results set anything C3 uses (the split, the f grid and the
+  acceptance rule are fixed before the pilot), so the reuse cannot tune the curve.
+(b) **Fresh runs:** S7.2 collects new runs on all 65 tasks. S7.3 is then independent of DP3, at 40
+more paid calls.
+
+### 6.4 "With the frozen procedure" on the live pool (open point P6, rec. (a))
+
+The frozen procedure (`s7_frozen.json`) was selected on CodeRouterBench; its cell predictor and
+lookup tables are fitted there and have no live calibration data. O14's routing gap is an oracle
+headroom, so DP3 itself needs no router.
+(a) **DP3 is computed without a router** (§7). The frozen procedure is replayed on the pilot matrix
+as an exploratory transfer check only, with its live tables fitted leave-one-task-out within the
+pilot. It is labelled exploratory and gates nothing. The manifest and the files it pins are not
+touched.
+(b) No frozen-procedure run in S6; the procedure first meets live data in S7.
+(c) Fit the procedure's tables on Phase 5. Rejected: four of Phase 5's five models are retired, so
+the pools barely overlap.
+
+---
+
+## 7. DP3's decision rule (open point P7, for the user to rule before any pilot number exists)
+
+**Rec. (a), every element below.**
+
+- **Ground truth:** `hidden_pass` (§2.2), the S0.1 live acceptance. An output that did not run counts
+  as a fail. The full-suite pass is a sensitivity check.
+- **Models:** the calibration pool (§4.2 (a): gpt-oss-120b, qwen3.8-27b, Opus). Held-out models are
+  a sensitivity check (all five models).
+- **Tasks:** the 20 pilot tasks. A cell still missing after the §8 retries (no response) drops its
+  task from every model's count (complete cases); the number dropped is reported.
+- **Prices for ties:** the published prices of §4.1 (output, then input, then model id).
+- **Best single model `b`:** the highest run-1 acceptance `A_m1 = mean_t y(m, t, 1)`; ties go to the
+  cheaper model.
+- **Oracle choice:** per task, the cheapest model that passes on run 1; if none passes on run 1,
+  `b`.
+- **Routing gap:** `G = 100 × (mean_t y(choice_t, t, 2) − A_b2)`, in points. This is O14 as written:
+  choose on run 1, score on run 2.
+- **Run-to-run SD:** per model `s_m = 100 × |A_m1 − A_m2| / √2` (the SD of its two run-level
+  acceptance rates), pooled as `SD = sqrt(mean_m s_m²)` over the calibration pool. With 2 runs and 3
+  models this estimate has 3 degrees of freedom; that is stated next to the verdict.
+- **Verdict:** **yes if `G > 2 × SD`** (`DP3_GAP_SD_MULTIPLE`), on point estimates, matching how
+  the other decision points decide on points and report CIs. If `SD = 0`, the rule reduces to
+  `G > 0`, and the report says the SD was measured as 0.
+- **Reported with it:** 95% cluster-bootstrap CIs over tasks for `G` and `SD` (`N_BOOT` = 1000,
+  `stats.rng(0, "s6_dp3_boot", 0)`, stream id **52**); the reversed direction (choose on run 2,
+  score on run 1) and the mean of both directions; the full-suite and all-five-model versions.
+  None of these changes the verdict.
+- **Label:** "DP3 (S6 pilot): yes / no — 20 tasks, 2 runs, 3 calibration models; pilot scale". S7.3
+  reports the same gap on 65 tasks as a characterisation. If it disagrees with the pilot verdict,
+  the disagreement is reported; DP3 is not re-decided.
+
+Options for the user on single elements: (b) average both directions as the primary `G`; (c) SD from
+`b` alone; (d) decide on the CI lower bound of `G` instead of the point estimate.
+
+---
+
+## 8. The cache and the call log (S6.4)
+
+- **Cache key:** SHA-256 of the canonical JSON (sorted keys) of `{provider, model_id, api_version,
+  endpoint (messages or batch), messages, max_tokens, temperature (or "omitted"), reasoning and
+  thinking settings, prompt_template_version, task_id, run_index}`. **`run_index` is in the key**,
+  so run 2 is a new request and never a cache hit of run 1 (without it the run-to-run SD would be 0
+  by construction). A key that is present is never requested again.
+- **Cache entries:** `data/live/cache/<first 2 hex>/<key>.json`, one file per key, written once:
+  the request body (no headers), the provider's response JSON as returned (content, usage, the
+  returned `model`, the response or batch id), and `{provider, model_id, date_utc, tokens_in,
+  tokens_out, cost_usd}` with cost from `router/data/prices.py`. Never overwritten. Responses carry
+  no secret and are committed, so the analysis replays from the repository.
+- **Call log:** `data/live/call_log.jsonl`, append-only, one line per attempt (failed ones too):
+  UTC time, key, provider, model id, returned model, HTTP status or error class, tokens, cost,
+  `spent` and `committed` before the call, the approved amount, and the batch id. It never holds
+  headers, keys or connection strings; a test scans the file and the cache for key-like patterns.
+- **Retries:** 429 and 5xx are retried with backoff, up to 5 attempts per key; each attempt is a log
+  line; a paid retry counts in `spent` (§5.2).
+- **Replay:** the analysis reads only the cache. `s6_pilot` builds the model × task × run matrix from
+  it, runs every output through the sandbox (`live` profile), writes `outputs.csv`, `tests.csv` and
+  `reports.jsonl.gz` under `data/live/s6_pilot/`, and computes DP3 from those files. Spend is fixed
+  by the matrix, not by any policy. A re-run of the replay from the same cache gives byte-identical
+  analysis files.
+- **Stream ids used by S6:** 50 (`s6_test_split`, registered), 51 (`s6_pilot_tasks`) and 52
+  (`s6_dp3_boot`), each registered in `stats.STREAM_IDS` in the commit that first uses it.
+
+---
+
+## 9. Before any call: what the user does
+
+1. Rule P1–P7 (§4–§7) and approve the pilot amount (rec. $5.00).
+2. Set a hard spend cap in the Anthropic console at or below the approved amount, and say so.
+3. Put the keys in `pipeline/.env` (main checkout): `ANTHROPIC_API_KEY` and, for (a),
+   `GEMINI_API_KEY` (or the name the registry uses). On 2026-11-29 the file holds only
+   `GROQ_API_KEY` of the provider keys (checked by variable name only).
+4. Read the free-tier limits from the Groq and Google AI Studio consoles for the chosen models and
+   paste them (these were not on the public pages).
+5. Confirm the Groq account is on the free plan or the Developer plan (the retirements above apply
+   to both; the quotas differ).
+
+---
+
 ## Change log
 
 - **2026-11-29, before any ruling, before the code commit.** §1.2 (a): the base is reached through
@@ -492,3 +799,9 @@ test ids, with options S3 (a) and S4 (a) (the recommendations; not yet ruled, se
   per nominal f, and a level with no visible test is empty, not true; the existing collections get
   the split fields by a rebuild from `tests.csv`. The raw reports are stored from the two §1.8 runs
   on (the ruling said from checkpoint 3). The accepted deviations stand as labelled above.
+- **2026-11-30, checkpoint 2, before any live call.** §4–§9 added. The provider pages read on
+  2026-11-29 show that four of Phase 5's five Groq models were shut down for free and developer
+  accounts in July–August 2026, that no free code-specialised model could be confirmed, and that
+  the free-tier quotas are not on the public pages. P1 therefore proposes a CLAIMS S0.9 change (no
+  code-specialised model) for the reviewer and user to rule. Stream ids 51 and 52 are reserved here
+  and registered in the commits that first use them.
