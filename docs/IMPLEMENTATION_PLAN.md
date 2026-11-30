@@ -15,7 +15,7 @@
 | Field | Value |
 |---|---|
 | Current stage | **S6 — Live pilot** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3, S4 and S5 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
-| Next action | S6 (live pilot) on branch `s6-live` (brief `.claude/handover/2026-11-30-s6-live-pilot.md`; checkpoint 1: runner fixes and sandbox, per-test results, the test split, the Phase 5 re-run; no API call or spend before the user approves the live pool and spend plan at checkpoint 2). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | S6 merge pending: a blind prompt–test audit of the 65 tasks on branch `s6-audit` (brief `.claude/handover/2026-11-30-benchmark-audit.md`; text only, no model output, no API call). S6 checkpoint 3 is reviewed (DP3 yes, pilot scale; S7.2 approved at $10.50). After the audit review the reviewer merges S6 with the erratum and S6.6 notes. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
 | Last updated | 2026-11-30 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
@@ -2487,3 +2487,10 @@ Two further reviews were checked against the data; all fixes approved by the use
 - Checkpoint 2: live pool, settings and spend plan. CLAIMS A10 (S0.9 for the live pool). The user
   approved the rulings and a $5.00 pilot limit across Anthropic and Gemini; the free models are
   also collected on all 65 tasks, with the 45 non-pilot tasks sealed until S7.2.
+- Checkpoint 3: pilot collected and DP3 computed. DP3 (S6 pilot) is yes at pilot scale: G 5.0 against
+  a threshold of 3.16. The yes rests on one task, and the run-1 best single model was a tie. Paid
+  spend was $0.28 of the $5.00. The Groq models were collected on all 65 tasks, with the 45
+  non-pilot tasks sealed.
+- Review finding: some tests check details that the task prompt does not state. The user ruled that
+  the benchmark is not edited, that a blind text-only audit runs before S7.2, and that S7.3 reports
+  a sensitivity on unflagged tests. Qwen keeps reasoning off. S7.2 is approved at $10.50.
