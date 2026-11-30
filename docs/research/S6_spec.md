@@ -238,6 +238,16 @@ profile. It must pass 65 of 65 with every collected id equal to the manifest's i
 (505 in all, §3.3). A reference that fails, or a changed id set, stops the step: it is reported, and
 no live call is made until it is resolved and ruled.
 
+**Measured 2026-11-30** (both runs on image `llm-webdev-benchmark:s6-5cdad58d9b6f`, id
+`sha256:b6583e0d…25191a3`, 27 layers starting with the base's 16; the tag changed from S6.6's
+`s6-a96b0134b726` only because `boot.js` gained the profile, and the `p5` command is unchanged):
+- `s6_reference_timing`: 65 of 65 pass, 505 tests, no host-sleep flag. `d_max` = 359 ms (CSS-012,
+  "clicking label 2 hides content 1"), which is also the Playwright maximum. 5 × 359 ms = 1.8 s, so
+  **`T_PW` = 10 s** (the floor). Stored in `data/live/s6_reference_timing/pw_timeout.json`.
+- `s6_reference_live`: **65 of 65 pass**, every task's collected ids equal the manifest's (505, none
+  unexpected), no host-sleep flag. The logged commands show `--forceExit` on all 61 Jest runs and
+  `--timeout=10000` on all 4 Playwright runs. Container time 61 s in total, 2.3 s at most.
+
 **Durations and raw reports.** Durations go to `collection_log.jsonl` only (§2.3 keeps them out of
 the CSVs). From these two runs on, each run's raw reporter JSON is stored as
 `data/live/<collection>/reports.jsonl.gz`: one line per output, `{key, report}`, sorted by key,

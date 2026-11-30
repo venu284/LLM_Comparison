@@ -1,0 +1,10 @@
+{
+ "d_max_ms": 359.0,
+ "d_max_test": "CSS-012::CSS-012: CSS-Only Accordion \u203a clicking label 2 hides content 1",
+ "n_tests": 505,
+ "playwright_d_max_ms": 359.0,
+ "playwright_d_max_test": "CSS-012::CSS-012: CSS-Only Accordion \u203a clicking label 2 hides content 1",
+ "rule": "T_PW = max(10 s, ceil(5 x d_max)), d_max over all 505 reference tests",
+ "t_pw_ms": 10000,
+ "t_pw_s": 10
+}
