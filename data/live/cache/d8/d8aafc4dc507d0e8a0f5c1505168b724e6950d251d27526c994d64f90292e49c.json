@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-007",
+  "temperature": 0.2
+ },
+ "key": "d8aafc4dc507d0e8a0f5c1505168b724e6950d251d27526c994d64f90292e49c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:30+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0003654,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 180,
+  "tokens_in": 260,
+  "tokens_out": 544,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "/* Navigation bar */\n.nav {\n    display: flex;\n    background-color: #2c3e50;\n    color: #fff;\n    padding: 0;\n    margin: 0;\n    list-style: none;\n    font-family: Arial, Helvetica, sans-serif;\n}\n\n/* Nav items */\n.nav-item {\n    position: relative;\n    padding: 15px 20px;\n    cursor: pointer;\n}\n\n/* Links inside nav items (optional) */\n.nav-item > a {\n    color: inherit;\n    text-decoration: none;\n}\n\n/* Dropdown container - hidden by default */\n.dropdown {\n    position: absolute;\n    top: 100%;\n    left: 0;\n    min-width: 150px;\n    background-color: #fff;\n    border: 1px solid #ddd;\n    box-shadow: 0 4px 8px rgba(0,0,0,0.15);\n    opacity: 0;\n    visibility: hidden;\n    transition: opacity 150ms ease;\n    z-index: 1000;\n}\n\n/* Show dropdown on hover */\n.nav-item:hover .dropdown {\n    opacity: 1;\n    visibility: visible;\n}\n\n/* Dropdown items */\n.dropdown-item {\n    padding: 10px 15px;\n    color: #333;\n    cursor: pointer;\n}\n\n/* Hover effect for dropdown items */\n.dropdown-item:hover {\n    background-color: #f0f0f0;\n}\n\n/* Optional: ensure dropdown items are block-level for full width */\n.dropdown-item {\n    display: block;\n}\n\n/* Reset default list styles for any ul/ol inside dropdown */\n.dropdown ul,\n.dropdown ol {\n    margin: 0;\n    padding: 0;\n    list-style: none;\n}",
+     "reasoning": "We need to output CSS only, no markdown. Provide a complete CSS file. Should include selectors for .nav, .nav-item, .dropdown, .dropdown-item, hover states, transitions, etc. Use absolute positioning relative to parent: set .nav-item { position: relative; } .dropdown { position: absolute; top: 100%; left: 0; ... } Hide by default: opacity:0; visibility:hidden; transition: opacity 150ms ease; Then on .nav-item:hover .dropdown { opacity:1; visibility:visible; } Provide background white, border, box-shadow. .dropdown-item hover styling: maybe background #f0f0f0. Provide nav bar dark background #2c3e50, white text, display flex horizontally. Provide some padding. Ensure .nav a maybe. Provide .nav-item a style.\n\nReturn only CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065350,
+  "id": "chatcmpl-3b1577c4-9bac-4e33-a9d5-a20e4c6c81e5",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_87b3c396db",
+  "usage": {
+   "completion_time": 1.148381523,
+   "completion_tokens": 544,
+   "completion_tokens_details": {
+    "reasoning_tokens": 180
+   },
+   "prompt_time": 0.063583712,
+   "prompt_tokens": 260,
+   "queue_time": 0.173573924,
+   "total_time": 1.211965235,
+   "total_tokens": 804
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxckeyet8txrnn7zp03nv6",
+   "seed": 1862833292
+  }
+ }
+}

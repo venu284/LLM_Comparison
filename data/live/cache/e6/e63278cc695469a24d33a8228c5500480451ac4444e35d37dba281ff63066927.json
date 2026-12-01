@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DragDropList` that takes a prop `items` (array of `{ id: string, text: string }`) and `onReorder` (function). Render each item as a draggable list item. Users can drag items to reorder them. During drag, show a visual drop indicator by adding class `drop-target` to the drop position. After dropping, call `onReorder` with the new items array. Each item should have `data-testid=\"item-{id}\"` and `draggable=\"true\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` and `onReorder`\n- HTML5 drag and drop API\n- Visual drop indicator with class `drop-target`\n- `data-testid=\"item-{id}\"` on each item\n- `draggable=\"true\"` on each item\n- Call `onReorder` with reordered array after drop\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "FE-012",
+  "temperature": 0.2
+ },
+ "key": "e63278cc695469a24d33a8228c5500480451ac4444e35d37dba281ff63066927",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:32:14+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0021008,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 256,
+  "tokens_out": 474,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DragDropList` that takes a prop `items` (array of `{ id: string, text: string }`) and `onReorder` (function). Render each item as a draggable list item. Users can drag items to reorder them. During drag, show a visual drop indicator by adding class `drop-target` to the drop position. After dropping, call `onReorder` with the new items array. Each item should have `data-testid=\"item-{id}\"` and `draggable=\"true\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` and `onReorder`\n- HTML5 drag and drop API\n- Visual drop indicator with class `drop-target`\n- `data-testid=\"item-{id}\"` on each item\n- `draggable=\"true\"` on each item\n- Call `onReorder` with reordered array after drop\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst DragDropList = ({ items, onReorder }) => {\n  const [dragIndex, setDragIndex] = useState(null);\n  const [dropIndex, setDropIndex] = useState(null);\n\n  const handleDragStart = (e, index) => {\n    setDragIndex(index);\n    e.dataTransfer.effectAllowed = 'move';\n  };\n\n  const handleDragOver = (e, index) => {\n    e.preventDefault();\n    e.dataTransfer.dropEffect = 'move';\n    if (index !== dropIndex) {\n      setDropIndex(index);\n    }\n  };\n\n  const handleDragLeave = () => {\n    setDropIndex(null);\n  };\n\n  const handleDrop = (e, index) => {\n    e.preventDefault();\n    if (dragIndex === null || dragIndex === index) {\n      setDragIndex(null);\n      setDropIndex(null);\n      return;\n    }\n\n    const newItems = [...items];\n    const [removed] = newItems.splice(dragIndex, 1);\n    newItems.splice(index, 0, removed);\n    \n    onReorder(newItems);\n    setDragIndex(null);\n    setDropIndex(null);\n  };\n\n  const handleDragEnd = () => {\n    setDragIndex(null);\n    setDropIndex(null);\n  };\n\n  return (\n    <ul>\n      {items.map((item, index) => (\n        <li\n          key={item.id}\n          data-testid={`item-${item.id}`}\n          draggable=\"true\"\n          onDragStart={(e) => handleDragStart(e, index)}\n          onDragOver={(e) => handleDragOver(e, index)}\n          onDragLeave={handleDragLeave}\n          onDrop={(e) => handleDrop(e, index)}\n          onDragEnd={handleDragEnd}\n          className={dropIndex === index ? 'drop-target' : ''}\n        >\n          {item.text}\n        </li>\n      ))}\n    </ul>\n  );\n};\n\nexport default DragDropList;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796067134,
+  "id": "chatcmpl-2def3b1a-235e-4f67-b942-aeb382149cf1",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c14f15bfae",
+  "usage": {
+   "completion_time": 1.032740512,
+   "completion_tokens": 474,
+   "prompt_time": 0.018768316,
+   "prompt_tokens": 256,
+   "queue_time": 0.160014169,
+   "total_time": 1.051508828,
+   "total_tokens": 730
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pz31mkedaab13zc7zccdvg",
+   "seed": 1341447986
+  }
+ }
+}

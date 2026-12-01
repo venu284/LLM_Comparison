@@ -1,0 +1,68 @@
+collection,task_id,model_name,run_number,test_id,state,expected
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property,passed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time,failed,true
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden,passed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property,passed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time,failed,true
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property,passed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time,failed,true
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time,failed,true
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › clicking the toggle sets data-theme to dark,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › colors outside the theme blocks come from CSS variables,passed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the body background,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the card background,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode updates the primary heading color,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › light mode colors are applied by default,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › style sheet defines light and dark custom property blocks,passed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › theme toggle checkbox exists,passed,true
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › toggling again returns to light mode,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › clicking the toggle sets data-theme to dark,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › colors outside the theme blocks come from CSS variables,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the body background,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the card background,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode updates the primary heading color,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › light mode colors are applied by default,failed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › style sheet defines light and dark custom property blocks,passed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › theme toggle checkbox exists,passed,true
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › toggling again returns to light mode,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › clicking the toggle sets data-theme to dark,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › colors outside the theme blocks come from CSS variables,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the body background,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the card background,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode updates the primary heading color,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › light mode colors are applied by default,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › style sheet defines light and dark custom property blocks,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › theme toggle checkbox exists,failed,true
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,CSS-013::CSS-013: Dark Mode Theme Toggle › toggling again returns to light mode,failed,true

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with GET `/greet` that accepts the query parameter `name`. Return `{ \"message\": \"Hello, {name}!\" }` with status 200. If `name` is not provided, return `{ \"message\": \"Hello, World!\" }`. Also accept an optional query parameter `uppercase` so that when `uppercase=true`, the message is fully uppercased.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-004",
+  "temperature": 0.2
+ },
+ "key": "de60af2a083c7b48c59e40e20cad704b85bf1cd4c6621f7fa2759777019088c0",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:49+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00020535,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 195,
+  "tokens_in": 217,
+  "tokens_out": 288,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with GET `/greet` that accepts the query parameter `name`. Return `{ \"message\": \"Hello, {name}!\" }` with status 200. If `name` is not provided, return `{ \"message\": \"Hello, World!\" }`. Also accept an optional query parameter `uppercase` so that when `uppercase=true`, the message is fully uppercased.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.get('/greet', (req, res) => {\n  const name = req.query.name || 'World';\n  let message = `Hello, ${name}!`;\n  if (req.query.uppercase === 'true') {\n    message = message.toUpperCase();\n  }\n  res.status(200).json({ message });\n});\n\nmodule.exports = app",
+     "reasoning": "We need to output a single file code for Express app. Should import express, create app, define GET /greet, read query params name and uppercase. If name missing, default \"World\". Build message \"Hello, {name}!\". If uppercase param equals 'true' (case-insensitive?) we can check === 'true'. Then uppercase the whole message. Return JSON with message. Set status 200. Export app.\n\nAlso need to listen? Not required; just export app. So code:\n\nconst express = require('express');\nconst app = express();\n\napp.get('/greet', (req, res) => {\n  const name = req.query.name || 'World';\n  let message = `Hello, ${name}!`;\n  if (req.query.uppercase === 'true') {\n    message = message.toUpperCase();\n  }\n  res.status(200).json({ message });\n});\n\nmodule.exports = app;\n\nThat's it. Ensure no markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065549,
+  "id": "chatcmpl-cdadcd38-6bcc-4800-a31f-280e85252557",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4140daa9c2",
+  "usage": {
+   "completion_time": 0.62893928,
+   "completion_tokens": 288,
+   "completion_tokens_details": {
+    "reasoning_tokens": 195
+   },
+   "prompt_time": 0.009280639,
+   "prompt_tokens": 217,
+   "queue_time": 0.999965442,
+   "total_time": 0.638219919,
+   "total_tokens": 505
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjn8te7j9r08czmb91ffk",
+   "seed": 116790406
+  }
+ }
+}

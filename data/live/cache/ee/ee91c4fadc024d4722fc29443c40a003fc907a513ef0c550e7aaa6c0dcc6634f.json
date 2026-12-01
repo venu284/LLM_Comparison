@@ -1,0 +1,80 @@
+{
+ "ident": {
+  "api_version": "2023-06-01",
+  "endpoint": "messages.batches",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "claude-opus-4-6",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "anthropic",
+  "reasoning": {},
+  "run_index": 1,
+  "task_id": "CSS-010",
+  "temperature": 0.2
+ },
+ "key": "ee91c4fadc024d4722fc29443c40a003fc907a513ef0c550e7aaa6c0dcc6634f",
+ "meta": {
+  "batch_id": "msgbatch_01U4aAbsEf8ggQ6xQSATQvRv",
+  "cost_usd": 0.00684,
+  "date_utc": "2026-11-30T18:51:02+00:00",
+  "finish": "end_turn",
+  "model_id": "claude-opus-4-6",
+  "notional_cost_usd": 0.00684,
+  "provider": "anthropic",
+  "returned_model": "claude-opus-4-6",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 236,
+  "tokens_out": 500,
+  "truncated_output": false
+ },
+ "request": {
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.grid-container` with 9 `.grid-item` children numbered 1 through 9. Display 3 equal columns on desktop at 1024px and above, 2 columns on tablet at 600px and above, and 1 column below 600px. Use a 16px gap, 16px padding, a light gray background, and 8px border-radius. Ensure equal-height rows with `grid-auto-rows: 1fr` or equivalent.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Render exactly 9 grid items\n- Use CSS Grid with the specified breakpoints\n- Use 16px gap and 16px item padding\n- Give items a light gray background and 8px border-radius\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "claude-opus-4-6",
+  "temperature": 0.2
+ },
+ "response": {
+  "container": null,
+  "content": [
+   {
+    "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Responsive Grid</title>\n<style>\n  * {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n  }\n\n  body {\n    font-family: Arial, sans-serif;\n    padding: 20px;\n  }\n\n  .grid-container {\n    display: grid;\n    grid-template-columns: 1fr;\n    grid-auto-rows: 1fr;\n    gap: 16px;\n  }\n\n  .grid-item {\n    background: #d3d3d3;\n    border-radius: 8px;\n    padding: 16px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 1.5rem;\n    font-weight: bold;\n  }\n\n  @media (min-width: 600px) {\n    .grid-container {\n      grid-template-columns: repeat(2, 1fr);\n    }\n  }\n\n  @media (min-width: 1024px) {\n    .grid-container {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n</style>\n</head>\n<body>\n  <div class=\"grid-container\">\n    <div class=\"grid-item\">1</div>\n    <div class=\"grid-item\">2</div>\n    <div class=\"grid-item\">3</div>\n    <div class=\"grid-item\">4</div>\n    <div class=\"grid-item\">5</div>\n    <div class=\"grid-item\">6</div>\n    <div class=\"grid-item\">7</div>\n    <div class=\"grid-item\">8</div>\n    <div class=\"grid-item\">9</div>\n  </div>\n</body>\n</html>",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "id": "msg_011ChZcY4tHTd55xJ1eXEjdY",
+  "model": "claude-opus-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 236,
+   "output_tokens": 500,
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ }
+}

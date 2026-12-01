@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.flip-card` that is 300px by 200px with `.flip-card-inner`, `.flip-card-front`, and `.flip-card-back`. The front is visible by default with a blue background. The back is green, contains the text `Back Side`, and is revealed on hover by rotating 180 degrees on the Y axis using CSS 3D transforms. Use `perspective: 1000px` on the outer container and a 600ms transition.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- The card must be 300px by 200px\n- Use CSS 3D transforms for the flip interaction\n- Use `perspective: 1000px`\n- Use a 600ms transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-011",
+  "temperature": 0.2
+ },
+ "key": "48351c71aa6a8363968466daa009ecb38b472ef4b63791ea14a9fd10c75d5223",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:12:53+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00021345,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 320,
+  "tokens_in": 274,
+  "tokens_out": 643,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS. Create a `.flip-card` that is 300px by 200px with `.flip-card-inner`, `.flip-card-front`, and `.flip-card-back`. The front is visible by default with a blue background. The back is green, contains the text `Back Side`, and is revealed on hover by rotating 180 degrees on the Y axis using CSS 3D transforms. Use `perspective: 1000px` on the outer container and a 600ms transition.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- The card must be 300px by 200px\n- Use CSS 3D transforms for the flip interaction\n- Use `perspective: 1000px`\n- Use a 600ms transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Flip Card Demo</title>\n<style>\n  .flip-card {\n    width: 300px;\n    height: 200px;\n    perspective: 1000px;\n  }\n  .flip-card-inner {\n    width: 100%;\n    height: 100%;\n    position: relative;\n    transform-style: preserve-3d;\n    transition: transform 0.6s;\n  }\n  .flip-card:hover .flip-card-inner {\n    transform: rotateY(180deg);\n  }\n  .flip-card-front, .flip-card-back {\n    width: 100%;\n    height: 100%;\n    position: absolute;\n    backface-visibility: hidden;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-family: Arial, sans-serif;\n    font-size: 1.2rem;\n    color: white;\n  }\n  .flip-card-front {\n    background-color: #007bff;\n  }\n  .flip-card-back {\n    background-color: #28a745;\n    transform: rotateY(180deg);\n  }\n</style>\n</head>\n<body>\n<div class=\"flip-card\">\n  <div class=\"flip-card-inner\">\n    <div class=\"flip-card-front\">\n      Front Side\n    </div>\n    <div class=\"flip-card-back\">\n      Back Side\n    </div>\n  </div>\n</div>\n</body>\n</html>",
+     "reasoning": "We need to produce a single HTML file with embedded CSS. The card is 300x200. Outer container with perspective: 1000px. The inner container rotates on hover. Use transform: rotateY(180deg). The back side should be visible on hover. Use transition 600ms. Provide front with blue background. Back with green background and text \"Back Side\". Use CSS 3D transforms. Ensure that the back side is positioned correctly. Use backface-visibility: hidden. Provide necessary vendor prefixes? Not required but can include. Use .flip-card, .flip-card-inner, .flip-card-front, .flip-card-back. The outer container .flip-card should have width 300px height 200px perspective: 1000px. The inner container .flip-card-inner should have width 100% height 100% position relative, transform-style: preserve-3d, transition: transform 0.6s. On hover of .flip-card, .flip-card-inner { transform: rotateY(180deg); } The front and back should be absolute positioned. .flip-card-front and .flip-card-back should have width 100% height 100%, position absolute, backface-visibility hidden. The back should be rotated 180deg to hide initially. .flip-card-back { transform: rotateY(180deg); } Provide text center. Use display flex center. Provide simple HTML. Ensure no markdown. Provide only code. Let's craft.\n\nAlso ensure that the card is centered maybe. Not required but fine.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065973,
+  "id": "chatcmpl-202b1fc2-ff31-4f19-afd4-d3e9aa3566a4",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_feb9b278f1",
+  "usage": {
+   "completion_time": 0.680442016,
+   "completion_tokens": 643,
+   "completion_tokens_details": {
+    "reasoning_tokens": 320
+   },
+   "prompt_time": 0.013904265,
+   "prompt_tokens": 274,
+   "queue_time": 0.137473732,
+   "total_time": 0.694346281,
+   "total_tokens": 917
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxzmfeej2vz1dxvx91vhq3",
+   "seed": 727843151
+  }
+ }
+}

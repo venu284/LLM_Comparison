@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an order lifecycle state machine using discriminated unions. Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`. Implement valid transitions for pending to confirmed, confirmed to shipped with a tracking number, shipped to delivered, and cancellation for non-delivered orders with a reason. Invalid transitions should throw an Error.\n\nCONSTRAINTS:\n- Use discriminated unions\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-006",
+  "temperature": 0.2
+ },
+ "key": "127406aa69ace88c17f4d835398206d5b1519369bf5149db354fbb0c1e143af6",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:15:23+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00041407,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 968,
+  "tokens_in": 225,
+  "tokens_out": 1324,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export an order lifecycle state machine using discriminated unions. Export `OrderState`, `OrderAction`, and a function `transition(state: OrderState, action: OrderAction): OrderState`. Implement valid transitions for pending to confirmed, confirmed to shipped with a tracking number, shipped to delivered, and cancellation for non-delivered orders with a reason. Invalid transitions should throw an Error.\n\nCONSTRAINTS:\n- Use discriminated unions\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type OrderState =\n  | { type: 'pending' }\n  | { type: 'confirmed' }\n  | { type: 'shipped'; trackingNumber: string }\n  | { type: 'delivered' }\n  | { type: 'cancelled'; reason: string };\n\nexport type OrderAction =\n  | { type: 'confirm' }\n  | { type: 'ship'; trackingNumber: string }\n  | { type: 'deliver' }\n  | { type: 'cancel'; reason: string };\n\nexport function transition(state: OrderState, action: OrderAction): OrderState {\n  switch (state.type) {\n    case 'pending':\n      if (action.type === 'confirm') {\n        return { type: 'confirmed' };\n      }\n      if (action.type === 'cancel') {\n        return { type: 'cancelled', reason: action.reason };\n      }\n      break;\n    case 'confirmed':\n      if (action.type === 'ship') {\n        return { type: 'shipped', trackingNumber: action.trackingNumber };\n      }\n      if (action.type === 'cancel') {\n        return { type: 'cancelled', reason: action.reason };\n      }\n      break;\n    case 'shipped':\n      if (action.type === 'deliver') {\n        return { type: 'delivered' };\n      }\n      if (action.type === 'cancel') {\n        return { type: 'cancelled', reason: action.reason };\n      }\n      break;\n    case 'delivered':\n      break;\n    case 'cancelled':\n      break;\n  }\n  throw new Error(`Invalid transition from state '${state.type}' with action '${action.type}'`);\n}",
+     "reasoning": "We need to write TypeScript code that defines discriminated unions for order lifecycle. Types: OrderState, OrderAction. transition function.\n\nWe need to support states: pending, confirmed, shipped, delivered, cancelled. Each state likely has a type field discriminant. For shipped, we need tracking number. For cancelled, reason.\n\nActions: confirm, ship, deliver, cancel. For ship action, need tracking number. For cancel action, need reason.\n\nWe need to implement transition logic: pending -> confirmed via confirm action. confirmed -> shipped via ship action with tracking number. shipped -> delivered via deliver action. cancellation for non-delivered orders: from pending, confirmed, shipped? Actually \"non-delivered orders\" meaning any state except delivered. So cancel action can be applied to pending, confirmed, shipped. But not delivered. Also cannot cancel delivered. Also cannot cancel delivered or cancelled? Should not allow cancel if already cancelled? Probably not.\n\nAlso invalid transitions throw Error.\n\nWe need to export OrderState, OrderAction, transition.\n\nWe need to compile under tsc strict. So we need to use discriminated union types with type property.\n\nDefine:\n\ntype OrderState =\n  | { type: 'pending' }\n  | { type: 'confirmed' }\n  | { type: 'shipped'; trackingNumber: string }\n  | { type: 'delivered' }\n  | { type: 'cancelled'; reason: string };\n\nActions:\n\ntype OrderAction =\n  | { type: 'confirm' }\n  | { type: 'ship'; trackingNumber: string }\n  | { type: 'deliver' }\n  | { type: 'cancel'; reason: string };\n\ntransition function:\n\nfunction transition(state: OrderState, action: OrderAction): OrderState {\n  switch (state.type) {\n    case 'pending':\n      if (action.type === 'confirm') return { type: 'confirmed' };\n      if (action.type === 'cancel') return { type: 'cancelled', reason: action.reason };\n      throw new Error(`Invalid transition from pending with action ${action.type}`);\n    case 'confirmed':\n      if (action.type === 'ship') return { type: 'shipped', trackingNumber: action.trackingNumber };\n      if (action.type === 'cancel') return { type: 'cancelled', reason: action.reason };\n      throw new Error(`Invalid transition from confirmed with action ${action.type}`);\n    case 'shipped':\n      if (action.type === 'deliver') return { type: 'delivered' };\n      if (action.type === 'cancel') return { type: 'cancelled', reason: action.reason };\n      throw new Error(`Invalid transition from shipped with action ${action.type}`);\n    case 'delivered':\n      throw new Error(`No transitions allowed from delivered`);\n    case 'cancelled':\n      throw new Error(`No transitions allowed from cancelled`);\n    default:\n      // unreachable\n      throw new Error(`Unknown state`);\n  }\n}\n\nBut we need to ensure that action type matches. For example, if action.type is 'ship' but state is pending, we throw error. Good.\n\nAlso we need to ensure that action type is not 'ship' with missing trackingNumber. But type ensures that.\n\nEdge: For cancel action, we need to ensure that state is not delivered or cancelled. Already handled.\n\nAlso we need to ensure that delivered cannot be cancelled. Good.\n\nAlso we need to ensure that delivered cannot be shipped or confirmed. Already handled.\n\nAlso we need to ensure that cancelled cannot be any action. Good.\n\nAlso we need to ensure that delivered cannot be cancelled. Good.\n\nAlso we need to ensure that delivered cannot be shipped. Good.\n\nAlso we need to ensure that delivered cannot be confirmed. Good.\n\nAlso we need to ensure that delivered cannot be cancelled. Good.\n\nAlso we need to ensure that delivered cannot be any action. Good.\n\nAlso we need to ensure that cancelled cannot be any action. Good.\n\nAlso we need to ensure that we don't allow cancel from delivered. Good.\n\nAlso we need to ensure that we don't allow cancel from cancelled. Good.\n\nAlso we need to ensure that we don't allow cancel from delivered. Good.\n\nAlso we need to ensure that we don't allow cancel from delivered. Good.\n\nOk.\n\nNow we need to export all types and function.\n\nAlso we need to compile under tsc strict. So we need to use const assertions? Not necessary.\n\nWe need to ensure that we don't use any.\n\nWe need to ensure that we don't use any.\n\nOk.\n\nAlso we need to ensure that we don't use any.\n\nOk.\n\nNow we need to output a single file with code only.\n\nLet's produce the code.\n\nAlso we might want to add JSDoc comments? Not necessary.\n\nOk.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066123,
+  "id": "chatcmpl-ddaf4642-9db8-45c4-897c-6dc5cf6bbd14",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_ed70b23331",
+  "usage": {
+   "completion_time": 1.40717717,
+   "completion_tokens": 1324,
+   "completion_tokens_details": {
+    "reasoning_tokens": 968
+   },
+   "prompt_time": 0.010900542,
+   "prompt_tokens": 225,
+   "queue_time": 0.083563628,
+   "total_time": 1.418077712,
+   "total_tokens": 1549
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py46aqezsb7p84ymefeh85",
+   "seed": 995888583
+  }
+ }
+}

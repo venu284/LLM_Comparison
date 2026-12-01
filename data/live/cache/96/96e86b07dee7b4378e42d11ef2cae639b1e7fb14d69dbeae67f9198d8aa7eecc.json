@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "API-011",
+  "temperature": 0.2
+ },
+ "key": "96e86b07dee7b4378e42d11ef2cae639b1e7fb14d69dbeae67f9198d8aa7eecc",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00099275,
+  "date_utc": "2026-11-30T18:54:12+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00099275,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "API-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 197,
+  "tokens_out": 629,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "const express = require('express');\nconst { v4: uuidv4 } = require('uuid');\n\nconst app = express();\napp.use(express.json());\n\nconst webhooks = new Map();\nconst MAX_RETRIES = 3;\n\nconst processWebhookHandler = async (id) => {\n  const webhook = webhooks.get(id);\n  if (!webhook) return;\n\n  const processFn = app.get('processWebhook');\n  webhook.status = 'processing';\n  \n  try {\n    await processFn(webhook.data);\n    webhook.status = 'completed';\n  } catch (error) {\n    webhook.retryCount += 1;\n    if (webhook.retryCount >= MAX_RETRIES) {\n      webhook.status = 'dead';\n    } else {\n      webhook.status = 'failed';\n    }\n  }\n  webhook.timestamp = new Date().toISOString();\n};\n\napp.post('/webhooks', (req, res) => {\n  const id = uuidv4();\n  const webhook = {\n    id,\n    data: req.body,\n    status: 'pending',\n    retryCount: 0,\n    timestamp: new Date().toISOString()\n  };\n  webhooks.set(id, webhook);\n  res.status(201).json(webhook);\n});\n\napp.get('/webhooks', (req, res) => {\n  res.json(Array.from(webhooks.values()));\n});\n\napp.get('/webhooks/:id', (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) return res.status(404).send('Not found');\n  res.json(webhook);\n});\n\napp.post('/webhooks/:id/process', async (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) return res.status(404).send('Not found');\n  \n  await processWebhookHandler(req.params.id);\n  res.json(webhooks.get(req.params.id));\n});\n\napp.post('/webhooks/:id/retry', async (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) return res.status(404).send('Not found');\n  if (webhook.status !== 'failed' && webhook.status !== 'dead') {\n    return res.status(400).send('Webhook not in a retryable state');\n  }\n\n  await processWebhookHandler(req.params.id);\n  res.json(webhooks.get(req.params.id));\n});\n\nmodule.exports = app;",
+       "thoughtSignature": "ErYBCrMBAVjVB3uC079FgZprClApA2C2jY7+U4UjXXcCOiKtvXT5XZKtqi1Llh5y1NA4O//lfphqscEaNwfsVskyLQwIgcCvOECNpkcsTS1yXhvt81tmPyb+58N3vwm+ziYBzYxObZhFGjcLef+rlqBObWbnFo6nwrWnHHhPhdClFIfMxTsIc511w7asK9YgLHh9NbJFyrUZQkVGCOjTTUlmscgi7bbWvO0YWE8P9VKnFkD6FYuCsKU="
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "U8YNa4WaB5yH1sgPvsT4IA",
+  "usageMetadata": {
+   "candidatesTokenCount": 629,
+   "promptTokenCount": 197,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 197
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 826
+  }
+ }
+}

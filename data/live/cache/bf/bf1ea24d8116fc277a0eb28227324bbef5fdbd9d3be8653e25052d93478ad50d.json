@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-009",
+  "temperature": 0.2
+ },
+ "key": "bf1ea24d8116fc277a0eb28227324bbef5fdbd9d3be8653e25052d93478ad50d",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:51:44+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00054585,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "CSS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 425,
+  "tokens_in": 259,
+  "tokens_out": 845,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for the holy grail layout using CSS Grid. The page has `.header`, `.sidebar-left`, `.main`, `.sidebar-right`, and `.footer`. The header and footer are 60px tall and full width. Each sidebar is 200px wide and the main area takes the remaining space. The layout should fill the full viewport height. Below 768px, the sidebars should stack below the main content, each taking full width. Below 480px, hide both sidebars.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for the main layout\n- Fill the viewport height\n- Add breakpoints below 768px and 480px\n- Hide sidebars below 480px\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "html, body {\n    margin: 0;\n    padding: 0;\n    height: 100%;\n    box-sizing: border-box;\n}\n\nbody {\n    display: grid;\n    grid-template-rows: 60px 1fr 60px;\n    grid-template-columns: 200px 1fr 200px;\n    grid-template-areas:\n        \"header header header\"\n        \"sidebar-left main sidebar-right\"\n        \"footer footer footer\";\n    min-height: 100vh;\n}\n\n/* Grid area assignments */\n.header {\n    grid-area: header;\n}\n.sidebar-left {\n    grid-area: sidebar-left;\n}\n.main {\n    grid-area: main;\n}\n.sidebar-right {\n    grid-area: sidebar-right;\n}\n.footer {\n    grid-area: footer;\n}\n\n/* Basic sizing */\n.header,\n.footer {\n    height: 60px;\n    background: #f0f0f0;\n}\n.sidebar-left,\n.sidebar-right {\n    width: 200px;\n    background: #e0e0e0;\n}\n.main {\n    background: #fff;\n}\n\n/* Responsive: below 768px – sidebars stack below main */\n@media (max-width: 768px) {\n    body {\n        grid-template-columns: 1fr;\n        grid-template-rows: 60px 1fr auto auto 60px;\n        grid-template-areas:\n            \"header\"\n            \"main\"\n            \"sidebar-left\"\n            \"sidebar-right\"\n            \"footer\";\n    }\n    .sidebar-left,\n    .sidebar-right {\n        width: 100%;\n    }\n}\n\n/* Responsive: below 480px – hide sidebars */\n@media (max-width: 480px) {\n    .sidebar-left,\n    .sidebar-right {\n        display: none;\n    }\n    body {\n        grid-template-rows: 60px 1fr 60px;\n        grid-template-columns: 1fr;\n        grid-template-areas:\n            \"header\"\n            \"main\"\n            \"footer\";\n    }\n}",
+     "reasoning": "We need to output a CSS file content only, no markdown. Should define layout using CSS Grid. Probably set html, body height 100%, then container (maybe body) as grid with rows and columns. Use classes .header, .sidebar-left, .main, .sidebar-right, .footer. Use grid-template-areas. Provide media queries.\n\nWe need to fill viewport height: set min-height: 100vh or set container height: 100vh.\n\nAssume container is .container? Not given. Could apply to body directly: display:grid; grid-template-areas etc. But body also contains maybe other elements. Safer to define a wrapper .layout.\n\nBut not specified. Could assume these elements are direct children of body. Use body as grid container.\n\nDefine:\n\nhtml, body {margin:0;height:100%;}\n\nbody {display:grid; grid-template-rows: 60px 1fr 60px; grid-template-columns: 200px 1fr 200px; grid-template-areas: \"header header header\" \"sidebar-left main sidebar-right\" \"footer footer footer\";}\n\nThen assign each class to grid-area.\n\nFor responsive: @media (max-width:768px) { body {grid-template-columns:1fr; grid-template-areas:\"header\" \"main\" \"sidebar-left\" \"sidebar-right\" \"footer\"; } .sidebar-left, .sidebar-right {width:100%;} }\n\nBut sidebars should stack below main, each full width. So order: main then sidebars. Use grid-template-areas accordingly.\n\nFor below 480px: hide sidebars: .sidebar-left, .sidebar-right {display:none;}\n\nAlso adjust grid-template-areas to remove sidebars maybe: \"header\" \"main\" \"footer\". Could just hide them; grid will have empty cells.\n\nBetter to adjust grid-template-rows: header 60px, main 1fr, footer 60px.\n\nAdd media query.\n\nLet's craft CSS.\n\nAlso ensure .header, .footer height 60px.\n\nAdd box-sizing.\n\nReturn only CSS.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064704,
+  "id": "chatcmpl-9f71ec6b-ed88-4f5e-85e1-de146bb4c223",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e1a78f200e",
+  "usage": {
+   "completion_time": 1.777456474,
+   "completion_tokens": 845,
+   "completion_tokens_details": {
+    "reasoning_tokens": 425
+   },
+   "prompt_time": 0.010619198,
+   "prompt_tokens": 259,
+   "queue_time": 0.086849886,
+   "total_time": 1.788075672,
+   "total_tokens": 1104
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwrwdjexarvexjzrqtmcr2",
+   "seed": 605471865
+  }
+ }
+}

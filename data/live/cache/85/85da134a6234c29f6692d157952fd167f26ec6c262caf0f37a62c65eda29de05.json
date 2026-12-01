@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: Authentication middleware is mounted after the protected route, so requests reach the route handler before authentication runs.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\napp.use(auth);\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "BF-006",
+  "temperature": 0.2
+ },
+ "key": "85da134a6234c29f6692d157952fd167f26ec6c262caf0f37a62c65eda29de05",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:27:01+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0006312,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 224,
+  "tokens_out": 113,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: Authentication middleware is mounted after the protected route, so requests reach the route handler before authentication runs.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\napp.use(auth);\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\n\nconst app = express();\n\nconst auth = (req, res, next) => {\n  if (req.headers.authorization !== 'Bearer test-token') {\n    return res.status(401).json({ error: 'Unauthorized' });\n  }\n\n  return next();\n};\n\napp.use(auth);\n\napp.get('/protected', (req, res) => {\n  res.status(200).json({ message: 'Protected data' });\n});\n\nmodule.exports = app;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066821,
+  "id": "chatcmpl-027c180c-62cd-4a31-bb77-d511a578a87b",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_596c4e73bb",
+  "usage": {
+   "completion_time": 0.430617096,
+   "completion_tokens": 113,
+   "prompt_time": 0.020181311,
+   "prompt_tokens": 224,
+   "queue_time": 0.107785575,
+   "total_time": 0.450798407,
+   "total_tokens": 337
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pysh7ye62v33wxhxp5csa2",
+   "seed": 1553156192
+  }
+ }
+}

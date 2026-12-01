@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with an in-memory array store and two endpoints: POST `/items` which accepts `{ \"name\": string }`, adds an item with an auto-incremented `id`, and returns the created item with status 201; and GET `/items` which returns the array of all items with status 200. If the POST body is missing `name`, return status 400 with `{ \"error\": \"Name is required\" }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use in-memory array storage\n- Auto-increment `id`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-003",
+  "temperature": 0.2
+ },
+ "key": "c7bbbc269cf346f77923c698cad9ecca028cb4b906f09bcebec1bb867d38d97b",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:45+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0001662,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 72,
+  "tokens_in": 236,
+  "tokens_out": 218,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with an in-memory array store and two endpoints: POST `/items` which accepts `{ \"name\": string }`, adds an item with an auto-incremented `id`, and returns the created item with status 201; and GET `/items` which returns the array of all items with status 200. If the POST body is missing `name`, return status 400 with `{ \"error\": \"Name is required\" }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use in-memory array storage\n- Auto-increment `id`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nlet items = [];\nlet nextId = 1;\n\napp.post('/items', (req, res) => {\n  const { name } = req.body;\n  if (typeof name !== 'string' || name.trim() === '') {\n    return res.status(400).json({ error: 'Name is required' });\n  }\n  const item = { id: nextId++, name };\n  items.push(item);\n  res.status(201).json(item);\n});\n\napp.get('/items', (req, res) => {\n  res.status(200).json(items);\n});\n\nmodule.exports = app",
+     "reasoning": "We need to output a single file with Express app, in-memory array, POST /items, GET /items, validation, auto-increment id, export app. No markdown. Just code. Probably need to require express, set up app, use express.json(), define items array, nextId variable, routes, module.exports = app. That's it.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065545,
+  "id": "chatcmpl-80d9fe9a-f55f-4f3d-bd4f-4403e266a9c7",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_49bfac06f1",
+  "usage": {
+   "completion_time": 0.464662037,
+   "completion_tokens": 218,
+   "completion_tokens_details": {
+    "reasoning_tokens": 72
+   },
+   "prompt_time": 0.065920038,
+   "prompt_tokens": 236,
+   "queue_time": 0.190700447,
+   "total_time": 0.530582075,
+   "total_tokens": 454
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjjeme3na5ws0xwkc274n",
+   "seed": 2135104348
+  }
+ }
+}

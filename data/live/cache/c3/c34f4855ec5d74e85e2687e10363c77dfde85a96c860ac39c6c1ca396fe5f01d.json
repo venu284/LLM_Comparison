@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "CSS-007",
+  "temperature": 0.2
+ },
+ "key": "c34f4855ec5d74e85e2687e10363c77dfde85a96c860ac39c6c1ca396fe5f01d",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:28:23+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0014976,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 212,
+  "tokens_out": 332,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a horizontal `.nav` bar with `.nav-item` elements. Each `.nav-item` may contain a `.dropdown` child that is hidden by default. On `.nav-item:hover`, the dropdown should appear below it using absolute positioning. The dropdown should have a white background, border, shadow, and `.dropdown-item` hover styling. The nav bar should use a dark background `#2c3e50` with white text. Add a smooth 150ms opacity transition for the dropdown.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Hide `.dropdown` by default\n- Reveal the dropdown on `.nav-item:hover`\n- Position the dropdown absolutely below its parent\n- Add the specified nav colors and dropdown transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".nav {\n  display: flex;\n  background-color: #2c3e50;\n  padding: 0 10px;\n}\n\n.nav-item {\n  position: relative;\n  padding: 15px 20px;\n  color: white;\n  cursor: pointer;\n  list-style: none;\n}\n\n.nav-item:hover {\n  background-color: rgba(255, 255, 255, 0.1);\n}\n\n.dropdown {\n  display: none;\n  position: absolute;\n  top: 100%;\n  left: 0;\n  background-color: white;\n  border: 1px solid #ddd;\n  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n  min-width: 160px;\n  z-index: 1000;\n  opacity: 0;\n  transition: opacity 150ms ease-in-out;\n}\n\n.nav-item:hover .dropdown {\n  display: block;\n  opacity: 1;\n}\n\n.dropdown-item {\n  padding: 12px 16px;\n  color: #333;\n  text-decoration: none;\n  display: block;\n  transition: background-color 150ms ease-in-out;\n}\n\n.dropdown-item:hover {\n  background-color: #f5f5f5;\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066903,
+  "id": "chatcmpl-da8be802-bea2-4057-85d2-3364bfc741f6",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.973497587,
+   "completion_tokens": 332,
+   "prompt_time": 0.019491085,
+   "prompt_tokens": 212,
+   "queue_time": 0.181143114,
+   "total_time": 0.992988672,
+   "total_tokens": 544
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyw07geynracjrrxvkzg5w",
+   "seed": 1137753535
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-012",
+  "temperature": 0.2
+ },
+ "key": "431bca36512c69ce5ac5c8e44f892f5614afe81fd269c4ca4b92376970e13f70",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:34+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00074175,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 2030,
+  "tokens_in": 238,
+  "tokens_out": 2413,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Accordion</title>\n<style>\nbody{margin:0;font-family:Arial,Helvetica,sans-serif;}\ninput[type=\"radio\"]{display:none;}\nlabel{display:block;padding:12px 16px;cursor:pointer;border-bottom:1px solid #ccc;background:#f9f9f9;transition:background .3s;}\ninput[type=\"radio\"]:checked + label{font-weight:bold;background:#e0e0e0;}\n.content{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 16px;border-bottom:1px solid #ccc;}\ninput[type=\"radio\"]:checked + label + .content{max-height:500px;padding:12px 16px;}\n</style>\n</head>\n<body>\n<div class=\"accordion\">\n  <input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n  <label for=\"section1\">Section 1</label>\n  <div class=\"content\">\n    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus.</p>\n  </div>\n\n  <input type=\"radio\" name=\"accordion\" id=\"section2\">\n  <label for=\"section2\">Section 2</label>\n  <div class=\"content\">\n    <p>Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.</p>\n  </div>\n\n  <input type=\"radio\" name=\"accordion\" id=\"section3\">\n  <label for=\"section3\">Section 3</label>\n  <div class=\"content\">\n    <p>Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante.</p>\n  </div>\n</div>\n</body>\n</html>",
+     "reasoning": "We need to produce an HTML file with embedded CSS. Use hidden radio inputs, same name, each with unique id. Use labels for each section. When a radio is checked, the corresponding content should expand. Use CSS sibling selectors. For example:\n\n<input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n<label for=\"section1\">Section 1</label>\n<div class=\"content\">...</div>\n\nBut we need to hide the radio inputs. Use display:none or opacity:0; position:absolute; left:-9999px; etc.\n\nWe need to ensure only one open at a time: radio group ensures that.\n\nWe need to style active label: when its radio is checked, label should be bold and background color.\n\nWe need to use max-height transition. For content, set max-height:0; overflow:hidden; transition:max-height 0.3s ease. When the preceding radio is checked, we set max-height: 500px or something large enough.\n\nBut we need to target the content relative to the checked radio. Since the content is after the label, we can use the sibling combinator: input:checked + label + .content { max-height: 500px; }\n\nBut we need to ensure that the label is after the input. So structure: input, label, content. That works.\n\nAlso we need border-bottom and padding for sections. The border-bottom can be on the content or the container. We'll style the content with border-bottom: 1px solid #ccc; padding: 10px.\n\nAlso style the label: display:block; cursor:pointer; padding:10px; border-bottom:1px solid #ccc; maybe.\n\nActive label: input:checked + label { font-weight:bold; background:#f0f0f0; }\n\nAlso we need to hide the radio inputs: input[type=\"radio\"] { display:none; }\n\nAlso we need to ensure the content is hidden initially: .content { max-height:0; overflow:hidden; transition:max-height 0.3s ease; }\n\nAlso we need to set a max-height large enough: 500px.\n\nAlso we need to ensure that the content is not collapsed when the radio is checked. Use input:checked + label + .content { max-height:500px; }\n\nAlso we need to ensure that the content is not collapsed when the radio is not checked. That is default.\n\nAlso we need to ensure that the content's border-bottom is visible only when open? The requirement: \"Sections should have a border-bottom and padding\". So each section's content should have border-bottom and padding. So we can style .content { border-bottom:1px solid #ccc; padding:10px; }\n\nAlso we need to ensure that the active label becomes bold with a different background color. We'll set background:#e0e0e0; or something.\n\nAlso we need to ensure that the label's border-bottom is also present? The requirement: \"Sections should have a border-bottom and padding\". That might refer to the entire section, not just content. But we can apply border-bottom to the content. The label may also have border-bottom to separate sections. But we can just apply border-bottom to content.\n\nAlso we need to ensure that the label is clickable. Use for attribute referencing input id.\n\nAlso we need to ensure that the radio inputs are hidden but still accessible.\n\nAlso we need to ensure that the content is not visible when not checked.\n\nAlso we need to ensure that the content's max-height is large enough to show all content. Use 500px.\n\nAlso we need to ensure that the content's transition is smooth.\n\nAlso we need to ensure that the label's background changes only when active. Use input:checked + label.\n\nAlso we need to ensure that the label's font-weight changes to bold.\n\nAlso we need to ensure that the label's background color changes to e.g., #d0e0ff.\n\nAlso we need to ensure that the label's text color remains same.\n\nAlso we need to ensure that the content's overflow hidden.\n\nAlso we need to ensure that the content's max-height is 0 when not checked.\n\nAlso we need to ensure that the content's max-height is 500px when checked.\n\nAlso we need to ensure that the content's transition is defined.\n\nAlso we need to ensure that the content's border-bottom is visible.\n\nAlso we need to ensure that the content's padding is defined.\n\nAlso we need to ensure that the entire file is valid HTML.\n\nAlso we need to ensure that the file includes <html>, <head>, <style>, <body>.\n\nAlso we need to ensure that the file uses proper meta tags.\n\nAlso we need to ensure that the file uses proper DOCTYPE.\n\nAlso we need to ensure that the file uses proper CSS.\n\nAlso we need to ensure that the file uses only CSS, no JS.\n\nAlso we need to ensure that the file uses hidden radio inputs.\n\nAlso we need to ensure that the file uses only CSS for transitions.\n\nAlso we need to ensure that the file uses only CSS for active label styling.\n\nAlso we need to ensure that the file uses only CSS for max-height transitions.\n\nAlso we need to ensure that the file uses only CSS for open/close.\n\nAlso we need to ensure that the file uses only CSS for only one open at a time.\n\nAlso we need to ensure that the file uses only CSS for the rest.\n\nAlso we need to ensure that the file uses only CSS for the rest.\n\nOk.\n\nLet's craft the HTML.\n\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Accordion</title>\n<style>\n/* Hide radio inputs */\ninput[type=\"radio\"] {\n  display: none;\n}\n\n/* Style labels */\nlabel {\n  display: block;\n  padding: 12px 16px;\n  cursor: pointer;\n  border-bottom: 1px solid #ccc;\n  background: #f9f9f9;\n  transition: background 0.3s;\n}\n\n/* Active label */\ninput[type=\"radio\"]:checked + label {\n  font-weight: bold;\n  background: #e0e0e0;\n}\n\n/* Content styles */\n.content {\n  max-height: 0;\n  overflow: hidden;\n  transition: max-height 0.3s ease;\n  padding: 0 16px;\n  border-bottom: 1px solid #ccc;\n}\n\n/* When radio checked, expand content */\ninput[type=\"radio\"]:checked + label + .content {\n  max-height: 500px; /* large enough */\n  padding: 12px 16px;\n}\n</style>\n</head>\n<body>\n<div class=\"accordion\">\n  <input type=\"radio\" name=\"accordion\" id=\"section1\" checked>\n  <label for=\"section1\">Section 1</label>\n  <div class=\"content\">\n    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus.</p>\n  </div>\n\n  <input type=\"radio\" name=\"accordion\" id=\"section2\">\n  <label for=\"section2\">Section 2</label>\n  <div class=\"content\">\n    <p>Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.</p>\n  </div>\n\n  <input type=\"radio\" name=\"accordion\" id=\"section3\">\n  <label for=\"section3\">Section 3</label>\n  <div class=\"content\">\n    <p>Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante.</p>\n  </div>\n</div>\n</body>\n</html>\n\nCheck: The first section is checked by default. The content will be expanded. The other sections collapsed.\n\nThe border-bottom: The content has border-bottom. The label also has border-bottom. So each section will have border-bottom. The active label will have bold and background.\n\nThe content's padding: The content has padding 0 16px initially, but when expanded we set padding 12px 16px. That ensures padding inside content.\n\nBut we also need to ensure that the content's padding is present when collapsed? It might not matter.\n\nBut we might want to set padding always, but we can keep as is.\n\nAlso we need to ensure that the content's max-height transition is smooth.\n\nAlso we need to ensure that the content's max-height is large enough to show all content. 500px is fine.\n\nAlso we need to ensure that the content's border-bottom is visible.\n\nOk.\n\nBut we might want to set the content's padding to 12px 16px always, but we can keep as is.\n\nAlso we might want to set the content's border-bottom to be only when open? But requirement: \"Sections should have a border-bottom and padding.\" So each section should have border-bottom and padding. So we can apply border-bottom to the content. That is fine.\n\nAlso we might want to set the label's border-bottom to separate sections. But we already have that.\n\nOk.\n\nAlso we might want to set the label's background to #f9f9f9 by default, and #e0e0e0 when active.\n\nOk.\n\nAlso we might want to set the label's font-weight to normal by default.\n\nOk.\n\nAlso we might want to set the label's color.\n\nOk.\n\nAlso we might want to set the body margin.\n\nOk.\n\nLet's add body margin: 0; padding: 0; font-family: Arial, sans-serif; maybe.\n\nAdd:\n\nbody { margin:0; font-family:Arial, sans-serif; }\n\nAlso we might want to set the accordion container width: maybe 600px; margin: 0 auto; but not necessary.\n\nOk.\n\nLet's produce final code.\n\nCheck: The hidden radio inputs are display:none. That might cause the label to not be clickable? No, the label for attribute will still work.\n\nOk.\n\nLet's produce final answer.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065174,
+  "id": "chatcmpl-413ff827-2847-491c-bbfb-debbd2a1df87",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e11c8bbf69",
+  "usage": {
+   "completion_time": 2.6006784720000002,
+   "completion_tokens": 2413,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2030
+   },
+   "prompt_time": 0.011671119,
+   "prompt_tokens": 238,
+   "queue_time": 0.083254882,
+   "total_time": 2.612349591,
+   "total_tokens": 2651
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px762beh0a11rzae9rer4r",
+   "seed": 1821755178
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "API-002",
+  "temperature": 0.2
+ },
+ "key": "ea8ef34f831de4c8aa7963af6e5e8a318a1755ac61551e5da058f34e3fd98d93",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.000193,
+  "date_utc": "2026-11-30T18:53:30+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.000193,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "API-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 154,
+  "tokens_out": 103,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with a POST `/echo` endpoint that returns whatever JSON body it receives, wrapped in `{ \"received\": <body> }`. If no body is sent, return `{ \"error\": \"No body provided\" }` with status 400. Use `express.json()` middleware.\n\nCONSTRAINTS:\n- Use Express.js\n- Export the app with `module.exports = app`\n- Use `express.json()` middleware\n- Handle a missing body with status 400\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\napp.post('/echo', (req, res) => {\n  if (!req.body || Object.keys(req.body).length === 0) {\n    return res.status(400).json({ error: \"No body provided\" });\n  }\n  res.json({ received: req.body });\n});\n\nmodule.exports = app;",
+       "thoughtSignature": "ErcBCrQBAVjVB3vEI4rgQu59HxXPvpZ4ySmDXUg0IZhr+wuLbTQCiXpO2sf5P8uMtG9ayfdMCiG8xPh7/RO/HRHefpUCGfUCJEwYJM7ddh4SIdEjqZ/OsUkdsFyTr9fkzA1LPeKh+2LyYGGqCcbaVK1bX3ZuZqcG4nNhUHzeCXySU7a2d5mIYm/scTviOSAO2WIgO2Ek8KzzQm7eLdu/PWADwGCLDN8s3gXTkYSb8/yVP+vjD+PL/KPm"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "KMYNa6P-KbriytMP7MHY8Ao",
+  "usageMetadata": {
+   "candidatesTokenCount": 103,
+   "promptTokenCount": 154,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 154
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 257
+  }
+ }
+}

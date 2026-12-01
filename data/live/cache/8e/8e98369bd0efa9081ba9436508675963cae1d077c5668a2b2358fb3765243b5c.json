@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "TS-010",
+  "temperature": 0.2
+ },
+ "key": "8e98369bd0efa9081ba9436508675963cae1d077c5668a2b2358fb3765243b5c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00082275,
+  "date_utc": "2026-11-30T18:53:02+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00082275,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 159,
+  "tokens_out": 522,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';\n\nexport interface HttpRequest {\n  url: string;\n  method: HttpMethod;\n  headers: Record<string, string>;\n  body?: unknown;\n  timeout: number;\n}\n\ntype BuilderState = {\n  url: boolean;\n  method: boolean;\n};\n\nexport class RequestBuilder<State extends BuilderState> {\n  private url: string = '';\n  private method: HttpMethod = 'GET';\n  private headers: Record<string, string> = {};\n  private body?: unknown;\n  private timeout: number = 30000;\n\n  public setUrl(url: string): RequestBuilder<{ url: true; method: State['method'] }> {\n    const builder = new RequestBuilder<{ url: true; method: State['method'] }>();\n    builder.url = url;\n    builder.method = this.method;\n    builder.headers = { ...this.headers };\n    builder.body = this.body;\n    builder.timeout = this.timeout;\n    return builder;\n  }\n\n  public setMethod(method: HttpMethod): RequestBuilder<{ url: State['url']; method: true }> {\n    const builder = new RequestBuilder<{ url: State['url']; method: true }>();\n    builder.url = this.url;\n    builder.method = method;\n    builder.headers = { ...this.headers };\n    builder.body = this.body;\n    builder.timeout = this.timeout;\n    return builder;\n  }\n\n  public setHeader(key: string, value: string): this {\n    this.headers[key] = value;\n    return this;\n  }\n\n  public setBody(body: unknown): this {\n    this.body = body;\n    return this;\n  }\n\n  public setTimeout(timeout: number): this {\n    this.timeout = timeout;\n    return this;\n  }\n\n  public build(this: RequestBuilder<{ url: true; method: true }>): HttpRequest {\n    return {\n      url: this.url,\n      method: this.method,\n      headers: { ...this.headers },\n      body: this.body,\n      timeout: this.timeout,\n    };\n  }\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3vzcEOuBGz5/swF1aG9250bfT4vlZG08hsUdOYRZOQZdblU+gNKnXhFSnG+xThFzY+0k0Ksis5vPPNz9u7Fn3qjUkGHZqmWzBnTSLX4gsE/6ICTiHJnpczDbfZMAlkPlZFo13AWHWglBoX4o3kHJUmlOyUQ5s4SgiJEEPqRldmMFnFg4wxoRfM/xFyxCi/vnHSv0adZ1Sn4iTmKen4SkJOZ2Iy7cRb5rayJRocyjV9/"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "DcYNa-rvEJvbytMPv4bq6Q8",
+  "usageMetadata": {
+   "candidatesTokenCount": 522,
+   "promptTokenCount": 159,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 159
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 681
+  }
+ }
+}

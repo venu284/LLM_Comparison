@@ -1,0 +1,9 @@
+collection,task_id,model_name,run_number,source,extraction_method,extraction_success,think_stripped,executed,tests_expected,tests_collected,tests_unexpected,n_passed,n_failed,n_skipped,n_error,full_pass,hidden_pass,visible_pass_f0.1,visible_pass_f0.2,visible_pass_f0.3,visible_pass_f0.4,failure_mode,runner_error,llm_error,image_tag,reused_from
+s6_diag_long_timeout,CSS-012,GPT-OSS-120B,1,phase5_raw_responses,stripped,true,false,true,8,8,0,2,6,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-012,Llama-3.1-8B,1,phase5_raw_responses,fenced_specific,true,false,true,8,8,0,0,8,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-012,Llama-3.3-70B,1,phase5_raw_responses,stripped,true,false,true,8,8,0,1,7,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-012,Llama-4-Scout,1,phase5_raw_responses,fenced_specific,true,false,true,8,8,0,1,7,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-012,Qwen3-32B,1,phase5_raw_responses,stripped,true,false,true,8,8,0,0,8,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-013,Llama-3.1-8B,1,phase5_raw_responses,fenced_specific,true,false,true,9,9,0,3,6,0,0,false,false,,true,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-013,Llama-3.3-70B,1,phase5_raw_responses,fenced_specific,true,false,true,9,9,0,2,7,0,0,false,false,,true,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,
+s6_diag_long_timeout,CSS-013,Qwen3-32B,1,phase5_raw_responses,stripped,true,false,true,9,9,0,0,9,0,0,false,false,,false,false,false,tests_failed,,,llm-webdev-benchmark:s6-a96b0134b726,

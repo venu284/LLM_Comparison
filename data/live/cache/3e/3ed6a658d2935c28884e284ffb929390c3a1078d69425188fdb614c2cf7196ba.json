@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async search component updates results from every completed request, so a slower old request can overwrite the results for the most recent query.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    searchFn(query).then((nextResults) => {\n      setResults(nextResults);\n    });\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-009",
+  "temperature": 0.2
+ },
+ "key": "3ed6a658d2935c28884e284ffb929390c3a1078d69425188fdb614c2cf7196ba",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:10:26+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00022957,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 471,
+  "tokens_in": 341,
+  "tokens_out": 680,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async search component updates results from every completed request, so a slower old request can overwrite the results for the most recent query.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    searchFn(query).then((nextResults) => {\n      setResults(nextResults);\n    });\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    let isCurrent = true;\n\n    searchFn(query).then((nextResults) => {\n      if (isCurrent) {\n        setResults(nextResults);\n      }\n    });\n\n    return () => {\n      isCurrent = false;\n    };\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
+     "reasoning": "We need to fix race condition: older async request may finish after newer one and override results. We can use a cancel token or track latest query. Approach: use a local variable to store the current query string or a counter. In useEffect, we can capture the query value and only set results if query hasn't changed. For example:\n\nuseEffect(() => {\n  if (!query) {\n    setResults([]);\n    return;\n  }\n  let isCurrent = true;\n  searchFn(query).then((nextResults) => {\n    if (isCurrent) setResults(nextResults);\n  });\n  return () => {\n    isCurrent = false;\n  };\n}, [query, searchFn]);\n\nBut we also need to handle cancellation if searchFn returns a promise that can be cancelled? Not necessary. The above pattern ensures that when query changes, the cleanup function sets isCurrent false, so older promise will not set results.\n\nAlternatively use a counter: let currentRequest = 0; increment each time; inside then check if currentRequest matches.\n\nSimplest: use a variable inside effect closure.\n\nEdge: if query becomes empty, we set results to [].\n\nAlso we need to preserve existing functionality: same UI.\n\nReturn the complete file.\n\nLet's produce code:\n\nimport React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    let isCurrent = true;\n\n    searchFn(query).then((nextResults) => {\n      if (isCurrent) {\n        setResults(nextResults);\n      }\n    });\n\n    return () => {\n      isCurrent = false;\n    };\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nCheck: we used cleanup to set isCurrent false. Works.\n\nReturn only code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065826,
+  "id": "chatcmpl-aa621acc-da96-458b-8233-7e52368b3087",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a12402de73",
+  "usage": {
+   "completion_time": 0.746635112,
+   "completion_tokens": 680,
+   "completion_tokens_details": {
+    "reasoning_tokens": 471
+   },
+   "prompt_time": 0.018002657,
+   "prompt_tokens": 341,
+   "queue_time": 0.221034838,
+   "total_time": 0.764637769,
+   "total_tokens": 1021
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxv53neahb7yxrfqrck7g7",
+   "seed": 1596214153
+  }
+ }
+}

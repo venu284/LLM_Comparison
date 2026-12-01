@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-006",
+  "temperature": 0.2
+ },
+ "key": "d82127823b417d8d5f6454444e04116b7f9102d2f91dd3c2469a03570b251473",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:56:47+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0007707,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "API-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 362,
+  "tokens_in": 254,
+  "tokens_out": 1221,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\nconst products = [\n  { id: 1, name: 'Wireless Mouse', price: 25.99, category: 'Electronics' },\n  { id: 2, name: 'Bluetooth Speaker', price: 45.5, category: 'Electronics' },\n  { id: 3, name: 'Coffee Mug', price: 9.99, category: 'Kitchen' },\n  { id: 4, name: 'Notebook', price: 2.5, category: 'Stationery' },\n  { id: 5, name: 'Gaming Keyboard', price: 79.99, category: 'Electronics' },\n  { id: 6, name: 'Water Bottle', price: 12.0, category: 'Outdoors' },\n  { id: 7, name: 'LED Desk Lamp', price: 30.0, category: 'Home' },\n  { id: 8, name: 'Running Shoes', price: 60.0, category: 'Apparel' },\n  { id: 9, name: 'Yoga Mat', price: 20.0, category: 'Fitness' },\n  { id: 10, name: 'Smartphone Case', price: 15.0, category: 'Accessories' },\n  { id: 11, name: 'Backpack', price: 40.0, category: 'Apparel' },\n  { id: 12, name: 'Scented Candle', price: 8.5, category: 'Home' },\n  { id: 13, name: 'USB-C Cable', price: 5.99, category: 'Electronics' },\n  { id: 14, name: 'Graphic T-Shirt', price: 18.0, category: 'Apparel' },\n  { id: 15, name: 'Cookbook', price: 22.0, category: 'Books' },\n  { id: 16, name: 'Desk Organizer', price: 14.5, category: 'Office' },\n  { id: 17, name: 'Wireless Earbuds', price: 55.0, category: 'Electronics' },\n  { id: 18, name: 'Travel Pillow', price: 13.0, category: 'Travel' },\n  { id: 19, name: 'Digital Watch', price: 35.0, category: 'Accessories' },\n  { id: 20, name: 'Portable Charger', price: 25.0, category: 'Electronics' }\n];\n\napp.get('/products', (req, res) => {\n  const page = parseInt(req.query.page, 10) > 0 ? parseInt(req.query.page, 10) : 1;\n  const limit = parseInt(req.query.limit, 10) > 0 ? parseInt(req.query.limit, 10) : 5;\n  const sortField = req.query.sort || 'id';\n  const order = (req.query.order || 'asc').toLowerCase();\n\n  const total = products.length;\n  const totalPages = Math.ceil(total / limit);\n\n  const sorted = [...products].sort((a, b) => {\n    const aVal = a[sortField];\n    const bVal = b[sortField];\n    if (aVal === undefined || bVal === undefined) return 0;\n    let comparison = 0;\n    if (typeof aVal === 'string') {\n      comparison = aVal.localeCompare(bVal);\n    } else {\n      comparison = aVal - bVal;\n    }\n    return order === 'desc' ? -comparison : comparison;\n  });\n\n  const startIdx = (page - 1) * limit;\n  const paginatedData = sorted.slice(startIdx, startIdx + limit);\n\n  res.json({\n    data: paginatedData,\n    pagination: {\n      page,\n      limit,\n      total,\n      totalPages\n    }\n  });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file containing Express app that seeds 20 products in memory, implements GET /products with pagination and sorting. Use query params page default 1, limit default 5, sort default id, order default asc. Return JSON with data array and pagination object containing page, limit, total, totalPages.\n\nExport app with module.exports = app.\n\nNo markdown, just code.\n\nWe need to import express, create app, define products array of 20 objects. Provide sorting based on field and order. Use Number for page/limit. Compute total = products.length. totalPages = Math.ceil(total / limit). Slice appropriate items: start = (page-1)*limit, end = start+limit.\n\nEdge cases: if page > totalPages, return empty data.\n\nImplement sorting: copy array, sort by field (if field exists). Use localeCompare for strings, numeric for numbers.\n\nReturn JSON.\n\nAlso need to listen? Not required; just export app.\n\nLet's craft code.\n\nWe'll generate 20 sample products with categories like \"Electronics\", \"Books\", etc.\n\nImplement.\n\nMake sure to parse query params: const page = parseInt(req.query.page) || 1; but if page is 0? default 1.\n\nSimilarly limit.\n\nSort param: const sortField = req.query.sort || 'id'; order = req.query.order || 'asc'.\n\nImplement sorting: const sorted = [...products].sort((a,b)=>{ let aVal = a[sortField]; let bVal = b[sortField]; if (typeof aVal === 'string') { return aVal.localeCompare(bVal); } else { return aVal - bVal; } }); If order === 'desc', multiply by -1.\n\nReturn.\n\nOk.\n\nNow output code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065007,
+  "id": "chatcmpl-88e22ab7-9bda-478d-92e9-19e6b8fdfc42",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_02b0d31eca",
+  "usage": {
+   "completion_time": 2.52822177,
+   "completion_tokens": 1221,
+   "completion_tokens_details": {
+    "reasoning_tokens": 362
+   },
+   "prompt_time": 0.096960597,
+   "prompt_tokens": 254,
+   "queue_time": 0.154166566,
+   "total_time": 2.625182367,
+   "total_tokens": 1475
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px22pge03adaxebkqjt73w",
+   "seed": 679992344
+  }
+ }
+}

@@ -25,6 +25,9 @@ class ModelConfig:
     model_id: str
     provider: str
     api_key_env: str
+    # False for a model whose API rejects `temperature` (the plan records that the Anthropic API
+    # version of 2026-10-21 does, for the paid top model). The gateway then omits it (S6 spec §1.7).
+    temperature_supported: bool = True
 
 
 MODELS: List[ModelConfig] = [

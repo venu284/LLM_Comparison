@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "API-006",
+  "temperature": 0.2
+ },
+ "key": "523b545231d545105309d87025a02df795cd55091eb43d181d94677b0689b12f",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:49:04+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00016755,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 168,
+  "tokens_in": 254,
+  "tokens_out": 495,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\nconst products = Array.from({ length: 20 }, (_, i) => ({\n  id: i + 1,\n  name: `Product ${i + 1}`,\n  price: Math.round(Math.random() * 1000) / 10,\n  category: ['Electronics', 'Books', 'Clothing', 'Home'][i % 4],\n}));\n\napp.get('/products', (req, res) => {\n  const page = parseInt(req.query.page, 10) || 1;\n  const limit = parseInt(req.query.limit, 10) || 5;\n  const sortField = req.query.sort || 'id';\n  const order = req.query.order === 'desc' ? -1 : 1;\n\n  const sorted = [...products].sort((a, b) => {\n    const aVal = a[sortField];\n    const bVal = b[sortField];\n    if (aVal < bVal) return -1 * order;\n    if (aVal > bVal) return 1 * order;\n    return 0;\n  });\n\n  const total = sorted.length;\n  const totalPages = Math.ceil(total / limit);\n  const start = (page - 1) * limit;\n  const end = start + limit;\n  const data = sorted.slice(start, end);\n\n  res.json({\n    data,\n    pagination: {\n      page,\n      limit,\n      total,\n      totalPages,\n    },\n  });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to produce a single file Express app. Should seed 20 products. Provide GET /products with query params page, limit, sort, order. Sorting by field. Order asc/desc. Pagination: page default 1, limit default 5. Return data array of products for that page. Also return pagination object: page, limit, total, totalPages.\n\nNeed to export app.\n\nEdge cases: sort field may not exist; we can default to id. Use array sort. For numeric fields like id, price, we need numeric comparison; for string fields like name, category, string comparison. We'll implement generic comparator.\n\nAlso need to handle invalid page/limit: parseInt, fallback to defaults.\n\nReturn JSON.\n\nLet's write code.\n\nAlso need to set up express, bodyParser not needed.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064544,
+  "id": "chatcmpl-b1d3527d-17ce-4be5-8221-18ccccc55e78",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_487ff4efc6",
+  "usage": {
+   "completion_time": 0.539037064,
+   "completion_tokens": 495,
+   "completion_tokens_details": {
+    "reasoning_tokens": 168
+   },
+   "prompt_time": 0.012366609,
+   "prompt_tokens": 254,
+   "queue_time": 0.083500728,
+   "total_time": 0.551403673,
+   "total_tokens": 749
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwm19feywvcgp8mqxa5fv4",
+   "seed": 162653793
+  }
+ }
+}

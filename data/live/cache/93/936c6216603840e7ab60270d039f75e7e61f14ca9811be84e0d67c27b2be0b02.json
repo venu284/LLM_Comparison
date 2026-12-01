@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that implements a key-value store persisted to a JSON file named `store.json`. Implement PUT `/store/:key`, GET `/store/:key`, DELETE `/store/:key`, and GET `/store`. All mutations must persist to disk. On startup, load existing data from the file or create an empty store if the file does not exist.\n\nCONSTRAINTS:\n- Use Express.js\n- Use the `fs` module for persistence\n- Persist data in a JSON file\n- Handle concurrent writes safely\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "API-010",
+  "temperature": 0.2
+ },
+ "key": "936c6216603840e7ab60270d039f75e7e61f14ca9811be84e0d67c27b2be0b02",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:24:46+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.003556,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 175,
+  "tokens_out": 854,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that implements a key-value store persisted to a JSON file named `store.json`. Implement PUT `/store/:key`, GET `/store/:key`, DELETE `/store/:key`, and GET `/store`. All mutations must persist to disk. On startup, load existing data from the file or create an empty store if the file does not exist.\n\nCONSTRAINTS:\n- Use Express.js\n- Use the `fs` module for persistence\n- Persist data in a JSON file\n- Handle concurrent writes safely\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst fs = require('fs');\nconst path = require('path');\n\nconst app = express();\napp.use(express.json());\n\nconst STORE_FILE = path.join(__dirname, 'store.json');\n\n// Load existing data or initialize empty store\nlet store = {};\nif (fs.existsSync(STORE_FILE)) {\n    try {\n        const data = fs.readFileSync(STORE_FILE, 'utf8');\n        store = JSON.parse(data);\n    } catch (err) {\n        console.error('Error reading store file:', err);\n        store = {};\n    }\n} else {\n    // Create empty store file\n    fs.writeFileSync(STORE_FILE, JSON.stringify(store, null, 2));\n}\n\n// Helper function to persist data to disk\nfunction persistData() {\n    return new Promise((resolve, reject) => {\n        fs.writeFile(STORE_FILE, JSON.stringify(store, null, 2), (err) => {\n            if (err) {\n                reject(err);\n            } else {\n                resolve();\n            }\n        });\n    });\n}\n\n// Simple in-memory lock to handle concurrent writes safely\nlet isWriting = false;\nlet writeQueue = [];\n\nfunction queueWrite(callback) {\n    return new Promise((resolve, reject) => {\n        writeQueue.push({ callback, resolve, reject });\n        processQueue();\n    });\n}\n\nfunction processQueue() {\n    if (isWriting || writeQueue.length === 0) {\n        return;\n    }\n    isWriting = true;\n    const { callback, resolve, reject } = writeQueue.shift();\n    callback()\n        .then(resolve)\n        .catch(reject)\n        .finally(() => {\n            isWriting = false;\n            processQueue();\n        });\n}\n\n// PUT /store/:key\napp.put('/store/:key', (req, res) => {\n    const { key } = req.params;\n    const { value } = req.body;\n\n    if (value === undefined) {\n        return res.status(400).json({ error: 'Value is required' });\n    }\n\n    queueWrite(() => {\n        store[key] = value;\n        return persistData();\n    })\n        .then(() => {\n            res.status(200).json({ key, value });\n        })\n        .catch((err) => {\n            console.error('Error saving data:', err);\n            res.status(500).json({ error: 'Failed to save data' });\n        });\n});\n\n// GET /store/:key\napp.get('/store/:key', (req, res) => {\n    const { key } = req.params;\n\n    if (store.hasOwnProperty(key)) {\n        res.status(200).json({ key, value: store[key] });\n    } else {\n        res.status(404).json({ error: 'Key not found' });\n    }\n});\n\n// DELETE /store/:key\napp.delete('/store/:key', (req, res) => {\n    const { key } = req.params;\n\n    if (store.hasOwnProperty(key)) {\n        queueWrite(() => {\n            delete store[key];\n            return persistData();\n        })\n            .then(() => {\n                res.status(200).json({ message: 'Key deleted' });\n            })\n            .catch((err) => {\n                console.error('Error deleting data:', err);\n                res.status(500).json({ error: 'Failed to delete data' });\n            });\n    } else {\n        res.status(404).json({ error: 'Key not found' });\n    }\n});\n\n// GET /store\napp.get('/store', (req, res) => {\n    res.status(200).json(store);\n});\n\nmodule.exports = app;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066686,
+  "id": "chatcmpl-02f53a51-7f92-41c6-bf99-e57a3b41463a",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 3.066544608,
+   "completion_tokens": 854,
+   "prompt_time": 0.015636552,
+   "prompt_tokens": 175,
+   "queue_time": 0.089160534,
+   "total_time": 3.08218116,
+   "total_tokens": 1029
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyna48efq8x6cj616pccdm",
+   "seed": 1883597080
+  }
+ }
+}

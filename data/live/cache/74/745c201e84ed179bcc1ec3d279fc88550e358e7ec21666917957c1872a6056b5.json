@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "BF-010",
+  "temperature": 0.2
+ },
+ "key": "745c201e84ed179bcc1ec3d279fc88550e358e7ec21666917957c1872a6056b5",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:51:41+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0009176,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "BF-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 272,
+  "tokens_out": 175,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component registers a window resize listener repeatedly and never cleans it up, causing a listener leak across rerenders and unmounts.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n  });\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState } from 'react';\n\nexport default function ResizeTracker() {\n  const [width, setWidth] = useState(window.innerWidth);\n  const [ticks, setTicks] = useState(0);\n\n  useEffect(() => {\n    const handleResize = () => {\n      setWidth(window.innerWidth);\n    };\n\n    window.addEventListener('resize', handleResize);\n\n    return () => {\n      window.removeEventListener('resize', handleResize);\n    };\n  }, []);\n\n  return (\n    <div>\n      <div data-testid=\"width\">{width}</div>\n      <button type=\"button\" onClick={() => setTicks((current) => current + 1)}>\n        Rerender {ticks}\n      </button>\n    </div>\n  );\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064701,
+  "id": "chatcmpl-a755e544-5163-4851-a6a6-dd94014195b9",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c14f15bfae",
+  "usage": {
+   "completion_time": 0.340198822,
+   "completion_tokens": 175,
+   "prompt_time": 0.019101924,
+   "prompt_tokens": 272,
+   "queue_time": 0.098404348,
+   "total_time": 0.359300746,
+   "total_tokens": 447
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwrtete6b8t4sgwrssrfbv",
+   "seed": 497100649
+  }
+ }
+}

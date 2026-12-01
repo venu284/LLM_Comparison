@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-007",
+  "temperature": 0.2
+ },
+ "key": "2750276180d2149cfdaa1ffef0014633c5da1a584e8c9a13044a660b49d01768",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:03:25+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 9.353e-05,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 133,
+  "tokens_in": 251,
+  "tokens_out": 249,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    let isMounted = true;\n    fetchData().then((result) => {\n      if (isMounted) {\n        setData(result);\n      }\n    });\n    return () => {\n      isMounted = false;\n    };\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}",
+     "reasoning": "We need to add cleanup/cancellation. fetchData returns a promise; we can use a flag isMounted. In useEffect, set a flag, and in cleanup set flag false. Then only setData if still mounted. Also maybe abort controller if fetchData supports. But we don't know fetchData. So use flag.\n\nImplement:\n\nuseEffect(() => {\n  let isMounted = true;\n  fetchData().then(result => {\n    if (isMounted) setData(result);\n  });\n  return () => { isMounted = false; };\n}, [fetchData]);\n\nAlso maybe handle errors. But not required.\n\nReturn full file.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065405,
+  "id": "chatcmpl-6d880a96-4fd2-47a1-8cf6-5f49bdb2e90f",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e11c8bbf69",
+  "usage": {
+   "completion_time": 0.280480521,
+   "completion_tokens": 249,
+   "completion_tokens_details": {
+    "reasoning_tokens": 133
+   },
+   "prompt_time": 0.018709891,
+   "prompt_tokens": 251,
+   "queue_time": 0.074701069,
+   "total_time": 0.299190412,
+   "total_tokens": 500
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxeaafe43tkqkxnhzr0xww",
+   "seed": 2072244438
+  }
+ }
+}

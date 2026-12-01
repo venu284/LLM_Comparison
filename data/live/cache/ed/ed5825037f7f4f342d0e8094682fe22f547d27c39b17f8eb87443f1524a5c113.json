@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "CSS-013",
+  "temperature": 0.2
+ },
+ "key": "ed5825037f7f4f342d0e8094682fe22f547d27c39b17f8eb87443f1524a5c113",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.00102725,
+  "date_utc": "2026-11-30T18:56:02+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.00102725,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 197,
+  "tokens_out": 652,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Theme Switcher</title>\n    <style>\n        :root {\n            --bg-color: #ffffff;\n            --text-color: #1a1a1a;\n            --card-bg: #f0f0f0;\n            --accent-color: #3b82f6;\n        }\n\n        [data-theme=\"dark\"] {\n            --bg-color: #121212;\n            --text-color: #e0e0e0;\n            --card-bg: #1e1e1e;\n            --accent-color: #60a5fa;\n        }\n\n        body {\n            background-color: var(--bg-color);\n            color: var(--text-color);\n            font-family: sans-serif;\n            transition: background-color 0.3s, color 0.3s;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n            margin: 0;\n        }\n\n        .container {\n            text-align: center;\n        }\n\n        .card {\n            background-color: var(--card-bg);\n            padding: 2rem;\n            border-radius: 12px;\n            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);\n            margin-bottom: 2rem;\n        }\n\n        .toggle-wrapper {\n            display: flex;\n            align-items: center;\n            justify-content: center;\n            gap: 10px;\n        }\n\n        input[type=\"checkbox\"] {\n            cursor: pointer;\n            accent-color: var(--accent-color);\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"container\">\n        <div class=\"card\">\n            <h1>Theme Switcher</h1>\n            <p>Toggle the switch to change the theme.</p>\n        </div>\n\n        <div class=\"toggle-wrapper\">\n            <label for=\"theme-toggle\">Dark Mode</label>\n            <input type=\"checkbox\" id=\"theme-toggle\">\n        </div>\n    </div>\n\n    <script>\n        const toggle = document.getElementById('theme-toggle');\n        const html = document.documentElement;\n\n        toggle.addEventListener('change', () => {\n            if (toggle.checked) {\n                html.setAttribute('data-theme', 'dark');\n            } else {\n                html.removeAttribute('data-theme');\n            }\n        });\n    </script>\n</body>\n</html>",
+       "thoughtSignature": "ErcBCrQBAVjVB3vl+6phFrB4ukoC2TT6N1MBsqugDNcmKcsN9vpo8o7RYnet9YfvBxAGdy/942oiuOQJPMMdZ+0mzmCWut42/bxZBPhFVJ8GVTRmG5GuTPjGNm6k0QhUn6171X2FgembBUh7Y5YQLavtoRXAXAE2MZp7JadSs/RhW2T4WCb7rYxBllvXb7rgyQc+Ljjn5wq5Nb4bnAMumemYN6ZxvZX2w3i9l/NFaRRAmpsVe1TXG8iU"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "v8YNa__MJ-GeiLMPr5TVkQk",
+  "usageMetadata": {
+   "candidatesTokenCount": 652,
+   "promptTokenCount": 197,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 197
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 849
+  }
+ }
+}

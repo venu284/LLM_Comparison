@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "TS-010",
+  "temperature": 0.2
+ },
+ "key": "e5f3dee08afb80661e3d5155cfaee46b1dc437a30f2801525010438820e8ae11",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:06:56+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0078072,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 174,
+  "tokens_out": 1917,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "```typescript\nexport interface HttpRequest {\n  url: string;\n  method: string;\n  headers: Record<string, string>;\n  body?: string;\n  timeout?: number;\n}\n\ntype BuilderState = 'initial' | 'hasUrl' | 'hasMethod' | 'complete';\n\nexport class RequestBuilder {\n  private _url?: string;\n  private _method?: string;\n  private _headers: Record<string, string> = {};\n  private _body?: string;\n  private _timeout?: number;\n\n  constructor() {}\n\n  setUrl(url: string): RequestBuilder {\n    this._url = url;\n    return this;\n  }\n\n  setMethod(method: string): RequestBuilder {\n    this._method = method;\n    return this;\n  }\n\n  setHeader(key: string, value: string): RequestBuilder {\n    this._headers[key] = value;\n    return this;\n  }\n\n  setBody(body: string): RequestBuilder {\n    this._body = body;\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilder {\n    this._timeout = timeout;\n    return this;\n  }\n\n  build(): HttpRequest {\n    if (this._url === undefined) {\n      throw new Error('URL must be set before building');\n    }\n    if (this._method === undefined) {\n      throw new Error('Method must be set before building');\n    }\n    return {\n      url: this._url,\n      method: this._method,\n      headers: { ...this._headers },\n      body: this._body,\n      timeout: this._timeout,\n    };\n  }\n}\n\n// Type-safe builder using phantom types to enforce that url and method are set before build()\ntype HasUrl = { __url: true };\ntype HasMethod = { __method: true };\ntype HasUrlAndMethod = { __url: true; __method: true };\n\ninterface BuilderBase<T extends object> {\n  setUrl(url: string): BuilderWithUrl<T>;\n  setMethod(method: string): BuilderWithMethod<T>;\n  setHeader(key: string, value: string): BuilderBase<T>;\n  setBody(body: string): BuilderBase<T>;\n  setTimeout(timeout: number): BuilderBase<T>;\n}\n\ninterface BuilderWithUrl<T extends object> extends BuilderBase<T> {\n  setUrl(url: string): BuilderWithUrl<T>;\n  setMethod(method: string): BuilderComplete<T>;\n  setHeader(key: string, value: string): BuilderWithUrl<T>;\n  setBody(body: string): BuilderWithUrl<T>;\n  setTimeout(timeout: number): BuilderWithUrl<T>;\n}\n\ninterface BuilderWithMethod<T extends object> extends BuilderBase<T> {\n  setUrl(url: string): BuilderComplete<T>;\n  setMethod(method: string): BuilderWithMethod<T>;\n  setHeader(key: string, value: string): BuilderWithMethod<T>;\n  setBody(body: string): BuilderWithMethod<T>;\n  setTimeout(timeout: number): BuilderWithMethod<T>;\n}\n\ninterface BuilderComplete<T extends object> extends BuilderBase<T> {\n  setUrl(url: string): BuilderComplete<T>;\n  setMethod(method: string): BuilderComplete<T>;\n  setHeader(key: string, value: string): BuilderComplete<T>;\n  setBody(body: string): BuilderComplete<T>;\n  setTimeout(timeout: number): BuilderComplete<T>;\n  build(): HttpRequest;\n}\n\nclass RequestBuilderImpl<T extends object> {\n  private _url?: string;\n  private _method?: string;\n  private _headers: Record<string, string> = {};\n  private _body?: string;\n  private _timeout?: number;\n\n  constructor() {}\n\n  setUrl(url: string): RequestBuilderImpl<T> {\n    this._url = url;\n    return this;\n  }\n\n  setMethod(method: string): RequestBuilderImpl<T> {\n    this._method = method;\n    return this;\n  }\n\n  setHeader(key: string, value: string): RequestBuilderImpl<T> {\n    this._headers[key] = value;\n    return this;\n  }\n\n  setBody(body: string): RequestBuilderImpl<T> {\n    this._body = body;\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilderImpl<T> {\n    this._timeout = timeout;\n    return this;\n  }\n\n  build(): HttpRequest {\n    if (this._url === undefined) {\n      throw new Error('URL must be set before building');\n    }\n    if (this._method === undefined) {\n      throw new Error('Method must be set before building');\n    }\n    return {\n      url: this._url,\n      method: this._method,\n      headers: { ...this._headers },\n      body: this._body,\n      timeout: this._timeout,\n    };\n  }\n}\n\n// The exported RequestBuilder class that uses phantom types for type safety\nexport class RequestBuilder {\n  private _impl: RequestBuilderImpl<object>;\n\n  constructor() {\n    this._impl = new RequestBuilderImpl<object>();\n  }\n\n  setUrl(url: string): RequestBuilderWithUrl {\n    this._impl.setUrl(url);\n    return new RequestBuilderWithUrl(this._impl);\n  }\n\n  setMethod(method: string): RequestBuilderWithMethod {\n    this._impl.setMethod(method);\n    return new RequestBuilderWithMethod(this._impl);\n  }\n\n  setHeader(key: string, value: string): RequestBuilder {\n    this._impl.setHeader(key, value);\n    return this;\n  }\n\n  setBody(body: string): RequestBuilder {\n    this._impl.setBody(body);\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilder {\n    this._impl.setTimeout(timeout);\n    return this;\n  }\n}\n\nclass RequestBuilderWithUrl {\n  private _impl: RequestBuilderImpl<object>;\n\n  constructor(impl: RequestBuilderImpl<object>) {\n    this._impl = impl;\n  }\n\n  setUrl(url: string): RequestBuilderWithUrl {\n    this._impl.setUrl(url);\n    return this;\n  }\n\n  setMethod(method: string): RequestBuilderComplete {\n    this._impl.setMethod(method);\n    return new RequestBuilderComplete(this._impl);\n  }\n\n  setHeader(key: string, value: string): RequestBuilderWithUrl {\n    this._impl.setHeader(key, value);\n    return this;\n  }\n\n  setBody(body: string): RequestBuilderWithUrl {\n    this._impl.setBody(body);\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilderWithUrl {\n    this._impl.setTimeout(timeout);\n    return this;\n  }\n}\n\nclass RequestBuilderWithMethod {\n  private _impl: RequestBuilderImpl<object>;\n\n  constructor(impl: RequestBuilderImpl<object>) {\n    this._impl = impl;\n  }\n\n  setUrl(url: string): RequestBuilderComplete {\n    this._impl.setUrl(url);\n    return new RequestBuilderComplete(this._impl);\n  }\n\n  setMethod(method: string): RequestBuilderWithMethod {\n    this._impl.setMethod(method);\n    return this;\n  }\n\n  setHeader(key: string, value: string): RequestBuilderWithMethod {\n    this._impl.setHeader(key, value);\n    return this;\n  }\n\n  setBody(body: string): RequestBuilderWithMethod {\n    this._impl.setBody(body);\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilderWithMethod {\n    this._impl.setTimeout(timeout);\n    return this;\n  }\n}\n\nclass RequestBuilderComplete {\n  private _impl: RequestBuilderImpl<object>;\n\n  constructor(impl: RequestBuilderImpl<object>) {\n    this._impl = impl;\n  }\n\n  setUrl(url: string): RequestBuilderComplete {\n    this._impl.setUrl(url);\n    return this;\n  }\n\n  setMethod(method: string): RequestBuilderComplete {\n    this._impl.setMethod(method);\n    return this;\n  }\n\n  setHeader(key: string, value: string): RequestBuilderComplete {\n    this._impl.setHeader(key, value);\n    return this;\n  }\n\n  setBody(body: string): RequestBuilderComplete {\n    this._impl.setBody(body);\n    return this;\n  }\n\n  setTimeout(timeout: number): RequestBuilderComplete {\n    this._impl.setTimeout(timeout);\n    return this;\n  }\n\n  build(): HttpRequest {\n    return this._impl.build();\n  }\n}\n```",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065616,
+  "id": "chatcmpl-61dd605a-762c-4b18-8238-3aa061c4e538",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c14f15bfae",
+  "usage": {
+   "completion_time": 4.033025668,
+   "completion_tokens": 1917,
+   "prompt_time": 0.013409527,
+   "prompt_tokens": 174,
+   "queue_time": 0.22909358,
+   "total_time": 4.046435195,
+   "total_tokens": 2091
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxmm5cehnawsxrkmgvtj08",
+   "seed": 1985327158
+  }
+ }
+}

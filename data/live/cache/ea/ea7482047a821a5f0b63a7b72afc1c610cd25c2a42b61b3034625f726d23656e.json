@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-008",
+  "temperature": 0.2
+ },
+ "key": "ea7482047a821a5f0b63a7b72afc1c610cd25c2a42b61b3034625f726d23656e",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:50+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00015113,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 150,
+  "tokens_in": 279,
+  "tokens_out": 434,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst StarRating = () => {\n  const [rating, setRating] = useState(0);\n  const [hover, setHover] = useState(null);\n\n  const handleClick = (value) => {\n    setRating(value);\n  };\n\n  const handleMouseEnter = (value) => {\n    setHover(value);\n  };\n\n  const handleMouseLeave = () => {\n    setHover(null);\n  };\n\n  return (\n    <div>\n      {[1, 2, 3, 4, 5].map((value) => (\n        <span\n          key={value}\n          data-testid={`star-${value}`}\n          style={{ cursor: 'pointer', fontSize: '2rem', color: '#ffd055' }}\n          onClick={() => handleClick(value)}\n          onMouseEnter={() => handleMouseEnter(value)}\n          onMouseLeave={handleMouseLeave}\n        >\n          {hover !== null\n            ? value <= hover\n              ? '★'\n              : '☆'\n            : value <= rating\n            ? '★'\n            : '☆'}\n        </span>\n      ))}\n      <div style={{ marginTop: '0.5rem' }}>Rating: {rating}/5</div>\n    </div>\n  );\n};\n\nexport default StarRating;",
+     "reasoning": "We need to output a single complete file with the component. Should be default export. Use React functional component. Use useState for rating and hover. Provide 5 stars clickable. Use data-testid attribute. Show rating below. Use Unicode stars. Should handle hover preview. Implementation: rating state, hover state. On mouseEnter set hover to index, on mouseLeave set hover to null. On click set rating. Render stars: map over 1-5. Determine if star is filled: if hover !== null ? index <= hover : index <= rating. Use key. Provide data-testid. Provide rating display. Should import React, useState. Use default export. Should be a file. No markdown. Provide code only. Let's produce.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065250,
+  "id": "chatcmpl-e6dd7837-8027-42d8-ba82-762286bfdab1",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c5a89987dc",
+  "usage": {
+   "completion_time": 0.481327766,
+   "completion_tokens": 434,
+   "completion_tokens_details": {
+    "reasoning_tokens": 150
+   },
+   "prompt_time": 0.103890209,
+   "prompt_tokens": 279,
+   "queue_time": 0.380184904,
+   "total_time": 0.585217975,
+   "total_tokens": 713
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px9hrnexm9wbjpfnrmxecn",
+   "seed": 1987781632
+  }
+ }
+}

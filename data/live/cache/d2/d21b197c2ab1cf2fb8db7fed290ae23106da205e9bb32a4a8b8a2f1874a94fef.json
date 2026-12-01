@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Shape` as a discriminated union of `Circle`, `Rectangle`, and `Triangle`. Export type guard functions `isCircle`, `isRectangle`, and `isTriangle`. Export `area(shape: Shape): number` and `describe(shape: Shape): string` with the expected calculations and descriptive strings.\n\nCONSTRAINTS:\n- Use discriminated unions and type guards\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-007",
+  "temperature": 0.2
+ },
+ "key": "d21b197c2ab1cf2fb8db7fed290ae23106da205e9bb32a4a8b8a2f1874a94fef",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:09:58+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00054705,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "TS-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 576,
+  "tokens_in": 215,
+  "tokens_out": 858,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Shape` as a discriminated union of `Circle`, `Rectangle`, and `Triangle`. Export type guard functions `isCircle`, `isRectangle`, and `isTriangle`. Export `area(shape: Shape): number` and `describe(shape: Shape): string` with the expected calculations and descriptive strings.\n\nCONSTRAINTS:\n- Use discriminated unions and type guards\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface Circle {\n  kind: 'circle';\n  radius: number;\n}\n\nexport interface Rectangle {\n  kind: 'rectangle';\n  width: number;\n  height: number;\n}\n\nexport interface Triangle {\n  kind: 'triangle';\n  base: number;\n  height: number;\n}\n\nexport type Shape = Circle | Rectangle | Triangle;\n\nexport function isCircle(shape: Shape): shape is Circle {\n  return shape.kind === 'circle';\n}\n\nexport function isRectangle(shape: Shape): shape is Rectangle {\n  return shape.kind === 'rectangle';\n}\n\nexport function isTriangle(shape: Shape): shape is Triangle {\n  return shape.kind === 'triangle';\n}\n\nexport function area(shape: Shape): number {\n  if (isCircle(shape)) {\n    return Math.PI * shape.radius ** 2;\n  }\n  if (isRectangle(shape)) {\n    return shape.width * shape.height;\n  }\n  // Triangle\n  return 0.5 * shape.base * shape.height;\n}\n\nexport function describe(shape: Shape): string {\n  if (isCircle(shape)) {\n    return `Circle with radius ${shape.radius}`;\n  }\n  if (isRectangle(shape)) {\n    return `Rectangle with width ${shape.width} and height ${shape.height}`;\n  }\n  // Triangle\n  return `Triangle with base ${shape.base} and height ${shape.height}`;\n}",
+     "reasoning": "We need to write TypeScript code defining discriminated union Shape of Circle, Rectangle, Triangle. Provide type guard functions isCircle, isRectangle, isTriangle. Export area(shape: Shape): number and describe(shape: Shape): string with expected calculations and descriptive strings.\n\nConstraints: strict, no any, no markdown. Provide a single file.\n\nDefine interfaces:\n\ninterface Circle { kind: 'circle'; radius: number; }\ninterface Rectangle { kind: 'rectangle'; width: number; height: number; }\ninterface Triangle { kind: 'triangle'; base: number; height: number; }\n\nExport type Shape = Circle | Rectangle | Triangle;\n\nType guards:\n\nexport function isCircle(shape: Shape): shape is Circle { return shape.kind === 'circle'; }\n\nSimilarly for rectangle, triangle.\n\narea function: switch on shape.kind.\n\nFor circle area = Math.PI * radius ** 2.\n\nRectangle area = width * height.\n\nTriangle area = 0.5 * base * height.\n\ndescribe function: return string like \"Circle with radius X\", \"Rectangle with width X and height Y\", \"Triangle with base X and height Y\". Or maybe include area? Not required. Provide descriptive strings.\n\nMake sure to export everything.\n\nNo any.\n\nMake sure to compile with strict.\n\nPotential issues: Ensure that shape is discriminated union with literal 'kind'.\n\nWrite code.\n\nAlso maybe include export for interfaces? Not required but could.\n\nWe'll export the types.\n\nThus final code:\n\nexport interface Circle { kind: 'circle'; radius: number; }\nexport interface Rectangle { kind: 'rectangle'; width: number; height: number; }\nexport interface Triangle { kind: 'triangle'; base: number; height: number; }\n\nexport type Shape = Circle | Rectangle | Triangle;\n\nexport function isCircle(shape: Shape): shape is Circle { return shape.kind === 'circle'; }\nexport function isRectangle(shape: Shape): shape is Rectangle { return shape.kind === 'rectangle'; }\nexport function isTriangle(shape: Shape): shape is Triangle { return shape.kind === 'triangle'; }\n\nexport function area(shape: Shape): number {\n  if (isCircle(shape)) {\n    return Math.PI * shape.radius ** 2;\n  }\n  if (isRectangle(shape)) {\n    return shape.width * shape.height;\n  }\n  // triangle\n  return 0.5 * shape.base * shape.height;\n}\n\nexport function describe(shape: Shape): string {\n  if (isCircle(shape)) {\n    return `Circle with radius ${shape.radius}`;\n  }\n  if (isRectangle(shape)) {\n    return `Rectangle with width ${shape.width} and height ${shape.height}`;\n  }\n  // triangle\n  return `Triangle with base ${shape.base} and height ${shape.height}`;\n}\n\nThat's it.\n\nCheck strict: all properties defined, no any.\n\nReturn only code, no markdown.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065798,
+  "id": "chatcmpl-5dc2f615-1687-457c-bd7e-18f885f8062c",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+   "completion_time": 1.819363988,
+   "completion_tokens": 858,
+   "completion_tokens_details": {
+    "reasoning_tokens": 576
+   },
+   "prompt_time": 0.011144003,
+   "prompt_tokens": 215,
+   "queue_time": 0.222747198,
+   "total_time": 1.830507991,
+   "total_tokens": 1073
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxt8eqe6gr6px7y9g797pa",
+   "seed": 837765611
+  }
+ }
+}

@@ -1,0 +1,2932 @@
+{
+ "rule": {
+  "hidden_size": "S3 (a): ceil(n / 2)",
+  "min_tests_for_curve": 4,
+  "nominal_f": [
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ],
+  "pooling": "S4 (a): largest k with k / n <= nominal"
+ },
+ "seed": 0,
+ "spec": "docs/research/S6_spec.md §3",
+ "stream": {
+  "id": 50,
+  "name": "s6_test_split"
+ },
+ "task_index": "position in the sorted list of task ids",
+ "tasks": {
+  "API-001": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "API-001::API-001: Health Check Endpoint › GET /health returns 200",
+    "API-001::API-001: Health Check Endpoint › response has a timestamp field",
+    "API-001::API-001: Health Check Endpoint › timestamp is valid ISO format"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "API-001::API-001: Health Check Endpoint › GET /health returns 200",
+    "API-001::API-001: Health Check Endpoint › content type is application/json",
+    "API-001::API-001: Health Check Endpoint › response has a timestamp field",
+    "API-001::API-001: Health Check Endpoint › response has status equal to ok",
+    "API-001::API-001: Health Check Endpoint › timestamp is valid ISO format"
+   ],
+   "visible_order": [
+    "API-001::API-001: Health Check Endpoint › response has status equal to ok",
+    "API-001::API-001: Health Check Endpoint › content type is application/json"
+   ]
+  },
+  "API-002": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "API-002::API-002: Echo Endpoint › POST /echo with a body returns 200",
+    "API-002::API-002: Echo Endpoint › error message matches",
+    "API-002::API-002: Echo Endpoint › handles nested objects"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "API-002::API-002: Echo Endpoint › POST /echo with a body returns 200",
+    "API-002::API-002: Echo Endpoint › content type is application/json",
+    "API-002::API-002: Echo Endpoint › empty body returns 400",
+    "API-002::API-002: Echo Endpoint › error message matches",
+    "API-002::API-002: Echo Endpoint › handles nested objects",
+    "API-002::API-002: Echo Endpoint › response wraps the body in received"
+   ],
+   "visible_order": [
+    "API-002::API-002: Echo Endpoint › empty body returns 400",
+    "API-002::API-002: Echo Endpoint › content type is application/json",
+    "API-002::API-002: Echo Endpoint › response wraps the body in received"
+   ]
+  },
+  "API-003": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "API-003::API-003: Item CRUD Create and List › GET /items returns the added item",
+    "API-003::API-003: Item CRUD Create and List › POST /items without name returns 400",
+    "API-003::API-003: Item CRUD Create and List › created item has id and name",
+    "API-003::API-003: Item CRUD Create and List › multiple POST requests increment ids correctly"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "API-003::API-003: Item CRUD Create and List › GET /items returns an empty array initially",
+    "API-003::API-003: Item CRUD Create and List › GET /items returns the added item",
+    "API-003::API-003: Item CRUD Create and List › POST /items with name returns 201",
+    "API-003::API-003: Item CRUD Create and List › POST /items without name returns 400",
+    "API-003::API-003: Item CRUD Create and List › created item has id and name",
+    "API-003::API-003: Item CRUD Create and List › error message matches",
+    "API-003::API-003: Item CRUD Create and List › multiple POST requests increment ids correctly"
+   ],
+   "visible_order": [
+    "API-003::API-003: Item CRUD Create and List › GET /items returns an empty array initially",
+    "API-003::API-003: Item CRUD Create and List › error message matches",
+    "API-003::API-003: Item CRUD Create and List › POST /items with name returns 201"
+   ]
+  },
+  "API-004": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "API-004::API-004: Query Parameter Greeting › GET /greet without name returns Hello, World!",
+    "API-004::API-004: Query Parameter Greeting › GET /greet?name=Alice returns Hello, Alice!",
+    "API-004::API-004: Query Parameter Greeting › uppercase=true works with the default name"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "API-004::API-004: Query Parameter Greeting › GET /greet with uppercase=true uppercases the message",
+    "API-004::API-004: Query Parameter Greeting › GET /greet without name returns Hello, World!",
+    "API-004::API-004: Query Parameter Greeting › GET /greet?name=Alice returns Hello, Alice!",
+    "API-004::API-004: Query Parameter Greeting › response is JSON",
+    "API-004::API-004: Query Parameter Greeting › status is 200",
+    "API-004::API-004: Query Parameter Greeting › uppercase=true works with the default name"
+   ],
+   "visible_order": [
+    "API-004::API-004: Query Parameter Greeting › GET /greet with uppercase=true uppercases the message",
+    "API-004::API-004: Query Parameter Greeting › response is JSON",
+    "API-004::API-004: Query Parameter Greeting › status is 200"
+   ]
+  },
+  "API-005": {
+   "achievable_f": [
+    0.0,
+    0.083333,
+    0.166667,
+    0.25,
+    0.333333,
+    0.416667,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "hidden": [
+    "API-005::API-005: RESTful CRUD for Users › DELETE /users/:id removes the user and returns 204",
+    "API-005::API-005: RESTful CRUD for Users › DELETE /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › GET /users/:id returns a specific user",
+    "API-005::API-005: RESTful CRUD for Users › POST /users without name returns 400",
+    "API-005::API-005: RESTful CRUD for Users › PUT /users/:id updates user fields",
+    "API-005::API-005: RESTful CRUD for Users › created user has id, name, and email"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 12,
+   "test_ids": [
+    "API-005::API-005: RESTful CRUD for Users › DELETE /users/:id removes the user and returns 204",
+    "API-005::API-005: RESTful CRUD for Users › DELETE /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › GET /users after delete no longer includes the deleted user",
+    "API-005::API-005: RESTful CRUD for Users › GET /users returns an empty array",
+    "API-005::API-005: RESTful CRUD for Users › GET /users/:id returns a specific user",
+    "API-005::API-005: RESTful CRUD for Users › GET /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › POST /users creates a user and returns 201",
+    "API-005::API-005: RESTful CRUD for Users › POST /users without email returns 400",
+    "API-005::API-005: RESTful CRUD for Users › POST /users without name returns 400",
+    "API-005::API-005: RESTful CRUD for Users › PUT /users/:id updates user fields",
+    "API-005::API-005: RESTful CRUD for Users › PUT /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › created user has id, name, and email"
+   ],
+   "visible_order": [
+    "API-005::API-005: RESTful CRUD for Users › POST /users creates a user and returns 201",
+    "API-005::API-005: RESTful CRUD for Users › GET /users after delete no longer includes the deleted user",
+    "API-005::API-005: RESTful CRUD for Users › PUT /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › GET /users/:id with an invalid id returns 404",
+    "API-005::API-005: RESTful CRUD for Users › GET /users returns an empty array",
+    "API-005::API-005: RESTful CRUD for Users › POST /users without email returns 400"
+   ]
+  },
+  "API-006": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "API-006::API-006: Paginated List with Sorting › GET /products returns the first 5 products by default",
+    "API-006::API-006: Paginated List with Sorting › limit=10 returns 10 products",
+    "API-006::API-006: Paginated List with Sorting › page beyond the available range returns an empty array",
+    "API-006::API-006: Paginated List with Sorting › page=2 returns the next 5 products",
+    "API-006::API-006: Paginated List with Sorting › pagination totalPages is correct"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "API-006::API-006: Paginated List with Sorting › GET /products returns the first 5 products by default",
+    "API-006::API-006: Paginated List with Sorting › default values are page 1, limit 5, sort id, order asc",
+    "API-006::API-006: Paginated List with Sorting › limit=10 returns 10 products",
+    "API-006::API-006: Paginated List with Sorting › page beyond the available range returns an empty array",
+    "API-006::API-006: Paginated List with Sorting › page=2 returns the next 5 products",
+    "API-006::API-006: Paginated List with Sorting › pagination total is 20",
+    "API-006::API-006: Paginated List with Sorting › pagination totalPages is correct",
+    "API-006::API-006: Paginated List with Sorting › response has data array and pagination object",
+    "API-006::API-006: Paginated List with Sorting › sort=price&order=asc sorts by price ascending",
+    "API-006::API-006: Paginated List with Sorting › sort=price&order=desc sorts by price descending"
+   ],
+   "visible_order": [
+    "API-006::API-006: Paginated List with Sorting › pagination total is 20",
+    "API-006::API-006: Paginated List with Sorting › default values are page 1, limit 5, sort id, order asc",
+    "API-006::API-006: Paginated List with Sorting › response has data array and pagination object",
+    "API-006::API-006: Paginated List with Sorting › sort=price&order=desc sorts by price descending",
+    "API-006::API-006: Paginated List with Sorting › sort=price&order=asc sorts by price ascending"
+   ]
+  },
+  "API-007": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "API-007::API-007: Request Validation Middleware › each error has field and message",
+    "API-007::API-007: Request Validation Middleware › invalid email returns 400",
+    "API-007::API-007: Request Validation Middleware › missing name returns 400 with an error",
+    "API-007::API-007: Request Validation Middleware › non-number age returns 400",
+    "API-007::API-007: Request Validation Middleware › valid input returns 200"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "API-007::API-007: Request Validation Middleware › age above 120 returns 400",
+    "API-007::API-007: Request Validation Middleware › age below 18 returns 400",
+    "API-007::API-007: Request Validation Middleware › each error has field and message",
+    "API-007::API-007: Request Validation Middleware › error response has an errors array",
+    "API-007::API-007: Request Validation Middleware › invalid email returns 400",
+    "API-007::API-007: Request Validation Middleware › missing name returns 400 with an error",
+    "API-007::API-007: Request Validation Middleware › multiple errors are returned at once",
+    "API-007::API-007: Request Validation Middleware › non-number age returns 400",
+    "API-007::API-007: Request Validation Middleware › short name returns 400 with a minLength error",
+    "API-007::API-007: Request Validation Middleware › valid input returns 200"
+   ],
+   "visible_order": [
+    "API-007::API-007: Request Validation Middleware › age above 120 returns 400",
+    "API-007::API-007: Request Validation Middleware › multiple errors are returned at once",
+    "API-007::API-007: Request Validation Middleware › age below 18 returns 400",
+    "API-007::API-007: Request Validation Middleware › short name returns 400 with a minLength error",
+    "API-007::API-007: Request Validation Middleware › error response has an errors array"
+   ]
+  },
+  "API-008": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "API-008::API-008: Rate Limiter Middleware › X-RateLimit-Remaining decreases after each request",
+    "API-008::API-008: Rate Limiter Middleware › first request returns 200",
+    "API-008::API-008: Rate Limiter Middleware › five requests succeed",
+    "API-008::API-008: Rate Limiter Middleware › response includes retryAfter when limited"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "API-008::API-008: Rate Limiter Middleware › X-RateLimit-Remaining decreases after each request",
+    "API-008::API-008: Rate Limiter Middleware › different IPs have separate limits",
+    "API-008::API-008: Rate Limiter Middleware › error message is Too many requests",
+    "API-008::API-008: Rate Limiter Middleware › first request returns 200",
+    "API-008::API-008: Rate Limiter Middleware › five requests succeed",
+    "API-008::API-008: Rate Limiter Middleware › response includes X-RateLimit-Remaining header",
+    "API-008::API-008: Rate Limiter Middleware › response includes retryAfter when limited",
+    "API-008::API-008: Rate Limiter Middleware › sixth request returns 429"
+   ],
+   "visible_order": [
+    "API-008::API-008: Rate Limiter Middleware › different IPs have separate limits",
+    "API-008::API-008: Rate Limiter Middleware › response includes X-RateLimit-Remaining header",
+    "API-008::API-008: Rate Limiter Middleware › error message is Too many requests",
+    "API-008::API-008: Rate Limiter Middleware › sixth request returns 429"
+   ]
+  },
+  "API-009": {
+   "achievable_f": [
+    0.0,
+    0.076923,
+    0.153846,
+    0.230769,
+    0.307692,
+    0.384615,
+    0.461538
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "hidden": [
+    "API-009::API-009: JWT Authentication System › GET /auth/profile with a valid token returns the user",
+    "API-009::API-009: JWT Authentication System › GET /auth/profile with an invalid token returns 401",
+    "API-009::API-009: JWT Authentication System › GET /auth/profile without a token returns 401",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with wrong password returns 401",
+    "API-009::API-009: JWT Authentication System › duplicate email returns 409",
+    "API-009::API-009: JWT Authentication System › password is stored hashed, not in plain text",
+    "API-009::API-009: JWT Authentication System › register without required fields returns 400"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 5
+   },
+   "n": 13,
+   "test_ids": [
+    "API-009::API-009: JWT Authentication System › GET /auth/profile with a valid token returns the user",
+    "API-009::API-009: JWT Authentication System › GET /auth/profile with an invalid token returns 401",
+    "API-009::API-009: JWT Authentication System › GET /auth/profile without a token returns 401",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with a non-existent email returns 401",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with valid credentials returns a token",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with wrong password returns 401",
+    "API-009::API-009: JWT Authentication System › POST /auth/register creates a user with status 201",
+    "API-009::API-009: JWT Authentication System › duplicate email returns 409",
+    "API-009::API-009: JWT Authentication System › password is stored hashed, not in plain text",
+    "API-009::API-009: JWT Authentication System › register without required fields returns 400",
+    "API-009::API-009: JWT Authentication System › registered user can immediately log in",
+    "API-009::API-009: JWT Authentication System › registered user response has no password field",
+    "API-009::API-009: JWT Authentication System › token contains user id and email"
+   ],
+   "visible_order": [
+    "API-009::API-009: JWT Authentication System › token contains user id and email",
+    "API-009::API-009: JWT Authentication System › POST /auth/register creates a user with status 201",
+    "API-009::API-009: JWT Authentication System › registered user response has no password field",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with valid credentials returns a token",
+    "API-009::API-009: JWT Authentication System › registered user can immediately log in",
+    "API-009::API-009: JWT Authentication System › POST /auth/login with a non-existent email returns 401"
+   ]
+  },
+  "API-010": {
+   "achievable_f": [
+    0.0,
+    0.090909,
+    0.181818,
+    0.272727,
+    0.363636,
+    0.454545
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "API-010::API-010: File-Based Key-Value Store API › DELETE /store/:key for a missing key returns 404",
+    "API-010::API-010: File-Based Key-Value Store API › GET /store/:key for a missing key returns 404",
+    "API-010::API-010: File-Based Key-Value Store API › GET /store/:key retrieves the stored value",
+    "API-010::API-010: File-Based Key-Value Store API › PUT /store/:key creates a key-value pair",
+    "API-010::API-010: File-Based Key-Value Store API › handles array values",
+    "API-010::API-010: File-Based Key-Value Store API › updating an existing key overwrites the value"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 11,
+   "test_ids": [
+    "API-010::API-010: File-Based Key-Value Store API › DELETE /store/:key for a missing key returns 404",
+    "API-010::API-010: File-Based Key-Value Store API › DELETE /store/:key removes the key",
+    "API-010::API-010: File-Based Key-Value Store API › GET /store returns all key-value pairs",
+    "API-010::API-010: File-Based Key-Value Store API › GET /store/:key for a missing key returns 404",
+    "API-010::API-010: File-Based Key-Value Store API › GET /store/:key retrieves the stored value",
+    "API-010::API-010: File-Based Key-Value Store API › PUT /store/:key creates a key-value pair",
+    "API-010::API-010: File-Based Key-Value Store API › data persists to the JSON file",
+    "API-010::API-010: File-Based Key-Value Store API › handles array values",
+    "API-010::API-010: File-Based Key-Value Store API › handles object values",
+    "API-010::API-010: File-Based Key-Value Store API › handles string values",
+    "API-010::API-010: File-Based Key-Value Store API › updating an existing key overwrites the value"
+   ],
+   "visible_order": [
+    "API-010::API-010: File-Based Key-Value Store API › GET /store returns all key-value pairs",
+    "API-010::API-010: File-Based Key-Value Store API › handles string values",
+    "API-010::API-010: File-Based Key-Value Store API › handles object values",
+    "API-010::API-010: File-Based Key-Value Store API › DELETE /store/:key removes the key",
+    "API-010::API-010: File-Based Key-Value Store API › data persists to the JSON file"
+   ]
+  },
+  "API-011": {
+   "achievable_f": [
+    0.0,
+    0.090909,
+    0.181818,
+    0.272727,
+    0.363636,
+    0.454545
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "API-011::API-011: Webhook Receiver with Retry Queue › a failed webhook can be retried",
+    "API-011::API-011: Webhook Receiver with Retry Queue › after 3 retries the webhook becomes dead",
+    "API-011::API-011: Webhook Receiver with Retry Queue › cannot retry a dead webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › failed processing sets status to failed",
+    "API-011::API-011: Webhook Receiver with Retry Queue › retry increments retryCount",
+    "API-011::API-011: Webhook Receiver with Retry Queue › successful processing sets status to processed"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 11,
+   "test_ids": [
+    "API-011::API-011: Webhook Receiver with Retry Queue › GET /webhooks lists all stored webhooks",
+    "API-011::API-011: Webhook Receiver with Retry Queue › GET /webhooks/:id returns a specific webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › POST /webhooks stores a webhook with pending status",
+    "API-011::API-011: Webhook Receiver with Retry Queue › a failed webhook can be retried",
+    "API-011::API-011: Webhook Receiver with Retry Queue › after 3 retries the webhook becomes dead",
+    "API-011::API-011: Webhook Receiver with Retry Queue › cannot retry a dead webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › cannot retry a webhook that is not failed",
+    "API-011::API-011: Webhook Receiver with Retry Queue › failed processing sets status to failed",
+    "API-011::API-011: Webhook Receiver with Retry Queue › retry increments retryCount",
+    "API-011::API-011: Webhook Receiver with Retry Queue › returns 404 for a non-existent webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › successful processing sets status to processed"
+   ],
+   "visible_order": [
+    "API-011::API-011: Webhook Receiver with Retry Queue › returns 404 for a non-existent webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › GET /webhooks/:id returns a specific webhook",
+    "API-011::API-011: Webhook Receiver with Retry Queue › cannot retry a webhook that is not failed",
+    "API-011::API-011: Webhook Receiver with Retry Queue › POST /webhooks stores a webhook with pending status",
+    "API-011::API-011: Webhook Receiver with Retry Queue › GET /webhooks lists all stored webhooks"
+   ]
+  },
+  "API-012": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "API-012::API-012: API Versioning with Router › GET /api/v2/users returns name, email, and createdAt",
+    "API-012::API-012: API Versioning with Router › GET /api/version returns version information",
+    "API-012::API-012: API Versioning with Router › POST to v1 returns 404",
+    "API-012::API-012: API Versioning with Router › invalid version returns 404",
+    "API-012::API-012: API Versioning with Router › v2 meta.count is correct"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "API-012::API-012: API Versioning with Router › GET /api/v1/users returns users with name only",
+    "API-012::API-012: API Versioning with Router › GET /api/v2/users returns name, email, and createdAt",
+    "API-012::API-012: API Versioning with Router › GET /api/version returns version information",
+    "API-012::API-012: API Versioning with Router › POST /api/v2/users creates a user",
+    "API-012::API-012: API Versioning with Router › POST to v1 returns 404",
+    "API-012::API-012: API Versioning with Router › created user is visible in both v1 and v2",
+    "API-012::API-012: API Versioning with Router › invalid version returns 404",
+    "API-012::API-012: API Versioning with Router › v1 does not expose email",
+    "API-012::API-012: API Versioning with Router › v2 meta.count is correct",
+    "API-012::API-012: API Versioning with Router › v2 response includes a meta object"
+   ],
+   "visible_order": [
+    "API-012::API-012: API Versioning with Router › v1 does not expose email",
+    "API-012::API-012: API Versioning with Router › GET /api/v1/users returns users with name only",
+    "API-012::API-012: API Versioning with Router › v2 response includes a meta object",
+    "API-012::API-012: API Versioning with Router › POST /api/v2/users creates a user",
+    "API-012::API-012: API Versioning with Router › created user is visible in both v1 and v2"
+   ]
+  },
+  "API-013": {
+   "achievable_f": [
+    0.0,
+    0.083333,
+    0.166667,
+    0.25,
+    0.333333,
+    0.416667,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "hidden": [
+    "API-013::API-013: Error Handling and Logging Middleware › GET /logs returns the request log array",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/unauthorized returns 401 with UNAUTHORIZED",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/unknown returns 500 with INTERNAL_ERROR",
+    "API-013::API-013: Error Handling and Logging Middleware › error responses are always JSON",
+    "API-013::API-013: Error Handling and Logging Middleware › multiple requests produce multiple log entries",
+    "API-013::API-013: Error Handling and Logging Middleware › non-existent routes return 404"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 12,
+   "test_ids": [
+    "API-013::API-013: Error Handling and Logging Middleware › GET /logs returns the request log array",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/not-found returns 404",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/not-found returns code NOT_FOUND",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/unauthorized returns 401 with UNAUTHORIZED",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/unknown returns 500 with INTERNAL_ERROR",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/validation returns 400 with VALIDATION_ERROR",
+    "API-013::API-013: Error Handling and Logging Middleware › error handler catches async errors",
+    "API-013::API-013: Error Handling and Logging Middleware › error response has the correct structure",
+    "API-013::API-013: Error Handling and Logging Middleware › error responses are always JSON",
+    "API-013::API-013: Error Handling and Logging Middleware › log entries have method, path, and timestamp",
+    "API-013::API-013: Error Handling and Logging Middleware › multiple requests produce multiple log entries",
+    "API-013::API-013: Error Handling and Logging Middleware › non-existent routes return 404"
+   ],
+   "visible_order": [
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/validation returns 400 with VALIDATION_ERROR",
+    "API-013::API-013: Error Handling and Logging Middleware › log entries have method, path, and timestamp",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/not-found returns code NOT_FOUND",
+    "API-013::API-013: Error Handling and Logging Middleware › error handler catches async errors",
+    "API-013::API-013: Error Handling and Logging Middleware › GET /test/not-found returns 404",
+    "API-013::API-013: Error Handling and Logging Middleware › error response has the correct structure"
+   ]
+  },
+  "BF-001": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "BF-001::BF-001: useState Not Updating › decrement updates the displayed count after incrementing",
+    "BF-001::BF-001: useState Not Updating › increment updates the displayed count",
+    "BF-001::BF-001: useState Not Updating › mixed increment and decrement sequence updates after each click"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "BF-001::BF-001: useState Not Updating › decrement at zero keeps the count at zero",
+    "BF-001::BF-001: useState Not Updating › decrement updates the displayed count after incrementing",
+    "BF-001::BF-001: useState Not Updating › display continues updating across multiple increments",
+    "BF-001::BF-001: useState Not Updating › increment updates the displayed count",
+    "BF-001::BF-001: useState Not Updating › mixed increment and decrement sequence updates after each click",
+    "BF-001::BF-001: useState Not Updating › repeated decrements never move the count below zero"
+   ],
+   "visible_order": [
+    "BF-001::BF-001: useState Not Updating › decrement at zero keeps the count at zero",
+    "BF-001::BF-001: useState Not Updating › display continues updating across multiple increments",
+    "BF-001::BF-001: useState Not Updating › repeated decrements never move the count below zero"
+   ]
+  },
+  "BF-002": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-002::BF-002: Missing Key Prop in List › deleting the first item preserves the remaining todos",
+    "BF-002::BF-002: Missing Key Prop in List › deleting the middle item removes the correct todo",
+    "BF-002::BF-002: Missing Key Prop in List › sequential deletes reduce the rendered list to zero items"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-002::BF-002: Missing Key Prop in List › deleting the first item preserves the remaining todos",
+    "BF-002::BF-002: Missing Key Prop in List › deleting the middle item removes the correct todo",
+    "BF-002::BF-002: Missing Key Prop in List › initial render shows the full three-item todo list",
+    "BF-002::BF-002: Missing Key Prop in List › rendering the list does not produce the React key warning",
+    "BF-002::BF-002: Missing Key Prop in List › sequential deletes reduce the rendered list to zero items"
+   ],
+   "visible_order": [
+    "BF-002::BF-002: Missing Key Prop in List › rendering the list does not produce the React key warning",
+    "BF-002::BF-002: Missing Key Prop in List › initial render shows the full three-item todo list"
+   ]
+  },
+  "BF-003": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-003::BF-003: Off-by-One Pagination › last page returns the remaining items without padding",
+    "BF-003::BF-003: Off-by-One Pagination › page 1 with the full limit returns every item",
+    "BF-003::BF-003: Off-by-One Pagination › page beyond the available data returns an empty array"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-003::BF-003: Off-by-One Pagination › last page returns the remaining items without padding",
+    "BF-003::BF-003: Off-by-One Pagination › page 1 returns the first three items",
+    "BF-003::BF-003: Off-by-One Pagination › page 1 with the full limit returns every item",
+    "BF-003::BF-003: Off-by-One Pagination › page 2 returns the next three items",
+    "BF-003::BF-003: Off-by-One Pagination › page beyond the available data returns an empty array"
+   ],
+   "visible_order": [
+    "BF-003::BF-003: Off-by-One Pagination › page 2 returns the next three items",
+    "BF-003::BF-003: Off-by-One Pagination › page 1 returns the first three items"
+   ]
+  },
+  "BF-004": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-004::BF-004: CSS Flexbox Direction › desktop layout keeps row direction",
+    "BF-004::BF-004: CSS Flexbox Direction › mobile media query no longer keeps row direction",
+    "BF-004::BF-004: CSS Flexbox Direction › mobile media query uses column direction"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-004::BF-004: CSS Flexbox Direction › base layout rule does not switch to column direction",
+    "BF-004::BF-004: CSS Flexbox Direction › base layout rule keeps display flex enabled",
+    "BF-004::BF-004: CSS Flexbox Direction › desktop layout keeps row direction",
+    "BF-004::BF-004: CSS Flexbox Direction › mobile media query no longer keeps row direction",
+    "BF-004::BF-004: CSS Flexbox Direction › mobile media query uses column direction"
+   ],
+   "visible_order": [
+    "BF-004::BF-004: CSS Flexbox Direction › base layout rule keeps display flex enabled",
+    "BF-004::BF-004: CSS Flexbox Direction › base layout rule does not switch to column direction"
+   ]
+  },
+  "BF-005": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "BF-005::BF-005: Stale Closure in useEffect › advancing timers after unmount does not throw",
+    "BF-005::BF-005: Stale Closure in useEffect › display matches the actual count after five seconds",
+    "BF-005::BF-005: Stale Closure in useEffect › source includes clearInterval cleanup for the interval"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "BF-005::BF-005: Stale Closure in useEffect › advancing timers after unmount does not throw",
+    "BF-005::BF-005: Stale Closure in useEffect › component unmounts without throwing errors",
+    "BF-005::BF-005: Stale Closure in useEffect › count continues incrementing over time",
+    "BF-005::BF-005: Stale Closure in useEffect › count increments after one second",
+    "BF-005::BF-005: Stale Closure in useEffect › display matches the actual count after five seconds",
+    "BF-005::BF-005: Stale Closure in useEffect › source includes clearInterval cleanup for the interval"
+   ],
+   "visible_order": [
+    "BF-005::BF-005: Stale Closure in useEffect › count continues incrementing over time",
+    "BF-005::BF-005: Stale Closure in useEffect › count increments after one second",
+    "BF-005::BF-005: Stale Closure in useEffect › component unmounts without throwing errors"
+   ]
+  },
+  "BF-006": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-006::BF-006: Express Middleware Order › malformed authorization header returns 401",
+    "BF-006::BF-006: Express Middleware Order › protected route returns 200 with a valid token",
+    "BF-006::BF-006: Express Middleware Order › unauthorized response includes the error payload"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-006::BF-006: Express Middleware Order › malformed authorization header returns 401",
+    "BF-006::BF-006: Express Middleware Order › protected route returns 200 with a valid token",
+    "BF-006::BF-006: Express Middleware Order › protected route returns 401 without a token",
+    "BF-006::BF-006: Express Middleware Order › unauthorized response includes the error payload",
+    "BF-006::BF-006: Express Middleware Order › wrong bearer token still returns 401"
+   ],
+   "visible_order": [
+    "BF-006::BF-006: Express Middleware Order › protected route returns 401 without a token",
+    "BF-006::BF-006: Express Middleware Order › wrong bearer token still returns 401"
+   ]
+  },
+  "BF-007": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-007::BF-007: Async State Update After Unmount › cleanup aborts the signal on unmount",
+    "BF-007::BF-007: Async State Update After Unmount › component can unmount and remount cleanly",
+    "BF-007::BF-007: Async State Update After Unmount › fetchData receives an AbortSignal"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-007::BF-007: Async State Update After Unmount › cleanup aborts the signal on unmount",
+    "BF-007::BF-007: Async State Update After Unmount › component can unmount and remount cleanly",
+    "BF-007::BF-007: Async State Update After Unmount › fetchData receives an AbortSignal",
+    "BF-007::BF-007: Async State Update After Unmount › rejected non-abort fetch shows an error state",
+    "BF-007::BF-007: Async State Update After Unmount › resolved fetch displays the loaded data"
+   ],
+   "visible_order": [
+    "BF-007::BF-007: Async State Update After Unmount › resolved fetch displays the loaded data",
+    "BF-007::BF-007: Async State Update After Unmount › rejected non-abort fetch shows an error state"
+   ]
+  },
+  "BF-008": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › empty string input stays an empty string",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › string input returns uppercase text",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › zero is formatted as a fixed decimal string"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › empty string input stays an empty string",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › number input returns a fixed decimal string",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › solution uses no any types",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › string input returns uppercase text",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › zero is formatted as a fixed decimal string"
+   ],
+   "visible_order": [
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › number input returns a fixed decimal string",
+    "BF-008::BF-008: TypeScript Type Narrowing Bug › solution uses no any types"
+   ]
+  },
+  "BF-009": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-009::BF-009: Race Condition in Async Search › a single slow query eventually renders its results",
+    "BF-009::BF-009: Race Condition in Async Search › clearing the input removes existing results",
+    "BF-009::BF-009: Race Condition in Async Search › clearing the query before a late response prevents stale results from reappearing"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-009::BF-009: Race Condition in Async Search › a single slow query eventually renders its results",
+    "BF-009::BF-009: Race Condition in Async Search › clearing the input removes existing results",
+    "BF-009::BF-009: Race Condition in Async Search › clearing the query before a late response prevents stale results from reappearing",
+    "BF-009::BF-009: Race Condition in Async Search › shows results for the final query only",
+    "BF-009::BF-009: Race Condition in Async Search › stale intermediate results are discarded when they resolve late"
+   ],
+   "visible_order": [
+    "BF-009::BF-009: Race Condition in Async Search › shows results for the final query only",
+    "BF-009::BF-009: Race Condition in Async Search › stale intermediate results are discarded when they resolve late"
+   ]
+  },
+  "BF-010": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-010::BF-010: Memory Leak in Event Listener › cleanup removes the resize listener on unmount",
+    "BF-010::BF-010: Memory Leak in Event Listener › component initially renders the current width",
+    "BF-010::BF-010: Memory Leak in Event Listener › resize events update the displayed width"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-010::BF-010: Memory Leak in Event Listener › cleanup removes the resize listener on unmount",
+    "BF-010::BF-010: Memory Leak in Event Listener › component initially renders the current width",
+    "BF-010::BF-010: Memory Leak in Event Listener › only one resize listener is registered across rerenders",
+    "BF-010::BF-010: Memory Leak in Event Listener › resize events update the displayed width",
+    "BF-010::BF-010: Memory Leak in Event Listener › width continues updating after multiple rerenders"
+   ],
+   "visible_order": [
+    "BF-010::BF-010: Memory Leak in Event Listener › width continues updating after multiple rerenders",
+    "BF-010::BF-010: Memory Leak in Event Listener › only one resize listener is registered across rerenders"
+   ]
+  },
+  "BF-011": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-011::BF-011: Express Error Swallowing › error responses are returned as JSON",
+    "BF-011::BF-011: Express Error Swallowing › server still responds after an async failure",
+    "BF-011::BF-011: Express Error Swallowing › successful async operations still return data"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-011::BF-011: Express Error Swallowing › error message is included in the response",
+    "BF-011::BF-011: Express Error Swallowing › error responses are returned as JSON",
+    "BF-011::BF-011: Express Error Swallowing › failed async operation returns 500",
+    "BF-011::BF-011: Express Error Swallowing › server still responds after an async failure",
+    "BF-011::BF-011: Express Error Swallowing › successful async operations still return data"
+   ],
+   "visible_order": [
+    "BF-011::BF-011: Express Error Swallowing › failed async operation returns 500",
+    "BF-011::BF-011: Express Error Swallowing › error message is included in the response"
+   ]
+  },
+  "BF-012": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-012::BF-012: Infinite Re-render Loop › component renders fetched data",
+    "BF-012::BF-012: Infinite Re-render Loop › fetchData is called only once",
+    "BF-012::BF-012: Infinite Re-render Loop › rerendering with the same fetch function does not refetch"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-012::BF-012: Infinite Re-render Loop › component renders fetched data",
+    "BF-012::BF-012: Infinite Re-render Loop › empty string results render without crashing or looping",
+    "BF-012::BF-012: Infinite Re-render Loop › fetchData is called only once",
+    "BF-012::BF-012: Infinite Re-render Loop › rerendering with a new fetch function updates the data once",
+    "BF-012::BF-012: Infinite Re-render Loop › rerendering with the same fetch function does not refetch"
+   ],
+   "visible_order": [
+    "BF-012::BF-012: Infinite Re-render Loop › empty string results render without crashing or looping",
+    "BF-012::BF-012: Infinite Re-render Loop › rerendering with a new fetch function updates the data once"
+   ]
+  },
+  "BF-013": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "BF-013::BF-013: Deep Equality vs Reference Equality › changing inputs recomputes the value",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › default multiplier of one computes the raw total correctly",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › initial render performs the calculation once and shows the total"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "BF-013::BF-013: Deep Equality vs Reference Equality › changing inputs recomputes the value",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › default multiplier of one computes the raw total correctly",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › initial render performs the calculation once and shows the total",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › repeated unrelated rerenders still do not recompute the memoized value",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › unrelated rerenders do not recompute the memoized value"
+   ],
+   "visible_order": [
+    "BF-013::BF-013: Deep Equality vs Reference Equality › repeated unrelated rerenders still do not recompute the memoized value",
+    "BF-013::BF-013: Deep Equality vs Reference Equality › unrelated rerenders do not recompute the memoized value"
+   ]
+  },
+  "CSS-001": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "CSS-001::CSS-001: Center a Card › has justify-content center",
+    "CSS-001::CSS-001: Center a Card › uses flexbox on .container",
+    "CSS-001::CSS-001: Center a Card › uses min-height 100vh on the container"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "CSS-001::CSS-001: Center a Card › has align-items center",
+    "CSS-001::CSS-001: Center a Card › has justify-content center",
+    "CSS-001::CSS-001: Center a Card › sets the card to 300px by 200px",
+    "CSS-001::CSS-001: Center a Card › uses flexbox on .container",
+    "CSS-001::CSS-001: Center a Card › uses min-height 100vh on the container"
+   ],
+   "visible_order": [
+    "CSS-001::CSS-001: Center a Card › sets the card to 300px by 200px",
+    "CSS-001::CSS-001: Center a Card › has align-items center"
+   ]
+  },
+  "CSS-002": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "CSS-002::CSS-002: Sticky Header › pins the header to the top",
+    "CSS-002::CSS-002: Sticky Header › sets the header height to 60px",
+    "CSS-002::CSS-002: Sticky Header › uses a positive z-index"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "CSS-002::CSS-002: Sticky Header › adds the requested box shadow",
+    "CSS-002::CSS-002: Sticky Header › pins the header to the top",
+    "CSS-002::CSS-002: Sticky Header › sets the header height to 60px",
+    "CSS-002::CSS-002: Sticky Header › uses a positive z-index",
+    "CSS-002::CSS-002: Sticky Header › uses sticky positioning"
+   ],
+   "visible_order": [
+    "CSS-002::CSS-002: Sticky Header › uses sticky positioning",
+    "CSS-002::CSS-002: Sticky Header › adds the requested box shadow"
+   ]
+  },
+  "CSS-003": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "CSS-003::CSS-003: Responsive Two-Column Layout › includes a mobile media query at 768px",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › sets the sidebar width to 250px",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › uses flexbox for the layout"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "CSS-003::CSS-003: Responsive Two-Column Layout › includes a mobile media query at 768px",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › sets sidebar and main to full width on small screens",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › sets the sidebar width to 250px",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › stacks columns vertically in the media query",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › uses flexbox for the layout"
+   ],
+   "visible_order": [
+    "CSS-003::CSS-003: Responsive Two-Column Layout › stacks columns vertically in the media query",
+    "CSS-003::CSS-003: Responsive Two-Column Layout › sets sidebar and main to full width on small screens"
+   ]
+  },
+  "CSS-004": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "CSS-004::CSS-004: Badge and Pill Styles › badge uses the required 20px size",
+    "CSS-004::CSS-004: Badge and Pill Styles › pill uses a 9999px border radius",
+    "CSS-004::CSS-004: Badge and Pill Styles › success and warning variants exist"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "CSS-004::CSS-004: Badge and Pill Styles › badge is circular",
+    "CSS-004::CSS-004: Badge and Pill Styles › badge uses the required 20px size",
+    "CSS-004::CSS-004: Badge and Pill Styles › danger variant exists",
+    "CSS-004::CSS-004: Badge and Pill Styles › pill uses a 9999px border radius",
+    "CSS-004::CSS-004: Badge and Pill Styles › pill uses the requested padding and font size",
+    "CSS-004::CSS-004: Badge and Pill Styles › success and warning variants exist"
+   ],
+   "visible_order": [
+    "CSS-004::CSS-004: Badge and Pill Styles › pill uses the requested padding and font size",
+    "CSS-004::CSS-004: Badge and Pill Styles › badge is circular",
+    "CSS-004::CSS-004: Badge and Pill Styles › danger variant exists"
+   ]
+  },
+  "CSS-005": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-005::CSS-005: Card Grid with Hover Effects › defines grid-template-columns",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › hover state adds the requested shadow",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › hover state lifts the card",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › uses CSS Grid on the container"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "CSS-005::CSS-005: Card Grid with Hover Effects › adds a transition for hover effects",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › defines grid-template-columns",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › hover state adds the requested shadow",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › hover state lifts the card",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › includes tablet and desktop media queries",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › styles cards with white background and 8px radius",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › uses CSS Grid on the container",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › uses a 16px gap"
+   ],
+   "visible_order": [
+    "CSS-005::CSS-005: Card Grid with Hover Effects › uses a 16px gap",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › styles cards with white background and 8px radius",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › includes tablet and desktop media queries",
+    "CSS-005::CSS-005: Card Grid with Hover Effects › adds a transition for hover effects"
+   ]
+  },
+  "CSS-006": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "CSS-006::CSS-006: Animated Loading Spinner › defines keyframes spin",
+    "CSS-006::CSS-006: Animated Loading Spinner › rotates to 360deg",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner animation is configured",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner container uses flexbox centering"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "CSS-006::CSS-006: Animated Loading Spinner › defines keyframes spin",
+    "CSS-006::CSS-006: Animated Loading Spinner › rotates to 360deg",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner animation is configured",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner container aligns items to the center",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner container uses flexbox centering",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner is circular",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner uses a blue border-top color"
+   ],
+   "visible_order": [
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner container aligns items to the center",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner uses a blue border-top color",
+    "CSS-006::CSS-006: Animated Loading Spinner › spinner is circular"
+   ]
+  },
+  "CSS-007": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown has border and shadow styling",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown is hidden by default",
+    "CSS-007::CSS-007: Navigation with Dropdown › nav text is white",
+    "CSS-007::CSS-007: Navigation with Dropdown › uses the specified nav background"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown appears on nav item hover",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown has border and shadow styling",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown is absolutely positioned",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown is hidden by default",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown items have a hover style",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown uses a transition",
+    "CSS-007::CSS-007: Navigation with Dropdown › nav text is white",
+    "CSS-007::CSS-007: Navigation with Dropdown › uses the specified nav background"
+   ],
+   "visible_order": [
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown is absolutely positioned",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown uses a transition",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown appears on nav item hover",
+    "CSS-007::CSS-007: Navigation with Dropdown › dropdown items have a hover style"
+   ]
+  },
+  "CSS-008": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-008::CSS-008: Form Styling › focus state changes the border color",
+    "CSS-008::CSS-008: Form Styling › focus state removes the default outline",
+    "CSS-008::CSS-008: Form Styling › inputs use the required height and padding",
+    "CSS-008::CSS-008: Form Styling › submit button uses the required base and hover styles"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "CSS-008::CSS-008: Form Styling › focus state adds the blue box shadow",
+    "CSS-008::CSS-008: Form Styling › focus state changes the border color",
+    "CSS-008::CSS-008: Form Styling › focus state removes the default outline",
+    "CSS-008::CSS-008: Form Styling › form labels are block-level and bold",
+    "CSS-008::CSS-008: Form Styling › inputs use the required border and radius",
+    "CSS-008::CSS-008: Form Styling › inputs use the required height and padding",
+    "CSS-008::CSS-008: Form Styling › invalid inputs use red border styling",
+    "CSS-008::CSS-008: Form Styling › submit button uses the required base and hover styles"
+   ],
+   "visible_order": [
+    "CSS-008::CSS-008: Form Styling › invalid inputs use red border styling",
+    "CSS-008::CSS-008: Form Styling › inputs use the required border and radius",
+    "CSS-008::CSS-008: Form Styling › form labels are block-level and bold",
+    "CSS-008::CSS-008: Form Styling › focus state adds the blue box shadow"
+   ]
+  },
+  "CSS-009": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-009::CSS-009: Holy Grail Layout › defines grid areas or columns for the layout",
+    "CSS-009::CSS-009: Holy Grail Layout › hides both sidebars below 480px",
+    "CSS-009::CSS-009: Holy Grail Layout › includes a breakpoint at 480px",
+    "CSS-009::CSS-009: Holy Grail Layout › includes a breakpoint at 768px",
+    "CSS-009::CSS-009: Holy Grail Layout › sets header and footer row heights to 60px"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "CSS-009::CSS-009: Holy Grail Layout › defines grid areas or columns for the layout",
+    "CSS-009::CSS-009: Holy Grail Layout › fills the viewport height",
+    "CSS-009::CSS-009: Holy Grail Layout › hides both sidebars below 480px",
+    "CSS-009::CSS-009: Holy Grail Layout › includes a breakpoint at 480px",
+    "CSS-009::CSS-009: Holy Grail Layout › includes a breakpoint at 768px",
+    "CSS-009::CSS-009: Holy Grail Layout › sets header and footer row heights to 60px",
+    "CSS-009::CSS-009: Holy Grail Layout › stacks the layout at the 768px breakpoint",
+    "CSS-009::CSS-009: Holy Grail Layout › uses 200px sidebars in the desktop layout",
+    "CSS-009::CSS-009: Holy Grail Layout › uses CSS Grid on the page container"
+   ],
+   "visible_order": [
+    "CSS-009::CSS-009: Holy Grail Layout › uses 200px sidebars in the desktop layout",
+    "CSS-009::CSS-009: Holy Grail Layout › uses CSS Grid on the page container",
+    "CSS-009::CSS-009: Holy Grail Layout › fills the viewport height",
+    "CSS-009::CSS-009: Holy Grail Layout › stacks the layout at the 768px breakpoint"
+   ]
+  },
+  "CSS-010": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid items use 16px padding",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid uses equal auto rows",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › renders 9 grid items",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 2 columns on tablet"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid items use 16px padding",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid items use 8px border radius",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid uses equal auto rows",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › renders 9 grid items",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 1 column on mobile",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 2 columns on tablet",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 3 columns on desktop",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses a 16px gap"
+   ],
+   "visible_order": [
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 1 column on mobile",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses 3 columns on desktop",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › uses a 16px gap",
+    "CSS-010::CSS-010: Responsive 3-Column Grid › grid items use 8px border radius"
+   ]
+  },
+  "CSS-011": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "CSS-011::CSS-011: Animated Card Flip › back face is configured with hidden backface visibility",
+    "CSS-011::CSS-011: Animated Card Flip › back side contains the expected text",
+    "CSS-011::CSS-011: Animated Card Flip › flip card has the correct dimensions",
+    "CSS-011::CSS-011: Animated Card Flip › hovering flips the inner card"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "CSS-011::CSS-011: Animated Card Flip › back face is configured with hidden backface visibility",
+    "CSS-011::CSS-011: Animated Card Flip › back side contains the expected text",
+    "CSS-011::CSS-011: Animated Card Flip › flip card has the correct dimensions",
+    "CSS-011::CSS-011: Animated Card Flip › front side is visible initially",
+    "CSS-011::CSS-011: Animated Card Flip › hovering flips the inner card",
+    "CSS-011::CSS-011: Animated Card Flip › inner card uses a 600ms transition",
+    "CSS-011::CSS-011: Animated Card Flip › outer card uses 1000px perspective"
+   ],
+   "visible_order": [
+    "CSS-011::CSS-011: Animated Card Flip › outer card uses 1000px perspective",
+    "CSS-011::CSS-011: Animated Card Flip › front side is visible initially",
+    "CSS-011::CSS-011: Animated Card Flip › inner card uses a 600ms transition"
+   ]
+  },
+  "CSS-012": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color",
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1",
+    "CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially",
+    "CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "CSS-012::CSS-012: CSS-Only Accordion › active label becomes bold with a different background color",
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 1 shows content 1",
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1",
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2",
+    "CSS-012::CSS-012: CSS-Only Accordion › content is hidden initially",
+    "CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property",
+    "CSS-012::CSS-012: CSS-Only Accordion › only one section is open at a time",
+    "CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden"
+   ],
+   "visible_order": [
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 hides content 1",
+    "CSS-012::CSS-012: CSS-Only Accordion › radio inputs are present but hidden",
+    "CSS-012::CSS-012: CSS-Only Accordion › content panels use a transition property",
+    "CSS-012::CSS-012: CSS-Only Accordion › clicking label 2 shows content 2"
+   ]
+  },
+  "CSS-013": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › colors outside the theme blocks come from CSS variables",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the body background",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode updates the primary heading color",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › light mode colors are applied by default",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › toggling again returns to light mode"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › clicking the toggle sets data-theme to dark",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › colors outside the theme blocks come from CSS variables",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the body background",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the card background",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode updates the primary heading color",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › light mode colors are applied by default",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › style sheet defines light and dark custom property blocks",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › theme toggle checkbox exists",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › toggling again returns to light mode"
+   ],
+   "visible_order": [
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › theme toggle checkbox exists",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › dark mode changes the card background",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › style sheet defines light and dark custom property blocks",
+    "CSS-013::CSS-013: Dark Mode Theme Toggle › clicking the toggle sets data-theme to dark"
+   ]
+  },
+  "FE-001": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "FE-001::FE-001: Counter Component › both buttons are present and clickable",
+    "FE-001::FE-001: Counter Component › increment button increases count by 1",
+    "FE-001::FE-001: Counter Component › renders without crashing",
+    "FE-001::FE-001: Counter Component › shows initial count of 0"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "FE-001::FE-001: Counter Component › both buttons are present and clickable",
+    "FE-001::FE-001: Counter Component › count does not go below 0",
+    "FE-001::FE-001: Counter Component › decrement button decreases count by 1",
+    "FE-001::FE-001: Counter Component › has data-testid on count display",
+    "FE-001::FE-001: Counter Component › increment button increases count by 1",
+    "FE-001::FE-001: Counter Component › renders without crashing",
+    "FE-001::FE-001: Counter Component › shows initial count of 0"
+   ],
+   "visible_order": [
+    "FE-001::FE-001: Counter Component › count does not go below 0",
+    "FE-001::FE-001: Counter Component › has data-testid on count display",
+    "FE-001::FE-001: Counter Component › decrement button decreases count by 1"
+   ]
+  },
+  "FE-002": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "FE-002::FE-002: Toggle Switch › has data-testid toggle-btn",
+    "FE-002::FE-002: Toggle Switch › only one button is rendered",
+    "FE-002::FE-002: Toggle Switch › renders without crashing"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "FE-002::FE-002: Toggle Switch › clicking again toggles back to OFF",
+    "FE-002::FE-002: Toggle Switch › clicking toggles to ON",
+    "FE-002::FE-002: Toggle Switch › has data-testid toggle-btn",
+    "FE-002::FE-002: Toggle Switch › initial text is OFF",
+    "FE-002::FE-002: Toggle Switch › only one button is rendered",
+    "FE-002::FE-002: Toggle Switch › renders without crashing"
+   ],
+   "visible_order": [
+    "FE-002::FE-002: Toggle Switch › initial text is OFF",
+    "FE-002::FE-002: Toggle Switch › clicking again toggles back to OFF",
+    "FE-002::FE-002: Toggle Switch › clicking toggles to ON"
+   ]
+  },
+  "FE-003": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "FE-003::FE-003: Character Counter Input › adds over-limit class when count is above 200",
+    "FE-003::FE-003: Character Counter Input › shows 0 / 200 initially",
+    "FE-003::FE-003: Character Counter Input › shows correct count for multi-character input",
+    "FE-003::FE-003: Character Counter Input › updates count when typing"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "FE-003::FE-003: Character Counter Input › adds over-limit class when count is above 200",
+    "FE-003::FE-003: Character Counter Input › removes over-limit class when count returns under the limit",
+    "FE-003::FE-003: Character Counter Input › renders without crashing",
+    "FE-003::FE-003: Character Counter Input › shows 0 / 200 initially",
+    "FE-003::FE-003: Character Counter Input › shows correct count for multi-character input",
+    "FE-003::FE-003: Character Counter Input › textarea is present",
+    "FE-003::FE-003: Character Counter Input › updates count when typing"
+   ],
+   "visible_order": [
+    "FE-003::FE-003: Character Counter Input › removes over-limit class when count returns under the limit",
+    "FE-003::FE-003: Character Counter Input › renders without crashing",
+    "FE-003::FE-003: Character Counter Input › textarea is present"
+   ]
+  },
+  "FE-004": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "FE-004::FE-004: User Greeting Card › does not render age paragraph when age is not provided",
+    "FE-004::FE-004: User Greeting Card › renders without crashing",
+    "FE-004::FE-004: User Greeting Card › uses h2 for greeting and p for age"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "FE-004::FE-004: User Greeting Card › displays Hello, Alice! when name is provided",
+    "FE-004::FE-004: User Greeting Card › displays Hello, Stranger! with no props",
+    "FE-004::FE-004: User Greeting Card › displays age paragraph when age is provided",
+    "FE-004::FE-004: User Greeting Card › does not render age paragraph when age is not provided",
+    "FE-004::FE-004: User Greeting Card › renders without crashing",
+    "FE-004::FE-004: User Greeting Card › uses h2 for greeting and p for age"
+   ],
+   "visible_order": [
+    "FE-004::FE-004: User Greeting Card › displays age paragraph when age is provided",
+    "FE-004::FE-004: User Greeting Card › displays Hello, Stranger! with no props",
+    "FE-004::FE-004: User Greeting Card › displays Hello, Alice! when name is provided"
+   ]
+  },
+  "FE-005": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "FE-005::FE-005: Todo List › Delete button removes todo",
+    "FE-005::FE-005: Todo List › checkbox toggles completion state",
+    "FE-005::FE-005: Todo List › completed todo has line-through style",
+    "FE-005::FE-005: Todo List › count updates when completing a todo",
+    "FE-005::FE-005: Todo List › empty input does not add a todo"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "FE-005::FE-005: Todo List › Delete button removes todo",
+    "FE-005::FE-005: Todo List › adding a todo shows it in the list",
+    "FE-005::FE-005: Todo List › can add multiple todos",
+    "FE-005::FE-005: Todo List › checkbox toggles completion state",
+    "FE-005::FE-005: Todo List › completed todo has line-through style",
+    "FE-005::FE-005: Todo List › count updates when completing a todo",
+    "FE-005::FE-005: Todo List › empty input does not add a todo",
+    "FE-005::FE-005: Todo List › input field and Add button are present",
+    "FE-005::FE-005: Todo List › items left count shows correct number",
+    "FE-005::FE-005: Todo List › renders without crashing"
+   ],
+   "visible_order": [
+    "FE-005::FE-005: Todo List › input field and Add button are present",
+    "FE-005::FE-005: Todo List › can add multiple todos",
+    "FE-005::FE-005: Todo List › renders without crashing",
+    "FE-005::FE-005: Todo List › adding a todo shows it in the list",
+    "FE-005::FE-005: Todo List › items left count shows correct number"
+   ]
+  },
+  "FE-006": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "FE-006::FE-006: Search Filter List › handles empty items array",
+    "FE-006::FE-006: Search Filter List › search input is present",
+    "FE-006::FE-006: Search Filter List › shows No results found when nothing matches",
+    "FE-006::FE-006: Search Filter List › shows all items initially",
+    "FE-006::FE-006: Search Filter List › shows correct Showing X of Y count"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "FE-006::FE-006: Search Filter List › clearing input shows all items again",
+    "FE-006::FE-006: Search Filter List › handles empty items array",
+    "FE-006::FE-006: Search Filter List › partial match works",
+    "FE-006::FE-006: Search Filter List › renders without crashing",
+    "FE-006::FE-006: Search Filter List › search input is present",
+    "FE-006::FE-006: Search Filter List › shows No results found when nothing matches",
+    "FE-006::FE-006: Search Filter List › shows all items initially",
+    "FE-006::FE-006: Search Filter List › shows correct Showing X of Y count",
+    "FE-006::FE-006: Search Filter List › typing filters the list case-insensitively"
+   ],
+   "visible_order": [
+    "FE-006::FE-006: Search Filter List › renders without crashing",
+    "FE-006::FE-006: Search Filter List › partial match works",
+    "FE-006::FE-006: Search Filter List › clearing input shows all items again",
+    "FE-006::FE-006: Search Filter List › typing filters the list case-insensitively"
+   ]
+  },
+  "FE-007": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "FE-007::FE-007: Accordion Component › clicking a title shows its content",
+    "FE-007::FE-007: Accordion Component › clicking another title hides the first and shows the second",
+    "FE-007::FE-007: Accordion Component › handles empty sections array",
+    "FE-007::FE-007: Accordion Component › handles single section",
+    "FE-007::FE-007: Accordion Component › renders without crashing"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "FE-007::FE-007: Accordion Component › all section titles are visible",
+    "FE-007::FE-007: Accordion Component › clicking a title shows its content",
+    "FE-007::FE-007: Accordion Component › clicking another title hides the first and shows the second",
+    "FE-007::FE-007: Accordion Component › clicking the open section closes it",
+    "FE-007::FE-007: Accordion Component › handles empty sections array",
+    "FE-007::FE-007: Accordion Component › handles single section",
+    "FE-007::FE-007: Accordion Component › has correct data-testid attributes",
+    "FE-007::FE-007: Accordion Component › no content is visible initially",
+    "FE-007::FE-007: Accordion Component › renders without crashing"
+   ],
+   "visible_order": [
+    "FE-007::FE-007: Accordion Component › all section titles are visible",
+    "FE-007::FE-007: Accordion Component › no content is visible initially",
+    "FE-007::FE-007: Accordion Component › clicking the open section closes it",
+    "FE-007::FE-007: Accordion Component › has correct data-testid attributes"
+   ]
+  },
+  "FE-008": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "FE-008::FE-008: Star Rating Component › all stars are empty initially",
+    "FE-008::FE-008: Star Rating Component › clicking star 1 changes rating to 1",
+    "FE-008::FE-008: Star Rating Component › rating persists after multiple clicks",
+    "FE-008::FE-008: Star Rating Component › renders without crashing",
+    "FE-008::FE-008: Star Rating Component › shows 5 stars"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "FE-008::FE-008: Star Rating Component › all stars are empty initially",
+    "FE-008::FE-008: Star Rating Component › clicking star 1 changes rating to 1",
+    "FE-008::FE-008: Star Rating Component › clicking star 3 fills stars 1 through 3",
+    "FE-008::FE-008: Star Rating Component › each star has the correct data-testid",
+    "FE-008::FE-008: Star Rating Component › hovering previews the rating without committing it",
+    "FE-008::FE-008: Star Rating Component › rating persists after multiple clicks",
+    "FE-008::FE-008: Star Rating Component › renders without crashing",
+    "FE-008::FE-008: Star Rating Component › shows 5 stars",
+    "FE-008::FE-008: Star Rating Component › shows Rating: 0/5 initially",
+    "FE-008::FE-008: Star Rating Component › shows Rating: 3/5 after clicking star 3"
+   ],
+   "visible_order": [
+    "FE-008::FE-008: Star Rating Component › shows Rating: 0/5 initially",
+    "FE-008::FE-008: Star Rating Component › hovering previews the rating without committing it",
+    "FE-008::FE-008: Star Rating Component › each star has the correct data-testid",
+    "FE-008::FE-008: Star Rating Component › clicking star 3 fills stars 1 through 3",
+    "FE-008::FE-008: Star Rating Component › shows Rating: 3/5 after clicking star 3"
+   ]
+  },
+  "FE-009": {
+   "achievable_f": [
+    0.0,
+    0.083333,
+    0.166667,
+    0.25,
+    0.333333,
+    0.416667,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "hidden": [
+    "FE-009::FE-009: Paginated Data Table › Next is disabled on the last page",
+    "FE-009::FE-009: Paginated Data Table › clicking Name header sorts by name",
+    "FE-009::FE-009: Paginated Data Table › clicking the header again reverses sort order",
+    "FE-009::FE-009: Paginated Data Table › handles empty data array",
+    "FE-009::FE-009: Paginated Data Table › shows Page 1 of Y initially",
+    "FE-009::FE-009: Paginated Data Table › sort indicator appears on the sorted column"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 12,
+   "test_ids": [
+    "FE-009::FE-009: Paginated Data Table › Next button advances the page",
+    "FE-009::FE-009: Paginated Data Table › Next is disabled on the last page",
+    "FE-009::FE-009: Paginated Data Table › Previous button goes back",
+    "FE-009::FE-009: Paginated Data Table › Previous is disabled on page 1",
+    "FE-009::FE-009: Paginated Data Table › clicking Name header sorts by name",
+    "FE-009::FE-009: Paginated Data Table › clicking the header again reverses sort order",
+    "FE-009::FE-009: Paginated Data Table › handles empty data array",
+    "FE-009::FE-009: Paginated Data Table › renders without crashing",
+    "FE-009::FE-009: Paginated Data Table › shows Page 1 of Y initially",
+    "FE-009::FE-009: Paginated Data Table › shows the correct number of rows per page",
+    "FE-009::FE-009: Paginated Data Table › sort indicator appears on the sorted column",
+    "FE-009::FE-009: Paginated Data Table › sorting resets the table back to page 1"
+   ],
+   "visible_order": [
+    "FE-009::FE-009: Paginated Data Table › renders without crashing",
+    "FE-009::FE-009: Paginated Data Table › Previous is disabled on page 1",
+    "FE-009::FE-009: Paginated Data Table › Previous button goes back",
+    "FE-009::FE-009: Paginated Data Table › sorting resets the table back to page 1",
+    "FE-009::FE-009: Paginated Data Table › shows the correct number of rows per page",
+    "FE-009::FE-009: Paginated Data Table › Next button advances the page"
+   ]
+  },
+  "FE-010": {
+   "achievable_f": [
+    0.0,
+    0.076923,
+    0.153846,
+    0.230769,
+    0.307692,
+    0.384615,
+    0.461538
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "hidden": [
+    "FE-010::FE-010: Multi-Step Form Wizard › Submit calls onSubmit with the correct data",
+    "FE-010::FE-010: Multi-Step Form Wizard › filling fields and clicking Next goes to step 2",
+    "FE-010::FE-010: Multi-Step Form Wizard › renders without crashing",
+    "FE-010::FE-010: Multi-Step Form Wizard › shows Step 1 of 3 initially",
+    "FE-010::FE-010: Multi-Step Form Wizard › shows error messages for empty fields",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 3 has Submit button instead of Next",
+    "FE-010::FE-010: Multi-Step Form Wizard › step indicator updates correctly"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 5
+   },
+   "n": 13,
+   "test_ids": [
+    "FE-010::FE-010: Multi-Step Form Wizard › Previous button goes back to step 1 with data preserved",
+    "FE-010::FE-010: Multi-Step Form Wizard › Submit calls onSubmit with the correct data",
+    "FE-010::FE-010: Multi-Step Form Wizard › cannot advance with empty fields",
+    "FE-010::FE-010: Multi-Step Form Wizard › filling fields and clicking Next goes to step 2",
+    "FE-010::FE-010: Multi-Step Form Wizard › no Previous button is shown on step 1",
+    "FE-010::FE-010: Multi-Step Form Wizard › renders without crashing",
+    "FE-010::FE-010: Multi-Step Form Wizard › shows Step 1 of 3 initially",
+    "FE-010::FE-010: Multi-Step Form Wizard › shows error messages for empty fields",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 1 has name and email inputs",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 2 has address and city inputs",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 3 has Submit button instead of Next",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 3 shows a review of all entered data",
+    "FE-010::FE-010: Multi-Step Form Wizard › step indicator updates correctly"
+   ],
+   "visible_order": [
+    "FE-010::FE-010: Multi-Step Form Wizard › cannot advance with empty fields",
+    "FE-010::FE-010: Multi-Step Form Wizard › Previous button goes back to step 1 with data preserved",
+    "FE-010::FE-010: Multi-Step Form Wizard › no Previous button is shown on step 1",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 1 has name and email inputs",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 2 has address and city inputs",
+    "FE-010::FE-010: Multi-Step Form Wizard › step 3 shows a review of all entered data"
+   ]
+  },
+  "FE-011": {
+   "achievable_f": [
+    0.0,
+    0.090909,
+    0.181818,
+    0.272727,
+    0.363636,
+    0.454545
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "FE-011::FE-011: Debounced Autocomplete › clicking a suggestion fills the input",
+    "FE-011::FE-011: Debounced Autocomplete › no dropdown is shown initially",
+    "FE-011::FE-011: Debounced Autocomplete › renders without crashing",
+    "FE-011::FE-011: Debounced Autocomplete › shows Loading while fetching",
+    "FE-011::FE-011: Debounced Autocomplete › shows No suggestions when the result is empty",
+    "FE-011::FE-011: Debounced Autocomplete › typing triggers suggestions after the debounce delay"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 11,
+   "test_ids": [
+    "FE-011::FE-011: Debounced Autocomplete › Escape closes the dropdown",
+    "FE-011::FE-011: Debounced Autocomplete › clicking a suggestion closes the dropdown",
+    "FE-011::FE-011: Debounced Autocomplete › clicking a suggestion fills the input",
+    "FE-011::FE-011: Debounced Autocomplete › displays returned suggestions",
+    "FE-011::FE-011: Debounced Autocomplete › empty input closes the dropdown",
+    "FE-011::FE-011: Debounced Autocomplete › input field is present",
+    "FE-011::FE-011: Debounced Autocomplete › no dropdown is shown initially",
+    "FE-011::FE-011: Debounced Autocomplete › renders without crashing",
+    "FE-011::FE-011: Debounced Autocomplete › shows Loading while fetching",
+    "FE-011::FE-011: Debounced Autocomplete › shows No suggestions when the result is empty",
+    "FE-011::FE-011: Debounced Autocomplete › typing triggers suggestions after the debounce delay"
+   ],
+   "visible_order": [
+    "FE-011::FE-011: Debounced Autocomplete › clicking a suggestion closes the dropdown",
+    "FE-011::FE-011: Debounced Autocomplete › input field is present",
+    "FE-011::FE-011: Debounced Autocomplete › displays returned suggestions",
+    "FE-011::FE-011: Debounced Autocomplete › Escape closes the dropdown",
+    "FE-011::FE-011: Debounced Autocomplete › empty input closes the dropdown"
+   ]
+  },
+  "FE-012": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "FE-012::FE-012: Drag and Drop List › all items are visible",
+    "FE-012::FE-012: Drag and Drop List › each item has draggable attribute",
+    "FE-012::FE-012: Drag and Drop List › handles single item without crashing",
+    "FE-012::FE-012: Drag and Drop List › items render in the provided order",
+    "FE-012::FE-012: Drag and Drop List › renders without crashing"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "FE-012::FE-012: Drag and Drop List › all items are visible",
+    "FE-012::FE-012: Drag and Drop List › drag start sets drag data",
+    "FE-012::FE-012: Drag and Drop List › drop reorders items",
+    "FE-012::FE-012: Drag and Drop List › each item has draggable attribute",
+    "FE-012::FE-012: Drag and Drop List › each item has the correct data-testid",
+    "FE-012::FE-012: Drag and Drop List › handles empty items array",
+    "FE-012::FE-012: Drag and Drop List › handles single item without crashing",
+    "FE-012::FE-012: Drag and Drop List › items render in the provided order",
+    "FE-012::FE-012: Drag and Drop List › onReorder is called with the new array",
+    "FE-012::FE-012: Drag and Drop List › renders without crashing"
+   ],
+   "visible_order": [
+    "FE-012::FE-012: Drag and Drop List › drag start sets drag data",
+    "FE-012::FE-012: Drag and Drop List › drop reorders items",
+    "FE-012::FE-012: Drag and Drop List › each item has the correct data-testid",
+    "FE-012::FE-012: Drag and Drop List › handles empty items array",
+    "FE-012::FE-012: Drag and Drop List › onReorder is called with the new array"
+   ]
+  },
+  "FE-013": {
+   "achievable_f": [
+    0.0,
+    0.090909,
+    0.181818,
+    0.272727,
+    0.363636,
+    0.454545
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "FE-013::FE-013: Modal with Focus Trap › Escape key calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › backdrop click calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › focus moves to the first focusable element on open",
+    "FE-013::FE-013: Modal with Focus Trap › has role dialog",
+    "FE-013::FE-013: Modal with Focus Trap › renders children content",
+    "FE-013::FE-013: Modal with Focus Trap › renders modal when isOpen is true"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 11,
+   "test_ids": [
+    "FE-013::FE-013: Modal with Focus Trap › Escape key calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › Tab key cycles focus within the modal",
+    "FE-013::FE-013: Modal with Focus Trap › backdrop click calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › close button calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › focus moves to the first focusable element on open",
+    "FE-013::FE-013: Modal with Focus Trap › has aria-modal true",
+    "FE-013::FE-013: Modal with Focus Trap › has role dialog",
+    "FE-013::FE-013: Modal with Focus Trap › renders children content",
+    "FE-013::FE-013: Modal with Focus Trap › renders modal when isOpen is true",
+    "FE-013::FE-013: Modal with Focus Trap › renders nothing when isOpen is false",
+    "FE-013::FE-013: Modal with Focus Trap › shows the title in the modal"
+   ],
+   "visible_order": [
+    "FE-013::FE-013: Modal with Focus Trap › renders nothing when isOpen is false",
+    "FE-013::FE-013: Modal with Focus Trap › Tab key cycles focus within the modal",
+    "FE-013::FE-013: Modal with Focus Trap › has aria-modal true",
+    "FE-013::FE-013: Modal with Focus Trap › close button calls onClose",
+    "FE-013::FE-013: Modal with Focus Trap › shows the title in the modal"
+   ]
+  },
+  "TS-001": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "TS-001::TS-001: Basic User Interface › User type accepts the required fields",
+    "TS-001::TS-001: Basic User Interface › createUser returns a valid User object",
+    "TS-001::TS-001: Basic User Interface › solution uses no any types"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "TS-001::TS-001: Basic User Interface › CreateUserInput omits id and createdAt",
+    "TS-001::TS-001: Basic User Interface › User type accepts the required fields",
+    "TS-001::TS-001: Basic User Interface › createUser generates a string id",
+    "TS-001::TS-001: Basic User Interface › createUser returns a valid User object",
+    "TS-001::TS-001: Basic User Interface › createUser sets createdAt to a Date",
+    "TS-001::TS-001: Basic User Interface › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-001::TS-001: Basic User Interface › CreateUserInput omits id and createdAt",
+    "TS-001::TS-001: Basic User Interface › createUser generates a string id",
+    "TS-001::TS-001: Basic User Interface › createUser sets createdAt to a Date"
+   ]
+  },
+  "TS-002": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "TS-002::TS-002: Enum and Union Types › StatusFilter accepts an array of statuses",
+    "TS-002::TS-002: Enum and Union Types › filterByStatus works with multiple statuses",
+    "TS-002::TS-002: Enum and Union Types › solution uses no any types"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "TS-002::TS-002: Enum and Union Types › StatusFilter accepts a single status",
+    "TS-002::TS-002: Enum and Union Types › StatusFilter accepts an array of statuses",
+    "TS-002::TS-002: Enum and Union Types › enum has the four required values",
+    "TS-002::TS-002: Enum and Union Types › filterByStatus works with a single status",
+    "TS-002::TS-002: Enum and Union Types › filterByStatus works with multiple statuses",
+    "TS-002::TS-002: Enum and Union Types › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-002::TS-002: Enum and Union Types › enum has the four required values",
+    "TS-002::TS-002: Enum and Union Types › filterByStatus works with a single status",
+    "TS-002::TS-002: Enum and Union Types › StatusFilter accepts a single status"
+   ]
+  },
+  "TS-003": {
+   "achievable_f": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2
+   ],
+   "hidden": [
+    "TS-003::TS-003: Readonly and Optional Types › debug and tags are optional",
+    "TS-003::TS-003: Readonly and Optional Types › mergeConfig keeps untouched values from the base config",
+    "TS-003::TS-003: Readonly and Optional Types › mergeConfig merges overrides into the base config"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 5,
+   "test_ids": [
+    "TS-003::TS-003: Readonly and Optional Types › Config has the correct required fields",
+    "TS-003::TS-003: Readonly and Optional Types › ReadonlyConfig is defined using Readonly<Config>",
+    "TS-003::TS-003: Readonly and Optional Types › debug and tags are optional",
+    "TS-003::TS-003: Readonly and Optional Types › mergeConfig keeps untouched values from the base config",
+    "TS-003::TS-003: Readonly and Optional Types › mergeConfig merges overrides into the base config"
+   ],
+   "visible_order": [
+    "TS-003::TS-003: Readonly and Optional Types › ReadonlyConfig is defined using Readonly<Config>",
+    "TS-003::TS-003: Readonly and Optional Types › Config has the correct required fields"
+   ]
+  },
+  "TS-004": {
+   "achievable_f": [
+    0.0,
+    0.166667,
+    0.333333,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "TS-004::TS-004: Array and Record Utility Types › generic typing works with number properties",
+    "TS-004::TS-004: Array and Record Utility Types › groupBy handles empty arrays",
+    "TS-004::TS-004: Array and Record Utility Types › solution uses no any types"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 1,
+    "0.4": 2
+   },
+   "n": 6,
+   "test_ids": [
+    "TS-004::TS-004: Array and Record Utility Types › StringRecord stores string keys and string values",
+    "TS-004::TS-004: Array and Record Utility Types › generic typing works with number properties",
+    "TS-004::TS-004: Array and Record Utility Types › groupBy groups items by the given key",
+    "TS-004::TS-004: Array and Record Utility Types › groupBy handles empty arrays",
+    "TS-004::TS-004: Array and Record Utility Types › pluck extracts values for the given key",
+    "TS-004::TS-004: Array and Record Utility Types › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-004::TS-004: Array and Record Utility Types › pluck extracts values for the given key",
+    "TS-004::TS-004: Array and Record Utility Types › StringRecord stores string keys and string values",
+    "TS-004::TS-004: Array and Record Utility Types › groupBy groups items by the given key"
+   ]
+  },
+  "TS-005": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "TS-005::TS-005: Generic API Response Wrapper › ApiError includes the required fields",
+    "TS-005::TS-005: Generic API Response Wrapper › createSuccessResponse sets a timestamp",
+    "TS-005::TS-005: Generic API Response Wrapper › generics work with multiple data shapes",
+    "TS-005::TS-005: Generic API Response Wrapper › solution uses no any types"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "TS-005::TS-005: Generic API Response Wrapper › ApiError includes the required fields",
+    "TS-005::TS-005: Generic API Response Wrapper › ApiResponse is generic and accepts typed data",
+    "TS-005::TS-005: Generic API Response Wrapper › PaginatedResponse includes pagination metadata",
+    "TS-005::TS-005: Generic API Response Wrapper › createErrorResponse returns an ApiError",
+    "TS-005::TS-005: Generic API Response Wrapper › createSuccessResponse returns a success wrapper",
+    "TS-005::TS-005: Generic API Response Wrapper › createSuccessResponse sets a timestamp",
+    "TS-005::TS-005: Generic API Response Wrapper › generics work with multiple data shapes",
+    "TS-005::TS-005: Generic API Response Wrapper › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-005::TS-005: Generic API Response Wrapper › ApiResponse is generic and accepts typed data",
+    "TS-005::TS-005: Generic API Response Wrapper › createSuccessResponse returns a success wrapper",
+    "TS-005::TS-005: Generic API Response Wrapper › PaginatedResponse includes pagination metadata",
+    "TS-005::TS-005: Generic API Response Wrapper › createErrorResponse returns an ApiError"
+   ]
+  },
+  "TS-006": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "TS-006::TS-006: Discriminated Union for State Machine › confirmed can transition to shipped",
+    "TS-006::TS-006: Discriminated Union for State Machine › non-delivered orders can be cancelled",
+    "TS-006::TS-006: Discriminated Union for State Machine › pending can transition to confirmed",
+    "TS-006::TS-006: Discriminated Union for State Machine › solution uses no any types",
+    "TS-006::TS-006: Discriminated Union for State Machine › state narrowing exposes shipped properties safely"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "TS-006::TS-006: Discriminated Union for State Machine › cancelled state includes a reason",
+    "TS-006::TS-006: Discriminated Union for State Machine › confirmed can transition to shipped",
+    "TS-006::TS-006: Discriminated Union for State Machine › delivered orders cannot be cancelled again",
+    "TS-006::TS-006: Discriminated Union for State Machine › invalid transitions throw an error",
+    "TS-006::TS-006: Discriminated Union for State Machine › non-delivered orders can be cancelled",
+    "TS-006::TS-006: Discriminated Union for State Machine › pending can transition to confirmed",
+    "TS-006::TS-006: Discriminated Union for State Machine › shipped can transition to delivered",
+    "TS-006::TS-006: Discriminated Union for State Machine › solution uses no any types",
+    "TS-006::TS-006: Discriminated Union for State Machine › state narrowing exposes shipped properties safely"
+   ],
+   "visible_order": [
+    "TS-006::TS-006: Discriminated Union for State Machine › invalid transitions throw an error",
+    "TS-006::TS-006: Discriminated Union for State Machine › cancelled state includes a reason",
+    "TS-006::TS-006: Discriminated Union for State Machine › delivered orders cannot be cancelled again",
+    "TS-006::TS-006: Discriminated Union for State Machine › shipped can transition to delivered"
+   ]
+  },
+  "TS-007": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "TS-007::TS-007: Type Guards and Narrowing › area computes circle area",
+    "TS-007::TS-007: Type Guards and Narrowing › describe returns expected strings",
+    "TS-007::TS-007: Type Guards and Narrowing › isRectangle narrows rectangle values",
+    "TS-007::TS-007: Type Guards and Narrowing › isTriangle narrows triangle values"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "TS-007::TS-007: Type Guards and Narrowing › area computes circle area",
+    "TS-007::TS-007: Type Guards and Narrowing › area computes rectangle and triangle areas",
+    "TS-007::TS-007: Type Guards and Narrowing › describe handles triangles",
+    "TS-007::TS-007: Type Guards and Narrowing › describe returns expected strings",
+    "TS-007::TS-007: Type Guards and Narrowing › isCircle narrows circle values",
+    "TS-007::TS-007: Type Guards and Narrowing › isRectangle narrows rectangle values",
+    "TS-007::TS-007: Type Guards and Narrowing › isTriangle narrows triangle values",
+    "TS-007::TS-007: Type Guards and Narrowing › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-007::TS-007: Type Guards and Narrowing › solution uses no any types",
+    "TS-007::TS-007: Type Guards and Narrowing › area computes rectangle and triangle areas",
+    "TS-007::TS-007: Type Guards and Narrowing › isCircle narrows circle values",
+    "TS-007::TS-007: Type Guards and Narrowing › describe handles triangles"
+   ]
+  },
+  "TS-008": {
+   "achievable_f": [
+    0.0,
+    0.142857,
+    0.285714,
+    0.428571
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "hidden": [
+    "TS-008::TS-008: Mapped Types and Conditional Types › IsString resolves to false for non-string types",
+    "TS-008::TS-008: Mapped Types and Conditional Types › IsString resolves to true for string",
+    "TS-008::TS-008: Mapped Types and Conditional Types › Nullable makes properties nullable",
+    "TS-008::TS-008: Mapped Types and Conditional Types › pickStrings works with empty objects"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 2
+   },
+   "n": 7,
+   "test_ids": [
+    "TS-008::TS-008: Mapped Types and Conditional Types › ExtractStrings keeps only string properties",
+    "TS-008::TS-008: Mapped Types and Conditional Types › IsString resolves to false for non-string types",
+    "TS-008::TS-008: Mapped Types and Conditional Types › IsString resolves to true for string",
+    "TS-008::TS-008: Mapped Types and Conditional Types › Nullable makes properties nullable",
+    "TS-008::TS-008: Mapped Types and Conditional Types › pickStrings returns only string-valued properties",
+    "TS-008::TS-008: Mapped Types and Conditional Types › pickStrings works with empty objects",
+    "TS-008::TS-008: Mapped Types and Conditional Types › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-008::TS-008: Mapped Types and Conditional Types › ExtractStrings keeps only string properties",
+    "TS-008::TS-008: Mapped Types and Conditional Types › solution uses no any types",
+    "TS-008::TS-008: Mapped Types and Conditional Types › pickStrings returns only string-valued properties"
+   ]
+  },
+  "TS-009": {
+   "achievable_f": [
+    0.0,
+    0.090909,
+    0.181818,
+    0.272727,
+    0.363636,
+    0.454545
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "TS-009::TS-009: Generic Repository Pattern › delete returns false for missing items",
+    "TS-009::TS-009: Generic Repository Pattern › findAll returns created items",
+    "TS-009::TS-009: Generic Repository Pattern › findById returns the matching item",
+    "TS-009::TS-009: Generic Repository Pattern › update changes fields on the item",
+    "TS-009::TS-009: Generic Repository Pattern › update changes updatedAt",
+    "TS-009::TS-009: Generic Repository Pattern › update returns undefined for missing items"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 11,
+   "test_ids": [
+    "TS-009::TS-009: Generic Repository Pattern › create generates id and timestamps",
+    "TS-009::TS-009: Generic Repository Pattern › delete returns false for missing items",
+    "TS-009::TS-009: Generic Repository Pattern › delete returns true when an item is removed",
+    "TS-009::TS-009: Generic Repository Pattern › findAll returns created items",
+    "TS-009::TS-009: Generic Repository Pattern › findById returns the matching item",
+    "TS-009::TS-009: Generic Repository Pattern › findById returns undefined for missing ids",
+    "TS-009::TS-009: Generic Repository Pattern › implements the Repository interface",
+    "TS-009::TS-009: Generic Repository Pattern › solution uses no any types",
+    "TS-009::TS-009: Generic Repository Pattern › update changes fields on the item",
+    "TS-009::TS-009: Generic Repository Pattern › update changes updatedAt",
+    "TS-009::TS-009: Generic Repository Pattern › update returns undefined for missing items"
+   ],
+   "visible_order": [
+    "TS-009::TS-009: Generic Repository Pattern › findById returns undefined for missing ids",
+    "TS-009::TS-009: Generic Repository Pattern › create generates id and timestamps",
+    "TS-009::TS-009: Generic Repository Pattern › solution uses no any types",
+    "TS-009::TS-009: Generic Repository Pattern › implements the Repository interface",
+    "TS-009::TS-009: Generic Repository Pattern › delete returns true when an item is removed"
+   ]
+  },
+  "TS-010": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "TS-010::TS-010: Builder Pattern with Type Safety › build returns an HttpRequest",
+    "TS-010::TS-010: Builder Pattern with Type Safety › headers are optional",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setBody stores body values",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setTimeout stores timeout values",
+    "TS-010::TS-010: Builder Pattern with Type Safety › url and method values are preserved"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "TS-010::TS-010: Builder Pattern with Type Safety › body is optional",
+    "TS-010::TS-010: Builder Pattern with Type Safety › build returns an HttpRequest",
+    "TS-010::TS-010: Builder Pattern with Type Safety › builder is chainable",
+    "TS-010::TS-010: Builder Pattern with Type Safety › headers are optional",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setBody stores body values",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setHeader accumulates headers",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setTimeout stores timeout values",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setUrl and setMethod are required before build",
+    "TS-010::TS-010: Builder Pattern with Type Safety › solution uses no any types",
+    "TS-010::TS-010: Builder Pattern with Type Safety › url and method values are preserved"
+   ],
+   "visible_order": [
+    "TS-010::TS-010: Builder Pattern with Type Safety › setHeader accumulates headers",
+    "TS-010::TS-010: Builder Pattern with Type Safety › builder is chainable",
+    "TS-010::TS-010: Builder Pattern with Type Safety › solution uses no any types",
+    "TS-010::TS-010: Builder Pattern with Type Safety › body is optional",
+    "TS-010::TS-010: Builder Pattern with Type Safety › setUrl and setMethod are required before build"
+   ]
+  },
+  "TS-011": {
+   "achievable_f": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hidden": [
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › AppEvents supports the expected payload shape",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › emits strongly shaped login payloads",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › error payload exposes message and code",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › listeners can be re-added after removal",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › once fires only one time"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 1,
+    "0.2": 2,
+    "0.3": 3,
+    "0.4": 4
+   },
+   "n": 10,
+   "test_ids": [
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › AppEvents supports the expected payload shape",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › emits strongly shaped login payloads",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › error payload exposes message and code",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › listeners can be re-added after removal",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › logout payload contains userId",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › off removes a registered handler",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › on registers a handler and emit triggers it",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › once fires only one time",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › solution uses no any types",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › supports multiple handlers per event"
+   ],
+   "visible_order": [
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › supports multiple handlers per event",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › solution uses no any types",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › on registers a handler and emit triggers it",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › logout payload contains userId",
+    "TS-011::TS-011: Event Emitter with Type-Safe Events › off removes a registered handler"
+   ]
+  },
+  "TS-012": {
+   "achievable_f": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepReadonly supports nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepRequired removes optional properties recursively",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge merges nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge replaces arrays rather than merging them item-by-item"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 8,
+   "test_ids": [
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepPartial works on nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepReadonly supports nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepReadonly uses ReadonlyArray for arrays",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepRequired removes optional properties recursively",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge merges nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge replaces arrays rather than merging them item-by-item",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge skips undefined source values",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › solution uses no any types"
+   ],
+   "visible_order": [
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepPartial works on nested objects",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › DeepReadonly uses ReadonlyArray for arrays",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › deepMerge skips undefined source values",
+    "TS-012::TS-012: Deep Partial and Deep Readonly › solution uses no any types"
+   ]
+  },
+  "TS-013": {
+   "achievable_f": [
+    0.0,
+    0.111111,
+    0.222222,
+    0.333333,
+    0.444444
+   ],
+   "achievable_k": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "hidden": [
+    "TS-013::TS-013: Middleware Pipeline Types › execute runs middleware in order around next",
+    "TS-013::TS-013: Middleware Pipeline Types › multiple middleware chain in order",
+    "TS-013::TS-013: Middleware Pipeline Types › single middleware pipeline works",
+    "TS-013::TS-013: Middleware Pipeline Types › solution uses no any types",
+    "TS-013::TS-013: Middleware Pipeline Types › transform middleware uppercases string data"
+   ],
+   "in_curve": true,
+   "k_at_nominal_f": {
+    "0.1": 0,
+    "0.2": 1,
+    "0.3": 2,
+    "0.4": 3
+   },
+   "n": 9,
+   "test_ids": [
+    "TS-013::TS-013: Middleware Pipeline Types › Context stores data and metadata",
+    "TS-013::TS-013: Middleware Pipeline Types › execute runs middleware in order around next",
+    "TS-013::TS-013: Middleware Pipeline Types › logger middleware does not change the data value",
+    "TS-013::TS-013: Middleware Pipeline Types › multiple middleware chain in order",
+    "TS-013::TS-013: Middleware Pipeline Types › pipeline propagates middleware errors",
+    "TS-013::TS-013: Middleware Pipeline Types › single middleware pipeline works",
+    "TS-013::TS-013: Middleware Pipeline Types › solution uses no any types",
+    "TS-013::TS-013: Middleware Pipeline Types › transform middleware uppercases string data",
+    "TS-013::TS-013: Middleware Pipeline Types › transformed data reaches downstream middleware"
+   ],
+   "visible_order": [
+    "TS-013::TS-013: Middleware Pipeline Types › logger middleware does not change the data value",
+    "TS-013::TS-013: Middleware Pipeline Types › pipeline propagates middleware errors",
+    "TS-013::TS-013: Middleware Pipeline Types › Context stores data and metadata",
+    "TS-013::TS-013: Middleware Pipeline Types › transformed data reaches downstream middleware"
+   ]
+  }
+ }
+}

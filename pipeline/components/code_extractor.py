@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import logging
 import re
+import shutil
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Tuple
@@ -18,6 +20,27 @@ class ExtractionResult:
     file_path: Optional[str]
     method: str
     failure_reason: Optional[str]
+    think_stripped: bool = False
+
+
+THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+THINK_OPEN = re.compile(r"<think>", re.IGNORECASE)
+
+
+def strip_think(text: str) -> Tuple[str, bool, bool]:
+    """Remove reasoning blocks before extraction (S6 spec §1.4).
+
+    Every closed `<think>...</think>` block is removed. An opening `<think>` with no closing tag
+    means the answer was cut off inside its reasoning, so everything from that tag on is removed.
+    Returns (text, stripped, unterminated)."""
+    out, n = THINK_BLOCK.subn("", text)
+    stripped = n > 0
+    unterminated = False
+    match = THINK_OPEN.search(out)
+    if match:
+        out = out[: match.start()]
+        stripped = unterminated = True
+    return out, stripped, unterminated
 
 
 class CodeExtractor:
@@ -27,10 +50,19 @@ class CodeExtractor:
     )
     GENERIC_FENCE = re.compile(r"```\w*\s*\n(.*?)\n```", re.DOTALL)
 
-    def __init__(self, temp_dir: Optional[Path] = None):
-        paths = ensure_runtime_dirs()
-        self.temp_dir = temp_dir or paths["temp_dir"]
+    def __init__(self, temp_dir: Optional[Path] = None, strip_think: bool = True):
+        self.temp_dir = temp_dir or ensure_runtime_dirs()["temp_dir"]
         self.temp_dir.mkdir(parents=True, exist_ok=True)
+        # `strip_think=False` reproduces the Phase 5 extractor (the S6.6 re-run's first variant).
+        self.strip_think = strip_think
+        self._attempt_dir: Optional[Path] = None
+        self._counter = 0
+
+    def _own_dir(self) -> Path:
+        """This instance's private directory; each attempt writes its own file inside it."""
+        if self._attempt_dir is None or not self._attempt_dir.exists():
+            self._attempt_dir = Path(tempfile.mkdtemp(prefix="extract-", dir=self.temp_dir))
+        return self._attempt_dir
 
     def extract(
         self,
@@ -48,6 +80,19 @@ class CodeExtractor:
                 failure_reason="Empty response",
             )
 
+        think_stripped = False
+        if self.strip_think:
+            raw_response, think_stripped, unterminated = strip_think(raw_response)
+            if not raw_response.strip():
+                return ExtractionResult(
+                    success=False,
+                    code="",
+                    file_path=None,
+                    method="none",
+                    failure_reason="unterminated <think>" if unterminated else "Only reasoning, no answer",
+                    think_stripped=think_stripped,
+                )
+
         code, method = self._extract_fenced(raw_response)
         if not code:
             code, method = self._extract_raw(raw_response, expected_extension)
@@ -61,6 +106,7 @@ class CodeExtractor:
                 file_path=None,
                 method=method,
                 failure_reason="No extractable code found",
+                think_stripped=think_stripped,
             )
 
         validation_error = self._validate(code, expected_extension)
@@ -73,7 +119,8 @@ class CodeExtractor:
             )
 
         safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", model_name)
-        filepath = self.temp_dir / f"{task_id}_{safe_model}{expected_extension}"
+        self._counter += 1
+        filepath = self._own_dir() / f"{task_id}_{safe_model}_{self._counter}{expected_extension}"
         with open(filepath, "w", encoding="utf-8") as handle:
             handle.write(code)
 
@@ -83,6 +130,7 @@ class CodeExtractor:
             file_path=str(filepath),
             method=method,
             failure_reason=None,
+            think_stripped=think_stripped,
         )
 
     def _extract_fenced(self, response: str) -> Tuple[Optional[str], str]:
@@ -148,6 +196,7 @@ class CodeExtractor:
         return None
 
     def cleanup(self) -> None:
-        for filepath in self.temp_dir.glob("*"):
-            if filepath.name != ".gitkeep":
-                filepath.unlink()
+        """Delete only this instance's own files."""
+        if self._attempt_dir is not None:
+            shutil.rmtree(self._attempt_dir, ignore_errors=True)
+            self._attempt_dir = None

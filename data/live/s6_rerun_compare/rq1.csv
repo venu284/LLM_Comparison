@@ -1,0 +1,13 @@
+source,treatment,n,dropped,chi2,dof,p_value,cramers_v,test_used
+phase5_frozen,keep,325,0,27.0442,4,1.94739e-05,0.288467,Pearson
+phase5_frozen,drop_all,262,63,4.28191,4,0.369196,0.12784,Pearson
+phase5_frozen,drop_artifactual,304,21,21.6336,4,0.000237046,0.266764,Pearson
+phase5_frozen,drop_artifactual_except_defective_task,314,11,21.3653,4,0.000267996,0.260849,Pearson
+s6_rerun_p5extract,keep,325,0,27.0442,4,1.94739e-05,0.288467,Pearson
+s6_rerun_p5extract,drop_all,272,53,5.10982,4,0.276213,0.137062,Pearson
+s6_rerun_p5extract,drop_artifactual,309,16,21.4957,4,0.000252479,0.263753,Pearson
+s6_rerun_p5extract,drop_artifactual_except_defective_task,314,11,21.3653,4,0.000267996,0.260849,Pearson
+s6_rerun_fixed,keep,325,0,4.04915,4,0.399395,0.11162,Pearson
+s6_rerun_fixed,drop_all,297,28,5.68436,4,0.223993,0.138345,Pearson
+s6_rerun_fixed,drop_artifactual,307,18,7.34508,4,0.118738,0.154678,Pearson
+s6_rerun_fixed,drop_artifactual_except_defective_task,312,13,7.15307,4,0.128017,0.151415,Pearson

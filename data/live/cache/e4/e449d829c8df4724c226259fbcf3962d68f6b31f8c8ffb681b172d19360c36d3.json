@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-006",
+  "temperature": 0.2
+ },
+ "key": "e449d829c8df4724c226259fbcf3962d68f6b31f8c8ffb681b172d19360c36d3",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:44+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.0001077,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 111,
+  "tokens_in": 252,
+  "tokens_out": 296,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nfunction SearchFilter({ items }) {\n  const [search, setSearch] = useState('');\n\n  const filtered = items.filter(item =>\n    item.toLowerCase().includes(search.toLowerCase())\n  );\n\n  return (\n    <div>\n      <input\n        type=\"text\"\n        placeholder=\"Search...\"\n        value={search}\n        onChange={e => setSearch(e.target.value)}\n      />\n      <p>Showing {filtered.length} of {items.length}</p>\n      {filtered.length > 0 ? (\n        <ul>\n          {filtered.map((item, index) => (\n            <li key={index}>{item}</li>\n          ))}\n        </ul>\n      ) : (\n        <p>No results found.</p>\n      )}\n    </div>\n  );\n}\n\nexport default SearchFilter;",
+     "reasoning": "We need to output a single complete file containing the React component. Should be default export. Use useState. Should accept items prop. Should display input, filtered list, count. Should show \"No results found.\" if none. Should show \"Showing {n} of {total}\". Should be functional component. Should not use markdown. Just code. Let's produce. Use React import. Use useState. Use prop types? Not required. We'll just implement. Use simple CSS? Not needed. We'll just output. Ensure default export. Let's produce.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065244,
+  "id": "chatcmpl-b1a54d4b-10f2-4dfe-b189-12690baa5409",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+   "completion_time": 0.309585612,
+   "completion_tokens": 296,
+   "completion_tokens_details": {
+    "reasoning_tokens": 111
+   },
+   "prompt_time": 0.01416915,
+   "prompt_tokens": 252,
+   "queue_time": 0.165004696,
+   "total_time": 0.323754762,
+   "total_tokens": 548
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px9cf0emxb0byvn15fz5fa",
+   "seed": 528883971
+  }
+ }
+}

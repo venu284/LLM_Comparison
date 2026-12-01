@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "API-006",
+  "temperature": 0.2
+ },
+ "key": "15b274b0ee3837c9db8eb12ea336a3f442d83a9ce0f4a0e2596454436287b55d",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:56:44+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00023715,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "API-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 387,
+  "tokens_in": 254,
+  "tokens_out": 727,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that stores 20 products in-memory, each shaped like `{ id, name, price, category }`. Implement GET `/products` with query params `page` (default 1), `limit` (default 5), `sort` (default `id`), and `order` (default `asc`). Return `{ \"data\": [...], \"pagination\": { \"page\": number, \"limit\": number, \"total\": number, \"totalPages\": number } }`.\n\nCONSTRAINTS:\n- Use Express.js\n- Use query parameters for pagination and sorting\n- Seed exactly 20 products\n- Use correct pagination math\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\nconst products = Array.from({ length: 20 }, (_, i) => ({\n  id: i + 1,\n  name: `Product ${i + 1}`,\n  price: parseFloat((Math.random() * 100).toFixed(2)),\n  category: ['Electronics', 'Books', 'Clothing'][i % 3]\n}));\n\napp.get('/products', (req, res) => {\n  const page = parseInt(req.query.page, 10) || 1;\n  const limit = parseInt(req.query.limit, 10) || 5;\n  const sortField = req.query.sort || 'id';\n  const order = (req.query.order || 'asc').toLowerCase();\n\n  const sorted = [...products].sort((a, b) => {\n    const aVal = a[sortField];\n    const bVal = b[sortField];\n    if (aVal === bVal) return 0;\n    if (order === 'desc') {\n      return aVal > bVal ? -1 : 1;\n    }\n    return aVal > bVal ? 1 : -1;\n  });\n\n  const total = sorted.length;\n  const totalPages = Math.ceil(total / limit);\n  const start = (page - 1) * limit;\n  const end = start + limit;\n  const data = sorted.slice(start, end);\n\n  res.json({\n    data,\n    pagination: {\n      page,\n      limit,\n      total,\n      totalPages\n    }\n  });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to output a single file code for Express app. Should seed 20 products. Provide GET /products with pagination and sorting. Return JSON with data and pagination. Use query params: page default 1, limit default 5, sort default id, order default asc. Sorting by field. Need to handle ascending/descending. Use correct pagination math: total pages = Math.ceil(total / limit). Data slice accordingly. Use array of 20 objects. Provide id maybe 1-20, name \"Product X\", price random or fixed, category maybe \"Category A/B/C\". Keep simple.\n\nImplement app = express(); app.get('/products', handler). Export module.exports = app.\n\nAlso need to parse query params as numbers. Use parseInt with fallback.\n\nSorting: use array.sort((a,b)=>{ if order asc: a[sort] > b[sort] ? 1 : -1; else descending: reverse}. Need to handle numeric and string. For numeric fields id, price. For string fields name, category. Use localeCompare for strings? Could just use > <.\n\nEdge cases: sort param may not exist; default id. Ensure sort field exists.\n\nReturn JSON: { data: paginated, pagination: { page, limit, total, totalPages } }\n\nAlso need to set content-type? Express automatically sets.\n\nLet's write code.\n\nAlso need to include express import: const express = require('express');.\n\nAlso need to seed products: const products = Array.from({length:20}, (_,i)=>({id:i+1, name:`Product ${i+1}`, price: (Math.random()*100).toFixed(2), category: ['A','B','C'][i%3]}));\n\nBut price as number: parseFloat.\n\nReturn.\n\nAlso need to handle query param 'order' case-insensitive? Use toLowerCase.\n\nOk.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065004,
+  "id": "chatcmpl-706358c1-97ab-4d34-8518-64d9fa89ff10",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e99e93f2ac",
+  "usage": {
+   "completion_time": 0.780038417,
+   "completion_tokens": 727,
+   "completion_tokens_details": {
+    "reasoning_tokens": 387
+   },
+   "prompt_time": 0.01463103,
+   "prompt_tokens": 254,
+   "queue_time": 0.199933834,
+   "total_time": 0.794669447,
+   "total_tokens": 981
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px21jqem4sr318cba3t3ge",
+   "seed": 1411908003
+  }
+ }
+}

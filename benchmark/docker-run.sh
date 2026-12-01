@@ -1,24 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE="${IMAGE:-llm-webdev-benchmark:latest}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-ensure_results_dir() {
-  mkdir -p results
-}
 
-build_image() {
-  echo "Building Docker image..."
-  docker build -t "$IMAGE" -f Dockerfile .
-}
 
-ensure_image() {
-  if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
-    build_image
-  fi
-}
 
 resolve_task() {
   local task_id="$1"
@@ -66,26 +53,32 @@ resolve_target() {
   fi
 }
 
-docker_run() {
-  docker run --rm --shm-size=1gb -e CI=1 "$@"
+# S6 (docs/research/S6_spec.md §1.5): every command that executes test code or a candidate goes
+# through the Python sandbox, which refuses to start a container without --network none, a
+# non-root user, a read-only root, limits and no host mounts. This script no longer calls
+# `docker run` itself.
+REPO_DIR="$(cd "$ROOT_DIR/.." && pwd)"
+PYTHON="${PYTHON:-$REPO_DIR/pipeline/venv/bin/python}"
+
+sandbox() {
+  (cd "$REPO_DIR" && "$PYTHON" -m router.live.sandbox "$@")
 }
 
 cmd_build() {
-  build_image
+  sandbox build
 }
 
 cmd_validate() {
-  ensure_image
-  ensure_results_dir
-  echo "Running full benchmark validation inside Docker..."
-  docker_run "$IMAGE"
+  local file task_id
+  for file in tasks/*/*.json; do
+    task_id="$(basename "$file" .json)"
+    echo "${task_id} $(sandbox task "$task_id")"
+  done
 }
 
 cmd_task() {
   local task_id="${1:?Usage: ./docker-run.sh task <TASK_ID>}"
-  ensure_image
-  echo "Running task ${task_id} inside Docker..."
-  docker_run -e BUGFIX_VARIANT="${BUGFIX_VARIANT:-fixed}" "$IMAGE" bash scripts/run-task.sh "$task_id"
+  sandbox task "$task_id"
 }
 
 cmd_eval() {
@@ -96,24 +89,11 @@ cmd_eval() {
     echo "Error: file not found: $llm_file"
     exit 1
   fi
-
-  local category
-  category="$(resolve_task "$task_id")"
-  if [[ "$category" == "unknown" ]]; then
+  if [[ "$(resolve_task "$task_id")" == "unknown" ]]; then
     echo "Error: unsupported task id: $task_id"
     exit 1
   fi
-
-  ensure_image
-
-  local target
-  target="$(resolve_target "$task_id")"
-
-  echo "Evaluating ${llm_file} against ${task_id}..."
-  docker_run \
-    -v "$(realpath "$llm_file"):/tmp/llm-output:ro" \
-    "$IMAGE" \
-    bash -lc "cp /tmp/llm-output '$target' && bash scripts/run-task.sh '$task_id'"
+  sandbox eval "$task_id" "$(realpath "$llm_file")"
 }
 
 cmd_eval_all() {
@@ -144,12 +124,12 @@ cmd_eval_all() {
     output="$(cmd_eval "$task_id" "$file" 2>&1)" || true
 
     local tests_passed
-    tests_passed="$(echo "$output" | grep -oE '[0-9]+ passed' | tail -1 | cut -d' ' -f1 || echo 0)"
+    tests_passed="$(echo "$output" | grep -oE '"passed": [0-9]+' | tail -1 | grep -oE '[0-9]+' || echo 0)"
     local tests_total
-    tests_total="$(echo "$output" | grep -oE '[0-9]+ total' | tail -1 | cut -d' ' -f1 || echo 0)"
+    tests_total="$(echo "$output" | grep -oE '"collected": [0-9]+' | tail -1 | grep -oE '[0-9]+' || echo 0)"
     local status="FAIL"
 
-    if [[ "$output" != *"FAIL"* ]] && [[ "$output" != *"Error:"* ]]; then
+    if [[ "${tests_total:-0}" -gt 0 && "${tests_passed:-0}" == "${tests_total:-0}" ]]; then
       status="PASS"
     fi
 

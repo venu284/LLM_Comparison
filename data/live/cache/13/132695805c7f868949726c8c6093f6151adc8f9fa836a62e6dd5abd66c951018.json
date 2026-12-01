@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "FE-013",
+  "temperature": 0.2
+ },
+ "key": "132695805c7f868949726c8c6093f6151adc8f9fa836a62e6dd5abd66c951018",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:44+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00080093,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 1764,
+  "tokens_in": 311,
+  "tokens_out": 2592,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useRef } from 'react';\n\nconst Modal = ({ isOpen, onClose, title, children }) => {\n  const modalRef = useRef(null);\n  const titleId = useRef(`modal-title-${Math.random().toString(36).substr(2, 9)}`);\n\n  useEffect(() => {\n    if (!isOpen) return;\n\n    const handleKeyDown = (e) => {\n      if (e.key === 'Escape') {\n        e.stopPropagation();\n        onClose();\n      } else if (e.key === 'Tab') {\n        const focusableElements = modalRef.current.querySelectorAll(\n          'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n        );\n        const focusable = Array.prototype.slice.call(focusableElements);\n        if (focusable.length === 0) {\n          e.preventDefault();\n          return;\n        }\n        const first = focusable[0];\n        const last = focusable[focusable.length - 1];\n        if (!e.shiftKey && document.activeElement === last) {\n          e.preventDefault();\n          first.focus();\n        } else if (e.shiftKey && document.activeElement === first) {\n          e.preventDefault();\n          last.focus();\n        }\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n\n    const focusableElements = modalRef.current.querySelectorAll(\n      'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n    );\n    if (focusableElements.length > 0) {\n      focusableElements[0].focus();\n    } else {\n      modalRef.current.focus();\n    }\n\n    return () => {\n      document.removeEventListener('keydown', handleKeyDown);\n    };\n  }, [isOpen, onClose]);\n\n  if (!isOpen) return null;\n\n  const handleBackdropClick = (e) => {\n    e.stopPropagation();\n    onClose();\n  };\n\n  const stopPropagation = (e) => e.stopPropagation();\n\n  return (\n    <div\n      className=\"modal-backdrop\"\n      style={{\n        position: 'fixed',\n        top: 0,\n        left: 0,\n        width: '100vw',\n        height: '100vh',\n        backgroundColor: 'rgba(0,0,0,0.5)',\n        display: 'flex',\n        alignItems: 'center',\n        justifyContent: 'center',\n        zIndex: 1000,\n      }}\n      onClick={handleBackdropClick}\n    >\n      <div\n        className=\"modal-content\"\n        ref={modalRef}\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId.current}\n        tabIndex=\"-1\"\n        style={{\n          background: '#fff',\n          padding: '1rem',\n          borderRadius: '4px',\n          position: 'relative',\n          minWidth: '300px',\n          maxWidth: '90%',\n          maxHeight: '90%',\n          overflowY: 'auto',\n        }}\n        onClick={stopPropagation}\n      >\n        <button\n          onClick={onClose}\n          aria-label=\"Close\"\n          style={{\n            position: 'absolute',\n            top: '0.5rem',\n            right: '0.5rem',\n            background: 'transparent',\n            border: 'none',\n            fontSize: '1.5rem',\n            cursor: 'pointer',\n          }}\n        >\n          ×\n        </button>\n        <h2 id={titleId.current}>{title}</h2>\n        <div>{children}</div>\n      </div>\n    </div>\n  );\n};\n\nexport default Modal;",
+     "reasoning": "We need to produce a React component file. Should include imports: React, useEffect, useRef. Should export default Modal. Should handle isOpen prop: if not open, return null. Should render backdrop overlay (div with class maybe). Should handle click on backdrop: close. Should handle Escape key: close. Should trap focus: on mount, find first focusable element inside modal and focus it. Should handle Tab key to cycle within modal. Use ref to modal container. Add close button. Add role and aria-modal. Should also handle focus trap: on keydown, if Tab, check if shift, etc. Implementation: use useEffect to add event listeners for keydown on document when modal open. Also to trap focus: we can add keydown listener on modal container. On keydown, if key is Tab, we need to find all focusable elements inside modal, and cycle. Implementation: get elements via querySelectorAll('a[href], button, textarea, input, select, [tabindex]:not([tabindex=\"-1\"])'). Filter visible? Not necessary. Then if shift+tab and active element is first, focus last. Else if tab and active element is last, focus first. Prevent default.\n\nAlso on open, set focus to first focusable element. Use useEffect with dependency [isOpen]. When isOpen true, set focus. Also add event listener for Escape: on keydown, if key === 'Escape', call onClose.\n\nBackdrop click: we need to differentiate between clicking backdrop vs modal content. So backdrop container with onClick that calls onClose, but modal content with onClick that stops propagation.\n\nAdd close button: button with aria-label \"Close\" and onClick onClose. Style? Not needed.\n\nReturn null if not open.\n\nAdd role=\"dialog\" aria-modal=\"true\" aria-labelledby maybe? We can set id for title. Provide id for title element. Use useRef for title id? We can generate unique id using useRef and useEffect? For simplicity, we can set id=\"modal-title\" but if multiple modals, conflict. But okay.\n\nLet's produce file:\n\nimport React, { useEffect, useRef } from 'react';\n\nconst Modal = ({ isOpen, onClose, title, children }) => {\n  const modalRef = useRef(null);\n  const titleId = useRef(`modal-title-${Math.random().toString(36).substr(2, 9)}`);\n\n  useEffect(() => {\n    if (!isOpen) return;\n\n    const handleKeyDown = (e) => {\n      if (e.key === 'Escape') {\n        e.stopPropagation();\n        onClose();\n      } else if (e.key === 'Tab') {\n        const focusableElements = modalRef.current.querySelectorAll(\n          'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n        );\n        const focusable = Array.prototype.slice.call(focusableElements);\n        if (focusable.length === 0) {\n          e.preventDefault();\n          return;\n        }\n        const first = focusable[0];\n        const last = focusable[focusable.length - 1];\n        if (!e.shiftKey && document.activeElement === last) {\n          e.preventDefault();\n          first.focus();\n        } else if (e.shiftKey && document.activeElement === first) {\n          e.preventDefault();\n          last.focus();\n        }\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n    // Focus first element\n    const focusableElements = modalRef.current.querySelectorAll(\n      'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex=\"-1\"]), [contenteditable]'\n    );\n    if (focusableElements.length > 0) {\n      focusableElements[0].focus();\n    } else {\n      modalRef.current.focus();\n    }\n\n    return () => {\n      document.removeEventListener('keydown', handleKeyDown);\n    };\n  }, [isOpen, onClose]);\n\n  if (!isOpen) return null;\n\n  const handleBackdropClick = (e) => {\n    e.stopPropagation();\n    onClose();\n  };\n\n  const stopPropagation = (e) => e.stopPropagation();\n\n  return (\n    <div\n      className=\"modal-backdrop\"\n      style={{\n        position: 'fixed',\n        top: 0,\n        left: 0,\n        width: '100vw',\n        height: '100vh',\n        backgroundColor: 'rgba(0,0,0,0.5)',\n        display: 'flex',\n        alignItems: 'center',\n        justifyContent: 'center',\n        zIndex: 1000,\n      }}\n      onClick={handleBackdropClick}\n    >\n      <div\n        className=\"modal-content\"\n        ref={modalRef}\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId.current}\n        tabIndex=\"-1\"\n        style={{\n          background: '#fff',\n          padding: '1rem',\n          borderRadius: '4px',\n          position: 'relative',\n          minWidth: '300px',\n          maxWidth: '90%',\n          maxHeight: '90%',\n          overflowY: 'auto',\n        }}\n        onClick={stopPropagation}\n      >\n        <button\n          onClick={onClose}\n          aria-label=\"Close\"\n          style={{\n            position: 'absolute',\n            top: '0.5rem',\n            right: '0.5rem',\n            background: 'transparent',\n            border: 'none',\n            fontSize: '1.5rem',\n            cursor: 'pointer',\n          }}\n        >\n          ×\n        </button>\n        <h2 id={titleId.current}>{title}</h2>\n        <div>{children}</div>\n      </div>\n    </div>\n  );\n};\n\nexport default Modal;\n\nWe need to ensure that clicking backdrop triggers onClose. The handleBackdropClick currently stops propagation and calls onClose. But we also need to prevent closing when clicking inside modal. The modal content has onClick stopPropagation. Good.\n\nBut we also need to ensure that clicking the close button triggers onClose. Good.\n\nAlso we need to ensure that pressing Escape triggers onClose. Already handled.\n\nFocus trap: we added keydown listener on document. But we also need to trap focus inside modal. The keydown listener handles Tab. But we also need to ensure that focus cannot leave modal. The keydown listener ensures that Tab cycles. But if user uses mouse to click outside, we close. But if user uses shift+tab from first element, we cycle to last. Good.\n\nAlso we need to set focus to first element on open. We did that.\n\nBut we also need to set focus to modal container if no focusable elements. We did that.\n\nEdge: we need to ensure that the modal container is focusable (tabIndex=\"-1\") to allow focus. We set that.\n\nAlso we need to ensure that the backdrop click triggers onClose. We used onClick on backdrop. But we also need to stop propagation on modal content. Good.\n\nBut we also need to ensure that clicking inside modal content does not close. We stop propagation.\n\nAlso we need to ensure that pressing Escape triggers onClose. We added.\n\nAlso we need to ensure that pressing Escape when modal open but not focused inside? The keydown listener on document will catch it. Good.\n\nAlso we need to ensure that the modal is accessible: role=\"dialog\" aria-modal=\"true\" and aria-labelledby referencing title id. Good.\n\nAlso we need to ensure that the close button has aria-label \"Close\". Good.\n\nAlso we need to ensure that the modal container has tabIndex=\"-1\" to allow focus. Good.\n\nAlso we need to ensure that the modal container is not focusable by default. Good.\n\nAlso we need to ensure that the component returns null when not open. Good.\n\nAlso we need to ensure that we use default export. Good.\n\nAlso we need to ensure that we don't use any external libraries. Good.\n\nAlso we need to ensure that we don't use any CSS modules. We used inline styles. Good.\n\nAlso we need to ensure that we don't use any other dependencies. Good.\n\nNow we need to output only the code, no explanation, no markdown. Provide a single file. Let's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065544,
+  "id": "chatcmpl-edd8b59f-c6e7-4301-9638-e9ecf1a97419",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_d23c14756c",
+  "usage": {
+   "completion_time": 2.690781535,
+   "completion_tokens": 2592,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1764
+   },
+   "prompt_time": 0.015166776,
+   "prompt_tokens": 311,
+   "queue_time": 0.083478448,
+   "total_time": 2.705948311,
+   "total_tokens": 2903
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjfnhey18mn1bcbv8jcst",
+   "seed": 1228900769
+  }
+ }
+}

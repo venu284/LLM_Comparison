@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-004",
+  "temperature": 0.2
+ },
+ "key": "7aedca516ddaf700557397712a8e082e3e24a42009776fdc45e4c98116ba155d",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:51:27+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 8.325e-05,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "BF-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 40,
+  "tokens_in": 207,
+  "tokens_out": 87,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A responsive layout keeps `flex-direction: row` inside the mobile media query, so the layout stays horizontal on small screens.\n\nCODE:\n.layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: row;\n  }\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire stylesheet\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".layout {\n  display: flex;\n  flex-direction: row;\n}\n\n@media (max-width: 768px) {\n  .layout {\n    flex-direction: column;\n  }\n}",
+     "reasoning": "We need to fix bug: inside mobile media query, flex-direction should be column, not row. So change that line. Keep rest same. Return full file with both sections. No markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064687,
+  "id": "chatcmpl-4fbce86d-f25c-4732-b257-cb4e9e1227f6",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_49bfac06f1",
+  "usage": {
+   "completion_time": 0.181944934,
+   "completion_tokens": 87,
+   "completion_tokens_details": {
+    "reasoning_tokens": 40
+   },
+   "prompt_time": 0.009204403,
+   "prompt_tokens": 207,
+   "queue_time": 0.180370446,
+   "total_time": 0.191149337,
+   "total_tokens": 294
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwrcyyejqs6a7wz3vq81t1",
+   "seed": 1118233737
+  }
+ }
+}

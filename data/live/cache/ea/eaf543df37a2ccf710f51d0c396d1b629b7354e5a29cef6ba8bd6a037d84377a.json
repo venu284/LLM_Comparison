@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "TS-001",
+  "temperature": 0.2
+ },
+ "key": "eaf543df37a2ccf710f51d0c396d1b629b7354e5a29cef6ba8bd6a037d84377a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:06:47+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0006576,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 197,
+  "tokens_out": 125,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface User {\n  id: string;\n  name: string;\n  email: string;\n  createdAt: Date;\n}\n\nexport interface CreateUserInput {\n  name: string;\n  email: string;\n}\n\nexport function createUser(input: CreateUserInput): User {\n  const id: string = Math.random().toString(36).substr(2, 9);\n  const createdAt: Date = new Date();\n  return {\n    id,\n    name: input.name,\n    email: input.email,\n    createdAt,\n  };\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065607,
+  "id": "chatcmpl-11f4099a-e92f-4225-b8d1-4e8aefd631d4",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.197089657,
+   "completion_tokens": 125,
+   "prompt_time": 0.019251765,
+   "prompt_tokens": 197,
+   "queue_time": 0.059595856,
+   "total_time": 0.216341422,
+   "total_tokens": 322
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxmf7me6v87ymf7s6a26t7",
+   "seed": 966717493
+  }
+ }
+}

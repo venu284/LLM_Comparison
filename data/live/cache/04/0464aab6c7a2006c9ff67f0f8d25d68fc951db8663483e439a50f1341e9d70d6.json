@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `ApiResponse<T>` with `data`, `status`, `message`, and `timestamp`. Define and export `PaginatedResponse<T>` that extends `ApiResponse<T[]>` with a `pagination` object containing `page`, `limit`, `total`, and `totalPages`. Define and export `ApiError` with `status`, `code`, `message`, and optional `details`. Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`.\n\nCONSTRAINTS:\n- Use TypeScript generics and interfaces\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "TS-005",
+  "temperature": 0.2
+ },
+ "key": "0464aab6c7a2006c9ff67f0f8d25d68fc951db8663483e439a50f1341e9d70d6",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:19:49+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0010488,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 211,
+  "tokens_out": 220,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `ApiResponse<T>` with `data`, `status`, `message`, and `timestamp`. Define and export `PaginatedResponse<T>` that extends `ApiResponse<T[]>` with a `pagination` object containing `page`, `limit`, `total`, and `totalPages`. Define and export `ApiError` with `status`, `code`, `message`, and optional `details`. Export `createSuccessResponse<T>(data: T): ApiResponse<T>` and `createErrorResponse(status: number, code: string, message: string): ApiError`.\n\nCONSTRAINTS:\n- Use TypeScript generics and interfaces\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface ApiResponse<T> {\n  data: T;\n  status: number;\n  message: string;\n  timestamp: string;\n}\n\nexport interface Pagination {\n  page: number;\n  limit: number;\n  total: number;\n  totalPages: number;\n}\n\nexport interface PaginatedResponse<T> extends ApiResponse<T[]> {\n  pagination: Pagination;\n}\n\nexport interface ApiError {\n  status: number;\n  code: string;\n  message: string;\n  details?: string;\n}\n\nexport function createSuccessResponse<T>(data: T): ApiResponse<T> {\n  return {\n    data,\n    status: 200,\n    message: 'Success',\n    timestamp: new Date().toISOString(),\n  };\n}\n\nexport function createErrorResponse(\n  status: number,\n  code: string,\n  message: string\n): ApiError {\n  return {\n    status,\n    code,\n    message,\n  };\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066389,
+  "id": "chatcmpl-22aa0fe7-8b90-4b6e-90db-cba8fc1b0d06",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.646218248,
+   "completion_tokens": 220,
+   "prompt_time": 0.018564264,
+   "prompt_tokens": 211,
+   "queue_time": 0.159854218,
+   "total_time": 0.664782512,
+   "total_tokens": 431
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pycacnem3tetxszg9q4rha",
+   "seed": 1937007178
+  }
+ }
+}

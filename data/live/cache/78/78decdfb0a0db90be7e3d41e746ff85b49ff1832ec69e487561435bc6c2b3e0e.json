@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async search component updates results from every completed request, so a slower old request can overwrite the results for the most recent query.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    searchFn(query).then((nextResults) => {\n      setResults(nextResults);\n    });\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-009",
+  "temperature": 0.2
+ },
+ "key": "78decdfb0a0db90be7e3d41e746ff85b49ff1832ec69e487561435bc6c2b3e0e",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:07:24+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00026955,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 143,
+  "tokens_in": 341,
+  "tokens_out": 364,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async search component updates results from every completed request, so a slower old request can overwrite the results for the most recent query.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    searchFn(query).then((nextResults) => {\n      setResults(nextResults);\n    });\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState, useRef } from 'react';\n\nexport default function AsyncSearch({ searchFn }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState([]);\n  const requestIdRef = useRef(0);\n\n  useEffect(() => {\n    if (!query) {\n      setResults([]);\n      return;\n    }\n\n    const currentRequestId = ++requestIdRef.current;\n\n    searchFn(query).then((nextResults) => {\n      if (currentRequestId === requestIdRef.current) {\n        setResults(nextResults);\n      }\n    });\n  }, [query, searchFn]);\n\n  return (\n    <div>\n      <input\n        aria-label=\"Search\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <ul>\n        {results.map((result) => (\n          <li key={result}>{result}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
+     "reasoning": "We need to fix race condition: track latest request, cancel previous or ignore outdated responses. Use a counter or abort controller. Since searchFn likely returns a promise, we can use a local variable requestId. Increment each time, capture id in closure, then only set results if id matches latest. Use useRef to store latest request id.\n\nImplement:\n\nconst requestIdRef = useRef(0);\n\nIn effect: increment requestIdRef.current; const currentId = requestIdRef.current; then searchFn(query).then(...). Inside then, check if currentId === requestIdRef.current before setResults.\n\nAlso handle cleanup: maybe ignore.\n\nAdd import useRef.\n\nReturn file.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065644,
+  "id": "chatcmpl-a0f685c3-0ef8-4c75-92bf-f6cbe9199388",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_87b3c396db",
+  "usage": {
+   "completion_time": 0.765949122,
+   "completion_tokens": 364,
+   "completion_tokens_details": {
+    "reasoning_tokens": 143
+   },
+   "prompt_time": 0.021827695,
+   "prompt_tokens": 341,
+   "queue_time": 0.180987034,
+   "total_time": 0.787776817,
+   "total_tokens": 705
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxnjxsev4r1ajx5gn0had2",
+   "seed": 363531231
+  }
+ }
+}

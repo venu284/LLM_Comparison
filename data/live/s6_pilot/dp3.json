@@ -1,0 +1,363 @@
+{
+ "inputs": {
+  "outputs_csv": "data/live/s6_pilot/outputs.csv",
+  "price_order": [
+   "openai/gpt-oss-20b",
+   "openai/gpt-oss-120b",
+   "gemini-3.1-flash-lite",
+   "qwen/qwen3.8-27b",
+   "claude-opus-4-6"
+  ]
+ },
+ "label": "DP3 (S6 pilot): yes — 20 tasks, 2 runs, 5 models; pilot scale",
+ "primary": {
+  "G": 5.0,
+  "G_ci": [
+   0.0,
+   10.0
+  ],
+  "G_mean_both": 2.5,
+  "G_reversed": 0.0,
+  "SD": 1.5811,
+  "SD_ci": [
+   0.0,
+   6.3294
+  ],
+  "acceptance_pct": {
+   "claude-opus-4-6": {
+    "run1": 55.0,
+    "run2": 55.0
+   },
+   "gemini-3.1-flash-lite": {
+    "run1": 60.0,
+    "run2": 60.0
+   },
+   "openai/gpt-oss-120b": {
+    "run1": 65.0,
+    "run2": 70.0
+   },
+   "openai/gpt-oss-20b": {
+    "run1": 65.0,
+    "run2": 65.0
+   },
+   "qwen/qwen3.8-27b": {
+    "run1": 60.0,
+    "run2": 60.0
+   }
+  },
+  "b_acc_run2": 65.0,
+  "best_single": "openai/gpt-oss-20b",
+  "ground_truth": "hidden_pass",
+  "level": 0.95,
+  "models": [
+   "openai/gpt-oss-20b",
+   "openai/gpt-oss-120b",
+   "qwen/qwen3.8-27b",
+   "gemini-3.1-flash-lite",
+   "claude-opus-4-6"
+  ],
+  "n_boot": 1000,
+  "n_tasks": 20,
+  "n_tasks_dropped": 0,
+  "oracle": "f",
+  "oracle_choices": {
+   "API-002": "openai/gpt-oss-20b",
+   "API-006": "openai/gpt-oss-20b",
+   "API-007": "openai/gpt-oss-20b",
+   "API-011": "openai/gpt-oss-20b",
+   "BF-001": "openai/gpt-oss-20b",
+   "BF-004": "openai/gpt-oss-20b",
+   "BF-005": "openai/gpt-oss-20b",
+   "BF-010": "openai/gpt-oss-20b",
+   "CSS-009": "openai/gpt-oss-20b",
+   "CSS-010": "openai/gpt-oss-20b",
+   "CSS-012": "openai/gpt-oss-20b",
+   "CSS-013": "openai/gpt-oss-20b",
+   "FE-004": "openai/gpt-oss-20b",
+   "FE-006": "openai/gpt-oss-20b",
+   "FE-007": "openai/gpt-oss-20b",
+   "FE-008": "openai/gpt-oss-20b",
+   "TS-001": "openai/gpt-oss-20b",
+   "TS-004": "openai/gpt-oss-20b",
+   "TS-010": "openai/gpt-oss-120b",
+   "TS-011": "openai/gpt-oss-20b"
+  },
+  "routed_acc_run2": 70.0,
+  "s_m": {
+   "claude-opus-4-6": 0.0,
+   "gemini-3.1-flash-lite": 0.0,
+   "openai/gpt-oss-120b": 3.5355,
+   "openai/gpt-oss-20b": 0.0,
+   "qwen/qwen3.8-27b": 0.0
+  },
+  "sd_degrees_of_freedom": 5,
+  "sd_is_zero": false,
+  "seed": 0,
+  "stream": "s6_dp3_boot",
+  "threshold": 3.1623,
+  "verdict": "yes"
+ },
+ "report_only": {
+  "calibration_models_only": {
+   "G": 0.0,
+   "G_ci": [
+    0.0,
+    5.125
+   ],
+   "G_mean_both": 0.0,
+   "G_reversed": 0.0,
+   "SD": 2.0412,
+   "SD_ci": [
+    0.0,
+    6.1237
+   ],
+   "acceptance_pct": {
+    "claude-opus-4-6": {
+     "run1": 55.0,
+     "run2": 55.0
+    },
+    "openai/gpt-oss-120b": {
+     "run1": 65.0,
+     "run2": 70.0
+    },
+    "qwen/qwen3.8-27b": {
+     "run1": 60.0,
+     "run2": 60.0
+    }
+   },
+   "b_acc_run2": 70.0,
+   "best_single": "openai/gpt-oss-120b",
+   "ground_truth": "hidden_pass",
+   "level": 0.95,
+   "models": [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "claude-opus-4-6"
+   ],
+   "n_boot": 1000,
+   "n_tasks": 20,
+   "n_tasks_dropped": 0,
+   "oracle": "f",
+   "oracle_choices": {
+    "API-002": "openai/gpt-oss-120b",
+    "API-006": "openai/gpt-oss-120b",
+    "API-007": "openai/gpt-oss-120b",
+    "API-011": "openai/gpt-oss-120b",
+    "BF-001": "openai/gpt-oss-120b",
+    "BF-004": "openai/gpt-oss-120b",
+    "BF-005": "openai/gpt-oss-120b",
+    "BF-010": "openai/gpt-oss-120b",
+    "CSS-009": "openai/gpt-oss-120b",
+    "CSS-010": "qwen/qwen3.8-27b",
+    "CSS-012": "openai/gpt-oss-120b",
+    "CSS-013": "openai/gpt-oss-120b",
+    "FE-004": "openai/gpt-oss-120b",
+    "FE-006": "openai/gpt-oss-120b",
+    "FE-007": "openai/gpt-oss-120b",
+    "FE-008": "openai/gpt-oss-120b",
+    "TS-001": "openai/gpt-oss-120b",
+    "TS-004": "openai/gpt-oss-120b",
+    "TS-010": "openai/gpt-oss-120b",
+    "TS-011": "openai/gpt-oss-120b"
+   },
+   "routed_acc_run2": 70.0,
+   "s_m": {
+    "claude-opus-4-6": 0.0,
+    "openai/gpt-oss-120b": 3.5355,
+    "qwen/qwen3.8-27b": 0.0
+   },
+   "sd_degrees_of_freedom": 3,
+   "sd_is_zero": false,
+   "seed": 0,
+   "stream": "s6_dp3_boot",
+   "threshold": 4.0825,
+   "verdict": "no"
+  },
+  "oracle_a_cheap_sufficiency": {
+   "G": 5.0,
+   "G_ci": [
+    0.0,
+    10.0
+   ],
+   "G_mean_both": 5.0,
+   "G_reversed": 5.0,
+   "SD": 1.5811,
+   "SD_ci": [
+    0.0,
+    6.3294
+   ],
+   "acceptance_pct": {
+    "claude-opus-4-6": {
+     "run1": 55.0,
+     "run2": 55.0
+    },
+    "gemini-3.1-flash-lite": {
+     "run1": 60.0,
+     "run2": 60.0
+    },
+    "openai/gpt-oss-120b": {
+     "run1": 65.0,
+     "run2": 70.0
+    },
+    "openai/gpt-oss-20b": {
+     "run1": 65.0,
+     "run2": 65.0
+    },
+    "qwen/qwen3.8-27b": {
+     "run1": 60.0,
+     "run2": 60.0
+    }
+   },
+   "b_acc_run2": 65.0,
+   "best_single": "openai/gpt-oss-20b",
+   "ground_truth": "hidden_pass",
+   "level": 0.95,
+   "models": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "gemini-3.1-flash-lite",
+    "claude-opus-4-6"
+   ],
+   "n_boot": 1000,
+   "n_tasks": 20,
+   "n_tasks_dropped": 0,
+   "oracle": "a",
+   "oracle_choices": {
+    "API-002": "openai/gpt-oss-20b",
+    "API-006": "openai/gpt-oss-20b",
+    "API-007": "openai/gpt-oss-20b",
+    "API-011": "openai/gpt-oss-20b",
+    "BF-001": "openai/gpt-oss-20b",
+    "BF-004": "openai/gpt-oss-20b",
+    "BF-005": "openai/gpt-oss-20b",
+    "BF-010": "openai/gpt-oss-20b",
+    "CSS-009": "openai/gpt-oss-20b",
+    "CSS-010": "openai/gpt-oss-20b",
+    "CSS-012": "openai/gpt-oss-20b",
+    "CSS-013": "openai/gpt-oss-20b",
+    "FE-004": "openai/gpt-oss-20b",
+    "FE-006": "openai/gpt-oss-20b",
+    "FE-007": "openai/gpt-oss-20b",
+    "FE-008": "openai/gpt-oss-20b",
+    "TS-001": "openai/gpt-oss-20b",
+    "TS-004": "openai/gpt-oss-20b",
+    "TS-010": "openai/gpt-oss-120b",
+    "TS-011": "openai/gpt-oss-20b"
+   },
+   "routed_acc_run2": 70.0,
+   "s_m": {
+    "claude-opus-4-6": 0.0,
+    "gemini-3.1-flash-lite": 0.0,
+    "openai/gpt-oss-120b": 3.5355,
+    "openai/gpt-oss-20b": 0.0,
+    "qwen/qwen3.8-27b": 0.0
+   },
+   "sd_degrees_of_freedom": 5,
+   "sd_is_zero": false,
+   "seed": 0,
+   "stream": "s6_dp3_boot",
+   "threshold": 3.1623,
+   "verdict": "yes"
+  },
+  "p9_full_suite_ground_truth": {
+   "G": 5.0,
+   "G_ci": [
+    0.0,
+    10.0
+   ],
+   "G_mean_both": 2.5,
+   "G_reversed": 0.0,
+   "SD": 2.2361,
+   "SD_ci": [
+    0.0,
+    6.3246
+   ],
+   "acceptance_pct": {
+    "claude-opus-4-6": {
+     "run1": 50.0,
+     "run2": 50.0
+    },
+    "gemini-3.1-flash-lite": {
+     "run1": 50.0,
+     "run2": 45.0
+    },
+    "openai/gpt-oss-120b": {
+     "run1": 50.0,
+     "run2": 55.0
+    },
+    "openai/gpt-oss-20b": {
+     "run1": 50.0,
+     "run2": 50.0
+    },
+    "qwen/qwen3.8-27b": {
+     "run1": 50.0,
+     "run2": 50.0
+    }
+   },
+   "b_acc_run2": 50.0,
+   "best_single": "openai/gpt-oss-20b",
+   "ground_truth": "full_pass",
+   "level": 0.95,
+   "models": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "gemini-3.1-flash-lite",
+    "claude-opus-4-6"
+   ],
+   "n_boot": 1000,
+   "n_tasks": 20,
+   "n_tasks_dropped": 0,
+   "oracle": "f",
+   "oracle_choices": {
+    "API-002": "openai/gpt-oss-20b",
+    "API-006": "openai/gpt-oss-20b",
+    "API-007": "openai/gpt-oss-20b",
+    "API-011": "openai/gpt-oss-20b",
+    "BF-001": "openai/gpt-oss-20b",
+    "BF-004": "openai/gpt-oss-20b",
+    "BF-005": "openai/gpt-oss-20b",
+    "BF-010": "openai/gpt-oss-20b",
+    "CSS-009": "openai/gpt-oss-20b",
+    "CSS-010": "openai/gpt-oss-20b",
+    "CSS-012": "openai/gpt-oss-20b",
+    "CSS-013": "openai/gpt-oss-20b",
+    "FE-004": "openai/gpt-oss-20b",
+    "FE-006": "openai/gpt-oss-20b",
+    "FE-007": "openai/gpt-oss-20b",
+    "FE-008": "openai/gpt-oss-20b",
+    "TS-001": "openai/gpt-oss-20b",
+    "TS-004": "openai/gpt-oss-20b",
+    "TS-010": "openai/gpt-oss-120b",
+    "TS-011": "openai/gpt-oss-20b"
+   },
+   "routed_acc_run2": 55.0,
+   "s_m": {
+    "claude-opus-4-6": 0.0,
+    "gemini-3.1-flash-lite": 3.5355,
+    "openai/gpt-oss-120b": 3.5355,
+    "openai/gpt-oss-20b": 0.0,
+    "qwen/qwen3.8-27b": 0.0
+   },
+   "sd_degrees_of_freedom": 5,
+   "sd_is_zero": false,
+   "seed": 0,
+   "stream": "s6_dp3_boot",
+   "threshold": 4.4721,
+   "verdict": "yes"
+  },
+  "p9_run1_disagreement": {
+   "n_all_fail_run1": 6,
+   "n_all_pass_run1": 10,
+   "n_disagree_run1": 4,
+   "n_tasks": 20,
+   "tasks": [
+    "API-007",
+    "CSS-009",
+    "CSS-010",
+    "TS-010"
+   ]
+  }
+ }
+}

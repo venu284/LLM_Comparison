@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-010",
+  "temperature": 0.2
+ },
+ "key": "17df5036b4f05cceb547d5e90d6622580b52394c28fad2c3c79768e86bd433d9",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:07+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00078315,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-010",
+  "temperature_sent": true,
+  "thoughts_tokens": 742,
+  "tokens_in": 229,
+  "tokens_out": 1248,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe builder pattern for constructing `HttpRequest` objects. Export `HttpRequest` and a `RequestBuilder` class with chainable methods `setUrl`, `setMethod`, `setHeader`, `setBody`, `setTimeout`, and `build`. Only allow `.build()` once `url` and `method` have been set at the type level.\n\nCONSTRAINTS:\n- Use TypeScript generics or phantom types for build safety\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface HttpRequest {\n  url: string;\n  method: string;\n  headers?: Record<string, string>;\n  body?: unknown;\n  timeout?: number;\n}\n\nexport class RequestBuilder<\n  HasUrl extends boolean = false,\n  HasMethod extends boolean = false\n> {\n  private constructor(\n    private readonly url?: string,\n    private readonly method?: string,\n    private readonly headers: Record<string, string> = {},\n    private readonly body?: unknown,\n    private readonly timeout?: number\n  ) {}\n\n  static init(): RequestBuilder {\n    return new RequestBuilder();\n  }\n\n  setUrl(url: string): RequestBuilder<true, HasMethod> {\n    return new RequestBuilder<true, HasMethod>(\n      url,\n      this.method,\n      this.headers,\n      this.body,\n      this.timeout\n    );\n  }\n\n  setMethod(method: string): RequestBuilder<HasUrl, true> {\n    return new RequestBuilder<HasUrl, true>(\n      this.url,\n      method,\n      this.headers,\n      this.body,\n      this.timeout\n    );\n  }\n\n  setHeader(key: string, value: string): RequestBuilder<HasUrl, HasMethod> {\n    const newHeaders = { ...this.headers, [key]: value };\n    return new RequestBuilder<HasUrl, HasMethod>(\n      this.url,\n      this.method,\n      newHeaders,\n      this.body,\n      this.timeout\n    );\n  }\n\n  setBody(body: unknown): RequestBuilder<HasUrl, HasMethod> {\n    return new RequestBuilder<HasUrl, HasMethod>(\n      this.url,\n      this.method,\n      this.headers,\n      body,\n      this.timeout\n    );\n  }\n\n  setTimeout(timeout: number): RequestBuilder<HasUrl, HasMethod> {\n    return new RequestBuilder<HasUrl, HasMethod>(\n      this.url,\n      this.method,\n      this.headers,\n      this.body,\n      timeout\n    );\n  }\n\n  build(this: RequestBuilder<true, true>): HttpRequest {\n    const result: HttpRequest = {\n      url: this.url!,\n      method: this.method!\n    };\n    if (Object.keys(this.headers).length > 0) {\n      result.headers = this.headers;\n    }\n    if (this.body !== undefined) {\n      result.body = this.body;\n    }\n    if (this.timeout !== undefined) {\n      result.timeout = this.timeout;\n    }\n    return result;\n  }\n}",
+     "reasoning": "We need to output a TypeScript file implementing HttpRequest type and RequestBuilder with type-safe builder pattern: only allow build when url and method set. Use generics/phantom types.\n\nWe need to export HttpRequest and RequestBuilder.\n\nImplementation: define interface HttpRequest { url: string; method: string; headers?: Record<string,string>; body?: any? but no any. Use unknown for body. timeout?: number; }\n\nBuilder generic parameters: B extends boolean for hasUrl, M extends boolean for hasMethod. Provide default false false.\n\nclass RequestBuilder<HasUrl extends boolean = false, HasMethod extends boolean = false> { private _url?: string; private _method?: string; private _headers: Record<string,string> = {}; private _body?: unknown; private _timeout?: number;\n\nsetUrl(url: string): RequestBuilder<true, HasMethod> { const nb = new RequestBuilder<true, HasMethod>(); copy fields; return nb; }\n\nSimilarly setMethod.\n\nsetHeader(key,value): returns same generic.\n\nsetBody(body: unknown): same.\n\nsetTimeout(timeout: number): same.\n\nbuild(): only available when HasUrl extends true and HasMethod extends true. Use overload or conditional type with extends true? Use method signature: build(this: RequestBuilder<true,true>): HttpRequest { ... } This ensures compile-time only when both true.\n\nImplementation: class with generic parameters; methods return new instance with same fields but updated.\n\nWe need to copy internal state. Could use private constructor that takes fields.\n\nImplementation details: define private constructor(params...). Provide static create(): RequestBuilder.\n\nBut we can just have public constructor with default generic parameters; but we need to preserve fields across new instances. We'll implement a private constructor that takes all fields.\n\nclass RequestBuilder<HasUrl extends boolean = false, HasMethod extends boolean = false> {\n  private constructor(\n    private readonly url?: string,\n    private readonly method?: string,\n    private readonly headers: Record<string,string> = {},\n    private readonly body?: unknown,\n    private readonly timeout?: number\n  ) {}\n\n  static init(): RequestBuilder {\n    return new RequestBuilder();\n  }\n\n  setUrl(url: string): RequestBuilder<true, HasMethod> {\n    return new RequestBuilder<true, HasMethod>(url, this.method, this.headers, this.body, this.timeout);\n  }\n\n  setMethod(method: string): RequestBuilder<HasUrl, true> {\n    return new RequestBuilder<HasUrl, true>(this.url, method, this.headers, this.body, this.timeout);\n  }\n\n  setHeader(key: string, value: string): this {\n    const newHeaders = { ...this.headers, [key]: value };\n    return new RequestBuilder(this.url, this.method, newHeaders, this.body, this.timeout) as any;\n  }\n\nBut setHeader should preserve generic parameters. So return RequestBuilder<HasUrl, HasMethod>. Use same generic.\n\nImplementation: setHeader(key:string,value:string): RequestBuilder<HasUrl, HasMethod> { return new RequestBuilder(this.url, this.method, {...this.headers, [key]: value}, this.body, this.timeout); }\n\nSimilarly setBody, setTimeout.\n\nNow build method: build(this: RequestBuilder<true,true>): HttpRequest { return { url: this.url!, method: this.method!, headers: Object.keys(this.headers).length ? this.headers : undefined, body: this.body, timeout: this.timeout }; }\n\nExport HttpRequest interface and RequestBuilder class.\n\nAlso export a default builder? Not required.\n\nMake sure no any used. Use unknown for body.\n\nAll compile strict.\n\nLet's craft final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065207,
+  "id": "chatcmpl-40e6d05e-2257-4521-8fd5-9d324162a804",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e5b4e54fbb",
+  "usage": {
+   "completion_time": 2.637213219,
+   "completion_tokens": 1248,
+   "completion_tokens_details": {
+    "reasoning_tokens": 742
+   },
+   "prompt_time": 0.025114729,
+   "prompt_tokens": 229,
+   "queue_time": 0.097124404,
+   "total_time": 2.662327948,
+   "total_tokens": 1477
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px8610etstqgh54fj0rtn8",
+   "seed": 665369327
+  }
+ }
+}

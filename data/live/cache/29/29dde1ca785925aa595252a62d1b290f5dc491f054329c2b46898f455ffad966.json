@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "BF-007",
+  "temperature": 0.2
+ },
+ "key": "29dde1ca785925aa595252a62d1b290f5dc491f054329c2b46898f455ffad966",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:10:21+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00013342,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "BF-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 244,
+  "tokens_in": 251,
+  "tokens_out": 382,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    let isMounted = true;\n    fetchData()\n      .then((result) => {\n        if (isMounted) {\n          setData(result);\n        }\n      })\n      .catch(() => {\n        // Handle errors silently or set error state if needed\n      });\n\n    return () => {\n      isMounted = false;\n    };\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}",
+     "reasoning": "We need to add cleanup/cancellation. fetchData returns a promise; we can use a flag isMounted. In useEffect, set a variable let isMounted = true; then in cleanup set isMounted = false. In then, check isMounted before setData. Also handle errors? Not required. Also maybe use abort controller? But fetchData is generic. So use isMounted flag.\n\nAlso need to handle if fetchData changes? It's in dependency array. So effect runs again. We need to cancel previous? The flag will handle. But if fetchData changes, previous promise may still resolve; but isMounted will be false? Actually if component unmounts, cleanup sets isMounted false. But if fetchData changes, effect runs again, but previous promise may still resolve; but isMounted still true. But we might want to cancel previous? Not necessary.\n\nImplement:\n\nuseEffect(() => {\n  let isMounted = true;\n  fetchData().then(result => {\n    if (isMounted) setData(result);\n  });\n  return () => { isMounted = false; };\n}, [fetchData]);\n\nAlso maybe handle errors: .catch(() => {}); but not necessary.\n\nReturn file.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065821,
+  "id": "chatcmpl-be015061-544c-470b-86c1-934fdc44de81",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_228717f27c",
+  "usage": {
+   "completion_time": 0.447995263,
+   "completion_tokens": 382,
+   "completion_tokens_details": {
+    "reasoning_tokens": 244
+   },
+   "prompt_time": 0.013146059,
+   "prompt_tokens": 251,
+   "queue_time": 0.030155676,
+   "total_time": 0.461141322,
+   "total_tokens": 633
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxtztnejhb2tc0wzd3fvzx",
+   "seed": 463075791
+  }
+ }
+}

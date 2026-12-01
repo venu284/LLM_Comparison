@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export a generic repository pattern. Export `Entity`, `Repository<T extends Entity>`, and `InMemoryRepository<T extends Entity>`. The repository should support `findAll`, `findById`, `create`, `update`, and `delete`. Auto-generate ids in a uuid-style format and set timestamps on create and update.\n\nCONSTRAINTS:\n- Use TypeScript generics and utility types\n- Export all required interfaces and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "TS-009",
+  "temperature": 0.2
+ },
+ "key": "a9b519d9c81ee97ff8801541ce9c27ee17f7dcd047f2a4a5a125ef5fdde5b656",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:21:56+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.002244,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-009",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 165,
+  "tokens_out": 528,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export a generic repository pattern. Export `Entity`, `Repository<T extends Entity>`, and `InMemoryRepository<T extends Entity>`. The repository should support `findAll`, `findById`, `create`, `update`, and `delete`. Auto-generate ids in a uuid-style format and set timestamps on create and update.\n\nCONSTRAINTS:\n- Use TypeScript generics and utility types\n- Export all required interfaces and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface Entity {\n  id: string;\n  createdAt: string;\n  updatedAt: string;\n}\n\nexport interface Repository<T extends Entity> {\n  findAll(): T[];\n  findById(id: string): T | undefined;\n  create(data: Omit<T, 'id' | 'createdAt' | 'updatedAt'>): T;\n  update(id: string, data: Partial<Omit<T, 'id' | 'createdAt' | 'updatedAt'>>): T | undefined;\n  delete(id: string): boolean;\n}\n\nexport class InMemoryRepository<T extends Entity> implements Repository<T> {\n  private entities: Map<string, T> = new Map();\n\n  private generateId(): string {\n    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {\n      const r = (Math.random() * 16) | 0;\n      const v = c === 'x' ? r : (r & 0x3) | 0x8;\n      return v.toString(16);\n    });\n  }\n\n  private now(): string {\n    return new Date().toISOString();\n  }\n\n  findAll(): T[] {\n    return Array.from(this.entities.values());\n  }\n\n  findById(id: string): T | undefined {\n    return this.entities.get(id);\n  }\n\n  create(data: Omit<T, 'id' | 'createdAt' | 'updatedAt'>): T {\n    const id = this.generateId();\n    const timestamp = this.now();\n    const entity = {\n      ...data,\n      id,\n      createdAt: timestamp,\n      updatedAt: timestamp,\n    } as T;\n    this.entities.set(id, entity);\n    return entity;\n  }\n\n  update(id: string, data: Partial<Omit<T, 'id' | 'createdAt' | 'updatedAt'>>): T | undefined {\n    const existing = this.entities.get(id);\n    if (!existing) {\n      return undefined;\n    }\n    const updated = {\n      ...existing,\n      ...data,\n      id: existing.id,\n      createdAt: existing.createdAt,\n      updatedAt: this.now(),\n    } as T;\n    this.entities.set(id, updated);\n    return updated;\n  }\n\n  delete(id: string): boolean {\n    return this.entities.delete(id);\n  }\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066516,
+  "id": "chatcmpl-0883336f-87f3-44c9-8a5b-f04266650bb8",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 2.478134755,
+   "completion_tokens": 528,
+   "prompt_time": 0.019848736,
+   "prompt_tokens": 165,
+   "queue_time": 0.095443868,
+   "total_time": 2.497983491,
+   "total_tokens": 693
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyg58her6bcac0pbcfvf74",
+   "seed": 1468858049
+  }
+ }
+}

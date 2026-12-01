@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 2,
+  "task_id": "TS-011",
+  "temperature": 0.2
+ },
+ "key": "2aeff9fc77f56d32e9a21da51aefbdd66f63ff75cca03b8e42009f39bc179ae9",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0008955,
+  "date_utc": "2026-11-30T18:57:51+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.0008955,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 150,
+  "tokens_out": 572,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "export type EventMap = Record<string, unknown>;\n\nexport interface TypedEventEmitter<T extends EventMap> {\n  on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void;\n  off<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void;\n  once<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void;\n  emit<K extends keyof T>(event: K, payload: T[K]): void;\n}\n\nexport interface AppEvents extends EventMap {\n  'user:login': { userId: string; timestamp: number };\n  'user:logout': { userId: string };\n  'error': { message: string; code: number };\n}\n\nexport class EventEmitter<T extends EventMap> implements TypedEventEmitter<T> {\n  private events: Map<keyof T, Set<(payload: T[keyof T]) => void>> = new Map();\n\n  on<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    if (!this.events.has(event)) {\n      this.events.set(event, new Set());\n    }\n    this.events.get(event)!.add(listener as (payload: T[keyof T]) => void);\n  }\n\n  off<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const listeners = this.events.get(event);\n    if (listeners) {\n      listeners.delete(listener as (payload: T[keyof T]) => void);\n      if (listeners.size === 0) {\n        this.events.delete(event);\n      }\n    }\n  }\n\n  once<K extends keyof T>(event: K, listener: (payload: T[K]) => void): void {\n    const wrapper = (payload: T[K]) => {\n      this.off(event, wrapper as (payload: T[K]) => void);\n      listener(payload);\n    };\n    this.on(event, wrapper as (payload: T[K]) => void);\n  }\n\n  emit<K extends keyof T>(event: K, payload: T[K]): void {\n    const listeners = this.events.get(event);\n    if (listeners) {\n      listeners.forEach((listener) => listener(payload));\n    }\n  }\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3vBFRBVL4x1g8+XOU1WXw3XZI1IYtiah8mNN4yZVFn+n274ENXiw+vcKPhL1p8N4eG35WkYa74j1qqu/9rOPmAUigQZHY1feMcGlAjuu8GMAm6czUF+Wm8oDxry1OvdpUXVwLPGkCHvlw81SMRKopB/Y7O4z7uKz1Bt+B15o/GcQNUSuPK7da3BcP7EijIpz0OF2+Wfd46pPpV4ARCRH/IBFOQTl7ih+k+tFxCbkTNH"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "LMcNa87NN9O_uMYPpsnd8A8",
+  "usageMetadata": {
+   "candidatesTokenCount": 572,
+   "promptTokenCount": 150,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 150
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 722
+  }
+ }
+}

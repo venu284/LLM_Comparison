@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.card-grid` container that displays `.card` items in a responsive grid with 3 columns on desktop (at least 1024px), 2 columns on tablet (at least 768px), and 1 column on mobile. Cards should have a 16px gap, white background, 8px border-radius, and a subtle border. On hover, each card should lift with `transform: translateY(-4px)` and `box-shadow: 0 8px 16px rgba(0,0,0,0.1)` using a 200ms transition.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for layout\n- Include responsive breakpoints for desktop and tablet\n- Add the specified hover transform and shadow\n- Add a smooth transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-005",
+  "temperature": 0.2
+ },
+ "key": "fbdccd5281843d9480a7459a163249110df9559528fca144596f6988c7e4ebc0",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:23+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00030855,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 229,
+  "tokens_in": 277,
+  "tokens_out": 445,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.card-grid` container that displays `.card` items in a responsive grid with 3 columns on desktop (at least 1024px), 2 columns on tablet (at least 768px), and 1 column on mobile. Cards should have a 16px gap, white background, 8px border-radius, and a subtle border. On hover, each card should lift with `transform: translateY(-4px)` and `box-shadow: 0 8px 16px rgba(0,0,0,0.1)` using a 200ms transition.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for layout\n- Include responsive breakpoints for desktop and tablet\n- Add the specified hover transform and shadow\n- Add a smooth transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "/* Layout */\n.card-grid {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 16px;\n}\n\n/* Tablet (≥768px) */\n@media (min-width: 768px) {\n    .card-grid {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n\n/* Desktop (≥1024px) */\n@media (min-width: 1024px) {\n    .card-grid {\n        grid-template-columns: repeat(3, 1fr);\n    }\n}\n\n/* Card styling */\n.card {\n    background: #fff;\n    border: 1px solid #e0e0e0;\n    border-radius: 8px;\n    transition: transform 200ms ease, box-shadow 200ms ease;\n}\n\n/* Hover effect */\n.card:hover {\n    transform: translateY(-4px);\n    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);\n}",
+     "reasoning": "We need to output a CSS file content only, no markdown. Provide CSS for .card-grid and .card with required properties, responsive breakpoints. Use CSS Grid. Provide gap:16px. Card background white, border radius 8px, subtle border (maybe 1px solid #ddd). Hover transform and box-shadow with transition 200ms. Also ensure transition on transform and box-shadow. Provide media queries for min-width 768px (tablet) and 1024px (desktop). At mobile default 1 column. Use grid-template-columns: repeat(auto-fit, minmax(...)). But we need explicit columns: default 1fr, then 2 columns at 768, 3 at 1024. So .card-grid { display:grid; grid-template-columns:1fr; gap:16px; } @media (min-width:768px){ .card-grid{grid-template-columns:repeat(2,1fr);} } @media (min-width:1024px){ .card-grid{grid-template-columns:repeat(3,1fr);} } Provide .card style.\n\nReturn only CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065343,
+  "id": "chatcmpl-270dfa7c-01ef-46f1-9c17-ae5b0e6bed40",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4727af4560",
+  "usage": {
+   "completion_time": 0.936297243,
+   "completion_tokens": 445,
+   "completion_tokens_details": {
+    "reasoning_tokens": 229
+   },
+   "prompt_time": 0.0495247,
+   "prompt_tokens": 277,
+   "queue_time": 0.234943847,
+   "total_time": 0.985821943,
+   "total_tokens": 722
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxcd58efvrqgtrdqa3a747",
+   "seed": 135714142
+  }
+ }
+}

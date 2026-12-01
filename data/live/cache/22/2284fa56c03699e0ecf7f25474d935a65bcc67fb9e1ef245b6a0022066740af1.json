@@ -1,0 +1,80 @@
+{
+ "ident": {
+  "api_version": "2023-06-01",
+  "endpoint": "messages.batches",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "claude-opus-4-6",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "anthropic",
+  "reasoning": {},
+  "run_index": 2,
+  "task_id": "CSS-012",
+  "temperature": 0.2
+ },
+ "key": "2284fa56c03699e0ecf7f25474d935a65bcc67fb9e1ef245b6a0022066740af1",
+ "meta": {
+  "batch_id": "msgbatch_01U4aAbsEf8ggQ6xQSATQvRv",
+  "cost_usd": 0.014275,
+  "date_utc": "2026-11-30T18:51:02+00:00",
+  "finish": "end_turn",
+  "model_id": "claude-opus-4-6",
+  "notional_cost_usd": 0.014275,
+  "provider": "anthropic",
+  "returned_model": "claude-opus-4-6",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 190,
+  "tokens_out": 1104,
+  "truncated_output": false
+ },
+ "request": {
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS for an accordion with 3 sections using only CSS. Use hidden radio inputs and labels. Clicking a section label should expand its `.content` using a `max-height` transition. Only one section can be open at a time. Sections should have a border-bottom and padding, and the active label should become bold with a different background color.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use hidden radio inputs with the same `name`\n- Use a smooth `max-height` transition\n- Allow only one section open at a time\n- Style the active label differently\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "claude-opus-4-6",
+  "temperature": 0.2
+ },
+ "response": {
+  "container": null,
+  "content": [
+   {
+    "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>CSS Accordion</title>\n<style>\n  * {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n  }\n\n  body {\n    font-family: Arial, sans-serif;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100vh;\n    background-color: #f0f0f0;\n  }\n\n  .accordion {\n    width: 500px;\n    background: #fff;\n    border-radius: 8px;\n    overflow: hidden;\n    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);\n  }\n\n  .accordion-item {\n    border-bottom: 1px solid #ddd;\n  }\n\n  .accordion-item:last-child {\n    border-bottom: none;\n  }\n\n  .accordion-item input[type=\"radio\"] {\n    display: none;\n  }\n\n  .accordion-item label {\n    display: block;\n    padding: 15px 20px;\n    cursor: pointer;\n    background-color: #fafafa;\n    font-size: 16px;\n    color: #333;\n    position: relative;\n    transition: background-color 0.3s ease, font-weight 0.3s ease;\n    user-select: none;\n  }\n\n  .accordion-item label:hover {\n    background-color: #f0f0f0;\n  }\n\n  .accordion-item label::after {\n    content: '+';\n    position: absolute;\n    right: 20px;\n    top: 50%;\n    transform: translateY(-50%);\n    font-size: 20px;\n    transition: transform 0.3s ease;\n  }\n\n  .accordion-item .content {\n    max-height: 0;\n    overflow: hidden;\n    transition: max-height 0.4s ease;\n  }\n\n  .accordion-item .content-inner {\n    padding: 15px 20px;\n    color: #555;\n    line-height: 1.6;\n  }\n\n  .accordion-item input[type=\"radio\"]:checked + label {\n    font-weight: bold;\n    background-color: #4a90d9;\n    color: #fff;\n  }\n\n  .accordion-item input[type=\"radio\"]:checked + label::after {\n    content: '−';\n  }\n\n  .accordion-item input[type=\"radio\"]:checked ~ .content {\n    max-height: 300px;\n  }\n</style>\n</head>\n<body>\n\n<div class=\"accordion\">\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section1\">\n    <label for=\"section1\">Section 1: Introduction</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">\n        <p>Welcome to the first section of our accordion. This is a pure CSS accordion that uses hidden radio inputs to manage state. Only one section can be open at a time, providing a clean and organized way to present content.</p>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section2\">\n    <label for=\"section2\">Section 2: Features</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">\n        <p>This accordion features smooth max-height transitions, active label styling with bold text and a different background color, and border-bottom separators between sections. No JavaScript is required — everything is handled with CSS selectors.</p>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"accordion-item\">\n    <input type=\"radio\" name=\"accordion\" id=\"section3\">\n    <label for=\"section3\">Section 3: Conclusion</label>\n    <div class=\"content\">\n      <div class=\"content-inner\">\n        <p>CSS-only accordions are a great example of how modern CSS can handle interactive UI patterns without JavaScript. By leveraging the checked pseudo-class on radio inputs, we can create mutually exclusive expandable sections with smooth animations.</p>\n      </div>\n    </div>\n  </div>\n</div>\n\n</body>\n</html>",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "id": "msg_011ChZcY4xFp4s5efi7JKuNv",
+  "model": "claude-opus-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 190,
+   "output_tokens": 1104,
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-013",
+  "temperature": 0.2
+ },
+ "key": "85eca9100d68a089dc6d5749115d90825ae2769c559d11fb84461641dc07fc80",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:43+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00061155,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 358,
+  "tokens_in": 257,
+  "tokens_out": 955,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Theme Switcher</title>\n<style>\n:root {\n  --bg-color: #ffffff;\n  --text-color: #222222;\n  --card-bg: #f9f9f9;\n  --card-shadow: rgba(0, 0, 0, 0.1);\n  --accent-color: #0066ff;\n  --border-radius: 8px;\n  --spacing: 1rem;\n  --font-family: Arial, Helvetica, sans-serif;\n}\n[data-theme=\"dark\"] {\n  --bg-color: #121212;\n  --text-color: #e0e0e0;\n  --card-bg: #1e1e1e;\n  --card-shadow: rgba(0, 0, 0, 0.5);\n  --accent-color: #3399ff;\n}\n* {\n  box-sizing: border-box;\n}\nhtml, body {\n  margin: 0;\n  padding: 0;\n  font-family: var(--font-family);\n  background: var(--bg-color);\n  color: var(--text-color);\n  transition: background 0.3s, color 0.3s;\n}\n.container {\n  max-width: 800px;\n  margin: var(--spacing) auto;\n  padding: var(--spacing);\n}\n.toggle {\n  display: flex;\n  align-items: center;\n  margin-bottom: var(--spacing);\n}\n.toggle input {\n  margin-right: 0.5rem;\n}\n.card {\n  background: var(--card-bg);\n  padding: var(--spacing);\n  border-radius: var(--border-radius);\n  box-shadow: 0 4px 12px var(--card-shadow);\n  transition: background 0.3s, box-shadow 0.3s;\n}\na {\n  color: var(--accent-color);\n}\n</style>\n</head>\n<body>\n<div class=\"container\">\n  <div class=\"toggle\">\n    <input type=\"checkbox\" id=\"theme-toggle\">\n    <label for=\"theme-toggle\">Dark Mode</label>\n  </div>\n  <div class=\"card\">\n    <h2>Welcome</h2>\n    <p>This is a sample card. The colors are driven by CSS custom properties, allowing seamless switching between light and dark themes.</p>\n    <p>Visit <a href=\"https://example.com\">example.com</a> for more info.</p>\n  </div>\n</div>\n<script>\nconst toggle = document.getElementById('theme-toggle');\nconst htmlEl = document.documentElement;\ntoggle.addEventListener('change', () => {\n  htmlEl.dataset.theme = toggle.checked ? 'dark' : 'light';\n});\n</script>\n</body>\n</html>",
+     "reasoning": "We need to output a single HTML file with embedded CSS, implementing dark/light theme using CSS custom properties. Light theme variables under :root, dark overrides under [data-theme=\"dark\"]. Page with .container, .card, and a checkbox toggle that switches data-theme on html element. All colors must come from CSS variables, except within variable definitions. Provide minimal JavaScript to toggle.\n\nWe must not include any explanations, only code. No markdown fences.\n\nLet's craft HTML:\n\n<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\"> maybe default.\n\nIn head: meta charset, title, style.\n\nDefine :root { --bg: #ffffff; --text: #222222; --card-bg: #f9f9f9; --card-shadow: rgba(0,0,0,0.1); etc. }\n\nThen [data-theme=\"dark\"] { --bg: #121212; --text: #e0e0e0; --card-bg: #1e1e1e; --card-shadow: rgba(0,0,0,0.5); }\n\nUse these variables for background, color, etc.\n\nAdd container with some content, a card.\n\nAdd a label with checkbox: <input type=\"checkbox\" id=\"theme-toggle\"> <label for=\"theme-toggle\">Dark Mode</label>\n\nJavaScript: add event listener to toggle; when checked set html.dataset.theme = 'dark', else 'light'.\n\nMake sure CSS uses variables for colors: body { background: var(--bg); color: var(--text); } .card { background: var(--card-bg); box-shadow: 0 2px 8px var(--card-shadow); }\n\nAll colors only from variables.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065183,
+  "id": "chatcmpl-9d9dc8aa-9740-4060-a4a6-53916c0ecb15",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_f640395b96",
+  "usage": {
+   "completion_time": 2.005962071,
+   "completion_tokens": 955,
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   },
+   "prompt_time": 0.010907503,
+   "prompt_tokens": 257,
+   "queue_time": 0.147029388,
+   "total_time": 2.016869574,
+   "total_tokens": 1212
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px7fr0ea7r0qy4jjejtrtd",
+   "seed": 1252756219
+  }
+ }
+}

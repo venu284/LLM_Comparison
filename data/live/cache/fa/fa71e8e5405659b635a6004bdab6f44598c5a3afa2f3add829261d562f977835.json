@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-006",
+  "temperature": 0.2
+ },
+ "key": "fa71e8e5405659b635a6004bdab6f44598c5a3afa2f3add829261d562f977835",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:49+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002424,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 114,
+  "tokens_in": 252,
+  "tokens_out": 341,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `SearchFilter` that takes a prop `items` (array of strings) and renders a search input and a filtered list. As the user types in the search input, the list should filter to show only items that contain the search text case-insensitively. If no items match, show \"No results found.\" Display the count of matching items as \"Showing {n} of {total}\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` (string array)\n- Case-insensitive filtering\n- Show \"No results found.\" when no matches\n- Display \"Showing {n} of {total}\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nfunction SearchFilter({ items }) {\n  const [query, setQuery] = useState('');\n\n  const handleChange = (e) => {\n    setQuery(e.target.value);\n  };\n\n  const filtered = items.filter((item) =>\n    item.toLowerCase().includes(query.trim().toLowerCase())\n  );\n\n  return (\n    <div>\n      <input\n        type=\"text\"\n        placeholder=\"Search...\"\n        value={query}\n        onChange={handleChange}\n        style={{ marginBottom: '0.5rem', padding: '0.25rem' }}\n      />\n      <div>\n        Showing {filtered.length} of {items.length}\n      </div>\n      {filtered.length === 0 ? (\n        <p>No results found.</p>\n      ) : (\n        <ul>\n          {filtered.map((item, index) => (\n            <li key={index}>{item}</li>\n          ))}\n        </ul>\n      )}\n    </div>\n  );\n}\n\nexport default SearchFilter;",
+     "reasoning": "We need to output a single file containing the React functional component SearchFilter with default export. Use useState, maybe also useEffect? Not needed. We'll implement input with onChange updating search term. Filter items using case-insensitive includes. Show count. If filtered length is 0, show \"No results found.\" else list items. Provide prop types? Not required. Use React import. Provide default export.\n\nReturn only code, no markdown. Ensure it's a complete file: import React, { useState } from 'react'; then component.\n\nLet's craft.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065189,
+  "id": "chatcmpl-32d75b34-4e3f-4a7c-af78-7ebf76c5437b",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_93703442d9",
+  "usage": {
+   "completion_time": 0.727280725,
+   "completion_tokens": 341,
+   "completion_tokens_details": {
+    "reasoning_tokens": 114
+   },
+   "prompt_time": 0.009668344,
+   "prompt_tokens": 252,
+   "queue_time": 0.085413317,
+   "total_time": 0.736949069,
+   "total_tokens": 593
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px7pn8emcswgpfjq2rd929",
+   "seed": 98641630
+  }
+ }
+}

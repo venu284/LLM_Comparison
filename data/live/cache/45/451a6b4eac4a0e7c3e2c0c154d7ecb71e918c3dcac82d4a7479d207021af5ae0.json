@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.card-grid` container that displays `.card` items in a responsive grid with 3 columns on desktop (at least 1024px), 2 columns on tablet (at least 768px), and 1 column on mobile. Cards should have a 16px gap, white background, 8px border-radius, and a subtle border. On hover, each card should lift with `transform: translateY(-4px)` and `box-shadow: 0 8px 16px rgba(0,0,0,0.1)` using a 200ms transition.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for layout\n- Include responsive breakpoints for desktop and tablet\n- Add the specified hover transform and shadow\n- Add a smooth transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-005",
+  "temperature": 0.2
+ },
+ "key": "451a6b4eac4a0e7c3e2c0c154d7ecb71e918c3dcac82d4a7479d207021af5ae0",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:07:49+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00033795,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-005",
+  "temperature_sent": true,
+  "thoughts_tokens": 307,
+  "tokens_in": 277,
+  "tokens_out": 494,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.card-grid` container that displays `.card` items in a responsive grid with 3 columns on desktop (at least 1024px), 2 columns on tablet (at least 768px), and 1 column on mobile. Cards should have a 16px gap, white background, 8px border-radius, and a subtle border. On hover, each card should lift with `transform: translateY(-4px)` and `box-shadow: 0 8px 16px rgba(0,0,0,0.1)` using a 200ms transition.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use CSS Grid for layout\n- Include responsive breakpoints for desktop and tablet\n- Add the specified hover transform and shadow\n- Add a smooth transition\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".card-grid {\n    display: grid;\n    gap: 16px;\n    grid-template-columns: 1fr;\n}\n\n@media (min-width: 768px) {\n    .card-grid {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n\n@media (min-width: 1024px) {\n    .card-grid {\n        grid-template-columns: repeat(3, 1fr);\n    }\n}\n\n.card {\n    background: #fff;\n    border: 1px solid #e0e0e0;\n    border-radius: 8px;\n    transition: transform 200ms ease, box-shadow 200ms ease;\n}\n\n.card:hover {\n    transform: translateY(-4px);\n    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);\n}",
+     "reasoning": "We need to output a CSS file content only, no markdown. Provide CSS for .card-grid container using grid, gap 16px, responsive columns: default mobile 1 column, tablet min-width 768px 2 columns, desktop min-width 1024px 3 columns. Card styling: background white, border radius 8px, subtle border (maybe 1px solid #ddd). Hover: transform translateY(-4px) and box-shadow. Transition 200ms for transform and box-shadow. Also maybe add transition property.\n\nWe need to output a single CSS file. So just the CSS code.\n\nLet's craft:\n\n.card-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }\n\n@media (min-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }\n\n@media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }\n\n.card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; transition: transform 200ms ease, box-shadow 200ms ease; }\n\n.card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }\n\nThat's it.\n\nMake sure to include any vendor prefixes? Not required.\n\nReturn only code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065668,
+  "id": "chatcmpl-ba66736e-c2f3-4baa-911d-f76900503ca3",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "usage": {
+   "completion_time": 1.025044531,
+   "completion_tokens": 494,
+   "completion_tokens_details": {
+    "reasoning_tokens": 307
+   },
+   "prompt_time": 0.010794819,
+   "prompt_tokens": 277,
+   "queue_time": 0.223189186,
+   "total_time": 1.03583935,
+   "total_tokens": 771
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxpam8esy880109x7mk8jp",
+   "seed": 209677508
+  }
+ }
+}

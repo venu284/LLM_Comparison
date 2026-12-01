@@ -1,0 +1,69 @@
+{
+ "by_category": {
+  "api": [
+   "API-002",
+   "API-006",
+   "API-007",
+   "API-011"
+  ],
+  "bugfix": [
+   "BF-001",
+   "BF-004",
+   "BF-005",
+   "BF-010"
+  ],
+  "css": [
+   "CSS-009",
+   "CSS-010",
+   "CSS-012",
+   "CSS-013"
+  ],
+  "frontend": [
+   "FE-004",
+   "FE-006",
+   "FE-007",
+   "FE-008"
+  ],
+  "typescript": [
+   "TS-001",
+   "TS-004",
+   "TS-010",
+   "TS-011"
+  ]
+ },
+ "categories": [
+  "api",
+  "bugfix",
+  "css",
+  "frontend",
+  "typescript"
+ ],
+ "rule": "S6 spec \u00a76.1 (a): per category, sorted ids permuted by stats.rng(seed, 's6_pilot_tasks', category_index), first 4",
+ "seed": 0,
+ "stream": {
+  "id": 51,
+  "name": "s6_pilot_tasks"
+ },
+ "tasks": [
+  "API-002",
+  "API-006",
+  "API-007",
+  "API-011",
+  "BF-001",
+  "BF-004",
+  "BF-005",
+  "BF-010",
+  "CSS-009",
+  "CSS-010",
+  "CSS-012",
+  "CSS-013",
+  "FE-004",
+  "FE-006",
+  "FE-007",
+  "FE-008",
+  "TS-001",
+  "TS-004",
+  "TS-010",
+  "TS-011"
+ ]
+}

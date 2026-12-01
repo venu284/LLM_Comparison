@@ -117,6 +117,42 @@ LIVE_CANDIDATES: dict[str, Price] = {p.model: p for p in [
 ]}
 
 
+# ------------------------------------------------------------------------- live pool (S6, ruled)
+
+# The S6 live pool as ruled at the checkpoint 2 review (S6 spec §4.1, §10; CLAIMS A10). Published
+# paid prices, standard (synchronous) path. The Groq models are collected on the free plan, so their
+# price is notional (logged next to a $0 cost); the Anthropic batch path is half the standard price.
+GROQ_MODELS_URL = "https://console.groq.com/docs/models"
+GEMINI_PRICING_URL = "https://aistudio.google.com/docs/pricing"
+LIVE_POOL: dict[str, Price] = {p.model: p for p in [
+    Price("openai/gpt-oss-20b", "Groq", None, 0.075, 0.30, GROQ_MODELS_URL, "2026-11-29",
+          note="Free plan: notional price.", status="live_pool"),
+    Price("openai/gpt-oss-120b", "Groq", None, 0.15, 0.60, GROQ_MODELS_URL, "2026-11-29",
+          note="Free plan: notional price.", status="live_pool"),
+    Price("qwen/qwen3.8-27b", "Groq", None, 0.80, 4.00,
+          "https://console.groq.com/docs/model/qwen/qwen3.8-27b", "2026-11-29",
+          note="Preview model. Free plan: notional price.", status="live_pool"),
+    Price("gemini-3.1-flash-lite", "Google", None, 0.25, 1.50, GEMINI_PRICING_URL, "2026-11-29",
+          note="Standard paid tier, text input; output includes thinking tokens.",
+          status="live_pool"),
+    Price("claude-opus-4-6", "Anthropic", None, 5.00, 25.00, ANTHROPIC_PRICING_URL, "2026-11-29",
+          note="Batch API: $2.50 / $12.50.", status="live_pool"),
+]}
+BATCH_DISCOUNT = {"Anthropic": 0.5}
+
+
+def live_price(model: str, batch: bool = False) -> tuple[float, float]:
+    """(input, output) USD per million tokens for a live-pool model on the path used."""
+    p = LIVE_POOL[model]
+    f = BATCH_DISCOUNT[p.provider] if batch else 1.0
+    return p.input_per_m * f, p.output_per_m * f
+
+
+def live_price_order(models) -> list[str]:
+    """Cheapest first by published output price, then input price, then id (S6 spec §7)."""
+    return sorted(models, key=lambda m: (LIVE_POOL[m].output_per_m, LIVE_POOL[m].input_per_m, m))
+
+
 # ------------------------------------------------------------------------- verifier rate (O11)
 
 LAMBDA_PRICING_URL = "https://aws.amazon.com/lambda/pricing/"

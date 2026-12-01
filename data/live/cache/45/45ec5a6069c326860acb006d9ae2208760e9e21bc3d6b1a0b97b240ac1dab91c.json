@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-001",
+  "temperature": 0.2
+ },
+ "key": "45ec5a6069c326860acb006d9ae2208760e9e21bc3d6b1a0b97b240ac1dab91c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:54:39+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0001404,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 55,
+  "tokens_in": 252,
+  "tokens_out": 171,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface User {\n  id: string;\n  name: string;\n  email: string;\n  createdAt: Date;\n}\n\nexport interface CreateUserInput {\n  name: string;\n  email: string;\n}\n\nexport function createUser(input: CreateUserInput): User {\n  const id = Math.random().toString(36).substring(2, 11);\n  const createdAt = new Date();\n  return {\n    id,\n    name: input.name,\n    email: input.email,\n    createdAt,\n  };\n}",
+     "reasoning": "We need to output a single TypeScript file with exported interfaces and function. Must compile under strict. No any. Use proper types. Ensure function returns User. Use random id generation. Use Date. Export everything. No extra code. Provide only code, no markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064879,
+  "id": "chatcmpl-f8916d1a-3e29-4898-941a-3a4600ce381e",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4140daa9c2",
+  "usage": {
+   "completion_time": 0.36399258,
+   "completion_tokens": 171,
+   "completion_tokens_details": {
+    "reasoning_tokens": 55
+   },
+   "prompt_time": 0.010199963,
+   "prompt_tokens": 252,
+   "queue_time": 0.031991311,
+   "total_time": 0.374192543,
+   "total_tokens": 423
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwy8fzev6rrrz2d5pdwqam",
+   "seed": 1931886491
+  }
+ }
+}

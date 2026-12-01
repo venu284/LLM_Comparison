@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `DeepPartial<T>`, `DeepReadonly<T>`, and `DeepRequired<T>` for nested object structures. Export `deepMerge<T>(target: T, source: DeepPartial<T>): T` that recursively merges source into target while skipping `undefined` values.\n\nCONSTRAINTS:\n- Use recursive TypeScript types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "TS-012",
+  "temperature": 0.2
+ },
+ "key": "b24430cea088729e146e7dd834b8d7af0335fb49cf64f287e0c19a30294ce71a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:22:00+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0014304,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 163,
+  "tokens_out": 325,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `DeepPartial<T>`, `DeepReadonly<T>`, and `DeepRequired<T>` for nested object structures. Export `deepMerge<T>(target: T, source: DeepPartial<T>): T` that recursively merges source into target while skipping `undefined` values.\n\nCONSTRAINTS:\n- Use recursive TypeScript types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type DeepPartial<T> = T extends object\n  ? { [K in keyof T]?: DeepPartial<T[K]> }\n  : T;\n\nexport type DeepReadonly<T> = T extends object\n  ? { readonly [K in keyof T]: DeepReadonly<T[K]> }\n  : T;\n\nexport type DeepRequired<T> = T extends object\n  ? { [K in keyof T]-?: DeepRequired<T[K]> }\n  : T;\n\nfunction isPlainObject(value: unknown): value is Record<string, unknown> {\n  return (\n    typeof value === 'object' &&\n    value !== null &&\n    !Array.isArray(value)\n  );\n}\n\nexport function deepMerge<T>(target: T, source: DeepPartial<T>): T {\n  if (!isPlainObject(target) || !isPlainObject(source)) {\n    return source === undefined ? target : (source as T);\n  }\n\n  const result: Record<string, unknown> = { ...target };\n\n  for (const key of Object.keys(source)) {\n    const sourceValue = source[key];\n    if (sourceValue === undefined) {\n      continue;\n    }\n\n    const targetValue = target[key];\n\n    if (isPlainObject(targetValue) && isPlainObject(sourceValue)) {\n      result[key] = deepMerge(targetValue, sourceValue);\n    } else {\n      result[key] = sourceValue;\n    }\n  }\n\n  return result as T;\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066520,
+  "id": "chatcmpl-905a609a-9d09-4443-8715-075e24e4e46e",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_596c4e73bb",
+  "usage": {
+   "completion_time": 1.033392393,
+   "completion_tokens": 325,
+   "prompt_time": 0.014187991,
+   "prompt_tokens": 163,
+   "queue_time": 0.118315974,
+   "total_time": 1.047580384,
+   "total_tokens": 488
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyga16erc8snnwswy8d4mh",
+   "seed": 1831375026
+  }
+ }
+}

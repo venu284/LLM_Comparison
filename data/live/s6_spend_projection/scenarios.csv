@@ -1,0 +1,9 @@
+runs_per_task_s7_2,pilot_reused_in_s7_2,pilot_calls,s7_2_new_calls,total_calls,batch,worst_usd_max_tokens_4096,worst_usd_max_tokens_8192,worst_usd_max_tokens_16000,proj_usd_mean_all_models,proj_usd_mean_longest_model,fits_budget_worst_4096
+2,true,40,90,130,false,13.53,26.85,52.22,2.59,7.78,true
+2,true,40,90,130,true,6.77,13.42,26.11,1.3,3.89,true
+2,false,40,130,170,false,17.7,35.11,68.29,3.39,10.18,true
+2,false,40,130,170,true,8.85,17.55,34.14,1.7,5.09,true
+3,true,40,155,195,false,20.3,40.27,78.33,3.89,11.67,false
+3,true,40,155,195,true,10.15,20.13,39.17,1.95,5.84,true
+3,false,40,195,235,false,24.46,48.53,94.4,4.69,14.07,false
+3,false,40,195,235,true,12.23,24.26,47.2,2.35,7.03,true

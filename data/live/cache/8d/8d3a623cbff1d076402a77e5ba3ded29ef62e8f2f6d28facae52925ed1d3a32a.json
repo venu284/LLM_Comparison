@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DragDropList` that takes a prop `items` (array of `{ id: string, text: string }`) and `onReorder` (function). Render each item as a draggable list item. Users can drag items to reorder them. During drag, show a visual drop indicator by adding class `drop-target` to the drop position. After dropping, call `onReorder` with the new items array. Each item should have `data-testid=\"item-{id}\"` and `draggable=\"true\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` and `onReorder`\n- HTML5 drag and drop API\n- Visual drop indicator with class `drop-target`\n- `data-testid=\"item-{id}\"` on each item\n- `draggable=\"true\"` on each item\n- Call `onReorder` with reordered array after drop\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "FE-012",
+  "temperature": 0.2
+ },
+ "key": "8d3a623cbff1d076402a77e5ba3ded29ef62e8f2f6d28facae52925ed1d3a32a",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:39+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00027922,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 342,
+  "tokens_in": 307,
+  "tokens_out": 854,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `DragDropList` that takes a prop `items` (array of `{ id: string, text: string }`) and `onReorder` (function). Render each item as a draggable list item. Users can drag items to reorder them. During drag, show a visual drop indicator by adding class `drop-target` to the drop position. After dropping, call `onReorder` with the new items array. Each item should have `data-testid=\"item-{id}\"` and `draggable=\"true\"`.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `items` and `onReorder`\n- HTML5 drag and drop API\n- Visual drop indicator with class `drop-target`\n- `data-testid=\"item-{id}\"` on each item\n- `draggable=\"true\"` on each item\n- Call `onReorder` with reordered array after drop\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState, useEffect } from 'react';\n\nconst DragDropList = ({ items, onReorder }) => {\n  const [list, setList] = useState(items);\n  const [draggingId, setDraggingId] = useState(null);\n  const [dropTargetIndex, setDropTargetIndex] = useState(null);\n\n  useEffect(() => {\n    setList(items);\n  }, [items]);\n\n  const handleDragStart = (e, id) => {\n    setDraggingId(id);\n    e.dataTransfer.effectAllowed = 'move';\n    e.dataTransfer.setData('text/plain', id);\n  };\n\n  const handleDragOver = (e, index) => {\n    e.preventDefault();\n    if (draggingId === null || draggingId === list[index].id) {\n      setDropTargetIndex(null);\n      return;\n    }\n    setDropTargetIndex(index);\n  };\n\n  const handleDragLeave = () => {\n    setDropTargetIndex(null);\n  };\n\n  const handleDrop = (e, index) => {\n    e.preventDefault();\n    const sourceId = e.dataTransfer.getData('text/plain');\n    const sourceIndex = list.findIndex(item => item.id === sourceId);\n    if (sourceIndex === -1 || sourceIndex === index) {\n      setDropTargetIndex(null);\n      return;\n    }\n    const updated = [...list];\n    const [movedItem] = updated.splice(sourceIndex, 1);\n    updated.splice(index, 0, movedItem);\n    setList(updated);\n    setDropTargetIndex(null);\n    onReorder(updated);\n  };\n\n  const handleDragEnd = () => {\n    setDraggingId(null);\n    setDropTargetIndex(null);\n  };\n\n  return (\n    <ul>\n      {list.map((item, index) => (\n        <li\n          key={item.id}\n          draggable=\"true\"\n          data-testid={`item-${item.id}`}\n          onDragStart={e => handleDragStart(e, item.id)}\n          onDragOver={e => handleDragOver(e, index)}\n          onDragLeave={handleDragLeave}\n          onDrop={e => handleDrop(e, index)}\n          onDragEnd={handleDragEnd}\n          className={dropTargetIndex === index ? 'drop-target' : ''}\n        >\n          {item.text}\n        </li>\n      ))}\n    </ul>\n  );\n};\n\nexport default DragDropList;",
+     "reasoning": "We need to write a React functional component DragDropList. Use useState. We need to handle drag events: onDragStart, onDragOver, onDrop, etc. We need to show drop indicator by adding class drop-target to the drop position. We need to maintain state for items? The items prop may change; we can use local state to track order. But we can also compute new order on drop and call onReorder. We need to maintain drag source index and target index. Use data attributes to store id or index.\n\nSimplest: maintain local state items array, initialize from props. On drop, reorder and set state, call onReorder.\n\nAdd event handlers: onDragStart: set dataTransfer data with source id. Also set state for dragging id.\n\nonDragOver: prevent default, determine drop target index, add drop-target class to that element. We need to track which element is currently hovered. Use state for dropTargetIndex.\n\nonDragLeave: remove drop-target class.\n\nonDrop: prevent default, get source id from dataTransfer, find source index, target index from dropTargetIndex, reorder array, set state, call onReorder, clear dropTargetIndex.\n\nAlso need to add class drop-target to the element being hovered. We can compute className: if index === dropTargetIndex then add drop-target.\n\nAlso need to set draggable=\"true\" and data-testid.\n\nEdge cases: dropping on itself? Should not reorder.\n\nImplement reorder function.\n\nAlso need to handle when items prop changes: useEffect to update state.\n\nReturn <ul> with items.\n\nLet's write code.\n\nAlso need to export default DragDropList.\n\nLet's produce code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065539,
+  "id": "chatcmpl-55578447-dcc7-4cc0-b5c3-c2d757e39899",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_a12402de73",
+  "usage": {
+   "completion_time": 0.903705295,
+   "completion_tokens": 854,
+   "completion_tokens_details": {
+    "reasoning_tokens": 342
+   },
+   "prompt_time": 0.01839679,
+   "prompt_tokens": 307,
+   "queue_time": 0.22098967,
+   "total_time": 0.922102085,
+   "total_tokens": 1161
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjce2eb2tn4av1gzmbc03",
+   "seed": 574218907
+  }
+ }
+}

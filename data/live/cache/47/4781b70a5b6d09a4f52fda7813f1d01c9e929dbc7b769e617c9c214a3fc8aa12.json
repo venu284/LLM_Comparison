@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-007",
+  "temperature": 0.2
+ },
+ "key": "4781b70a5b6d09a4f52fda7813f1d01c9e929dbc7b769e617c9c214a3fc8aa12",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:52+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002778,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "FE-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 225,
+  "tokens_in": 252,
+  "tokens_out": 400,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Accordion` that takes a prop `sections` (array of `{ title: string, content: string }`). Render each section with a clickable title. Clicking a title toggles its content visibility. Only one section can be open at a time. If the open section's title is clicked, it closes. Add `data-testid=\"section-{index}\"` to each section wrapper.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Props: `sections` (array of `{ title, content }`)\n- Only one section open at a time\n- Clicking open section closes it\n- data-testid=\"section-{index}\" on each wrapper\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nfunction Accordion({ sections }) {\n  const [openIndex, setOpenIndex] = useState(null);\n\n  const handleClick = (index) => {\n    setOpenIndex((prev) => (prev === index ? null : index));\n  };\n\n  return (\n    <div>\n      {sections.map((section, index) => (\n        <div key={index} data-testid={`section-${index}`}>\n          <div\n            style={{ cursor: 'pointer' }}\n            onClick={() => handleClick(index)}\n          >\n            {section.title}\n          </div>\n          {openIndex === index && (\n            <div>\n              {section.content}\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport default Accordion;",
+     "reasoning": "We need to output a single file containing the React functional component Accordion, default export, using useState. Should render sections with clickable title, toggling content, only one open at a time, clicking open closes. Add data-testid attribute.\n\nWe'll write something like:\n\nimport React, { useState } from 'react';\n\nfunction Accordion({ sections }) {\n  const [openIndex, setOpenIndex] = useState(null);\n\n  const handleClick = (index) => {\n    setOpenIndex(prev => (prev === index ? null : index));\n  };\n\n  return (\n    <div>\n      {sections.map((section, index) => (\n        <div key={index} data-testid={`section-${index}`}>\n          <div\n            style={{ cursor: 'pointer' }}\n            onClick={() => handleClick(index)}\n          >\n            {section.title}\n          </div>\n          {openIndex === index && (\n            <div>\n              {section.content}\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport default Accordion;\n\nThat's it. Ensure no markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065192,
+  "id": "chatcmpl-b8b92768-f2ba-4ba1-bf95-a6c5c02743e4",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e1a78f200e",
+  "usage": {
+   "completion_time": 0.840953335,
+   "completion_tokens": 400,
+   "completion_tokens_details": {
+    "reasoning_tokens": 225
+   },
+   "prompt_time": 0.009994918,
+   "prompt_tokens": 252,
+   "queue_time": 0.087051909,
+   "total_time": 0.850948253,
+   "total_tokens": 652
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px7sjfe5299cjhhrns5rdh",
+   "seed": 1513366708
+  }
+ }
+}

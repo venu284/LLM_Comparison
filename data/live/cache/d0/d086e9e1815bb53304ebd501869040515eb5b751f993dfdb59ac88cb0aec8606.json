@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.form` with styled labels, inputs, and a submit button. `.form-label` should be block-level, bold, and have 8px margin-bottom. `.form-input` should be full-width with 40px height, 12px padding, a 1px solid `#ddd` border, and 4px border-radius. On focus, apply a blue `#3498db` border and `0 0 0 3px rgba(52,152,219,0.1)` box-shadow with no default outline. `.form-input.invalid` should get red border and red box-shadow. `.form-button` should be full-width, 44px tall, blue with white text, borderless, rounded, and darker on hover.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Style labels, inputs, and the submit button as specified\n- Add focus styles to `.form-input`\n- Add invalid styles to `.form-input.invalid`\n- Add hover styling to `.form-button`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-008",
+  "temperature": 0.2
+ },
+ "key": "d086e9e1815bb53304ebd501869040515eb5b751f993dfdb59ac88cb0aec8606",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:11:57+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00020077,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 327,
+  "tokens_in": 321,
+  "tokens_out": 589,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.form` with styled labels, inputs, and a submit button. `.form-label` should be block-level, bold, and have 8px margin-bottom. `.form-input` should be full-width with 40px height, 12px padding, a 1px solid `#ddd` border, and 4px border-radius. On focus, apply a blue `#3498db` border and `0 0 0 3px rgba(52,152,219,0.1)` box-shadow with no default outline. `.form-input.invalid` should get red border and red box-shadow. `.form-button` should be full-width, 44px tall, blue with white text, borderless, rounded, and darker on hover.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Style labels, inputs, and the submit button as specified\n- Add focus styles to `.form-input`\n- Add invalid styles to `.form-input.invalid`\n- Add hover styling to `.form-button`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".form-label {\n  display: block;\n  font-weight: bold;\n  margin-bottom: 8px;\n}\n\n.form-input {\n  width: 100%;\n  height: 40px;\n  padding: 12px;\n  border: 1px solid #ddd;\n  border-radius: 4px;\n  outline: none;\n  box-shadow: none;\n  transition: border-color 0.2s, box-shadow 0.2s;\n}\n\n.form-input:focus {\n  border-color: #3498db;\n  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);\n}\n\n.form-input.invalid {\n  border-color: red;\n  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);\n}\n\n.form-button {\n  width: 100%;\n  height: 44px;\n  background-color: #3498db;\n  color: #fff;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n  transition: background-color 0.3s;\n}\n\n.form-button:hover {\n  background-color: #2980b9;\n}",
+     "reasoning": "We need to output CSS file content only. No explanations. No markdown. Just CSS. Let's craft.\n\nWe need .form-label: block-level, bold, margin-bottom 8px. So display:block; font-weight:bold; margin-bottom:8px;\n\n.form-input: full-width: width:100%; height:40px; padding:12px; border:1px solid #ddd; border-radius:4px; outline:none; box-shadow: none; transition maybe? Not required.\n\nOn focus: border:1px solid #3498db; box-shadow:0 0 0 3px rgba(52,152,219,0.1); no default outline. So we set outline:none; and focus style.\n\n.form-input.invalid: border:1px solid red; box-shadow:0 0 0 3px rgba(255,0,0,0.1) maybe? They said red box-shadow. We'll use rgba(255,0,0,0.1). Provide.\n\n.form-button: full-width width:100%; height:44px; background-color:#3498db; color:white; border:none; border-radius:4px; cursor:pointer; transition:background-color 0.3s; On hover: background-color darker: maybe #2980b9. So .form-button:hover {background-color:#2980b9;}\n\nAlso maybe .form-button:focus? Not required.\n\nReturn CSS file. Let's produce.\n\nAlso maybe .form {display:flex; flex-direction:column; gap:?? Not specified. Just style elements.\n\nLet's output.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065917,
+  "id": "chatcmpl-271fa90c-bb04-4099-8fbe-b286ef4266b5",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_80501ff3a1",
+  "usage": {
+   "completion_time": 0.65248996,
+   "completion_tokens": 589,
+   "completion_tokens_details": {
+    "reasoning_tokens": 327
+   },
+   "prompt_time": 0.020978798,
+   "prompt_tokens": 321,
+   "queue_time": 0.199553735,
+   "total_time": 0.673468758,
+   "total_tokens": 910
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxxxqceegbsprbjpd8fexb",
+   "seed": 835450065
+  }
+ }
+}

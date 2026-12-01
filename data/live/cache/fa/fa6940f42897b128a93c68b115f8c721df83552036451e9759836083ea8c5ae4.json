@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "BF-007",
+  "temperature": 0.2
+ },
+ "key": "fa6940f42897b128a93c68b115f8c721df83552036451e9759836083ea8c5ae4",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:13:05+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0006208,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-007",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 201,
+  "tokens_out": 115,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A component starts async work in `useEffect` without cleanup or cancellation, so the request can outlive the component and continue after unmount.\n\nCODE:\nimport React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    fetchData().then((result) => {\n      setData(result);\n    });\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useState } from 'react';\n\nexport default function DataFetcher({ fetchData }) {\n  const [data, setData] = useState('Loading...');\n\n  useEffect(() => {\n    let isMounted = true;\n\n    fetchData().then((result) => {\n      if (isMounted) {\n        setData(result);\n      }\n    });\n\n    return () => {\n      isMounted = false;\n    };\n  }, [fetchData]);\n\n  return <div>{data}</div>;\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065985,
+  "id": "chatcmpl-34b24bd5-bf6c-4f10-b74c-5f6360b0e738",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.511241173,
+   "completion_tokens": 115,
+   "prompt_time": 0.022962159,
+   "prompt_tokens": 201,
+   "queue_time": 0.078319179,
+   "total_time": 0.534203332,
+   "total_tokens": 316
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py0078e69r8fpjgpk59a8w",
+   "seed": 68678260
+  }
+ }
+}

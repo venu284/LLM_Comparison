@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS to center a `.card` element that is 300px wide and 200px tall both vertically and horizontally in the viewport. Use flexbox on the parent `.container` element. The container should take up the full viewport height.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox on `.container`\n- `.card` must be 300px wide and 200px tall\n- The container must fill the viewport height\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-001",
+  "temperature": 0.2
+ },
+ "key": "55e1761863b94b53470b6226b492064202f46712dd42b34dbf22af87f8e5ad2e",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:07:36+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00016725,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "CSS-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 97,
+  "tokens_in": 203,
+  "tokens_out": 228,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS to center a `.card` element that is 300px wide and 200px tall both vertically and horizontally in the viewport. Use flexbox on the parent `.container` element. The container should take up the full viewport height.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Use flexbox on `.container`\n- `.card` must be 300px wide and 200px tall\n- The container must fill the viewport height\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "/* Reset default margins and set full height */\nhtml, body {\n    margin: 0;\n    height: 100%;\n}\n\n/* Container fills the viewport and centers its content */\n.container {\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n/* Card dimensions */\n.card {\n    width: 300px;\n    height: 200px;\n    /* Optional styling for visibility */\n    background-color: #f0f0f0;\n    border: 1px solid #ccc;\n    box-sizing: border-box;\n}",
+     "reasoning": "We need to output a CSS file content only, no markdown. Should include .container and .card styles. Also set html, body maybe margin:0; height:100%; but container must fill viewport height, so .container { min-height:100vh; display:flex; align-items:center; justify-content:center; } .card { width:300px; height:200px; } Also maybe set box-sizing:border-box. Provide only CSS. Ensure no extra text.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065656,
+  "id": "chatcmpl-d61cd55b-70f6-4524-9fbc-3d1c8f39f4bb",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c868cf1eaa",
+  "usage": {
+   "completion_time": 0.486024684,
+   "completion_tokens": 228,
+   "completion_tokens_details": {
+    "reasoning_tokens": 97
+   },
+   "prompt_time": 0.01008601,
+   "prompt_tokens": 203,
+   "queue_time": 0.085317848,
+   "total_time": 0.496110694,
+   "total_tokens": 431
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxnym0e3qrspj658bhqfeg",
+   "seed": 1575957683
+  }
+ }
+}

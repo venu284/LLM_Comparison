@@ -1,0 +1,1896 @@
+{
+ "entries": [
+  {
+   "key": "7399f6d7e19cb3476032fc0c5f76b9e2178f4d4ca806ab8e809b218f287e3eda",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "718bf3eb95446e9675cfd78e1d3f128cbb2dbae8f5e9720dbe9a1576686e27f3",
+   "task_id": "API-001"
+  },
+  {
+   "key": "cc811d20ee2efa956ca834e25c216b00bc2f03ff853fc2489d831ee03e2dabdd",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "1f00f8ce4b357e1e09c60369f8f37c8745f2d6bb030212efbd4f453287e608bc",
+   "task_id": "API-001"
+  },
+  {
+   "key": "f92ef3d9e33c5a8a8d93a6b99a176490bdf9ce9d20dee895377d1d4a00c4b331",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "2b91dd8f45579aa1b2758b6de4a77e83abe3cde24c28b0b765f6767ffa649fbb",
+   "task_id": "API-003"
+  },
+  {
+   "key": "c7bbbc269cf346f77923c698cad9ecca028cb4b906f09bcebec1bb867d38d97b",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "a197758f880687bd8d6e470bfe3fe51e9b517c8402ae5649bfd1690dca9ff3d1",
+   "task_id": "API-003"
+  },
+  {
+   "key": "4eab3f77e866c620dc7f2d04071cfe8bf985f79e5c01ef1c2448d2fbac412bd2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "e1c6d52e65847f853557ce0ce4fc1a7d16a53b6a7a0c20da52c4b79376fabd0d",
+   "task_id": "API-004"
+  },
+  {
+   "key": "de60af2a083c7b48c59e40e20cad704b85bf1cd4c6621f7fa2759777019088c0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "a0f7f09f376c93a057179caef46902ecc6ed3a16ed5179cb4895eab46c2e2010",
+   "task_id": "API-004"
+  },
+  {
+   "key": "d986c5fe308de147d5e8bcf4250b6230a7b12a9fe9ff563d81e281f46e06c6f3",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "912117be594a183233eee1a835711af78e33ed417cc86e58ef2055584013473a",
+   "task_id": "API-005"
+  },
+  {
+   "key": "7cc2139e064907d1574fc58c619cb8742e701988669899bfbb2c240b89e0997b",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "b19b1a81fbeaa5566ab696238305c92f20b8cf43663502ae09ba73bb129e05ca",
+   "task_id": "API-005"
+  },
+  {
+   "key": "ee8482197d594956d657d9e420e22921dcceea703fc58045671b8938431ece4f",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "838308fcef44b30c3b62e1ec014d24c4cc22ca085950ef9b9c0320ca0324c67e",
+   "task_id": "API-008"
+  },
+  {
+   "key": "d83077134ab149f98deb2f5bc62b1a7e50ad83ed2f080a5541d965cd932c98c0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "34c243ce1cf7796fc7e9f3624a8c952574154768ded831c0114b136813418108",
+   "task_id": "API-008"
+  },
+  {
+   "key": "abdd12c29d28d68570cd9059cd7327624067946bda12952ad0b670ed01a4ec00",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "828dabf30156a664628b79506d60cef3c8289ec53530f732de7e92219d151971",
+   "task_id": "API-009"
+  },
+  {
+   "key": "9285f727f8ea93400f38a7519d7d899c5d894c10ea09c6267e38dd35a0c8c70c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "087b8778cecd5fcebe03c589cfb3df45127434027a7dfeb6c17268d82d675f30",
+   "task_id": "API-009"
+  },
+  {
+   "key": "fcfbe6ea4f5a51f4fafa32e123f8b272ff748992da411eb1c243e8b157c3be4f",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "8ff05c9845281595f1963d02252ebd5d26d45ba37803dcccc62c995b61548aac",
+   "task_id": "API-010"
+  },
+  {
+   "key": "933bec50643f326b42ae0fac932c137393a9645297532a109a06baf6c709006e",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "6b77c72e50537f6f8ba187a4bc1167a265019ca8d6acd4c2ba8ac5308807292b",
+   "task_id": "API-010"
+  },
+  {
+   "key": "ea6d620ba462e68fcfbf6252ddef3335fee0ed5f98980dc22ca69d4cd6badb6d",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "bc21a9bb3de8d9c1e88fc404fc42a437fbfd0ba6e5d050741c691668c6dbb651",
+   "task_id": "API-012"
+  },
+  {
+   "key": "0afe5e755fff449bf86e2e44e3edf3f65158568c0581c5911614060eec5887c6",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "6dfa317a40701e3cfe39d514a9602e9fa552db117df3e19fdce0411c60569b9e",
+   "task_id": "API-012"
+  },
+  {
+   "key": "cc86c8ffde4a47eb9ff819739ae0644a02176d5aa939fb0e510597e55189fbf8",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "e13716e90b49b4ffcc99aa8dd7be2e7524fce3bc945887c205966b842f8c32da",
+   "task_id": "API-013"
+  },
+  {
+   "key": "d2d305be5c74ed13dbd4f0b14a94b95936ec4076caf8489e06dd91d8f37ed37c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "380d5c690b571f75c5e0397ee828eb88921458accaf3a1fb65bb1c6923a6aff6",
+   "task_id": "API-013"
+  },
+  {
+   "key": "81ad62f3a96b87ad0ebc3f6a11ebb634a776102c0322b4f9c43be17508a8b5e7",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "916518ea5fc31591d52c272741285470a10b8d9f830ccbfa8b24814fd0440c53",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "1be445de46bf93508da8087059fdffe9d5f780ffc65c7050699beb89a8ebc7d0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "934e6e2a74e2190fe5a49796e0fe1de28fda194b301f8724e97024f2dcb3d221",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "c519736b99db4e490fecf03f7a09beaae4d4b19503cbe7ede70fc3def3b2e9c2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "559a1e4714d0b1329fd2d6e1180e74b340b4c59e11925993957d441367775dcb",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "b562ae948c23f2c82c519ad062e691ef20cf3357cd1803cef989189f763073dc",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "1d75e8df641d6d924697456f7b1693e9be32d0ef398cf1d82d6d516b5a7a1958",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "df208b59751ac37053fa1ee1cfa4034d56a6eb4475da4569e5792a1bb6a90c89",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "28fc46c0810a6a12393f62a488a247edc7bf83bccc0d7974e17bb5f9a7aa8b12",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "661254e45847a30475a67e7d8e3e12e6e30d474b88082207bcf290e133e0a4b7",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "df2055b7ceb083a5742bc09030ceb196a3983e4acf54a75e696654cc4d8fed39",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "8ad26514b76c4e153ebb6c24cc97bf9a02f757169a7b50682677e2630f4faae0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "22a3e2dc85e2aef4cd2ff3b8d1618fe64c87f7e9cfd64edc803a448edb3be2ac",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "e7567afb6a531963c0650bf027dfdd0ea70f13852eb440a7cba3e44d88bf4b18",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "75e0ad8f11a86b5d4979aee1e292287e9afd6901f210a23e161fde02b9d24bd4",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "0031aeb7b0505059ba7e722a957c3ea0ac89c28e8247b2c7a5da93157dfbe4d2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "b5c1ea805ce73c249a3f71dec0e7eba2bce5f8d604409ca8f16dbe2bc078ec0c",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "bee25ee396e1137fbc0a1f340f30f8d238a4a8a6ded1f427ef572ed807d1d560",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "16f1b266050bc15a5526810515e7d5ffb8fda7125c0edd190c92527ff3518b87",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "800b6e02c425f29a93701095f77be589d3bfbcf335ae161602bfce0177e6b008",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "6453158cc97c7964e81ba4e6eb1d048a6114c14571b79e3611a8063df9f9480e",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "78decdfb0a0db90be7e3d41e746ff85b49ff1832ec69e487561435bc6c2b3e0e",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "ceda2e5ba64b6cdaa099e67c7ca98d26af8c5a0937bf6af18ba7a1558b6a0ddc",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "99706e2d03e4098a670577f5df6c175236a58680d3e736b87f9ee9414c253fa3",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "7c349e9d2e7b6cbeb1d72b8c2182d7fc280e27f4924a30f2df72e974fc1591f4",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "031c352ae17562d4893f2a06317915c08b6522020523de8aa842c08a1f3c63b2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "2695102491aab7b4af6bbda4acb5bb40510654dbc9d5bad3b8bad21faf7032fa",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "89abb187a888e29369c16e5519cea999fa2803b975622ccb106abd1ee00f8e4d",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "bf45d701cae8585edff1b495f1eacbb6a01a26b1b64e9a72658759f0b3ff3990",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "610d3e14c3c5c966a81f7fa5b1cbdcba9971853b1e4308bc848d3d4a0557d1cd",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "69e10da2457236e958ed0733ddb109985ce2eecc0685356a92765754197d3e60",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "a15c7e77d56f319e17cc568d407af94b1715e9e79421336703fc8730f79d1553",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "42ff86284ac176b462f1fa94a010f52397ea26cb6210020747f3bbbe1697281e",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "df772c7fdebb22f86c31e95bea6131d2f941f829b89f590bfb934010392d2bd4",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "ee32fd329d1c330edf8683779abb9349427f6e97928b3c1a28678b4a768057c0",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "b760a1f2cc09c7c2047cd0a6f9356e406d2a3606aa1f44d69f195b0651d907fc",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "4579ae80589510b47b5eebd4fdb91da29ffec15b7ea405aa7243b5088a3b4656",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "55e1761863b94b53470b6226b492064202f46712dd42b34dbf22af87f8e5ad2e",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "0376ba5cd4e874761c5e8b0f73a3d4cd1a41d0e3a2d6b9b8ba2e43f37c3bcd37",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "cd7a284507cf282d345f196c725ac20549f04fb4f362ee23b9025c0ff918c0de",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "82b23086bae07f709ad9015a86eb1f681aaed22807cce31309f60751e853944d",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "85692ebd28bee9fc81eaf8f5b5445bf56ec8fad3c875bd6677004e6623064307",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "532cf471cf4fb1d2dc5de6fcd37c34f37294669dd18ec5d5a5918aa4ac254d7b",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "14cea6e2d7d706facb45074af908b86a6ce3c6578eb64cbc4620204d3a566d52",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "f9552cd3d6fdcf44e6f1f6da37f56944404d25e134737de17ce5adf64bca300b",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "cb5f98b289a94420ab4795996834c46da9828fcdeef5abadd20a5274e6853232",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "14900fd85febbfdb10ea19514e9559db56598bae5cc04aef2cb76e0470a7c5e3",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "e69c2e07c24d4cca0e32ce9a909d10edb3baf9147cb56b9b753ade092c4fdbfb",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "db5009c0f82215c809bc23b3378b7983034b38b90d8c34b0f0fc6a2fa22bbf00",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "c959ef8a4b7fc7894ba4d4799643428b2923bffcafb0d91ad2f615a6a5c9f1e0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "e3785053811f764b2b631c40a1c7ca2e5f50dfea2e7ef1b71833beec6c59bcd6",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "fbdccd5281843d9480a7459a163249110df9559528fca144596f6988c7e4ebc0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "0fd5c8771d775401666db256ec7bb9de4fe2b0244554cb063505838cbd2882f5",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "451a6b4eac4a0e7c3e2c0c154d7ecb71e918c3dcac82d4a7479d207021af5ae0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "163823beaa02ab33948a2c7e87184ba2fa73b400d91bb206508fdb77f9a72661",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "5b847f2f436a110bc685d36a0af9eb64f86c5423932a1080a0c36bd89383c2f6",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "bf87f4a604a614bcc3e2a4fd22fde42f41ff83181b886b8172a471de91f210ae",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "390445632126ca6d73219065df3e6e2c7c251651b64017624cf9d5efdbcbbbb9",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "199055832b39f2f4089574fe2525d3d0448946d0e5c913f62e064b2e27806d00",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "d8aafc4dc507d0e8a0f5c1505168b724e6950d251d27526c994d64f90292e49c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "869aa13141dc0f2e838269e74d4fbbc8e631893954f62011b78e8d09df4d927d",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "8f9017c63950ce6d68239b9f9038b7fe79600d8c4a65ba218e890874d4a814f4",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "25095d57c35b3ef335f006c71d981f91baf138a0497219c0cb8339bd6af99585",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "5fecf200888484698d98fe4bad5b1ecadb0d231dbb24d5d2ad6c5ec1deb6f21d",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "6097afa833e1659810e8ac439fdd86e477e152eff1af78abdcbb765a0bd1f53b",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "6057b86549a32bdb782c3403f060cac64d4b9ea180b872a993555f3402e7820c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "3d8e40c5fd9d6b3629ddcead5afe265c52060b123a81c5f75ae87973399d6bd0",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "3ab2006a2645e339b42ddfd2d537ffbde243ccc9030b39beb983204a9c9f0963",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "0f57c9921c53233f22f31d980ffb9d92934c657e3693c435924773b3bc97ff53",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "50110fd0369c9a353176057c54047d614d4df388b2bdd7a6277002f5288e4499",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "8383a9e2a9ffc9fec9d9ef0834652f71886f702743394be062aefbc553cc5eaf",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "2af16bf57afb9ac6a599b63fd465f9957e9c8ae2b2dd081fc72ce03bfd891ee9",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "ef235a476e166a4dab2e736f26b03cc8592e74c5b3f93c0e75a8341a848b0a9d",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "94972a5e883a016322c9d74ab22e2a858698b29b1fe72ff02ba91505b3475b11",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "a3eeb6de65a0e705e3801a0ced6aefb4f9dbfe83eccb036a610c65082836a6ac",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "69949715a45f65a9defc4a0592fd021e0657a5d6628d8ebd1825429d15041513",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "28dd2de59dedd86ff7a8e8fff100ee0a79f7fc299e4efbbecc68c0fafc88d9c2",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "14309ecd11e8ab8675ad2df4dd3e4a80f981b27dc229d7ff24e1ebada7f526b5",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "b9046eb72f7c2330cfaec253e716e4d4eb26a3d60d95e26a49243400c0bb3b47",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "1ed695e99d36b28b3dbf15d6cab93f067220cf429d897d69f47a8b28b0d100aa",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "3374f830d6e163037d2545f0ed7422f204f56b4f3e68b654c539a37b0a7f164c",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "d05820e5767dec002d9b982c8b979553bbdbd91b48e80e2caf7fd34005580523",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "e4cd8d1d0db61c93c467d93663a2f9346ab0f0b869903754173a86be25b20ce4",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "d1986a90bfb91c1943cdc5069327c1b081039b7dff693ca8df8f4faf19dbefb9",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "74b96787ec46ce670edd82eba3f0ee5fc7ea7e9df9d6d3678f68c58c62032752",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "689ca6cc5c2eadec96db4a8690c623a561e9f27ecb37a33d3ea11e22f586bff5",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "e58308697c658ed5650959b0c7b238e8949e4163332c804d8bf1b6906977e5e4",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "fffa40f1fae90627ff4b0236c62d3d2a8761180a5c571d7926e733e629734cf7",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "cc0b2d304a9af77e011449b847ef8af81c905b14603a1d73a8975766c4cbfa33",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "5def38f92161e2f0ac5a3102d2fe24b5d56924fd37e19aaacfd5ef5113302966",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "9f790f67a61d463f1a7dc71873854b3dc03673c4029106fba9b8440fec13c028",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "8a5723bc0dd31df7b5316e48fc15b01fdda815561f26a4871667c0ff22f44a7c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "5c5bbb333bf1d858e425ccaa5d5344962644426c26b8dd5f239ff951e31d9661",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "cff676f27b495bdc72b106145d4a10d22cb3eeb7601abeba28e68060b5d208e9",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "d14efe9a0425e5ac16020ad6b6a095dfc2a6f8714e03d3b1124e6f50e64baddb",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "e676703bd1cf5cf09a346ccbe6ef203f84422f168388479d98eff4299a8992a2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "2adf1fae72c372e98943c3a8747219427283955ebdeb9ca37d7b58f51a87a4ca",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "c1f04256fb481ee194949261be476b15eb803cc3ac77d0f2134570eb8ab49d55",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "503c680cf9678ecd32e4c342cfcad03b4e02fbf996630caf5f8df5240ddecc01",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "e7d69c2358188f7cc3e6e1cd4a43fec8bad9e00ced63bc91b1199aa95b7b1417",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "4029967087665f62a463cf20e9624428758a97fb014b39b67770a88c459cbc78",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "0b2f11ead4dc7f19f6f9bb5bce58894f8557fc12c3646f372e09edad75a16321",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "8ebac435ce6561fd429f17cd6b3799758dee61275e7c408dfe043cb7126bfbc2",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "a3c5b641b081cb08fd1267fc862dea07d67b8a40ed91cfd7443e31a1e6d370bd",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "8e2ce25e11feb76b00a907ed26feaa9cb49594be74d70a635b2838310cb48a4c",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "6a249ac768fed1cb72ef65755c72be8957c72ae139ee59f00593b67c67e22972",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "3c48e3932550b1e2905bcdf3827ca35525986f311c5d65c0effaf18954f69857",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "f678d39188d858672e74db627e722d1405001f492d9a8214e1c84669c541f145",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "bf802ba4f80e405dcab26dee0156d85032d1be87830e341fcd966e52650c2096",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "88e84a510230bb1ab27d939c891e022e2d93363d064a26c9317af71d842e842a",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "1336d3f1c06af91aa25c2f67fd5dab6c1a3d7e500980f12417e211d2f455bc68",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "60c04052f8c162881b2216ab10ec57afc7d0855f341e8d9917606f54057fa489",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "b80f678e0c19224b56c0e2862a8a885bb6f5228663dccd985241a54136d574d8",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "ea55374f4b0665d6033273bb54a67fd7cbfa8b56b947822fc476ad858307c179",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "5cd12de99d91e04ea91996b031a81b1c6e64d22beb9e5e932823d17b3c8518be",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "e279c0dc7ce0fd0505b916973dae8ea97dd7a9f50bf2c6922673d5679a2c0975",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "c24b7d76a8af66509cca5a17c1b62792ba81df0b65fb2e5ccf8fdf3b497ca80f",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "564a4243de265ce8b63e0df92b1e357d1d4d12c8f786299b2d4e2277cf9cedd9",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "2e77a0f14488a81d0cdb1ce55defe23d902b8c66829cd5b6c0542b5e282cd931",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "9b6651f615a98f59edb70c267e7dfb966cf0a9d0980160f2b22efba8efca3022",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "65cf90aa5d0629405866ba1c9750918cc06ae3c4fde863266d67859a22c67a8c",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "3fa1f94a26f549725c06dff9625a8ab3b1b4a26ea60f2a55a9a7229a996a1b1e",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "3a21edba77ef58be5fcd7e8af0aedff295611c3120ad34712d53a30f13301c6a",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "2e4ce56efa70277efd8ab828ac6e1e66c8030d780a4dfd72e9933d7fc668dcfa",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "08b49ef46e7f9c9223fbb40bcef4c66de33df23b6713496fc1d40dfd13e337f9",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "d21b197c2ab1cf2fb8db7fed290ae23106da205e9bb32a4a8b8a2f1874a94fef",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "9dde5837dbf9348123f10b1debc009600215a6a3550e44a6d56a88e31dde2b6c",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "e10284ea4da59a79ed4add517bf1c2b820a33c9521d34061c19028a305ec884c",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "d87091dfaa71b81b1d5297c3eaeb6b655984d2f012e74680993a2e331bb84d23",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "ff4cfdab6c6c17519cc51cba9402d97048736720cd4fbcd550f8bbd197e91067",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "8049872e61e9be5e430b3f0ab127a533299e52ca276579fa929a65d4da7963f9",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "4c24a6d2ca7255a12eb608d27fa3463c7ec3312304e6601ab60e2eaf4e7719e0",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "e292edb49ff59f6d5f48a02502a673b3d30df2bdc14798172aed3dfaca688638",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "a1eea22f50b4bcd143c11f52d78a301a0734341b1892a1e1dc5f9b771a1eb8c7",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "5c26f89f23634df7b1b6a9fa9eb2ce5f577e6a0e89bfeace5f77ce5d9416f1e2",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "c1d557459217211ffbc5f44551b2fb0fc8c7bf74654bd01f7a3bf973fefc6106",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "16c0fc1be6e72777fdc3de68e15386d1a2d61e248f9d4a6ae896dc29138eabe9",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "4d28140f23483f18fda1054c9cb897e4e2500c294ffa6e4840ce1a3e75c8e9c2",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "22468b858bd3d78b0257b87cb128249ce8d5635c65b0ca5c1e05c2d37997e56a",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "479a7c4a7ffff8475a7bdfaf8af6663da01a9fc8d0e5a46dc8cb664d0c8bd24a",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 1,
+   "sha256": "019df4adf079fededd54490afb276d9bbe0b0dbed69f2ae609ce84fb51fd5a2b",
+   "task_id": "TS-013"
+  },
+  {
+   "key": "6630a20f9016faa1e46bab6f165d1d398bd2a06235807e97d314cdb0ea44fc59",
+   "model_id": "openai/gpt-oss-120b",
+   "run_index": 2,
+   "sha256": "e3f562e15045cb59f6a3ce149093fee635fe4e98b6b9e80e4fd655af629f9b95",
+   "task_id": "TS-013"
+  },
+  {
+   "key": "a72d78f5e1fdc9ef2ccbbfca48b8c76e12116dd79a466e87fa06a757bda61ee5",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "9594d7b690ac142edb1a2fa205fd74a9f41c5336582a244a13eda81e333ce62f",
+   "task_id": "API-001"
+  },
+  {
+   "key": "889e9c00daabd1b10e2e7044cf87114058b4726763d9dbb3a2f270438a9e631a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "e889b31395a4c69d11ed07c57fd984979e5445a099d2f720f6a3289f2cd9dee1",
+   "task_id": "API-001"
+  },
+  {
+   "key": "2874d4d57ddc86c9279800303cd5dd6f0a96ea77b4bdd8a8089b68b7b0a349af",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "a61a862c02aee3b2e6a7a2103e943a6459a29fd43dc34ad8a823e0a0b9a5d43b",
+   "task_id": "API-003"
+  },
+  {
+   "key": "213b10414f9a03226d131f3cdb65c950398d1a544a6df4a0237eb9e0e3af2ec9",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "ffcbcd3a56b85ce76e3ab8b2e8f84106a38426b06099b8f814b2d69927384f06",
+   "task_id": "API-003"
+  },
+  {
+   "key": "da63481416e8dbd153dd2fdb9309dfb9fa8a0b1ac22126f3ee9b041d2c83c196",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "8c9c28e26a46da3ecb27e41c65b6d2dcc4c31951d7139b48bf558c8d21bd0d89",
+   "task_id": "API-004"
+  },
+  {
+   "key": "0353f82829cf6e71a9f6047574739e27107ab2f9d50bd4935b58e995dc03b589",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "491250e96823025c6800614378ad4c442b864972246eba7eece34ef8e2accc1f",
+   "task_id": "API-004"
+  },
+  {
+   "key": "82d9852bf6f75dbcd46a354df2714a899db26f11dbbc6e537bf0f4906e9cbeae",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "a738b03d52657e3a049c449d0c5bd6cdf25e99bb4bd160b56362cdfb3736928b",
+   "task_id": "API-005"
+  },
+  {
+   "key": "a37e801b40b02b1773843ceb80a4c5ad8e16c1a2ba1422778ec18c5a2738ea1f",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "67c2ff4ff1004b452761cc2c04b75c2e8409ef4617f6ea661b4a835907949d84",
+   "task_id": "API-005"
+  },
+  {
+   "key": "78baeb26cc3c9cc06a6a4f85596129218d627d783fcb00f0b30e2ce02314c339",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "114bd2a3c43206313eb6356e47ae31242764111ce41b2266422f936d3e5997dc",
+   "task_id": "API-008"
+  },
+  {
+   "key": "d1409d05df92b87a3bb22027c568124b9252b6b9411a5756f4ff2c3cddb9ccff",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "7bcc1a340cb999b9d4e3c52858f745bb3cf4bf1931df3cbc4db79a219c88164e",
+   "task_id": "API-008"
+  },
+  {
+   "key": "c9650c2bfc096edab9f9f21509f6b988650148b0b7d002ec3ae714869e687ebd",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "dc9a2980f626d97150fd7e4c125bb5e85a2fbdd664a279d5293f33345fd062ad",
+   "task_id": "API-009"
+  },
+  {
+   "key": "fc04ac2715a74ee2cb0542420ac5ebf08869347ca6bb7d455196ee9e88510196",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "59c2ce4c5626dd3dc8adeee2cc31af3d69243f1bd746274052dcad838804bf81",
+   "task_id": "API-009"
+  },
+  {
+   "key": "8817e0d1c723d9b68e39ecd3e4bf4e8a3078bbe32128c1f56e2bcc1b5cb97cf0",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "38796590841358be47bae813ac61f4c15789ef8e82fff04415ad5e509743a2a7",
+   "task_id": "API-010"
+  },
+  {
+   "key": "eab995cf9ae8fb10903d5b5c67295a7bc62061ad5ffc0c337605c42360d44e6f",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "0056b644e25b003ee60e1d1c74dbf791728e8aca43e2cff6f96856d7a612292f",
+   "task_id": "API-010"
+  },
+  {
+   "key": "fbad545ab1c8ac45627e531f3e08468db8821b966df0fd354e84027d5fc16fcb",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "6782384c1952f5b4ced09c6953cbf6a096baff649e9cff92ec9711aeaeae2f4d",
+   "task_id": "API-012"
+  },
+  {
+   "key": "617dd08786a4ca0d80fc37f9ecb023dd12f25641ca1f60b1619ff863828ff086",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "638fca9645a7bdbe43adced7bdf07bbd90f1902b7fd9ceacdd89a125b782be9a",
+   "task_id": "API-012"
+  },
+  {
+   "key": "612e50cbf99090dfd14e309eb5efe58880e3b825ca5af41c5408a816b7b1472c",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "52bb42413c074ec42cfe900a9d3d5d70b6238bf96ab661a939a87c359eb68730",
+   "task_id": "API-013"
+  },
+  {
+   "key": "cb242cf95de2b85f82f8cdd93c6f43c9af4502f0af63e8c73932b4ea8234fa3e",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "0aa92eaff7901c97939abb857d750234ce3ffcf483d5de0c66a6a53a70736bc6",
+   "task_id": "API-013"
+  },
+  {
+   "key": "0d36d0cb356f2c93ddf4a998b61eda7f9a9fa1727e269c837fc16323bbadc60c",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "bed9bff48f1f25432ef54cb6e290760fdf1b3b2327f1f0b650c2e51d9979369f",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "343f5dffe74810ec33b08254bbf13c296ff260d8f0c1c1897261a896a5b64075",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "a54ba10781390988c16871fe2dbbd5f11eac236f35e9c1b6b4ce46a2822c36cc",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "aa5ea322b0527ead932946a046c4d8fbfc31a1d74477b5ecee4c54593e1da955",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "1d83876f795806e0c8cca98658ac98ff7f4fb1c010343e4b40cd301fafb621fe",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "15551127793ec66e3e0ef05463d768ea046c3f3e9d0bb95426d86eef83b75512",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "15ec3a83827b1119c28f8d8ea1b5dc115be78b8a1142dfd6bcf4f7e6c57a3ba3",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "5605a95e2e93d5f161f06c933ed852fe088a34f104ae6fc67e458e011eaafbbc",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "d84427f7781d799ec3e972f780058c399d0c7ae90b68e6ad310b9d31f7f745b7",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "10ca404993d84d4579f32afff409e1e6251f8aa21e06ca8889413e47478b6dcb",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "9ab6e189f586da8b6dc2d00fdf2c4ef9c37fce2d201a8396336341303927b147",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "2750276180d2149cfdaa1ffef0014633c5da1a584e8c9a13044a660b49d01768",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "4dc085ea1a25f40a46a3f6d88471959ebf217dedacf01d1cd551f2486b5bea40",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "29dde1ca785925aa595252a62d1b290f5dc491f054329c2b46898f455ffad966",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "0aad19bdd7286aabae14a1e1f04569cc3f03298ef5df6a722928ead161f2c703",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "3d17367c2a82a772585a600674719c153e86e8d9d1de49d88d8eba87d55ffe0d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "03e75be4bc6a08c9a4607da4f9762e60d2f58f323207ad115967464265f57f75",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "e1a03d5fb277d3e20827e191455ece2f420c33096b63ee0ab792175956ea1fd6",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "db5f6090fcd9df2c99d155e877433f17338d4131efa49ba7b7201c489d8cff00",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "d0cc0fecb7aabc9ef17e63c29a3ebed9ffb55265ef0a83e9ac4f6877eb2456b2",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "47e1622bfe03563a7516070d7446e302171aad6e96bc46641cab0462fbae34e2",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "3ed6a658d2935c28884e284ffb929390c3a1078d69425188fdb614c2cf7196ba",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "72972d160bfb1790d0fb78641021f71ac34fe534d07ab8f8cdb30ad0c3bf6b6b",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "ee345ddc7f16e9c0bf1ddfab3851ed6880b568d12551c583bcd0e467c060cf9a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "4824e95e770adee76e26eb37894160b546110d8969823d75b5f5c5b65083568f",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "bcdfbbfb27576bd10f57c3a0e45113c6c663031c105a54bbf59e7313fe8da1ad",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "799983a79fff98d2f8448ea24ac0f4f0e68a015a40fc50e9b219dfadcbb5f94d",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "b42e0a1ddddbacaad19ef07191a60fa32c04206a855fb4def1a8dad3fea49e56",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "90a923f83f452942c2d26e95c829f071412ee0b9aad2ef56f5c6dd6db7e08cf4",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "669b4f55dedc58420630cff89aa4836a8123c839e6155a84eeff935a2e24e212",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "1ce696d59ff41cf8f1034949cbdb6ef37d549bcb88c2a82d0d8c196d47d76092",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "d8db9f796a9f6114b9ee76e1e6f7f420936f6b2e8fd4188eb36e82230f1bda35",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "10e7aad1eba0d174b4bef3fff0b885eef0a14dbbe74b71cfa8bd41506cf1f14d",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "33bee9f31d537f655474d038debab219d4a0356552ed668b3e530f7755f22451",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "61ebc5a8ecb073a6215375759724e4243e64ea524581d78309d010882a24e755",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "871159bc93626e3863a41eae135f7f5af546e38fb441ae54ccbfae0f67f793b9",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "7eff569d53b5e21516332bf19c65da1213bcd9e436ddf8110721051a6396aa7a",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "cb04fba55225650191dc2cf4a834bc53dd6bda53e5377413bcc04c6f9b042869",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "620cd2ec21ed50d4f1fdb014c2cd4f1326f78b732349f6b3344ad557ec63a3b9",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "64a5c0d64b1d07483468b151941f442a6dfb4df787733c12b30974d0b8ecb70a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "08b8d310af6ad0d525f866aec2e58040658ddcce0a165a34f72cbb1901d0c579",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "af54e3b648b7e5d8b262657062fd569b98e88c7f311733289c045c7220189eb9",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "59f3a62c4a21a9053c0cf8e964832eb91e4f1df2c74fd0011aceb23ec51d7d70",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "890a3f30fb0a217b956a9a70fd87623d06940b48bbeb2e33ed9ca5fd1bc21e8a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "69261ba642e409d9745543acca09cc0cbb911d5df201847c64761c860c6fad14",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "43a5a08389c324d605fa56d49be2c910a6af0fb2e8f49a8499cff957b9e15c7d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "6e5171552e6a96b5a9c8448f1994bbdaecb5c6bd0e54741085566454b0b6156f",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "232b01b89ae5676db0dd6867a068b6f382b6f8220a425a093a9944fdb65a4a92",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "e1cb6b27f138e3335067fb68c5c1259326c6f9c5eb49d4c6460cf3a8a16b9948",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "4bda5233454535914148206ba5d7046396393742599ab552dda6e406096c425c",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "32f4834f5f21b347fed737dfe6e3fe2da4922bf94688a2a82901c9f44e9bda85",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "da1910f09532868290251b399b9cbd9fcf70979e8870863c0bbd54afa45ed098",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "f2dc87d289ab1a253a916b99600a2bdd5c494a05dec982cd37f1515fd7bc42a9",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "a8c27d7179d2f265db97c10772c054db83bb0f49082ce144eee8e4cb72a1a059",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "e3ac42dffba2d1022c6a8d2c26ae1f153f3afbd71f591181d77a1229fe13a6d6",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "823f5bcf9341ae2be1cacdd3b770afb16fca63ca964ad46933a56291add280b0",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "0ab9056c82d53d02e08e94b0e989ae672bfe355b9aa5eb588b128592a4c89be3",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "e0b50101404b76daa224c2851fd1440af8cf346c8a7bc53cca192cf363344481",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "e6256339f4e71259e4110d4d30326a1d339e0e8578bb92f3caf4c3444b5aa228",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "c00c91d417fe3ed6a79e1560a41b0f7e0258dc4ebc9ed6313a66971daf56d5d3",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "3928d3155f4fe380496a6bfbd869b50c114c71ccc16e4de688793fa1809f80e3",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "80490d1c6a28419e62218abe51e16ca55656c0ee1d6ecca387f7a7b6bbb319da",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "c2491cb1981d281c90775ee674677973c5de5728e9f429cf9d1d907b987b6841",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "9f42872315ea4f28debe05a4b19b26fea41a5da4244b413c95045d3b16ce125b",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "fe3ff5db1c9acf2537ba0011a977d8639b9e151186f2957c97a93fddb457d956",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "d086e9e1815bb53304ebd501869040515eb5b751f993dfdb59ac88cb0aec8606",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "6c16055c0c495d47d704c94d95ec4aec57b94a4665097f6fcd5064391b4d7863",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "2d74c9f9288e96aefcb7b4b60f15b0570380d5a25b2e66adbe7a6e18b34e637c",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "fb2824da0e6d76dfd0644998e9ffed7423b77aad15699bf3b84ae56e3a1e0d48",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "48351c71aa6a8363968466daa009ecb38b472ef4b63791ea14a9fd10c75d5223",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "f5db3f67357fcff13b6d50b351600259535cd868427e558293033b1d9f04536b",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "89585c3c64c4b8ee42f086023983486aac266a819f8e10d0a914c2f5342933d7",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "004be9a8fefc3d5679c6843c360f6928c90193494daa3a70f161cde75ce6519c",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "36fdab8aa0811bdbfaa6add9467111c862360ffc0bd3a0c666d8f67687fad86a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "88b6ef30e06f60f6348138b82f63e82db5f9301089cd0491714329eea9d79654",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "9702aa45045104459f9113974b197e31f1777af1e166190a148335c32684c0ef",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "cf0f973aef477ede891a0a328e38379b9914f4066ac4a5ab1f22cbc1b1647808",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "c9324575527d3b3231c94fabf957c3f95b59d2de035a91772049bb7d914fd971",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "9539df12e57c0940ab395a6f487cb7bfd03ce57d5d0c1a8b7a969b8fc4e88ed3",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "49674dc01ba841df45895264f0f333972fee0d222d7f683a7df1ebfb24229d7f",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "e90200296f0e78692530ffe05f97a34671abab00ee1f1333de7957f53556f4e3",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "494d4ad675f7726bba8cb743064480854bd18cf79e95605b9642e99a24c880e1",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "60a41943103664ac7f0784a408612b0eea103bd0d6a2ae6891a0ea705eee621e",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "953479ab064a79ab361f1d4392399f567cf99d071442f6586470356bd14776b3",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "505bb2a1b5258a0cc4d21e6423ce57622467b0d904e2eb43b597e663a169426b",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "a2307e9d3b11e8b824c5a7155a8fe79b67443ee75e981bd0e228dc943c712eab",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "4a837629c634f0b1c7325bdcf188cdc979f1331b2a58a315d2e18526e61251d2",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "19124048dd0214a78f61092be72402d356738296992f64a1d9459834a8ef4f6c",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "4e3d79e7dd8f38fcbd0636940a4529f17265b3e8e0b8cdb9adbf38a5c10c38b3",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "983f210d526854a59ee5f023020f26e12ec740221d8c6c60e2c46f0cc197db67",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "825e46489df92f982be8002826cc465c3eaa5bb5ede201a26d8fcdf1cac32366",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "2a12f9ec58ec31b8643d66fac68fe1552be8504098f0529f808a290fd120d2a3",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "e43d4769075ba0658bc6bf2ac26f399203c3ed6fca0a5316d0f480855d242502",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "04c84f99c8f1b9fc8b183dd92cd2dbc04b52f9608868e97e464e31defad63608",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "95bd55540eca4b34f8a5bf22d60a2500621c42c50aea4562e23ba1edc5bf880d",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "1d2fbb93d482a2a56413afc6d31ba7faec476ceaa54db2d44c7fe562c209bc96",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "edf70beabab9621a42ed83c921b802d71fb4da16ce8c738ac582a88dc7f18c72",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "42a91191196fa65c9ac663dc4d76a59650e2870068bb4b51f66f3c5ecb9c7563",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "e84990415ad799bf52480a0192b317eb64486f7d5089681f6f52ed4cedd8d570",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "8d3a623cbff1d076402a77e5ba3ded29ef62e8f2f6d28facae52925ed1d3a32a",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "64db1c0be1c911973583b9d7b923a42caffc0fcd3763fc0967fec1f00fde60d1",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "02d378ad31e88295dee26c090b85993981cc7ba767a78a3e98eb799d5ee25769",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "2d868dcdc9db955bd21c7ba8890bc0203f795c1d50074820b935521965f978ce",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "132695805c7f868949726c8c6093f6151adc8f9fa836a62e6dd5abd66c951018",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "1355ad63e29290ac9431abf09a1e0f5c19bf9c048345b8fef5cbd20f63b079e6",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "d2fd43367d3b047dd09df70117a62591491fb08c98b6fcb5718cb91693e6523f",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "ccde9f1c28452799337bf3c11c76dca66a937a56c18b347e24964de77cfdf0e9",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "474341122e047623ab76f917b70d5d353da03b571db77ad2568c3877f276ee93",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "2267b6887c3dde9a3aa9ae0921c8171cb3388d56d32e779a7c8fc439caabcb50",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "0b57ff8d32082b7f0795d0152b9df63e91039865357b71e3fac87c417e13e0cf",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "94ecd332b8f62f152dfd6ede5f30f92d9ea1c42771d11e36c15a4d36337ea80b",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "b386b45aa96cd486af34cb32e9899b5245d853392147616fe8d829eefc2f9448",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "f4c69ad3d11b79a41aaa19258df401a0a92a37eb63fd6ec686511c7a707549d6",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "c35bb1ea5595254a06b9e9d2ee399c279eda8ff5e1affca58945e7eb4369260d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "db7edfce5b181676db0e8f87ca6d043d996458eda58c6a5433e84287ad414e1b",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "debfb9e5c1a0e816ede856597807d0176182c8b69838794a55901624b175df7d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "9add9e1795b59d062f37ccef6d7f90fbe854a14f89d65b2a3da37282439a5395",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "5661d88905f0612908443830576a1096c28ee03ae8cc64afeecd3a38bb849f21",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "4b8ccff8f5c9d83db6852a0fa7512f1f6e3ed15942380a63e6b56bec5f78cd19",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "18baef3ec09ddd04ac75832c60a727a984611cf1c5cd134faa1df1bf22a66024",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "5da138b476d0738710c5ea01332706660fc0e45cf692187c7c566b20c4de5ea4",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "127406aa69ace88c17f4d835398206d5b1519369bf5149db354fbb0c1e143af6",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "63cee8919a6640f1ccaad079f116616eccf2f5a0dc797815d1dff241d532aed4",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "bed0b8b2eb9a76572d6865e261a60c01605fde61897053b7a113018be0bebba4",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "d2873e1caf482657fcfd8133c74335a4f24ce8abfc113bfd3eaee30fff531911",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "f19eee4e08bc200833ad89428e9e6e9b5ee7378a7c96be2a9f2cd69920666556",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "4691a7249ba93186dccb5a658c094d08eab2be4c79ba12fe8bdddd9d12226a09",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "3e6206b28a74be2bea1d39ffb532e2b4ab2434cce11c688727d99d98ff1c8096",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "e79a6e439c85bba45a29c5e4069f8adb71ea8de162461af83ee479589c0786aa",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "4517ddc44ed79c2634beba16748df91c1a528457c7159d6d4cf62cd7de584554",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "27a425b91af7f8f9a8a37d84a443c1d5d57db97de539cd180321794768827a1d",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "156a720a21ac9cfbe6ee3cd604e358d5bb602704f148ae873fc12b73fb6daa8d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "fd47bdd64e1748c8a727abf1c3e73d491bc94e134943800e9e461b24450bdb5d",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "81e8417e7552b6f15bdd210d2ac412aa5181e4fb15db9b41717781fe63fcca3f",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "cd032df80f759ce53f3da8cc51ed9dc22d2ce556df1f10b00dd0987ea43c8e22",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "a6d3437857f7d6fadc3e7cc43d51b8cdaad511c3b1a388f22a4a367a3acaa04d",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "52da4884b3f0e175f75b1ee3eda4efcaee6b78f55da3002dbcc82fdb3d77eadf",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "f63e4268099f6bd02e46cae4a0e262d4a6bacf5ef9d154ef457ad418e4ab02bb",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "216cca9a94477bed77c1b3dcaa9093cdbd729856ecdfbb4c8c7cbccbd10f6db7",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "edc499c876f4897014fd2a15fae5ee1d9ea21490581bb4e3529b20956ec7eb26",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 1,
+   "sha256": "9628f4f1f4d98e0b27a9055da2cb6d569f987591e16dbe973afbda8254ca2544",
+   "task_id": "TS-013"
+  },
+  {
+   "key": "94e06cdbc0aa5831d13e6c4204a82f46fdbb1165f1bf29659e31346485a80056",
+   "model_id": "openai/gpt-oss-20b",
+   "run_index": 2,
+   "sha256": "1bfbc22fc8c2783f3169fbeccd1d8f45ae38cbdb1e0743acb09e134b609ecd93",
+   "task_id": "TS-013"
+  },
+  {
+   "key": "3271611778f491299f5bdb88f7a6ef07bb9ee1a69781233a66904a39c5235519",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "113d61c07c9bf74d6537df1bfadb212600f60d11cf4229aaf017244e40c35e71",
+   "task_id": "API-001"
+  },
+  {
+   "key": "2eee2242fcb13b28d66f6476472b2013e818e6d75ac5220f3d95b30b1f3b9536",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "4c9207ffcf62d832ea04e5d7eef24bebb87f6ace391d034d1accb09a2fb8d7ed",
+   "task_id": "API-001"
+  },
+  {
+   "key": "b17e776570dddfaafc0a18f9b8a196edca6afcdbdb3f7e89e13754507e78a684",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "a6f0e6e019ccaf671a2097ce93fb7b976af69702a3283c6332eeb70e041e6817",
+   "task_id": "API-003"
+  },
+  {
+   "key": "65e2aaafe8a189c383973fd4ba4ec882a32611e7e00bae6f07721bc7c20368ac",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "6ee7fc0685c175a571c4d75c181dd398bb7d841a6fc215def839f6ffe6c7bd11",
+   "task_id": "API-003"
+  },
+  {
+   "key": "61173050403f915ebb6398eb04eb9701f179728eab96aee1e3b3697da672a1b4",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "a5a6065e3a332a283f231e6c5efe96c753bdfde3894ed4d0d35196ecdba25e05",
+   "task_id": "API-004"
+  },
+  {
+   "key": "3809f9eea6dae6fabe26a55850d86365b684522ce490a3ea54f22b11647e471a",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "edf192964456418cc85d33647db5d73a1ab7280dc235ada86ff8a7f0be06c42f",
+   "task_id": "API-004"
+  },
+  {
+   "key": "4c6df499ff7b086fbb6b841ff77729b8431e70168600d47ee0625478c02049c6",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "42c527551954361b95aba5f26a5cae553af0287f5a81e58bfc06b920dc839aab",
+   "task_id": "API-005"
+  },
+  {
+   "key": "55a954288b5a6a456a62db24dcb0ee13b8b0730267344a9151c432084b2f3ad0",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "b97c2f53e312b9baec90615cbb363dfb3cf30acb19e2e8a268dbb48186d5759e",
+   "task_id": "API-005"
+  },
+  {
+   "key": "779ef2e65b1f788d61bea62915209ec675e146e6e34face7bf9446e4d71ac9bf",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "c036a5102414810be860002d1fc01f87132e2672a2356cb5f5564ba2b95bc2ac",
+   "task_id": "API-008"
+  },
+  {
+   "key": "60f661a9d43e0869a01e768a536589fe1b49ec4efd2d8856ff379de094f883ed",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "caac2de23a96e3d03e8769b8d4bc09cce5027464b3d8cbb45f2c3eaaa1e6bba3",
+   "task_id": "API-008"
+  },
+  {
+   "key": "5bcdfb50ac9adf7466644c9b898a2eb6cb1dbad8b4c033d61cd78da782f22ca4",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "0f0554506f4994a4c0fb5ef13a7cda224930dc7e79998eeb4d8da4ab76547d32",
+   "task_id": "API-009"
+  },
+  {
+   "key": "ab1ba8a9a6686fdad55d76d23f8943238863b7debb503dbe7eb7cb2d9d9b1921",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "8a14f07030ab9f385b9152cf8f8d5aef816d885074d4eb58398de6f7eb17b5c1",
+   "task_id": "API-009"
+  },
+  {
+   "key": "421640216229921ee90076e2a9e1b475f11f96e403f9d50783540ac1a8942e23",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "16c7d52304d2bd5486a2a91b520ce5fea18aa8f9530ba25d419927058e3b79c2",
+   "task_id": "API-010"
+  },
+  {
+   "key": "936c6216603840e7ab60270d039f75e7e61f14ca9811be84e0d67c27b2be0b02",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "94a0412b562217a1281c9ac5e2af58eb601b72318ec2b41063178290aac3b89a",
+   "task_id": "API-010"
+  },
+  {
+   "key": "1f54ddc67dc32a9e6e1481678fb61386d4d230ceb04fcaf92be41fe40a6b217b",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "6d7c6945aeb52e5e814cc344878fb866d35678e3453d7ca81724f28d6278ad23",
+   "task_id": "API-012"
+  },
+  {
+   "key": "35048a365c72dc731b918dfa04412072b374ba3762c72b7d7f421ff873c4a317",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "c0dc2598e96dc326adaf0bf91125792e39b47e822dfd780092e1d1b9831acbb8",
+   "task_id": "API-012"
+  },
+  {
+   "key": "317b4b18b25dd6ce2f90ef509d54ffd290529ace4d7019870aa4a026ddff260e",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "eaa1778093f9fdf9e6a9535e250d6c3e9a5f775dcd2a972e5993c5bb5e2af3fb",
+   "task_id": "API-013"
+  },
+  {
+   "key": "65240de5953a0e296910168b217e2e3e8b0b142ba4c987fd6d29f8143f76609a",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "d91dda0702c6c8bdec16f1b677ef4ecdfb6cafbd581334bf9a3a1883a96bb08a",
+   "task_id": "API-013"
+  },
+  {
+   "key": "85c6dd3a4665dd20b3c5a2cb4443121eddb02a661df1555c804011baa6dd3974",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "b19eefd3cf889117b584b322f0bd880509aa1be07bbec10f7259757876bcbdf9",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "c07ba543d961b3a02046fd27519cec2754eb2d860d1bad295041ecf177dd7499",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "f5bad355e4c2fa07166356ea39bf5c95e9749b95315305e3befef820d4a6de47",
+   "task_id": "BF-002"
+  },
+  {
+   "key": "438bc636a987fec9d4ca710499ef0210b2d4fa05ce964ab2c466416d7d2eaa9e",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "f09a8a2d78ca9d2127eccf72c3b4dfe971a8de4c80df3f1814320bb295504f52",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "88a7b917a78b83ba6429e745c6df5f859bfd392fcd9a1f044cdb321672eb014b",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "49f2b45aa6856027dd6f508f72dde30efe970ea7cccaf6e54ce39dc79cb72eca",
+   "task_id": "BF-003"
+  },
+  {
+   "key": "0b8d8cb1ed1c5b0687c527dc620d985fc96dae3d48354a83a6ffa59a34160c15",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "eeeb4762fb61176e1c0fa858e9f6535bde9803cf080bbb30d6b4bd63c2dc69a6",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "85da134a6234c29f6692d157952fd167f26ec6c262caf0f37a62c65eda29de05",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "85f2b0a10ea5bfa2f9975021b4c023c2139fd747fd5077c91f83af39e427f71c",
+   "task_id": "BF-006"
+  },
+  {
+   "key": "fa6940f42897b128a93c68b115f8c721df83552036451e9759836083ea8c5ae4",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "0e4d09ac49ff6132d578d570fe04a8a7ba3f657db3f893a9f3f4158595acefe1",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "273a13b5f85ea0c7d0b17fe37bd283fe4440a03f6f23a11bdc5ac8d44a98f63d",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "165d8e36cdc734394cee3ce66646a6605c71b187b72b1e68964f4af8f12a0a55",
+   "task_id": "BF-007"
+  },
+  {
+   "key": "0eb4cb44436af4bb6d7cc88f7b96ff694e707b88c3d09a1c2dfdce734a7679c3",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "19d16851f42c5b363a3511b81c90d712dce0a2d59df36631f4ac8a1a3f92a8d0",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "8bb6f9fac7f9bb7e17df048ace1762e670d838b0b3f62035bb429f9129a08c70",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "0a5427ead2ea7a5f504f5b4e257296e686d03648a76831b05a8607935ef7be83",
+   "task_id": "BF-008"
+  },
+  {
+   "key": "caf677c59609b394d7e43aa4fc8bc6e84efc5765f88ec9f1df41aa6993bdbe75",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "e822638b75c81ad952f46f56db2761623dcd1adfd35f7f2e2e0fc8e140c47772",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "ee514f1740632e2ada24593ffa4eab869f2c4a214d26446eed0e41d50289c9c4",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "9bbe428d57d0b683df211f5ceb8b3d3778db7ee13425149b043cdfb7dd12994b",
+   "task_id": "BF-009"
+  },
+  {
+   "key": "81a1ae4500a349cf208471935f967d7c6851a094c8c3824b19d70f90f4861dd1",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "bb868069070a0a841b77fabb538354ef27b17a1d99ce0b322ed48111ff3bdaef",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "483cf0282622f7cdf065f455d9eddf6f3e0b7b25eabc43b93a18123b7cf2df48",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "249c933da593c6a9d1c0656854b98d75fb30af1d212fbe3ec76d3604dba3d6d7",
+   "task_id": "BF-011"
+  },
+  {
+   "key": "c7f63e4c0f19ef2fe895e2379b49e8b8a2897e34413da8ab760da0857f396b02",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "21744f057dd154fbe47d4fb942e9096e7f43e87559a97eec47c43d5a213072c5",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "1a425b57b5e93d73ccf83403846af6b9f3a8d76b7b0f6d2a00b5f92f0d57be81",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "7e17433dce1ad4282ab64e8932f4588174317808e8f953c435b2b1e6598fac30",
+   "task_id": "BF-012"
+  },
+  {
+   "key": "f0dc083e3f913e164c83f9af88f288311c8bf48e440611130f00e7c473c61efa",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "e704ce40cab83a7a84db35ea64803c0fefd6c2cd4a11ee50306f347f830861b1",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "144ba19c418f326a419910fe98e8744743b020ba3ec74b2c3c0806f80195bf83",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "19b88c9530a46b6292db0a5cf2978e193b443570a2f243f6c9d8723d12ef2226",
+   "task_id": "BF-013"
+  },
+  {
+   "key": "9f61807ad67fd28c45ebbbeb73750df3ea9fc8c49d50020476525ee806dcf3c2",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "9c121eb4d0e48b785dc8233d623f6d945d91eab777d0891cd9cfd3846c683dd3",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "72fe4ad9a58848d5bbc44df830e2b5f9a386530db0017cde8fba40569193f40c",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "0893dec6c0f38f8363582c4b18385b661bc5c34b7f23ad8088ab1247c7ac2c4f",
+   "task_id": "CSS-001"
+  },
+  {
+   "key": "30310a03462ec920276e20235ea05f899306f64fe8ea17953b7dd8c942062046",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "bebef486c168b587230cb87113e9e8fa013e48f7b2c758768e04be7aae32327e",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "cfb91d670a6a581e9871bf306bf1a68ca24807d3febef95923a01b548630f023",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "767bc7241906580c6aabb14e30a415f11c72949461f8f1dff094fb83b87f8bac",
+   "task_id": "CSS-002"
+  },
+  {
+   "key": "732bd5b9bd720edf42de28ed4e376c51d3856e250138f96ff5f32441a1230dbb",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "25852064de24a58fd71d3859b1b65839d6d17ed47ff3eb7b3aeb2a1fe94a200b",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "4cda5b7dbdd241363d8c209be8bb4af8ae7bfaf09899a7289d6bb531eecb9c94",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "b7ce0ff5c85d27f14926088dde9eb61fb58774da629a87446724b711573d22a6",
+   "task_id": "CSS-003"
+  },
+  {
+   "key": "010ab85e3b8b61c2f1b2a4d04c32a9d356203bb32f8bd8f4fa40c9e629356946",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "0cf6661a5fd34a2d1cc1f44f28b85913f4964e404925fac7883f730c53084dd1",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "766ba084f81fb70cb8177e86eff56a57004d871efa82932784906abd59bc274c",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "cf8ce22137f6394bb2bb5335f8e1da8474f170ef4bf5bea6cdb29883edc4eff6",
+   "task_id": "CSS-004"
+  },
+  {
+   "key": "9b299183c6f4df904b5007d619d80880f8be86059f9697b8f572c32d5e04be37",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "4af8a81db81c749b09026c63a567a24416fe930e338e296ca5449900ea37f9a1",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "37eeb5b65ac48add09eabc7a44156c450f1e3c04ecb3fe0527a594180a346234",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "3d8645e65931c11a75021a70bf6978a8fff4e52ab6f521ef5bee93c30ff40a62",
+   "task_id": "CSS-005"
+  },
+  {
+   "key": "4a5a31bc1668bd341fc5afa470785388eba3842d67699f4ca9a638621a34171d",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "059bc17d6f8eb56db91f9296f9dde02b4c75a1b826e0e19f1a9a2cdca7c721ab",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "f65483fbfbd74904d1ad92c6f4c6fa37653197ad68d7b3a64f231447f6cfcaea",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "0308031dd4fb0f743a1b69dddc2e40daae3d4a5853dce546af6588669bf34277",
+   "task_id": "CSS-006"
+  },
+  {
+   "key": "2a560a5138f43df65af8a5f3d01958dc1a6e220667a1e0a6e83b3376744f3fac",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "6dbca38f1dcab5a32c1f2aaaa9bb50efe40e8c66fa1d04fc52c29901f97ec8ac",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "c34f4855ec5d74e85e2687e10363c77dfde85a96c860ac39c6c1ca396fe5f01d",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "e59cd89c261916db0dcd2af46c8d48940b01ec88e097d6848e5e3098efc18c26",
+   "task_id": "CSS-007"
+  },
+  {
+   "key": "f4130b1763b12348344af967dcb334e189e42d65eedd66ebaf09233cea0e4abf",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "b14982fa8caf7e5b38a39dd38d5d0aa0ed59ccf2481b9a21c4f70750a39932a2",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "252c0fe3c0954f69fec86d80a74225629addf4b6dab5b0ee232b2e5fe65322ca",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "e5cfa74e19a4d6dbc62ef0a6ff9cad80bfb070bd5d15ab6be869ddb1fb023be7",
+   "task_id": "CSS-008"
+  },
+  {
+   "key": "4b81d0b676a6681514bf4d33f6d89c4b026fdd5fc716fc6ca471d6451c5e3642",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "648d8ad9a407a0a772ed74837792e206eb2d9d4225359405d7151f5ac23d964e",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "a2a6a765c99708acf69c99330ae028d3cb69beab8a4df92614fc5c56c7e4dfd0",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "63fb19088f5950183097c361628633eb9317a3cc01ad84bd613f2362a54f16a3",
+   "task_id": "CSS-011"
+  },
+  {
+   "key": "a444c70c5592420e2c52e39a5c19456956a62ea2558e6de5a69177d7532a6ba1",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "ca374a4e366f18f1da5fa5acfb073473f08709212504612b2a558a22962f61b3",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "0a8d56e5d71475a9a16cf5dd92400081ba0cf9da11cd2611b34d559b420faa69",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "52102f8468a7dbbf8d0e9456ec42b1cc039fcb0e87be10f1d8fa4f84779a2591",
+   "task_id": "FE-001"
+  },
+  {
+   "key": "8904b5bd3963a9caba497aff2c1d44366b6ea2f883be1adca55e1691d8f0fad0",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "985fd3334a8c5653abad63852ad7b5a9ea2843cc13288633c6f2c55ecc58d1d1",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "c72fbdf290b3399b85348ba6b6e77877aec8302aeee612326d5c83450fead3a4",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "cd22f7cd43aab092d62e3513fc6edb7d9785516464897a52452a76f0bf1b3059",
+   "task_id": "FE-002"
+  },
+  {
+   "key": "6937415d1c862c1fec9048649e0bd9998b2a6dce1e70f839a86b2460514a353f",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "3ed0dfa91bec97baa2d9a3227db7a9c67d75cb1cc60a5fb2a7e5b52f3a193f76",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "7498daa4815c0ae6037bf5e4be30d1a2002914221e25854acfea4579e3e42f7e",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "4622faf03ab26f52ee009b86c10be574c250c5b678b87df665e838d28363b98d",
+   "task_id": "FE-003"
+  },
+  {
+   "key": "f3a31ce6cbe6017d44c48e77399ddb680a6496b00179bfe62dc48ce9f23ae402",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "d4f3ee21910a508dda03c00ba22dfa0514ad4a4122b51f0e1639dbfdff2bab81",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "96b6bcb1e190b258c21a92cfe5120adc611631bbce0d1a1b5f24cc7db0fa9591",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "c68bbc7872fcba11298813ac5286e70635f62cd2f8d236b4d90263a16de7e9b3",
+   "task_id": "FE-005"
+  },
+  {
+   "key": "5de72a9046ccb56ae57b6b59ba4f78a8cd1fb3d451b30c24f0b2a90d803cbb54",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "74b3f5bd3205159694dd0e803b0936bbf2b418a188e8b9577f53d0350914305b",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "f61e16b39beb57e714e9dcbd4a74ce66327e61fa085f0f6d138c3513d2089a6f",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "19f4c0488162032dd7d31ac97f5d7970bb3d41f6428dac380ab0249814b65616",
+   "task_id": "FE-009"
+  },
+  {
+   "key": "28ca527e6268f9c04e8c7b8f2f2324cfa4ea295a7d7810ffd2682db7cc8cbbcb",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "7bd27471b6794c82bc92aaf2676854935630955c45491aa580c3254787fb4ce8",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "2b93337e13ec36feac38f44bb817d0d48255c06b38f151e0326e6f7ffccd6fd9",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "9042aeb809efce7301b6ff058e84b7d8667059cf70b0e6ea70ff1fa20818b056",
+   "task_id": "FE-010"
+  },
+  {
+   "key": "9dcf676d06a1cadc9d22fe5df7d3daf795a63fdb1b2ab890ec92a0ad96039ab3",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "0b47a3a2be5cfbe2c6562a894a775799c2824153d084aac60d4f2dbe17d2013a",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "0756fdd72896efe3d8a9fa2f6dea2717b16bfa1ea6905357fab71e975e554a4b",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "35366254b9a969706fc7953401e4e9ea890e73d09d8f2da6130461bd862d63a5",
+   "task_id": "FE-011"
+  },
+  {
+   "key": "b03afd686fb5803e2ef61043fcf2b6b3ce90482ead654dc8dbad0a908fb94462",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "86c0f697fbc19159bca0ef49340aec28d800312d06bece5218bcd3d9d6d89d04",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "e63278cc695469a24d33a8228c5500480451ac4444e35d37dba281ff63066927",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "37fae3a2837392a4bdf5dc80a8925e733f8aff77223f76f8af579241de67f35a",
+   "task_id": "FE-012"
+  },
+  {
+   "key": "212534d1baae36be0c20dcd7a2bf79928777aebedd538e30644d1dc281db0292",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "2e0aaaf32e479a183cd9c6bd7f5aea2020c123284a0735be7883287d477cd2f4",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "7a6f3f8b5b779759c35fefd1ad2cda61eb0eb99985f4b65859fd026945b73ca3",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "4a477b78f006cb2e985c7f085c7d51658c7f10d1877ff5014b3eb45b91865500",
+   "task_id": "FE-013"
+  },
+  {
+   "key": "34f82b971c88ed3d627e3e928fbe422b0f8c5be83d24581a7b1722075bb62ed3",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "93df10a6363d7fbc7a85c80cb16a172caaad0c89a34587f2b634e39faa9b7767",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "c07af062b5e9242f25a49cdfdc7b3042cc3f2f0a39e2a48e236b845128de02c5",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "24d6cce1cabc1aac20c1c946879588144ecd2b087a481529782c34ea208e8cdd",
+   "task_id": "TS-002"
+  },
+  {
+   "key": "e025a4ce471d5e4ca90bce21a5c044dadd0d2ee72f6d54d0a8439690ba7fe595",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "6c3441336640cdc276e32fd304cb31d34496fd731f91f663b671c53ca008203d",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "b50f14fd9d7028cf54567495c0b33603d08d6f114698a230223a01eaced760b1",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "5f5c20fbafeea15ab17b185dec53dabf1a28d00c89a8b0fda947ddaf230cbc49",
+   "task_id": "TS-003"
+  },
+  {
+   "key": "0464aab6c7a2006c9ff67f0f8d25d68fc951db8663483e439a50f1341e9d70d6",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "878a6e5a3820ebded3583f708c2d94c52d5ce6ca8eaccf7841ace2e396a12b9e",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "59ff064cbb372d1af61cbdcf9cfca661bc6e7f0d3d47fe6146c2974798653d62",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "4b4f7e2f7e199f6466a800b896f750234a29df9804caa01df6741766f94e8d6b",
+   "task_id": "TS-005"
+  },
+  {
+   "key": "856b2f391258d9192a8ecc71ef7a52186a853ea4852a485ab17ff257b9b00c30",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "a0de47bf45a304183291d4d4599c316ddda4cd2505db81dab96baaf17a08b767",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "6a03fa9e286e1ac3d3cc4252102d890e5dbd7ee966351d327523180441cd2bd8",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "4294c10f677a5a98d0023c3ffd0d491f89f6534845b5b21a97fb4707b13088d3",
+   "task_id": "TS-006"
+  },
+  {
+   "key": "714d442743891c121c8f0fdc05725857220dc487d29380d006c11fa6b34e36f1",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "6058a00b95ae2ac82be9d317b96007384dceb8aec655a694e2036a1e3a4a6248",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "0c2786577cfed0bf5d8a04e057f1c6f6f6d0bb6d191a72e8f451925fd692301d",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "a4efab5f85d26722bc6d62413c8317dda5d939cd9fb3fe5188586ce05627dff6",
+   "task_id": "TS-007"
+  },
+  {
+   "key": "2338933eb833d96ad209c6a0f1447e93e839e7a2c56e703c0d1e159cb8b66226",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "293219c0726cbe735febb2c6d9429a0bff9a3ceeeefde1f582be4a12077187df",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "e326cf9e5a6b306c5176a18546d00866c33453eaf7725cacd6dca42b6b562518",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "b53b24b8749acbb73fda3aa7cb577e8596c9c74bf2c7d434c1d68c6d795cf4d7",
+   "task_id": "TS-008"
+  },
+  {
+   "key": "a9b519d9c81ee97ff8801541ce9c27ee17f7dcd047f2a4a5a125ef5fdde5b656",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "b3d830b3fc9c5f8b8d7c4d2d2a8ea2a8c53c6f7b8f0aafa7c741dfe3503948eb",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "1c1f302c88be8b97ae7134e652f4da61280c092f6e39bdde9eebb68e665302d7",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "e13b702f62207e4c1a45fe0d36fd6599ef230f3248c22b4980fdf2d229cd5a53",
+   "task_id": "TS-009"
+  },
+  {
+   "key": "b24430cea088729e146e7dd834b8d7af0335fb49cf64f287e0c19a30294ce71a",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "82944db9c6d6d65dc64e31bd2528c7bb9ca4c2bb93e023c5d1ed17b19449905e",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "0d28a716bc0256c34aa54d7d3819cde09f580a14883b517c3ac04297ec663cbd",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "579d0dd0e3a4cdec01ba37d6b28250184ff286e1d8994f317d3af9760ebaa39c",
+   "task_id": "TS-012"
+  },
+  {
+   "key": "39a609bbccd7592b7df7ccd5fe7dd849d1c2a7851c38627a9d70ecc827f8a64b",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 1,
+   "sha256": "ec8738c242e53b53923482bf0ce9f2e4f16a5d65710d9cd20b6dd02ac3328963",
+   "task_id": "TS-013"
+  },
+  {
+   "key": "e16eb7f8e36dc0b6203b2e0e250047dfa856f158d07941f5059baaae3f454896",
+   "model_id": "qwen/qwen3.8-27b",
+   "run_index": 2,
+   "sha256": "ff7ac4d35871212b0997873704ed4c3ab93c2e6ae9b470e413675b9f4d9b8880",
+   "task_id": "TS-013"
+  }
+ ],
+ "n": 270,
+ "rule": "S6 spec \u00a710.6 (P8): sealed until S7.2; not executed, scored or read by any analysis"
+}

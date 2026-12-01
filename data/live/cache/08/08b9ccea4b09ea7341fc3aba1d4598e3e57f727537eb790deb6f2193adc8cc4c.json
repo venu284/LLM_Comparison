@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "TS-011",
+  "temperature": 0.2
+ },
+ "key": "08b9ccea4b09ea7341fc3aba1d4598e3e57f727537eb790deb6f2193adc8cc4c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.000657,
+  "date_utc": "2026-11-30T18:53:16+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.000657,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 150,
+  "tokens_out": 413,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Implement a type-safe event emitter. Export `EventMap`, `TypedEventEmitter<T extends EventMap>`, and a sample `AppEvents` map with `user:login`, `user:logout`, and `error` events. Support `on`, `off`, `emit`, and `once`.\n\nCONSTRAINTS:\n- Use TypeScript generics for type-safe event payloads\n- Export all required types and classes\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "export type EventMap = Record<string, unknown>;\n\nexport interface AppEvents extends EventMap {\n  'user:login': { userId: string; timestamp: number };\n  'user:logout': { userId: string };\n  'error': Error;\n}\n\ntype Listener<T> = (payload: T) => void;\n\nexport class TypedEventEmitter<T extends EventMap> {\n  private listeners: Map<keyof T, Set<Listener<unknown>>> = new Map();\n\n  on<K extends keyof T>(event: K, listener: Listener<T[K]>): void {\n    if (!this.listeners.has(event)) {\n      this.listeners.set(event, new Set());\n    }\n    this.listeners.get(event)!.add(listener as Listener<unknown>);\n  }\n\n  off<K extends keyof T>(event: K, listener: Listener<T[K]>): void {\n    const eventListeners = this.listeners.get(event);\n    if (eventListeners) {\n      eventListeners.delete(listener as Listener<unknown>);\n      if (eventListeners.size === 0) {\n        this.listeners.delete(event);\n      }\n    }\n  }\n\n  once<K extends keyof T>(event: K, listener: Listener<T[K]>): void {\n    const wrapper: Listener<T[K]> = (payload) => {\n      this.off(event, wrapper);\n      listener(payload);\n    };\n    this.on(event, wrapper);\n  }\n\n  emit<K extends keyof T>(event: K, payload: T[K]): void {\n    const eventListeners = this.listeners.get(event);\n    if (eventListeners) {\n      eventListeners.forEach((listener) => listener(payload));\n    }\n  }\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3sJeTMam4g5bDcB5nB1LGaj06HthmhxrdNqIlcZLOe8Hfag3zlZWZXOkpuf08t1dxAczbdVm2KC6y6YZ9SsK8+8TAPt8EhB+LnH+bWa+OZTN8PwN/Jcnn2Zjqqs7J75BUHGqDS18asLF0/9qdNhps/1K/LIhx4AvJimNs016VNCp1kJm5E0wQ5x/jW8sEB4eqUiHn2JH66OVNOuw+HIiOsXKkG513f/8Be65+P1DvhY"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "GsYNa5_4OZOt5NoPvYeaYQ",
+  "usageMetadata": {
+   "candidatesTokenCount": 413,
+   "promptTokenCount": 150,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 150
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 563
+  }
+ }
+}

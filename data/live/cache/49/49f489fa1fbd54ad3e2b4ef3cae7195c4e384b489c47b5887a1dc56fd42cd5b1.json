@@ -1,0 +1,93 @@
+{
+ "ident": {
+  "api_version": "v1beta",
+  "endpoint": "generateContent",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "gemini-3.1-flash-lite",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "google",
+  "reasoning": {
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  },
+  "run_index": 1,
+  "task_id": "TS-001",
+  "temperature": 0.2
+ },
+ "key": "49f489fa1fbd54ad3e2b4ef3cae7195c4e384b489c47b5887a1dc56fd42cd5b1",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.000217,
+  "date_utc": "2026-11-30T18:52:35+00:00",
+  "finish": "STOP",
+  "model_id": "gemini-3.1-flash-lite",
+  "notional_cost_usd": 0.000217,
+  "provider": "google",
+  "returned_model": "gemini-3.1-flash-lite",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "TS-001",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 184,
+  "tokens_out": 114,
+  "truncated_output": false
+ },
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "You are a web developer. Complete the following task.\n\nTASK: Define TypeScript interfaces for a user system. Create and export `User` with `id: string`, `name: string`, `email: string`, and `createdAt: Date`. Create and export `CreateUserInput` with `name: string` and `email: string`. Also export a function `createUser(input: CreateUserInput): User` that generates a random id using `Math.random().toString(36).substr(2, 9)` and sets `createdAt` to the current date.\n\nCONSTRAINTS:\n- Use TypeScript\n- Export all required interfaces and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks."
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "generationConfig": {
+   "maxOutputTokens": 8192,
+   "temperature": 0.2,
+   "thinkingConfig": {
+    "thinkingLevel": "minimal"
+   }
+  }
+ },
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "export interface User {\n  id: string;\n  name: string;\n  email: string;\n  createdAt: Date;\n}\n\nexport interface CreateUserInput {\n  name: string;\n  email: string;\n}\n\nexport function createUser(input: CreateUserInput): User {\n  return {\n    id: Math.random().toString(36).substr(2, 9),\n    name: input.name,\n    email: input.email,\n    createdAt: new Date(),\n  };\n}",
+       "thoughtSignature": "ErcBCrQBAVjVB3tl008L7fqQKSdKCsP0WwtlmpedeTy7nb5rkaXp9jHjMPc47rQNlKz4l6+d4bR1oMwkZFbzYXnWxzdczwtN5Pj2AGql6Kj2P4ctYFPxPtWlgPk1/56okXvW23pkC6Been+NQxeD32drCpINGK/EH5xLajuAqZigldRKWU1ewxBJ1+p1fHqmaMVCb17IMmZSbMJpGckrVda980DJUSopXWfXtbmVxNN8GGechBuhSAw/"
+      }
+     ],
+     "role": "model"
+    },
+    "finishReason": "STOP",
+    "index": 0
+   }
+  ],
+  "modelVersion": "gemini-3.1-flash-lite",
+  "responseId": "8sUNa-zLLcOfuMYP0K7BkQs",
+  "usageMetadata": {
+   "candidatesTokenCount": 114,
+   "promptTokenCount": 184,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 184
+    }
+   ],
+   "serviceTier": "standard",
+   "totalTokenCount": 298
+  }
+ }
+}

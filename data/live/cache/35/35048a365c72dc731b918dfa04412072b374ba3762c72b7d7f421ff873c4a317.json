@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with API versioning using `Express.Router`. Implement GET `/api/v1/users`, GET `/api/v2/users`, POST `/api/v2/users`, and GET `/api/version`. V1 returns users with only `name`. V2 returns `name`, `email`, and `createdAt`, plus a `meta` object. Both versions share the same in-memory user store.\n\nCONSTRAINTS:\n- Use Express.js and `Express.Router`\n- Share a single in-memory user store between versions\n- Keep v1 read-only\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 2,
+  "task_id": "API-012",
+  "temperature": 0.2
+ },
+ "key": "35048a365c72dc731b918dfa04412072b374ba3762c72b7d7f421ff873c4a317",
+ "meta": {
+  "attempts": 4,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:25:48+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0027136,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "API-012",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 182,
+  "tokens_out": 642,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application with API versioning using `Express.Router`. Implement GET `/api/v1/users`, GET `/api/v2/users`, POST `/api/v2/users`, and GET `/api/version`. V1 returns users with only `name`. V2 returns `name`, `email`, and `createdAt`, plus a `meta` object. Both versions share the same in-memory user store.\n\nCONSTRAINTS:\n- Use Express.js and `Express.Router`\n- Share a single in-memory user store between versions\n- Keep v1 read-only\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\n// Shared in-memory user store\nconst users = [\n  {\n    id: 1,\n    name: 'Alice Johnson',\n    email: 'alice@example.com',\n    createdAt: new Date('2023-01-15T10:30:00Z').toISOString()\n  },\n  {\n    id: 2,\n    name: 'Bob Smith',\n    email: 'bob@example.com',\n    createdAt: new Date('2023-02-20T14:45:00Z').toISOString()\n  },\n  {\n    id: 3,\n    name: 'Charlie Brown',\n    email: 'charlie@example.com',\n    createdAt: new Date('2023-03-10T09:15:00Z').toISOString()\n  }\n];\n\n// V1 Router\nconst v1Router = express.Router();\n\nv1Router.get('/users', (req, res) => {\n  const simplifiedUsers = users.map(user => ({\n    name: user.name\n  }));\n  res.json(simplifiedUsers);\n});\n\n// V2 Router\nconst v2Router = express.Router();\n\nv2Router.get('/users', (req, res) => {\n  const fullUsers = users.map(user => ({\n    name: user.name,\n    email: user.email,\n    createdAt: user.createdAt\n  }));\n  res.json({\n    data: fullUsers,\n    meta: {\n      count: fullUsers.length,\n      version: 'v2'\n    }\n  });\n});\n\nv2Router.post('/users', (req, res) => {\n  const { name, email } = req.body;\n  \n  if (!name || !email) {\n    return res.status(400).json({\n      error: 'Name and email are required'\n    });\n  }\n\n  const newUser = {\n    id: users.length + 1,\n    name,\n    email,\n    createdAt: new Date().toISOString()\n  };\n\n  users.push(newUser);\n\n  res.status(201).json({\n    data: {\n      name: newUser.name,\n      email: newUser.email,\n      createdAt: newUser.createdAt\n    },\n    meta: {\n      count: users.length,\n      version: 'v2'\n    }\n  });\n});\n\n// Mount routers\napp.use('/api/v1', v1Router);\napp.use('/api/v2', v2Router);\n\n// Version endpoint\napp.get('/api/version', (req, res) => {\n  res.json({\n    version: '1.0.0',\n    availableVersions: ['v1', 'v2']\n  });\n});\n\nmodule.exports = app;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066748,
+  "id": "chatcmpl-744c4ba8-1733-40a7-843b-5efa8ff75425",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 2.436270001,
+   "completion_tokens": 642,
+   "prompt_time": 0.013414114,
+   "prompt_tokens": 182,
+   "queue_time": 0.011591124,
+   "total_time": 2.449684115,
+   "total_tokens": 824
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pyq7jwe6gsg44zjz2qt8p3",
+   "seed": 1494736148
+  }
+ }
+}

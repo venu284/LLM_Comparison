@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `CharCounter` that renders a textarea and a character count display below it. The character count should update in real-time as the user types. Maximum 200 characters. When the user exceeds 200 characters, show the count in red by adding a class `over-limit`. Display format: \"X / 200\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Max 200 characters\n- Display format: \"{count} / 200\"\n- Add class `over-limit` when count > 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "FE-003",
+  "temperature": 0.2
+ },
+ "key": "d05820e5767dec002d9b982c8b979553bbdbd91b48e80e2caf7fd34005580523",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:08:18+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002439,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": true,
+  "task_id": "FE-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 213,
+  "tokens_in": 226,
+  "tokens_out": 350,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `CharCounter` that renders a textarea and a character count display below it. The character count should update in real-time as the user types. Maximum 200 characters. When the user exceeds 200 characters, show the count in red by adding a class `over-limit`. Display format: \"X / 200\".\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- Max 200 characters\n- Display format: \"{count} / 200\"\n- Add class `over-limit` when count > 200\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nexport default function CharCounter() {\n  const [text, setText] = useState('');\n  const count = text.length;\n\n  const handleChange = (e) => {\n    setText(e.target.value);\n  };\n\n  return (\n    <div>\n      <textarea\n        value={text}\n        onChange={handleChange}\n        rows={5}\n        cols={40}\n      />\n      <div className={count > 200 ? 'over-limit' : ''}>\n        {count} / 200\n      </div>\n    </div>\n  );\n}",
+     "reasoning": "We need to output a single file containing the React functional component CharCounter with useState, default export. Should include textarea and count display. Should add class over-limit when count > 200. Should enforce max 200? It says maximum 200 characters, but also show red when exceeds. Probably allow typing beyond but show red. Could also limit via maxLength attribute. But requirement: when exceeds, show red. So we can set maxLength=200? That would prevent exceeding, not show red. Better not set maxLength, just count and style.\n\nWe need to output only code, no markdown. Provide import React, useState. Export default function CharCounter() { ... }.\n\nAdd CSS class? Not required to define style. Just add className conditionally.\n\nReturn a textarea with value bound to state, onChange updates state.\n\nCount display: <div className={count > 200 ? 'over-limit' : ''}>{count} / 200</div>\n\nThat's it.\n\nSingle file. Probably .jsx. Provide code.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065698,
+  "id": "chatcmpl-fda4ecf3-749b-443d-803b-63f449093bfd",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_69334c0be3",
+  "usage": {
+   "completion_time": 0.724586868,
+   "completion_tokens": 350,
+   "completion_tokens_details": {
+    "reasoning_tokens": 213
+   },
+   "prompt_time": 0.010334349,
+   "prompt_tokens": 226,
+   "queue_time": 0.223335434,
+   "total_time": 0.734921217,
+   "total_tokens": 576
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxq7tne1ar92pk0wj6ew0j",
+   "seed": 2115834959
+  }
+ }
+}

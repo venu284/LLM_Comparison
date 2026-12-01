@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "FE-008",
+  "temperature": 0.2
+ },
+ "key": "b18a323679f31fe18c87cf864b5a1f3c3191970b0b801ce9bc462b3a5d09ce49",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:54:38+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.001072,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "FE-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 230,
+  "tokens_out": 222,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `StarRating` that displays 5 clickable stars. Clicking a star sets the rating to that star's position from 1 to 5. Stars at or below the rating should be filled (★), stars above should be empty (☆). Hovering over a star should preview the rating without changing the actual rating until clicked. Add `data-testid=\"star-{n}\"` to each star from 1 to 5. Display \"Rating: {n}/5\" below the stars.\n\nCONSTRAINTS:\n- Functional component with `useState`\n- Default export\n- 5 stars, clickable\n- Filled star: ★, Empty star: ☆\n- Hover preview without committing\n- data-testid=\"star-{n}\" (1 through 5)\n- Display \"Rating: {n}/5\"\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst StarRating = () => {\n  const [rating, setRating] = useState(0);\n  const [hoverRating, setHoverRating] = useState(0);\n\n  const displayRating = hoverRating || rating;\n\n  return (\n    <div>\n      <div>\n        {[1, 2, 3, 4, 5].map((star) => (\n          <span\n            key={star}\n            data-testid={`star-${star}`}\n            onClick={() => setRating(star)}\n            onMouseEnter={() => setHoverRating(star)}\n            onMouseLeave={() => setHoverRating(0)}\n            style={{ cursor: 'pointer' }}\n          >\n            {star <= displayRating ? '★' : '☆'}\n          </span>\n        ))}\n      </div>\n      <div>Rating: {rating}/5</div>\n    </div>\n  );\n};\n\nexport default StarRating;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796064878,
+  "id": "chatcmpl-5f078679-f4f8-44f4-9d29-db5f6fae56fa",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_020ef1d3d8",
+  "usage": {
+   "completion_time": 0.881100117,
+   "completion_tokens": 222,
+   "prompt_time": 0.022531925,
+   "prompt_tokens": 230,
+   "queue_time": 0.160954992,
+   "total_time": 0.903632042,
+   "total_tokens": 452
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pwy6qney0srtfe0f6khbmc",
+   "seed": 34577070
+  }
+ }
+}

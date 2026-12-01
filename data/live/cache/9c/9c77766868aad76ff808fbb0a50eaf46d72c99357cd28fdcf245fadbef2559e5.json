@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "TS-004",
+  "temperature": 0.2
+ },
+ "key": "9c77766868aad76ff808fbb0a50eaf46d72c99357cd28fdcf245fadbef2559e5",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:00:02+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002451,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "TS-004",
+  "temperature_sent": true,
+  "thoughts_tokens": 218,
+  "tokens_in": 226,
+  "tokens_out": 352,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `StringRecord` as `Record<string, string>`. Export a function `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>` that groups items by the selected key. Export a function `pluck<T, K extends keyof T>(items: T[], key: K): T[K][]` that extracts values for the selected key.\n\nCONSTRAINTS:\n- Use TypeScript generics\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type StringRecord = Record<string, string>;\n\nexport function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  const result: Record<string, T[]> = {};\n  for (const item of items) {\n    const groupKey = String(item[key]);\n    if (!result[groupKey]) {\n      result[groupKey] = [];\n    }\n    result[groupKey].push(item);\n  }\n  return result;\n}\n\nexport function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map(item => item[key]);\n}",
+     "reasoning": "We need to output a TypeScript file with exports: StringRecord type alias = Record<string, string>. Then function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> that groups items by the selected key. Use generics, no any. Should be strict. Also pluck<T, K extends keyof T>(items: T[], key: K): T[K][].\n\nImplementation: groupBy: iterate items, get value = item[key]; need to convert to string for record key. Since key type is keyof T, value could be any type, but we need Record<string, T[]>; we can use String(value) or `${value}`. Use const group: Record<string, T[]> = {}. For each item, const groupKey = String(item[key]); if (!group[groupKey]) group[groupKey] = []; group[groupKey].push(item); return group.\n\npluck: return items.map(item => item[key]).\n\nExport them.\n\nAlso export type StringRecord.\n\nMake sure no any. Use generic constraints.\n\nWrite file content.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065202,
+  "id": "chatcmpl-848e3e3b-2ba2-4412-bcb5-eac4cf7e1a18",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_c868cf1eaa",
+  "usage": {
+   "completion_time": 0.737843321,
+   "completion_tokens": 352,
+   "completion_tokens_details": {
+    "reasoning_tokens": 218
+   },
+   "prompt_time": 0.011318285,
+   "prompt_tokens": 226,
+   "queue_time": 0.085347133,
+   "total_time": 0.749161606,
+   "total_tokens": 578
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px8315exft9zxkej4xvn77",
+   "seed": 1483221285
+  }
+ }
+}

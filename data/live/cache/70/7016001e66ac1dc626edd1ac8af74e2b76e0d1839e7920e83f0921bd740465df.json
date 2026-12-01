@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 2,
+  "task_id": "CSS-013",
+  "temperature": 0.2
+ },
+ "key": "7016001e66ac1dc626edd1ac8af74e2b76e0d1839e7920e83f0921bd740465df",
+ "meta": {
+  "attempts": 2,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T18:59:41+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.00057067,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 2,
+  "sealed": false,
+  "task_id": "CSS-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 1163,
+  "tokens_in": 257,
+  "tokens_out": 1838,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write a complete HTML file with embedded CSS that implements a dark and light theme system using CSS custom properties. Define light theme variables under `:root` and dark theme overrides under `[data-theme=\"dark\"]`. Build a page with a `.container`, a `.card`, and a checkbox toggle that switches `data-theme` on the `html` element. All colors in the page must come from the CSS variables, except within the variable definitions.\n\nCONSTRAINTS:\n- Return a single HTML file with embedded CSS\n- Use CSS custom properties for all colors\n- Define dark theme overrides on `[data-theme=\"dark\"]`\n- Include a working checkbox toggle with minimal JavaScript\n- Do not hardcode colors outside the variable definitions\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Theme Toggle Demo</title>\n<style>\n:root {\n  --bg: #ffffff;\n  --text: #000000;\n  --card-bg: #f0f0f0;\n  --card-text: #000000;\n  --border: #cccccc;\n  --toggle-bg: #e0e0e0;\n  --toggle-knob: #ffffff;\n}\n[data-theme=\"dark\"] {\n  --bg: #121212;\n  --text: #e0e0e0;\n  --card-bg: #1e1e1e;\n  --card-text: #e0e0e0;\n  --border: #333333;\n  --toggle-bg: #444444;\n  --toggle-knob: #ffffff;\n}\nhtml {\n  background: var(--bg);\n  color: var(--text);\n  transition: background 0.3s, color 0.3s;\n}\nbody {\n  margin: 0;\n  font-family: Arial, sans-serif;\n}\n.container {\n  max-width: 800px;\n  margin: 2rem auto;\n  padding: 1rem;\n}\n.card {\n  background: var(--card-bg);\n  color: var(--card-text);\n  padding: 1.5rem;\n  border-radius: 8px;\n  box-shadow: 0 2px 4px var(--border);\n}\n.toggle {\n  position: relative;\n  display: inline-block;\n  width: 60px;\n  height: 34px;\n}\n.toggle input {\n  opacity: 0;\n  width: 0;\n  height: 0;\n}\n.slider {\n  position: absolute;\n  cursor: pointer;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background: var(--toggle-bg);\n  transition: .4s;\n  border-radius: 34px;\n}\n.slider:before {\n  position: absolute;\n  content: \"\";\n  height: 26px;\n  width: 26px;\n  left: 4px;\n  bottom: 4px;\n  background: var(--toggle-knob);\n  transition: .4s;\n  border-radius: 50%;\n}\ninput:checked + .slider {\n  background: var(--toggle-bg);\n}\ninput:checked + .slider:before {\n  transform: translateX(26px);\n}\n</style>\n</head>\n<body>\n<div class=\"container\">\n  <label class=\"toggle\">\n    <input type=\"checkbox\" id=\"themeToggle\">\n    <span class=\"slider\"></span>\n  </label>\n  <h1>Theme Toggle Demo</h1>\n  <div class=\"card\">\n    <p>This is a card. The colors are defined by CSS variables.</p>\n  </div>\n</div>\n<script>\nconst toggle = document.getElementById('themeToggle');\ntoggle.addEventListener('change', () => {\n  document.documentElement.setAttribute('data-theme', toggle.checked ? 'dark' : 'light');\n});\n</script>\n</body>\n</html>",
+     "reasoning": "We need to produce a single HTML file with embedded CSS. It should have a dark and light theme system using CSS custom properties. Light theme variables under :root. Dark theme overrides under [data-theme=\"dark\"]. Build a page with .container, .card, and a checkbox toggle that switches data-theme on the html element. All colors must come from CSS variables, except within variable definitions. Include minimal JavaScript to toggle. No explanations, no markdown. Just the code.\n\nLet's design:\n\nHTML structure:\n\n<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Theme Toggle</title>\n<style>\n:root { --bg: #ffffff; --text: #000000; --card-bg: #f0f0f0; --card-text: #000000; --border: #cccccc; --toggle-bg: #e0e0e0; --toggle-knob: #ffffff; }\n[data-theme=\"dark\"] { --bg: #121212; --text: #e0e0e0; --card-bg: #1e1e1e; --card-text: #e0e0e0; --border: #333333; --toggle-bg: #444444; --toggle-knob: #ffffff; }\nhtml { background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }\nbody { margin: 0; font-family: Arial, sans-serif; }\n.container { max-width: 800px; margin: 2rem auto; padding: 1rem; }\n.card { background: var(--card-bg); color: var(--card-text); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px var(--border); }\n.toggle { position: relative; display: inline-block; width: 60px; height: 34px; }\n.toggle input { opacity: 0; width: 0; height: 0; }\n.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--toggle-bg); transition: .4s; border-radius: 34px; }\n.slider:before { position: absolute; content: \"\"; height: 26px; width: 26px; left: 4px; bottom: 4px; background: var(--toggle-knob); transition: .4s; border-radius: 50%; }\ninput:checked + .slider { background: var(--toggle-bg); }\ninput:checked + .slider:before { transform: translateX(26px); }\n</style>\n</head>\n<body>\n<div class=\"container\">\n<label class=\"toggle\">\n<input type=\"checkbox\" id=\"themeToggle\">\n<span class=\"slider\"></span>\n</label>\n<h1>Theme Toggle Demo</h1>\n<div class=\"card\">\n<p>This is a card. The colors are defined by CSS variables.</p>\n</div>\n</div>\n<script>\nconst toggle = document.getElementById('themeToggle');\ntoggle.addEventListener('change', () => {\ndocument.documentElement.setAttribute('data-theme', toggle.checked ? 'dark' : 'light');\n});\n</script>\n</body>\n</html>\n\nWe need to ensure that the checkbox is initially unchecked (light). The data-theme attribute on html is set to light by default. The toggle should reflect that. We can set the checkbox checked state based on the theme. But we can just leave it unchecked. The user can toggle.\n\nAlso we might want to set the checkbox to reflect the theme. But not necessary.\n\nWe should ensure that the toggle slider changes color accordingly. We used var(--toggle-bg) for both states; maybe we want different colors for on/off. But it's fine.\n\nWe need to ensure that all colors come from CSS variables. In the CSS we used var(--bg), var(--text), var(--card-bg), var(--card-text), var(--border), var(--toggle-bg), var(--toggle-knob). All good.\n\nWe also used var(--border) for box-shadow color. That is fine.\n\nWe used var(--toggle-bg) for slider background. That is fine.\n\nWe used var(--toggle-knob) for knob background.\n\nAll good.\n\nWe need to ensure that the toggle slider changes color when checked. We used input:checked + .slider:before transform. But we didn't change background color. We might want to change slider background to a different color when checked. But not required.\n\nBut we can add:\n\ninput:checked + .slider { background: var(--toggle-bg); } but it's same. We can change to var(--toggle-bg) maybe same. It's fine.\n\nWe might want to change slider background to var(--toggle-bg) for both states. It's fine.\n\nWe might want to change slider background to var(--toggle-bg) for unchecked, and maybe var(--toggle-bg) for checked. It's same.\n\nBut we can differentiate: maybe var(--toggle-bg) for unchecked, var(--toggle-bg) for checked. It's same.\n\nBut we can leave as is.\n\nWe need to ensure that the slider knob color is var(--toggle-knob). Good.\n\nWe need to ensure that the container has some margin.\n\nAll good.\n\nWe need to ensure that the page uses minimal JavaScript. We used a simple event listener.\n\nWe need to ensure that the code is a single file. Yes.\n\nWe need to ensure that we don't use markdown. So just output the code.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065181,
+  "id": "chatcmpl-73a2241a-510b-4c1b-9942-dbc620d0ee86",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_63473661d7",
+  "usage": {
+   "completion_time": 1.999722604,
+   "completion_tokens": 1838,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1163
+   },
+   "prompt_time": 0.019720668,
+   "prompt_tokens": 257,
+   "queue_time": 0.003105493,
+   "total_time": 2.019443272,
+   "total_tokens": 2095
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8px7dpne6rb4hjyywccb0n7",
+   "seed": 899541240
+  }
+ }
+}

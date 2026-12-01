@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Config` with `host: string`, `port: number`, optional `debug?: boolean`, and optional `tags?: string[]`. Export `ReadonlyConfig` as `Readonly<Config>`. Export a function `mergeConfig(base: Config, overrides: Partial<Config>): Config` that merges the overrides into the base config.\n\nCONSTRAINTS:\n- Use TypeScript utility types where appropriate\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-003",
+  "temperature": 0.2
+ },
+ "key": "b386b45aa96cd486af34cb32e9899b5245d853392147616fe8d829eefc2f9448",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:05:50+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.0001251,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-003",
+  "temperature_sent": true,
+  "thoughts_tokens": 290,
+  "tokens_in": 220,
+  "tokens_out": 362,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Config` with `host: string`, `port: number`, optional `debug?: boolean`, and optional `tags?: string[]`. Export `ReadonlyConfig` as `Readonly<Config>`. Export a function `mergeConfig(base: Config, overrides: Partial<Config>): Config` that merges the overrides into the base config.\n\nCONSTRAINTS:\n- Use TypeScript utility types where appropriate\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export interface Config {\n  host: string;\n  port: number;\n  debug?: boolean;\n  tags?: string[];\n}\n\nexport type ReadonlyConfig = Readonly<Config>;\n\nexport function mergeConfig(base: Config, overrides: Partial<Config>): Config {\n  return { ...base, ...overrides };\n}",
+     "reasoning": "We need to output a single TypeScript file with the definitions. Must compile under tsc strict noEmit. Use utility types. We need to define interface Config with host string, port number, optional debug?: boolean, optional tags?: string[]. Export ReadonlyConfig as Readonly<Config>. Export function mergeConfig(base: Config, overrides: Partial<Config>): Config that merges overrides into base config. Use Object.assign or spread. Should return new Config. Ensure type safety. Use Partial<Config> for overrides. Should not use any. Use spread: return { ...base, ...overrides }; That returns type Config. But overrides may contain undefined for optional properties? Partial<Config> may have undefined? Actually Partial<Config> makes properties optional but not undefined. So merging is fine. Use Object.assign? Spread is fine.\n\nAlso export all required types and functions. So we need to export interface Config, type ReadonlyConfig, function mergeConfig.\n\nAlso maybe use Omit? Not necessary.\n\nLet's produce code:\n\nexport interface Config { host: string; port: number; debug?: boolean; tags?: string[]; }\n\nexport type ReadonlyConfig = Readonly<Config>;\n\nexport function mergeConfig(base: Config, overrides: Partial<Config>): Config { return { ...base, ...overrides }; }\n\nThat's it. Ensure no any. Should compile. Use strict. Should be fine.\n\nReturn only code. No markdown.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065550,
+  "id": "chatcmpl-ca3605ad-93de-40e1-b2a3-17be66a82291",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_1d46a73b8b",
+  "usage": {
+   "completion_time": 0.374693906,
+   "completion_tokens": 362,
+   "completion_tokens_details": {
+    "reasoning_tokens": 290
+   },
+   "prompt_time": 0.010694359,
+   "prompt_tokens": 220,
+   "queue_time": 0.084718687,
+   "total_time": 0.385388265,
+   "total_tokens": 582
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxjq6zegw8veajjy5azgb5",
+   "seed": 602722761
+  }
+ }
+}

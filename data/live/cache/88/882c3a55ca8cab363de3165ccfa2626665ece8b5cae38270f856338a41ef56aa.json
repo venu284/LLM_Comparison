@@ -1,0 +1,80 @@
+{
+ "ident": {
+  "api_version": "2023-06-01",
+  "endpoint": "messages.batches",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "claude-opus-4-6",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "anthropic",
+  "reasoning": {},
+  "run_index": 1,
+  "task_id": "API-011",
+  "temperature": 0.2
+ },
+ "key": "882c3a55ca8cab363de3165ccfa2626665ece8b5cae38270f856338a41ef56aa",
+ "meta": {
+  "batch_id": "msgbatch_01U4aAbsEf8ggQ6xQSATQvRv",
+  "cost_usd": 0.00985,
+  "date_utc": "2026-11-30T18:51:02+00:00",
+  "finish": "end_turn",
+  "model_id": "claude-opus-4-6",
+  "notional_cost_usd": 0.00985,
+  "provider": "anthropic",
+  "returned_model": "claude-opus-4-6",
+  "run_index": 1,
+  "sealed": false,
+  "task_id": "API-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 215,
+  "tokens_out": 745,
+  "truncated_output": false
+ },
+ "request": {
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build an Express.js application that receives webhooks and processes them with retry logic. Implement POST `/webhooks`, GET `/webhooks`, GET `/webhooks/:id`, POST `/webhooks/:id/process`, and POST `/webhooks/:id/retry`. Store webhooks in-memory with a unique id, status, retry count, and timestamp. Use the injected `processWebhook` function from `app.set('processWebhook', fn)` to simulate processing.\n\nCONSTRAINTS:\n- Use Express.js\n- Use an in-memory store\n- Support an injectable processing function\n- Implement retry logic with a max of 3 retries before `dead`\n- Export the app with `module.exports = app`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "claude-opus-4-6",
+  "temperature": 0.2
+ },
+ "response": {
+  "container": null,
+  "content": [
+   {
+    "text": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\n\nconst webhooks = new Map();\nlet nextId = 1;\n\napp.post('/webhooks', (req, res) => {\n  const id = String(nextId++);\n  const webhook = {\n    id,\n    payload: req.body,\n    status: 'pending',\n    retryCount: 0,\n    timestamp: new Date().toISOString()\n  };\n  webhooks.set(id, webhook);\n  res.status(201).json(webhook);\n});\n\napp.get('/webhooks', (req, res) => {\n  const all = Array.from(webhooks.values());\n  res.json(all);\n});\n\napp.get('/webhooks/:id', (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) {\n    return res.status(404).json({ error: 'Webhook not found' });\n  }\n  res.json(webhook);\n});\n\napp.post('/webhooks/:id/process', async (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) {\n    return res.status(404).json({ error: 'Webhook not found' });\n  }\n\n  const processWebhook = app.get('processWebhook');\n\n  webhook.status = 'processing';\n\n  try {\n    if (processWebhook) {\n      await processWebhook(webhook);\n    }\n    webhook.status = 'completed';\n    res.json(webhook);\n  } catch (error) {\n    webhook.retryCount += 1;\n    if (webhook.retryCount >= 3) {\n      webhook.status = 'dead';\n    } else {\n      webhook.status = 'failed';\n    }\n    res.status(500).json(webhook);\n  }\n});\n\napp.post('/webhooks/:id/retry', async (req, res) => {\n  const webhook = webhooks.get(req.params.id);\n  if (!webhook) {\n    return res.status(404).json({ error: 'Webhook not found' });\n  }\n\n  if (webhook.retryCount >= 3) {\n    webhook.status = 'dead';\n    return res.status(400).json({ error: 'Max retries exceeded', webhook });\n  }\n\n  const processWebhook = app.get('processWebhook');\n\n  webhook.status = 'processing';\n\n  try {\n    if (processWebhook) {\n      await processWebhook(webhook);\n    }\n    webhook.status = 'completed';\n    res.json(webhook);\n  } catch (error) {\n    webhook.retryCount += 1;\n    if (webhook.retryCount >= 3) {\n      webhook.status = 'dead';\n    } else {\n      webhook.status = 'failed';\n    }\n    res.status(500).json(webhook);\n  }\n});\n\nmodule.exports = app;",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "id": "msg_011ChZcY4vmbDf8ex2N5uWKL",
+  "model": "claude-opus-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 215,
+   "output_tokens": 745,
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ }
+}

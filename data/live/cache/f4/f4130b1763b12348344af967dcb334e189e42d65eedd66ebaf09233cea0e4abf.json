@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.form` with styled labels, inputs, and a submit button. `.form-label` should be block-level, bold, and have 8px margin-bottom. `.form-input` should be full-width with 40px height, 12px padding, a 1px solid `#ddd` border, and 4px border-radius. On focus, apply a blue `#3498db` border and `0 0 0 3px rgba(52,152,219,0.1)` box-shadow with no default outline. `.form-input.invalid` should get red border and red box-shadow. `.form-button` should be full-width, 44px tall, blue with white text, borderless, rounded, and darker on hover.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Style labels, inputs, and the submit button as specified\n- Add focus styles to `.form-input`\n- Add invalid styles to `.form-input.invalid`\n- Add hover styling to `.form-button`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "CSS-008",
+  "temperature": 0.2
+ },
+ "key": "f4130b1763b12348344af967dcb334e189e42d65eedd66ebaf09233cea0e4abf",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:14:43+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.0013608,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 281,
+  "tokens_out": 284,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.form` with styled labels, inputs, and a submit button. `.form-label` should be block-level, bold, and have 8px margin-bottom. `.form-input` should be full-width with 40px height, 12px padding, a 1px solid `#ddd` border, and 4px border-radius. On focus, apply a blue `#3498db` border and `0 0 0 3px rgba(52,152,219,0.1)` box-shadow with no default outline. `.form-input.invalid` should get red border and red box-shadow. `.form-button` should be full-width, 44px tall, blue with white text, borderless, rounded, and darker on hover.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Style labels, inputs, and the submit button as specified\n- Add focus styles to `.form-input`\n- Add invalid styles to `.form-input.invalid`\n- Add hover styling to `.form-button`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".form-label {\n  display: block;\n  font-weight: bold;\n  margin-bottom: 8px;\n}\n\n.form-input {\n  width: 100%;\n  height: 40px;\n  padding: 12px;\n  border: 1px solid #ddd;\n  border-radius: 4px;\n  box-sizing: border-box;\n}\n\n.form-input:focus {\n  outline: none;\n  border-color: #3498db;\n  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);\n}\n\n.form-input.invalid {\n  border-color: #e74c3c;\n  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);\n}\n\n.form-button {\n  width: 100%;\n  height: 44px;\n  background-color: #3498db;\n  color: white;\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n}\n\n.form-button:hover {\n  background-color: #2980b9;\n}",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066083,
+  "id": "chatcmpl-700da0da-4119-4964-9e21-57634d3d70b9",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 0.641160256,
+   "completion_tokens": 284,
+   "prompt_time": 0.027307549,
+   "prompt_tokens": 281,
+   "queue_time": 0.038634255,
+   "total_time": 0.668467805,
+   "total_tokens": 565
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py307feewt4j0rtj5wvfem",
+   "seed": 1908622765
+  }
+ }
+}

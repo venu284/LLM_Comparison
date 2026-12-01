@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Nullable<T>`, `IsString<T>`, and `ExtractStrings<T>` using mapped and conditional types. Export `pickStrings<T>(obj: T): ExtractStrings<T>` that returns only the string-valued properties from the input object.\n\nCONSTRAINTS:\n- Use mapped types and conditional types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "TS-008",
+  "temperature": 0.2
+ },
+ "key": "e10284ea4da59a79ed4add517bf1c2b820a33c9521d34061c19028a305ec884c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:04:29+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.00047865,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "TS-008",
+  "temperature_sent": true,
+  "thoughts_tokens": 580,
+  "tokens_in": 211,
+  "tokens_out": 745,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Define and export `Nullable<T>`, `IsString<T>`, and `ExtractStrings<T>` using mapped and conditional types. Export `pickStrings<T>(obj: T): ExtractStrings<T>` that returns only the string-valued properties from the input object.\n\nCONSTRAINTS:\n- Use mapped types and conditional types\n- Export all required types and functions\n- Compile under `tsc --strict --noEmit`\n- Do not use `any` except where explicitly required by the prompt constraint\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "export type Nullable<T> = T | null;\n\nexport type IsString<T> = T extends string ? true : false;\n\nexport type ExtractStrings<T> = {\n  [K in keyof T as T[K] extends string ? K : never]: T[K];\n};\n\nexport function pickStrings<T extends object>(obj: T): ExtractStrings<T> {\n  const result = {} as Partial<ExtractStrings<T>>;\n  for (const key in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, key)) {\n      const value = obj[key as keyof T];\n      if (typeof value === \"string\") {\n        (result as Record<string, unknown>)[key] = value;\n      }\n    }\n  }\n  return result as ExtractStrings<T>;\n}",
+     "reasoning": "We need to write TypeScript code that defines and exports:\n\n- Nullable<T>: presumably a type that makes T nullable (i.e., T | null | undefined?). Usually Nullable<T> = T | null. Could be T | null | undefined. We'll decide. Use typical definition: T | null.\n\n- IsString<T>: conditional type that checks if T extends string ? true : false? Or maybe returns boolean? Probably returns true if T is string, else false. Use: type IsString<T> = T extends string ? true : false;\n\n- ExtractStrings<T>: using mapped and conditional types to extract only properties of T whose value type is string (or maybe string | something?). Should produce a new type with only those properties whose type extends string. Use: { [K in keyof T as T[K] extends string ? K : never]: T[K] };\n\n- Export function pickStrings<T>(obj: T): ExtractStrings<T> that returns only the string-valued properties from the input object. Implementation: iterate over keys, pick those where typeof value === 'string'. Return as any cast to ExtractStrings<T>. Must be type-safe: we can create result as Partial<ExtractStrings<T>> then cast.\n\nImplementation:\n\nexport type Nullable<T> = T | null;\n\nexport type IsString<T> = T extends string ? true : false;\n\nexport type ExtractStrings<T> = {\n  [K in keyof T as T[K] extends string ? K : never]: T[K];\n};\n\nexport function pickStrings<T extends object>(obj: T): ExtractStrings<T> {\n  const result = {} as Partial<ExtractStrings<T>>;\n  for (const key in obj) {\n    if (Object.prototype.hasOwnProperty.call(obj, key)) {\n      const value = obj[key as keyof T];\n      if (typeof value === 'string') {\n        (result as any)[key] = value;\n      }\n    }\n  }\n  return result as ExtractStrings<T>;\n}\n\nMake sure strict mode passes: need generic constraint T extends Record<string, unknown> maybe. Use keyof T.\n\nWe used any in cast (result as any). That's allowed as per constraint: \"Do not use any except where explicitly required by the prompt constraint\". The prompt didn't explicitly require any, but we may need to use any for casting. Could avoid any by using unknown and type assertions. Use: (result as any)[key] = value; That's any usage. Might be okay.\n\nAlternatively we can use: (result as Record<string, unknown>)[key] = value; That's not any. Let's do that.\n\nImplementation:\n\nconst result = {} as Partial<ExtractStrings<T>>;\n\n(result as Record<string, unknown>)[key] = value;\n\nReturn result as ExtractStrings<T>.\n\nThat avoids any.\n\nMake sure to import nothing.\n\nAll exported.\n\nReturn only code.\n\n",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065469,
+  "id": "chatcmpl-56ee1783-5ade-444b-b403-9f6c52ce57e2",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+   "completion_time": 1.575327121,
+   "completion_tokens": 745,
+   "completion_tokens_details": {
+    "reasoning_tokens": 580
+   },
+   "prompt_time": 0.010495915,
+   "prompt_tokens": 211,
+   "queue_time": 0.232278193,
+   "total_time": 1.5858230359999999,
+   "total_tokens": 956
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxg7mweevsyp0kj5qgrbgw",
+   "seed": 545611833
+  }
+ }
+}

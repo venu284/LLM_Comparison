@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A todo list is rendered without a stable `key` prop on each mapped child, which causes a React warning and unstable list behavior when deleting items.\n\nCODE:\nimport React, { useState } from 'react';\n\nconst initialTodos = [\n  { id: '1', text: 'Write tests' },\n  { id: '2', text: 'Fix bugs' },\n  { id: '3', text: 'Ship project' }\n];\n\nexport default function TodoList() {\n  const [todos, setTodos] = useState(initialTodos);\n\n  return (\n    <ul>\n      {todos.map((todo, index) => (\n        <li>\n          <span>{todo.text}</span>\n          <button\n            type=\"button\"\n            onClick={() => setTodos((current) => current.filter((_, itemIndex) => itemIndex !== index))}\n          >\n            Delete\n          </button>\n        </li>\n      ))}\n    </ul>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-002",
+  "temperature": 0.2
+ },
+ "key": "0d36d0cb356f2c93ddf4a998b61eda7f9a9fa1727e269c837fc16323bbadc60c",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:03:17+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 0.0001074,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-002",
+  "temperature_sent": true,
+  "thoughts_tokens": 94,
+  "tokens_in": 340,
+  "tokens_out": 273,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: A todo list is rendered without a stable `key` prop on each mapped child, which causes a React warning and unstable list behavior when deleting items.\n\nCODE:\nimport React, { useState } from 'react';\n\nconst initialTodos = [\n  { id: '1', text: 'Write tests' },\n  { id: '2', text: 'Fix bugs' },\n  { id: '3', text: 'Ship project' }\n];\n\nexport default function TodoList() {\n  const [todos, setTodos] = useState(initialTodos);\n\n  return (\n    <ul>\n      {todos.map((todo, index) => (\n        <li>\n          <span>{todo.text}</span>\n          <button\n            type=\"button\"\n            onClick={() => setTodos((current) => current.filter((_, itemIndex) => itemIndex !== index))}\n          >\n            Delete\n          </button>\n        </li>\n      ))}\n    </ul>\n  );\n}\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire component\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useState } from 'react';\n\nconst initialTodos = [\n  { id: '1', text: 'Write tests' },\n  { id: '2', text: 'Fix bugs' },\n  { id: '3', text: 'Ship project' }\n];\n\nexport default function TodoList() {\n  const [todos, setTodos] = useState(initialTodos);\n\n  return (\n    <ul>\n      {todos.map((todo, index) => (\n        <li key={todo.id}>\n          <span>{todo.text}</span>\n          <button\n            type=\"button\"\n            onClick={() => setTodos((current) => current.filter((_, itemIndex) => itemIndex !== index))}\n          >\n            Delete\n          </button>\n        </li>\n      ))}\n    </ul>\n  );\n}",
+     "reasoning": "We need to add key prop to li. Use todo.id. Also delete function should use id not index. But constraint: preserve functionality. We can keep index but better to use id. But minimal change: add key={todo.id}. Also maybe use index for deletion but that's fine. Let's modify map: <li key={todo.id}>. Also maybe use todo.id in filter. But not required. But stable key is enough. Let's output full file.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065397,
+  "id": "chatcmpl-c0ea6d6f-6397-40f2-8247-612da28095e0",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_e189667b30",
+  "usage": {
+   "completion_time": 0.277582464,
+   "completion_tokens": 273,
+   "completion_tokens_details": {
+    "reasoning_tokens": 94
+   },
+   "prompt_time": 0.019087623,
+   "prompt_tokens": 340,
+   "queue_time": 0.137038425,
+   "total_time": 0.296670087,
+   "total_tokens": 613
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxe2qce3sspae624dpxr23",
+   "seed": 2116607510
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async Express route awaits a failing promise but does not forward the error to Express, so the request can hang instead of returning a JSON 500 response.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res) => {\n  const getData = app.get('getData');\n  const data = await getData();\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "BF-011",
+  "temperature": 0.2
+ },
+ "key": "99706e2d03e4098a670577f5df6c175236a58680d3e736b87f9ee9414c253fa3",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:02:02+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-120b",
+  "notional_cost_usd": 0.0002859,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-120b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "BF-011",
+  "temperature_sent": true,
+  "thoughts_tokens": 269,
+  "tokens_in": 250,
+  "tokens_out": 414,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Fix the bug in the following code.\n\nBUG DESCRIPTION: An async Express route awaits a failing promise but does not forward the error to Express, so the request can hang instead of returning a JSON 500 response.\n\nCODE:\nconst express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res) => {\n  const getData = app.get('getData');\n  const data = await getData();\n  res.status(200).json(data);\n});\n\nmodule.exports = app;\n\nCONSTRAINTS:\n- Fix the bug while preserving existing functionality\n- Do not rewrite the entire module\n- Return the complete fixed file\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "const express = require('express');\n\nconst app = express();\n\napp.set('getData', async () => ({ message: 'ok' }));\n\napp.get('/data', async (req, res, next) => {\n  try {\n    const getData = app.get('getData');\n    const data = await getData();\n    res.status(200).json(data);\n  } catch (err) {\n    next(err);\n  }\n});\n\n// Global error handler to return JSON 500 responses\napp.use((err, req, res, next) => {\n  res.status(500).json({ error: err.message || 'Internal Server Error' });\n});\n\nmodule.exports = app;",
+     "reasoning": "We need to fix bug: async route awaiting failing promise but not forwarding error. Need try-catch and next(err) or send 500. Express async route automatically catches rejected promises if you return promise? Actually Express 5 supports async errors automatically, but Express 4 does not. So we need to catch errors and pass to next. So modify route: app.get('/data', async (req, res, next) => { try { const getData = app.get('getData'); const data = await getData(); res.status(200).json(data); } catch (err) { next(err); } });\n\nAlso need error handling middleware to send JSON 500. Not required? The description says request can hang instead of returning JSON 500. So we need to forward error to Express; if there is no error handler, Express default will send HTML. But they want JSON 500. Could add error handling middleware: app.use((err, req, res, next) => { res.status(500).json({ error: err.message || 'Internal Server Error' }); });\n\nBut maybe they already have error handler elsewhere. But to ensure JSON 500, add.\n\nConstraints: preserve existing functionality, don't rewrite entire module. So just add try-catch and maybe error handler.\n\nReturn complete file.\n\nLet's produce final code.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065322,
+  "id": "chatcmpl-7c5561f9-6c9a-4aef-ac72-01a306520ece",
+  "model": "openai/gpt-oss-120b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_4a7bb72c24",
+  "usage": {
+   "completion_time": 0.872273257,
+   "completion_tokens": 414,
+   "completion_tokens_details": {
+    "reasoning_tokens": 269
+   },
+   "prompt_time": 0.013309067,
+   "prompt_tokens": 250,
+   "queue_time": 0.223154083,
+   "total_time": 0.885582324,
+   "total_tokens": 664
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxbr88e50r3zkx8v9tjxgh",
+   "seed": 954914249
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.spinner` loading animation. It should be a 40px circle with a 4px solid light gray border and a blue `border-top-color` of `#3498db`. Use `@keyframes spin` to rotate 360 degrees infinitely with a linear timing function and a 1 second duration. Center the spinner in its `.spinner-container` parent using flexbox.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Define `@keyframes spin`\n- Use a circular border-based spinner\n- Animate it infinitely with a 1 second linear rotation\n- Center the spinner with flexbox on `.spinner-container`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "medium"
+  },
+  "run_index": 1,
+  "task_id": "CSS-006",
+  "temperature": 0.2
+ },
+ "key": "823f5bcf9341ae2be1cacdd3b770afb16fca63ca964ad46933a56291add280b0",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:03:59+00:00",
+  "finish": "stop",
+  "model_id": "openai/gpt-oss-20b",
+  "notional_cost_usd": 9.465e-05,
+  "provider": "groq",
+  "returned_model": "openai/gpt-oss-20b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "CSS-006",
+  "temperature_sent": true,
+  "thoughts_tokens": 154,
+  "tokens_in": 242,
+  "tokens_out": 255,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Write CSS for a `.spinner` loading animation. It should be a 40px circle with a 4px solid light gray border and a blue `border-top-color` of `#3498db`. Use `@keyframes spin` to rotate 360 degrees infinitely with a linear timing function and a 1 second duration. Center the spinner in its `.spinner-container` parent using flexbox.\n\nCONSTRAINTS:\n- Return a single CSS file\n- Define `@keyframes spin`\n- Use a circular border-based spinner\n- Animate it infinitely with a 1 second linear rotation\n- Center the spinner with flexbox on `.spinner-container`\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "openai/gpt-oss-20b",
+  "reasoning_effort": "medium",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": ".spinner-container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.spinner {\n  width: 40px;\n  height: 40px;\n  border: 4px solid lightgray;\n  border-top-color: #3498db;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}\n\n@keyframes spin {\n  to { transform: rotate(360deg); }\n}",
+     "reasoning": "We need to output CSS code only, no explanation, no markdown. Provide CSS file content. Should include .spinner-container flexbox centering, .spinner styles, @keyframes spin. Use 40px circle, 4px solid light gray border, border-top-color #3498db. Animation spin 360deg infinite linear 1s. Use border: 4px solid lightgray; border-top-color: #3498db; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; .spinner-container: display:flex; justify-content:center; align-items:center; height:100%? Not specified but center. Provide CSS. Ensure no extra. Output only CSS.",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796065439,
+  "id": "chatcmpl-98d03165-6959-4132-b4cf-b915055ff0d8",
+  "model": "openai/gpt-oss-20b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_9340e7d14d",
+  "usage": {
+   "completion_time": 0.263024182,
+   "completion_tokens": 255,
+   "completion_tokens_details": {
+    "reasoning_tokens": 154
+   },
+   "prompt_time": 0.011717869,
+   "prompt_tokens": 242,
+   "queue_time": 0.170027338,
+   "total_time": 0.274742051,
+   "total_tokens": 497
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8pxfbbveqxs5xktfacdw9t2",
+   "seed": 975398089
+  }
+ }
+}

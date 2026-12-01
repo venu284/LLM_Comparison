@@ -1,0 +1,86 @@
+{
+ "ident": {
+  "api_version": "openai-v1",
+  "endpoint": "chat.completions",
+  "max_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_template_version": "phase5-user-prompt-v1",
+  "provider": "groq",
+  "reasoning": {
+   "reasoning_effort": "none"
+  },
+  "run_index": 1,
+  "task_id": "FE-013",
+  "temperature": 0.2
+ },
+ "key": "212534d1baae36be0c20dcd7a2bf79928777aebedd538e30644d1dc281db0292",
+ "meta": {
+  "attempts": 1,
+  "cost_usd": 0.0,
+  "date_utc": "2026-11-30T19:18:09+00:00",
+  "finish": "stop",
+  "model_id": "qwen/qwen3.8-27b",
+  "notional_cost_usd": 0.004084,
+  "provider": "groq",
+  "returned_model": "qwen/qwen3.8-27b",
+  "run_index": 1,
+  "sealed": true,
+  "task_id": "FE-013",
+  "temperature_sent": true,
+  "thoughts_tokens": 0,
+  "tokens_in": 260,
+  "tokens_out": 969,
+  "truncated_output": false
+ },
+ "request": {
+  "max_completion_tokens": 8192,
+  "messages": [
+   {
+    "content": "You are a web developer. Complete the following task.\n\nTASK: Build a React functional component called `Modal` that takes props `isOpen`, `onClose`, `title`, and `children`. When open, render a backdrop overlay and a centered modal dialog. Clicking the backdrop calls `onClose`. Pressing Escape calls `onClose`. Implement a focus trap so the first focusable element receives focus on open and Tab cycles through focusable elements within the modal only. Add a close button (×) in the top-right. Add `role=\"dialog\"` and `aria-modal=\"true\"` to the dialog element.\n\nCONSTRAINTS:\n- Functional component with `useEffect`, `useRef`\n- Default export\n- Props: `isOpen`, `onClose`, `title`, `children`\n- Backdrop click closes modal\n- Escape key closes modal\n- Focus trap within modal\n- Close button (×) in top-right\n- `role=\"dialog\"` and `aria-modal=\"true\"`\n- First focusable element receives focus on open\n\nIMPORTANT:\n- Return ONLY the code. No explanations.\n- Output a single complete file.\n- Do not use markdown code blocks.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen/qwen3.8-27b",
+  "reasoning_effort": "none",
+  "temperature": 0.2
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "import React, { useEffect, useRef } from 'react';\n\nconst Modal = ({ isOpen, onClose, title, children }) => {\n  const modalRef = useRef(null);\n  const previouslyFocusedElement = useRef(null);\n\n  const getFocusableElements = () => {\n    if (!modalRef.current) return [];\n    const focusableSelector = [\n      'a[href]',\n      'button:not([disabled])',\n      'input:not([disabled])',\n      'select:not([disabled])',\n      'textarea:not([disabled])',\n      '[tabindex]:not([tabindex=\"-1\"])'\n    ].join(', ');\n    return Array.from(modalRef.current.querySelectorAll(focusableSelector));\n  };\n\n  useEffect(() => {\n    if (!isOpen) return;\n\n    previouslyFocusedElement.current = document.activeElement;\n\n    const focusableElements = getFocusableElements();\n    if (focusableElements.length > 0) {\n      focusableElements[0].focus();\n    } else {\n      modalRef.current?.focus();\n    }\n\n    const handleKeyDown = (e) => {\n      if (e.key === 'Escape') {\n        e.stopPropagation();\n        onClose();\n        return;\n      }\n\n      if (e.key === 'Tab') {\n        const focusable = getFocusableElements();\n        if (focusable.length === 0) {\n          e.preventDefault();\n          return;\n        }\n\n        const firstElement = focusable[0];\n        const lastElement = focusable[focusable.length - 1];\n\n        if (e.shiftKey) {\n          if (document.activeElement === firstElement) {\n            e.preventDefault();\n            lastElement.focus();\n          }\n        } else {\n          if (document.activeElement === lastElement) {\n            e.preventDefault();\n            firstElement.focus();\n          }\n        }\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n\n    return () => {\n      document.removeEventListener('keydown', handleKeyDown);\n      if (previouslyFocusedElement.current) {\n        previouslyFocusedElement.current.focus();\n      }\n    };\n  }, [isOpen, onClose]);\n\n  if (!isOpen) return null;\n\n  const handleBackdropClick = (e) => {\n    if (e.target === e.currentTarget) {\n      onClose();\n    }\n  };\n\n  return (\n    <div\n      className=\"modal-backdrop\"\n      onClick={handleBackdropClick}\n      style={{\n        position: 'fixed',\n        top: 0,\n        left: 0,\n        right: 0,\n        bottom: 0,\n        backgroundColor: 'rgba(0, 0, 0, 0.5)',\n        display: 'flex',\n        justifyContent: 'center',\n        alignItems: 'center',\n        zIndex: 1000\n      }}\n    >\n      <div\n        ref={modalRef}\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby=\"modal-title\"\n        tabIndex={-1}\n        style={{\n          position: 'relative',\n          backgroundColor: 'white',\n          borderRadius: '8px',\n          padding: '24px',\n          minWidth: '300px',\n          maxWidth: '90vw',\n          maxHeight: '90vh',\n          overflow: 'auto',\n          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'\n        }}\n      >\n        <button\n          onClick={onClose}\n          aria-label=\"Close modal\"\n          style={{\n            position: 'absolute',\n            top: '12px',\n            right: '12px',\n            background: 'none',\n            border: 'none',\n            fontSize: '24px',\n            cursor: 'pointer',\n            padding: '0',\n            lineHeight: 1,\n            color: '#666'\n          }}\n        >\n          ×\n        </button>\n        <h2 id=\"modal-title\" style={{ marginTop: 0, marginBottom: '16px', paddingRight: '32px' }}>\n          {title}\n        </h2>\n        <div>{children}</div>\n      </div>\n    </div>\n  );\n};\n\nexport default Modal;",
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1796066288,
+  "id": "chatcmpl-a70ee941-9d0f-42da-a904-adcd1233c6ef",
+  "model": "qwen/qwen3.8-27b",
+  "object": "chat.completion",
+  "service_tier": "on_demand",
+  "system_fingerprint": "fp_aca61d1eac",
+  "usage": {
+   "completion_time": 1.901421414,
+   "completion_tokens": 969,
+   "prompt_time": 0.023449155,
+   "prompt_tokens": 260,
+   "queue_time": 0.036509807,
+   "total_time": 1.9248705689999999,
+   "total_tokens": 1229
+  },
+  "usage_breakdown": null,
+  "x_groq": {
+   "id": "req_01m8py97dwe6zsr866qfjbbgsb",
+   "seed": 1163605215
+  }
+ }
+}
