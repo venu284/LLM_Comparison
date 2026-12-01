@@ -15,7 +15,7 @@
 | Field | Value |
 |---|---|
 | Current stage | **S7 — Final run, scored once** (§4). Pre-S0 and S0–S6 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation), **DP3 yes at pilot scale** (one task); `docs/CLAIMS.md` signed off 2026-11-20, amended through A10 |
-| Next action | Brief S7 (S7.1 nested evaluation; S7.2 live collection within the approved $10.50; S7.3 analysis with the audit sensitivity). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). The 270 sealed Groq responses are opened only in S7.2. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | Brief S7 (S7.1 nested evaluation; S7.2 live collection within the approved $10.50; S7.3 analysis with the audit sensitivity). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). The 270 sealed Groq responses are opened only in S7.2. The project website (S7.4 W1–W2, brief `.claude/handover/2026-12-01-website.md`) may run alongside in a separate session and never blocks S7. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
 | Last updated | 2026-12-01 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
@@ -32,8 +32,9 @@ Build a router for code-generation tasks that:
    per accepted task (CPAT), always with an acceptance floor (R3). "Clearly lower" and "same
    acceptance" are defined as numbers in S0.3;
 2. **brings in a newly added LLM from a small number of measured outcomes, without retraining;**
-3. **is usable** as a CLI and static report, with an OpenAI-compatible proxy as an optional extra.
-   Web development (the 65 Docker-tested tasks) is the showcase domain.
+3. **is usable** as a CLI and a project website: a static showcase of the stored test data and
+   results (publishable on GitHub Pages) and a local live router chat. An OpenAI-compatible proxy
+   remains an optional extra. Web development (the 65 Docker-tested tasks) is the showcase domain.
 
 **Research questions (v3).**
 
@@ -113,7 +114,7 @@ C1–C4 are each **partly covered**; none is fully covered. Under S0.14 the orde
 | SC3 | Verifier noise results: simulated noise (E3) and the measured false-pass curve on web-dev (E4), with an upper bound when no false pass is seen | S5, S7 |
 | SC4 | Headroom audit in three data views | S1, S3 |
 | SC5 | At least 3 free-tier models plus the paid top model × 65 tasks, stored with per-test results; transfer test reported as exploratory | S6, S7 |
-| SC6 | CLI and static-report demo; proxy optional | S7 |
+| SC6 | CLI and project website (static showcase of test data and results; local live router chat after S7.3); proxy optional | S7 |
 | SC7 | Findings report with a verdict per DP and contribution (research gate), and the performance-gate result | S8 |
 
 (Success criteria are numbered SC1–SC7 so they do not clash with the stage names S0–S8.)
@@ -202,7 +203,7 @@ router/
     testsplit.py         # hidden grader pool reserved first, then the visible pool, per web-dev task
     cache.py             # every live response cached; model id and date recorded per call
   experiments/           # e0_power.py, e0_audit.py, e1_onboarding.py, e2_cost.py, e3_verifier.py, e4_webdev.py
-  report/                # static HTML report generator
+  site/                  # project website: static showcase generator and local live-chat server (S7.4)
   cli.py                 # router audit | replay | probe | run | report  (proxy optional, S7.4)
 tests/router/            # pytest, mirrors router/
 scripts/fetch_data.py    # pinned download of CodeRouterBench and route-anything-data into external/
@@ -334,7 +335,7 @@ The remaining requirements are placed in the stage that needs them, in priority 
 | P4 | Per-provider `temperature` handling (the 2026-10-21 Anthropic API version rejects it); `<think>` stripping; per-attempt temp files | S6.1 |
 | P4 | Re-run the 324 stored Phase 5 responses through the fixed runner for per-test data at no API cost | S6.6 |
 | P4 | API keys for the chosen tiers (S0.9) and Anthropic | S6.4 |
-| P5 | CLI, static report, Report 9 | S7, S8 |
+| P5 | CLI, project website, Report 9 | S7, S8 |
 
 ### S0 — Claim definitions
 
@@ -1388,8 +1389,17 @@ results.
       dropped and counted, and TypeScript outputs whose test file failed to compile are counted.
       The primary ground truth (`hidden_pass`) is unchanged. DP3 is reported as decided, with its
       fragility beside it, and the 65-task routing gap under the same rule is the headline live figure.
-- [ ] S7.4 Demo [M7]: `cli.py` (`router audit | replay | probe | run | report`) and the static HTML
-      report. Proxy optional, only after S7.1–S7.3.
+- [ ] S7.4 Demo [M7]: `cli.py` (`router audit | replay | probe | run | report`) and the project
+      website (`router/site/`, brief `.claude/handover/2026-12-01-website.md`).
+      - W1–W2 (static showcase, development-split replay) may run alongside S7.1–S7.3 in a separate
+        session. They never load evaluation tasks or sealed responses, never edit `router/live/`,
+        `router/core/` or a file the freeze manifest pins, and never block S7.
+      - W3 fills the S7 sections from the committed S7 outputs.
+      - W4, the live router chat, starts only after S7.3. It uses the frozen procedure refitted on
+        S7.2's live-pool outcomes, labelled as a demonstration, not an evaluated result. Demo calls
+        are logged under `data/demo/` with their own spend cap and never feed a reported figure.
+        Free models only by default; a paid model is off until the user rules on it.
+      - Publishing to GitHub Pages is the user's step. Proxy optional, only after S7.1–S7.3.
 - **Gate:** nested-evaluation and live hidden-test results stored; the performance gate (S0.3) computed;
   the CLI and report run end to end from a clean start.
 
@@ -1399,7 +1409,7 @@ results.
       consequence; the performance-gate result.
 - [ ] S8.2 Report every simple baseline, every negative result, every router version tried and all
       three data views (R2).
-- [ ] S8.3 Figures from the static report; a short CLI demo.
+- [ ] S8.3 Figures from the website's static showcase; a short CLI demo.
 - **Gate:** the research gate (S0.4) passes.
 
 Thesis chapters, slides and the defence follow S8. Fix the seven reference titles listed in the
@@ -1457,7 +1467,7 @@ Dates are not planned: on 2026-11-17 the user asked for a plan without a timelin
 this on 2026-11-19. Scope is Pre-S0 and S0–S8 (implementation plus a findings report); the
 thesis is next semester. If time runs short, protect in this order (first item is protected
 longest): S0 > S1 and the C4 audit (S1.7) > S2 > S3 and DP1 > router v1 and v2 (C1) > router v4 (C2) > S6 pilot
-> full E4 (C3) > static report > proxy. A decision point may reorder this; record any reordering
+> full E4 (C3) > project website (showcase) > live chat > proxy. A decision point may reorder this; record any reordering
 in the log.
 
 ---
@@ -2540,3 +2550,19 @@ Two further reviews were checked against the data; all fixes approved by the use
 - Merged `s6-audit` into `s6-live` (`3440c69`) and `s6-live` into `main` (`3973da2`). S6 gate passed.
 - One blindness slip: the shared auto-memory index showed the audit session one DP3 result line.
   Spot checks found no effect.
+
+### 2026-12-01 (project website added to S7.4; dashboard brief superseded)
+
+- Reviewer session, user decisions. S7.4's static report becomes a project website with two
+  parts: a static showcase of the stored test data and results (publishable on GitHub Pages) and a
+  local live router chat. Goal 3, SC6, P5, the package layout (`router/site/` replaces
+  `router/report/`), S7.4, S8.3, the Status next action and the §5 protection order were updated.
+- Timing: the showcase (W1–W2) may be built alongside S7 in a separate session and never blocks it.
+  The live chat (W4) starts only after S7.3, because it shares the free-tier Groq quota with S7.2's
+  collection and because the live pool has no routing table before S7.2.
+- Rulings: (1) the chat page may use first-party JavaScript only (CSP `script-src 'self'`, no
+  inline script, no CDN), inserting model text only as text, with highlighting done on the server;
+  every static page stays script-free. (2) Free models only by default in the demo; the paid model
+  stays off and its spend cap and budget treatment are open. (3) The demo router is the frozen
+  procedure refitted on S7.2's live-pool outcomes, labelled as an in-sample demonstration.
+- The 2026-11-30 router-dashboard brief is superseded by `.claude/handover/2026-12-01-website.md`.
