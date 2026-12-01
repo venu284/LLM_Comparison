@@ -14,10 +14,10 @@
 
 | Field | Value |
 |---|---|
-| Current stage | **S6 — Live pilot** (§4). Pre-S0, S0, S1 (with S1.8), S2, S3, S4 and S5 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation); `docs/CLAIMS.md` signed off 2026-11-20, amended through A9 |
-| Next action | S6 merge pending: a blind prompt–test audit of the 65 tasks on branch `s6-audit` (brief `.claude/handover/2026-11-30-benchmark-audit.md`; text only, no model output, no API call). S6 checkpoint 3 is reviewed (DP3 yes, pilot scale; S7.2 approved at $10.50). After the audit review the reviewer merges S6 with the erratum and S6.6 notes. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Current stage | **S7 — Final run, scored once** (§4). Pre-S0 and S0–S6 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation), **DP3 yes at pilot scale** (one task); `docs/CLAIMS.md` signed off 2026-11-20, amended through A10 |
+| Next action | Brief S7 (S7.1 nested evaluation; S7.2 live collection within the approved $10.50; S7.3 analysis with the audit sensitivity). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). The 270 sealed Groq responses are opened only in S7.2. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
-| Last updated | 2026-11-30 |
+| Last updated | 2026-12-01 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
 | Budget | $20 for the paid top-rung model in live runs (S0.9) |
 
@@ -1316,28 +1316,56 @@ results.
     MiniLM pin are in `docs/research/S7_frozen.md`.
 
 ### S6 — Live pilot
-- [ ] S6.1 The §4a "before S6" fixes (sandbox limits, `<think>` stripping, true `tests_total`,
+- [x] S6.1 The §4a "before S6" fixes (sandbox limits, `<think>` stripping, true `tests_total`,
       `failure_mode`, per-attempt temp files, TestRunner fixes), plus per-provider handling of
       `temperature` (`pipeline/config.yaml` sets 0.2; the 2026-10-21 Anthropic API version rejects
       it). Start the Docker daemon (not running on 2026-11-19).
-- [ ] S6.2 Structured test results [M6.2]: Jest and Playwright JSON reporters, stable test ids,
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): sandboxed runner
+        in `router/live/sandbox.py` (no network, non-root, read-only, limits); `<think>`
+        stripping; live settings: Jest `--forceExit`, Playwright per-test timeout 10 s;
+        reference solutions pass 65/65.
+- [x] S6.2 Structured test results [M6.2]: Jest and Playwright JSON reporters, stable test ids,
       explicit skipped and error states. Today's parser invents names such as `passed_1`
       (`pipeline/components/test_runner.py:174-177`), which cannot support a test split. A new run
       writer in `router/live/` replaces `results_storage.py`, which writes to the Phase 5 `runs`
       table (R5).
-- [ ] S6.3 `live/testsplit.py`: run the full suite once per output, then split hidden and visible
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): per-test results
+        with stable ids from the Jest and Playwright JSON reporters; new run files, nothing
+        written to `runs` (R5).
+- [x] S6.3 `live/testsplit.py`: run the full suite once per output, then split hidden and visible
       tests afterwards; reserve the hidden grader pool first. The split manifest and its random
       seed are committed before any stored result is inspected. Record the achievable visible
       fractions per task.
-- [ ] S6.4 `live/registry.py`, `live/gateway.py`, `live/cache.py` [M6.3]: the S0.9 pool. Record which
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): split manifest
+        `data/live/test_split.json` (stream 50; hidden pool is half of each task's tests,
+        rounded up; nominal f 0.1–0.4), committed before any stored output was run.
+- [x] S6.4 `live/registry.py`, `live/gateway.py`, `live/cache.py` [M6.3]: the S0.9 pool. Record which
       models are siblings and their reference prices. Collect a full model × task output matrix
       once, cache it, and replay routing over it, so spend does not depend on the policy.
-- [ ] S6.5 Pilot on about 20 tasks with at least 2 runs per task, with the frozen procedure, then
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): live pool under
+        CLAIMS A10: GPT-OSS-120B, Qwen3.8-27B and `claude-opus-4-6` calibrate; GPT-OSS-20B and
+        Gemini-3.1-Flash-Lite are held out. `max_tokens` 8192 and temperature 0.2 for every
+        model; Qwen without reasoning. Responses cached write-once with a spend stop rule.
+- [x] S6.5 Pilot on about 20 tasks with at least 2 runs per task, with the frozen procedure, then
       **DP3**.
-- [ ] S6.6 Re-run the 324 stored Phase 5 responses through the fixed runner to get per-test
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): 20 pilot tasks ×
+        2 runs × 5 models (stream 51). **DP3 (S6 pilot): yes**, pilot scale: G 5.0 against 3.16,
+        from one task (TS-010); CI [0, 10]; reversed direction 0; no on the calibration models
+        alone; best single model tied on run 1. Paid spend $0.28. The Groq models are also
+        collected on all 65 tasks, with the 45 non-pilot tasks sealed
+        (`data/live/s6_sealed_manifest.json`).
+- [x] S6.6 Re-run the 324 stored Phase 5 responses through the fixed runner to get per-test
       results at no API cost; store them in new files (R5).
+      - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): 325 stored
+        responses re-run (`data/live/s6_rerun_compare/`). Phase 6's RQ1 effect came from the
+        extractor reading Qwen3-32B's `<think>` text as code (p 1.9 × 10⁻⁵ to 0.40). API-013 and
+        CSS-012 are not defective. A blind prompt–test audit (`data/live/task_audit.json`) finds
+        200 of 505 tests require a detail the prompt does not state. See
+        `docs/research/S6_errata.md`.
 - **Gate:** per-test results stored with stable ids; pilot results logged; DP3 decided; paid spend
   so far logged against the $20 budget.
+  - **Passed 2026-12-01.** Spend so far $0.28 of the $20. S7.2 is approved at $10.50 (Opus and
+    Gemini on the 45 non-pilot tasks × 2 runs, under the S6 stop rule).
 
 ### S7 — Final run, scored once
 - [ ] S7.1 Run the nested evaluation once on the evaluation population: per-fold automatic
@@ -1354,6 +1382,12 @@ results.
       per task and is marked unavailable otherwise; uncertainty by cluster bootstrap over tasks,
       since repeated outputs of one task are not independent; transfer test through Opus 4.6,
       reported as exploratory.
+      Sensitivity (S6 audit ruling A2): every S7.3 figure is also given with `hidden_pass_stated`
+      as ground truth (an output passes when it passes every hidden test the audit marks `stated`);
+      tasks with no stated hidden test (API-009, API-010, CSS-007, FE-005, TS-007, TS-011) are
+      dropped and counted, and TypeScript outputs whose test file failed to compile are counted.
+      The primary ground truth (`hidden_pass`) is unchanged. DP3 is reported as decided, with its
+      fragility beside it, and the 65-task routing gap under the same rule is the headline live figure.
 - [ ] S7.4 Demo [M7]: `cli.py` (`router audit | replay | probe | run | report`) and the static HTML
       report. Proxy optional, only after S7.1–S7.3.
 - **Gate:** nested-evaluation and live hidden-test results stored; the performance gate (S0.3) computed;
@@ -2494,3 +2528,15 @@ Two further reviews were checked against the data; all fixes approved by the use
 - Review finding: some tests check details that the task prompt does not state. The user ruled that
   the benchmark is not edited, that a blind text-only audit runs before S7.2, and that S7.3 reports
   a sensitivity on unflagged tests. Qwen keeps reasoning off. S7.2 is approved at $10.50.
+
+### 2026-12-01 (blind prompt–test audit reviewed; S6 merged; S6 gate passed)
+
+- Reviewer session. The audit (branch `s6-audit`) was re-run: 1046 tests pass and `s7_run.verify`
+  passes. It classifies 505 tests as 289 stated, 200 unstated and 16 ambiguous. Checked against
+  outcomes the session never saw: stated tests pass 92% of the time and unstated 33%, and 86 of the
+  88 tests that no output passes are unstated.
+- Rulings: the audit is accepted; S7.3 adds the `hidden_pass_stated` sensitivity; the errata note
+  `docs/research/S6_errata.md` corrects RQ1 (Report 6), API-013 and CSS-012, and the pass rates.
+- Merged `s6-audit` into `s6-live` (`3440c69`) and `s6-live` into `main` (`3973da2`). S6 gate passed.
+- One blindness slip: the shared auto-memory index showed the audit session one DP3 result line.
+  Spot checks found no effect.
