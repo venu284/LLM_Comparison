@@ -15,7 +15,7 @@
 | Field | Value |
 |---|---|
 | Current stage | **S7 — Final run, scored once** (§4). Pre-S0 and S0–S6 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation), **DP3 yes at pilot scale** (one task); `docs/CLAIMS.md` signed off 2026-11-20, amended through A10 |
-| Next action | Brief S7 (S7.1 nested evaluation; S7.2 live collection within the approved $10.50; S7.3 analysis with the audit sensitivity). S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). The 270 sealed Groq responses are opened only in S7.2. The project website (S7.4 W1–W2, brief `.claude/handover/2026-12-01-website.md`) may run alongside in a separate session and never blocks S7. `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | S7 on branch `s7` (brief `.claude/handover/2026-12-01-s7-final-run.md`; checkpoint 1: the S7.1 runner checked on the development split, the E4 rules and the S7.2 collection plan, all committed before any evaluation task or sealed response is touched; no API call). The project website (S7.4 W1–W2, brief `.claude/handover/2026-12-01-website.md`) may run alongside in a separate session and never blocks S7. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
 | Last updated | 2026-12-01 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
@@ -1355,6 +1355,10 @@ results.
         alone; best single model tied on run 1. Paid spend $0.28. The Groq models are also
         collected on all 65 tasks, with the 45 non-pilot tasks sealed
         (`data/live/s6_sealed_manifest.json`).
+      - **Not done in S6:** the approved P6 (a) step, an exploratory replay of the frozen procedure
+        on the pilot matrix with live tables fitted leave-one-task-out, was left out of the
+        checkpoint 3 go-ahead. It runs early in S7 (checkpoint 2), after the E4 rules are
+        committed, with no API call and no sealed response. It gates nothing.
 - [x] S6.6 Re-run the 324 stored Phase 5 responses through the fixed runner to get per-test
       results at no API cost; store them in new files (R5).
       - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): 325 stored
@@ -1391,6 +1395,8 @@ results.
       fragility beside it, and the 65-task routing gap under the same rule is the headline live figure.
 - [ ] S7.4 Demo [M7]: `cli.py` (`router audit | replay | probe | run | report`) and the project
       website (`router/site/`, brief `.claude/handover/2026-12-01-website.md`).
+      - `router report` calls the website builder (`router.site.build`); until W1 is merged it exits
+        with a message naming W1. There is no second report generator.
       - W1–W2 (static showcase, development-split replay) may run alongside S7.1–S7.3 in a separate
         session. They never load evaluation tasks or sealed responses, never edit `router/live/`,
         `router/core/` or a file the freeze manifest pins, and never block S7.
@@ -1422,27 +1428,27 @@ Thesis chapters, slides and the defence follow S8. Fix the seven reference title
 These items were found while auditing the reused components. Each is a **prerequisite of the
 stage named**, so do it at the start of that stage, not earlier.
 
-**Before S6 (live layer):**
-- [ ] Find out why every Phase 5 model output for API-013 and CSS-012 collected 0 tests
+**Before S6 (live layer):** all done in S6.1 (`docs/research/S6_spec.md` §1; merge `3973da2`).
+- [x] Find out why every Phase 5 model output for API-013 and CSS-012 collected 0 tests
       (`extraction_success=True`, `tests_total=0`), when the reference solutions pass 12/12 and 8/8.
       The `defective_task` label for these two is unsupported. Recheck whether `drop_artifactual`
       should still drop them, and whether the RQ1 numbers change.
-- [ ] Derive and persist `failure_mode`, `runner_error`, `llm_error` and `extraction_method` when
+- [x] Derive and persist `failure_mode`, `runner_error`, `llm_error` and `extraction_method` when
       writing runs (`results_storage.py:213-221`, `run_eval.py` failure builders). Stage S7.2
       depends on this.
-- [ ] Failure builders in `run_eval.py` record `tests_total=task.test_count` even when no code was
+- [x] Failure builders in `run_eval.py` record `tests_total=task.test_count` even when no code was
       extracted. Record 0, or the real collected count, for new runs.
-- [ ] Strip `<think>…</think>` in `CodeExtractor` before code extraction (reasoning models are in the live pool).
-- [ ] Give each attempt its own temp file and folder in `CodeExtractor` (`code_extractor.py:76`), and
+- [x] Strip `<think>…</think>` in `CodeExtractor` before code extraction (reasoning models are in the live pool).
+- [x] Give each attempt its own temp file and folder in `CodeExtractor` (`code_extractor.py:76`), and
       have `cleanup()` delete only its own files.
-- [ ] `TestRunner`:
+- [x] `TestRunner`:
   - take `model_name` as a parameter (it is always `"unknown"`);
   - wrap its call in `asyncio.to_thread`;
   - run with `docker run --name` and `docker kill` on timeout;
   - build the image before timing starts.
-- [ ] Rebuild the Docker image when `tests/` or `tasks/` change (content-hash tag). It currently
+- [x] Rebuild the Docker image when `tests/` or `tasks/` change (content-hash tag). It currently
       only builds if the image is missing.
-- [ ] Sandbox untrusted model code: `--network none --memory --cpus --pids-limit` in `docker-run.sh:70`.
+- [x] Sandbox untrusted model code: `--network none --memory --cpus --pids-limit` in `docker-run.sh:70`.
 
 **Before the optional proxy (S7.4):**
 - [ ] Add `LLMGateway.query_messages()` for chat message lists, make the retry backoff
@@ -2576,3 +2582,14 @@ Two further reviews were checked against the data; all fixes approved by the use
   dataset licences are checked; `test_skeleton.py` moves from `router.dashboard` to `router.site`.
   Open before W4: the demo's variant and margin rule, how a paid-model pick is handled while the
   paid model is off, and the visible-test fraction of the benchmark-task cascade.
+
+### 2026-12-01 (S6 re-checked; S7 briefed)
+
+- Reviewer check of S6 against the plan: every pass and visible-pass field recomputes from the
+  per-test rows (pilot and Phase 5 re-run), the hidden and visible pools never overlap, the cache is
+  write-once with `run_index` in its key, and the §4a "before S6" fixes are all in the code (ticked
+  above). One gap: S6.5's approved P6 (a) replay of the frozen procedure on the pilot was never run.
+  It moves to S7 checkpoint 2 (note under S6.5).
+- `router report` calls the website builder; there is no separate report generator (S7.4 note).
+- S7 brief written: `.claude/handover/2026-12-01-s7-final-run.md`. The S7 gate also needs the
+  website session's W3 and W4, so the S7 session cannot close it alone.
