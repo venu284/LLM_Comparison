@@ -1401,7 +1401,9 @@ results.
         Free models only by default; a paid model is off until the user rules on it.
       - Publishing to GitHub Pages is the user's step. Proxy optional, only after S7.1–S7.3.
 - **Gate:** nested-evaluation and live hidden-test results stored; the performance gate (S0.3) computed;
-  the CLI and report run end to end from a clean start.
+  the CLI runs end to end from a clean start; the website builds from a clean start with its S7
+  sections filled from the committed outputs (W3); the live chat's tests (W4) pass on stubbed
+  providers.
 
 ### S8 — Results report
 - [ ] S8.1 `Reports/Research_Progress_Report_9.md`: a verdict table with one row per decision
@@ -2566,3 +2568,11 @@ Two further reviews were checked against the data; all fixes approved by the use
   stays off and its spend cap and budget treatment are open. (3) The demo router is the frozen
   procedure refitted on S7.2's live-pool outcomes, labelled as an in-sample demonstration.
 - The 2026-11-30 router-dashboard brief is superseded by `.claude/handover/2026-12-01-website.md`.
+- Reviewer check of the website plan (approved by the user): the S7 gate now names the website
+  build and the chat's stubbed tests instead of the static report. Brief fixes: the sealed-data test
+  also covers the call log (its 357 sealed rows carry token counts and finish reasons, so the
+  builder reads only their cost); the S7 sections unlock on committed files (`git ls-files`); the
+  DP3 card shows its fragility; third-party prompt text stays off the public site until the
+  dataset licences are checked; `test_skeleton.py` moves from `router.dashboard` to `router.site`.
+  Open before W4: the demo's variant and margin rule, how a paid-model pick is handled while the
+  paid model is off, and the visible-test fraction of the benchmark-task cascade.
