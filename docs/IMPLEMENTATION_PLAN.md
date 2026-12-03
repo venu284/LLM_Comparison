@@ -15,9 +15,9 @@
 | Field | Value |
 |---|---|
 | Current stage | **S7 — Final run, scored once** (§4). Pre-S0 and S0–S6 done (candidate list frozen, tag `s7-freeze`); DP1a no (C4 leads the accuracy story), DP1b yes (at the threshold on both gaps), **DP2 no** (the routing model is the shrunk lookup table; v3 is an ablation), **DP3 yes at pilot scale** (one task); `docs/CLAIMS.md` signed off 2026-11-20, amended through A10 |
-| Next action | S7 on branch `s7` (brief `.claude/handover/2026-12-01-s7-final-run.md`; checkpoint 1: the S7.1 runner checked on the development split, the E4 rules and the S7.2 collection plan, all committed before any evaluation task or sealed response is touched; no API call). The project website (S7.4 W1–W2, brief `.claude/handover/2026-12-01-website.md`) may run alongside in a separate session and never blocks S7. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
+| Next action | S7 checkpoint 3 on branch `s7` (brief `.claude/handover/2026-12-01-s7-final-run.md`): S7.2 collection of Gemini, then the Opus batch, on the 45 non-pilot tasks × 2 runs, within the approved $10.50 (cap = paid total at the start + $10.50; the $5 Anthropic console cap stays); then re-verify and unseal the 270 sealed Groq responses and score everything into `data/live/s7_*`. S7.1 is done and the performance gate fails on (a) (S7.1 note). The project website (S7.4, brief `.claude/handover/2026-12-01-website.md`) runs in a separate session and never blocks S7. S7 runs only from the tag `s7-freeze` (manifest `router/experiments/s7_frozen.json`, checked by `s7_run.verify`). `docs/CLAIMS.md` is the contract: where it is more specific than S0 below, it wins |
 | Overall progress | Design v3 100% · Quick checks for M1–M3 done (Report 8) · Validated stages: Pre-S0, S0, S1, S2, S3, S4, S5 · Write-up: Report 8 |
-| Last updated | 2026-12-01 |
+| Last updated | 2026-12-03 |
 | Schedule | Not planned: the user asked on 2026-11-19 to ignore the report due date and the semester timeline. Order of work: Pre-S0, then S0–S8, then the thesis |
 | Budget | $20 for the paid top-rung model in live runs (S0.9) |
 
@@ -1359,6 +1359,10 @@ results.
         on the pilot matrix with live tables fitted leave-one-task-out, was left out of the
         checkpoint 3 go-ahead. It runs early in S7 (checkpoint 2), after the E4 rules are
         committed, with no API call and no sealed response. It gates nothing.
+      - **P6 replay done in S7 CP2** (`router/experiments/out/s7_s65_replay_*`, exploratory). The L1
+        router is router_v1. On the pilot it matches the best single model's acceptance (67.5) at
+        about twice the cost, because it routes CSS tasks to Qwen. It changes no E4 rule, DP3
+        decision or S7.2 setting.
 - [x] S6.6 Re-run the 324 stored Phase 5 responses through the fixed runner to get per-test
       results at no API cost; store them in new files (R5).
       - **Done 2026-12-01** (merge `3973da2`; spec `docs/research/S6_spec.md`): 325 stored
@@ -1373,9 +1377,22 @@ results.
     Gemini on the 45 non-pilot tasks × 2 runs, under the S6 stop rule).
 
 ### S7 — Final run, scored once
-- [ ] S7.1 Run the nested evaluation once on the evaluation population: per-fold automatic
+- [x] S7.1 Run the nested evaluation once on the evaluation population: per-fold automatic
       selection from the frozen candidate list, scoring of the frozen procedure and all baselines
       (E1, E2, E3).
+      - **Done 2026-12-03** (branch `s7`, `router/experiments/out/s7_*`, run log
+        `s7_run_log.jsonl`; spec `docs/research/S7_spec.md`). Run once on the evaluation
+        population. The performance gate (S0.3) was computed and **fails on (a)**: the saving
+        against the best single model is 13.26% [10.45, 16.24], against a lower-bound threshold of
+        20. (b) gap +0.12 [−0.24, 0.58] and (c) against `cellbest_pred` (saving 8.70%
+        [6.56, 11.08], gap +0.24 [−0.23, 0.71]) clear. 851 tasks, 774 problems, seed 0.
+      - **C2 fails on A9:** against per-cell Rule A escalated, v4 saves 5.66% [3.59, 7.62] and v1
+        saves 7.04%, so v4's saving is not strictly above v1's.
+      - The sensitivity (1,178 tasks) and all-eligible (1,801 tasks) populations clear every
+        condition. They are reported beside the gate, not as the gate.
+      - Power: the S3.7 development reference (R3 (a)). Seeds 1–4 are in `s7_gate.json`.
+      - The `views` item crashed once (LAPACK gesdd did not converge) and was rerun after a
+        fallback-only fix (`bf9633a`). No gate or C2 figure depends on that fix.
 - [ ] S7.2 E4 [M6.5]: the S0.9 pool × 65 tasks (runs per task as the budget and rate limits allow),
       stored in new tables or files (R5).
 - [ ] S7.3 Analysis [M6.6]: false-pass rate against visible fraction by category, replaying each
@@ -2593,3 +2610,22 @@ Two further reviews were checked against the data; all fixes approved by the use
 - `router report` calls the website builder; there is no separate report generator (S7.4 note).
 - S7 brief written: `.claude/handover/2026-12-01-s7-final-run.md`. The S7 gate also needs the
   website session's W3 and W4, so the S7 session cannot close it alone.
+
+### 2026-12-03 (S7 checkpoint 2 reviewed: S7.1 done, gate fails on (a))
+
+- S7.1 ran once on the evaluation population. The performance gate fails on (a): the saving
+  against the best single model is 13.26% [10.45, 16.24], below 20. (b) and (c) clear. C2 fails
+  on A9. The reviewer recomputed the gate from the committed per-task scores, and the CIs match
+  to every digit. The 51 output hashes match the run log, the S6.5 replay reproduces byte for
+  byte, 1,093 tests pass, and `verify("s7-freeze")` passes.
+- The S7 phase gate needs the performance gate computed, not passed, and the research gate (S0.4)
+  passes on a negative verdict. Nothing is rerun and no selection, threshold, population or seed
+  changes.
+- Rulings (user-approved):
+  - K1: the `views` fallback-only fix and its logged rerun are accepted.
+  - K2: DP2's rule applied in memory to the evaluation E1 rows stays in the handover only. It is
+    not a reported figure, and DP2 stays decided in S5.
+  - K3: the S6.5 replay is exploratory and changes nothing.
+  - K4: the $5 Anthropic console cap stays for S7.2. If it stops the batch, the session stops and
+    reports, and the affected items are marked incomplete.
+
